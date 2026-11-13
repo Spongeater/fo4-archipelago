@@ -2,24 +2,28 @@ from ..data.generated import LOCATIONS
 from ..options import CATEGORY_TOGGLES
 from .bases import Fallout4TestBase
 
-LEVEL_GOALS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
-               "Unstoppable Wanderer (Level 25)", "Legend of the Wastes (Level 50)"}
+ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
+                "Unstoppable Wanderer (Level 25)", "Legend of the Wastes (Level 50)",
+                "Masshole (Kill 300 People)", "Animal Control (Kill 300 Creatures)",
+                "...The Harder They Fall (Kill 5 Giant Creatures)"}
 
 
 def location_names(test: Fallout4TestBase) -> set[str]:
     return {loc.name for loc in test.multiworld.get_locations(test.player) if loc.address is not None}
 
 
-class TestLevelGoalsOn(Fallout4TestBase):
-    def test_level_goals_present_by_default(self):
-        self.assertLessEqual(LEVEL_GOALS, location_names(self))
+class TestAchievementsOn(Fallout4TestBase):
+    def test_present_by_default(self):
+        self.assertLessEqual(ACHIEVEMENTS, location_names(self))
 
 
-class TestLevelGoalsOff(Fallout4TestBase):
-    options = {"level_goals": False}
+class TestAchievementsOff(Fallout4TestBase):
+    options = {"achievements": False}
 
-    def test_level_goals_absent(self):
-        self.assertFalse(LEVEL_GOALS & location_names(self))
+    def test_absent_but_swan_stays(self):
+        names = location_names(self)
+        self.assertFalse(ACHIEVEMENTS & names)
+        self.assertIn("Kill Swan", names)
 
 
 class TestCollectiblesOn(Fallout4TestBase):
@@ -40,20 +44,13 @@ class TestCollectiblesOff(Fallout4TestBase):
         self.assertNotIn("Luck Bobblehead", location_names(self))
 
 
-KILLS = {"Masshole (Kill 300 People)", "Animal Control (Kill 300 Creatures)",
-         "...The Harder They Fall (Kill 5 Giant Creatures)"}
+class TestUniqueKillsOff(Fallout4TestBase):
+    options = {"unique_kills": False}
 
-
-class TestKillsOn(Fallout4TestBase):
-    def test_present_by_default(self):
-        self.assertLessEqual(KILLS | {"Kill Swan"}, location_names(self))
-
-
-class TestKillsOff(Fallout4TestBase):
-    options = {"kill_goals": False, "unique_kills": False}
-
-    def test_absent(self):
-        self.assertFalse((KILLS | {"Kill Swan"}) & location_names(self))
+    def test_swan_absent_achievements_stay(self):
+        names = location_names(self)
+        self.assertNotIn("Kill Swan", names)
+        self.assertLessEqual(ACHIEVEMENTS, names)
 
 
 class TestCategoryTable(Fallout4TestBase):

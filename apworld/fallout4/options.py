@@ -37,15 +37,12 @@ class PerkMagazines(DefaultOnToggle):
     display_name = "Perk Magazines"
 
 
-class LevelGoals(DefaultOnToggle):
-    """Checks for reaching levels 5, 10, 25 and 50 (the level achievements)."""
-    display_name = "Level Goals"
-
-
-class KillGoals(DefaultOnToggle):
-    """Checks for the kill achievements: Masshole (300 people), Animal Control (300 creatures) and
-    ...The Harder They Fall (5 behemoths or Mirelurk Queens). Only kills made with the mod installed count."""
-    display_name = "Kill Goals"
+class Achievements(DefaultOnToggle):
+    """Checks named after base-game achievements: the level achievements (5, 10, 25, 50), the kill
+    achievements Masshole (300 people), Animal Control (300 creatures) and ...The Harder They Fall
+    (5 behemoths or Mirelurk Queens), and Future Retro (play a holotape game).
+    Only kills made with the mod installed count."""
+    display_name = "Achievements"
 
 
 class UniqueKills(DefaultOnToggle):
@@ -59,14 +56,13 @@ class Fallout4Options(PerGameCommonOptions):
     base_game_faction: BaseGameFaction
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
-    level_goals: LevelGoals
-    kill_goals: KillGoals
+    achievements: Achievements
     unique_kills: UniqueKills
 
 
 # Location category -> the option (field name above) that turns it on.
-CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "level_goal": "level_goals",
-                    "kill_goal": "kill_goals", "unique_kill": "unique_kills"}
+CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
+                    "unique_kill": "unique_kills"}
 
 
 def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:

@@ -1,6 +1,6 @@
 {
   "_comment": "Level goals, named after the base-game achievements. Hand-written.",
-  "category": "level_goal",
+  "category": "achievement",
   "rows": [
     {
       "key": "level.born_survivor",

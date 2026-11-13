@@ -1,6 +1,6 @@
 {
   "_comment": "Kill-count achievements. Hand-written; races confirmed by tools/validate_forms.py.",
-  "category": "kill_goal",
+  "category": "achievement",
   "rows": [
     {
       "key": "kill.masshole",
