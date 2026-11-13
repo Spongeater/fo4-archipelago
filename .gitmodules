@@ -1,3 +1,15 @@
 [submodule "extern/commonlibf4"]
 	path = extern/commonlibf4
 	url = https://github.com/libxse/commonlibf4
+[submodule "extern/apclientpp"]
+	path = extern/apclientpp
+	url = https://github.com/black-sliver/apclientpp
+[submodule "extern/wswrap"]
+	path = extern/wswrap
+	url = https://github.com/black-sliver/wswrap
+[submodule "extern/websocketpp"]
+	path = extern/websocketpp
+	url = https://github.com/zaphoyd/websocketpp
+[submodule "extern/asio"]
+	path = extern/asio
+	url = https://github.com/chriskohlhoff/asio

@@ -1,0 +1,13 @@
+{
+  "_comment": "Hand-written item rows. handler is used by item delivery from phase 3.",
+  "rows": [
+    {
+      "key": "filler.caps",
+      "name": "Caps",
+      "kind": "item",
+      "classification": "filler",
+      "handler": { "kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25 },
+      "dlc": "base"
+    }
+  ]
+}
