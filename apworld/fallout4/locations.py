@@ -12,9 +12,14 @@ class Fallout4Location(Location):
     game = GAME
 
 
-def locations_for(faction: str) -> list[dict]:
-    """Shared locations plus those exclusive to the chosen faction (exclusive quests toggle: off)."""
-    return [loc for loc in LOCATIONS if not loc["exclusive_to"] or faction in loc["exclusive_to"]]
+ALWAYS_ON = {"main_quest"}  # categories with no option; every other category has a Toggle
+
+
+def locations_for(faction: str, categories: set[str] = ALWAYS_ON) -> list[dict]:
+    """Locations in the enabled categories: shared ones plus those exclusive to the chosen faction
+    (exclusive quests toggle: off)."""
+    return [loc for loc in LOCATIONS
+            if loc["category"] in categories and (not loc["exclusive_to"] or faction in loc["exclusive_to"])]
 
 
 def goal_locations(faction: str) -> list[dict]:

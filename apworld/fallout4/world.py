@@ -31,11 +31,15 @@ class Fallout4World(World):
     def faction(self) -> str:
         return self.options.base_game_faction.current_key  # e.g. "brotherhood"
 
+    def active_locations(self) -> list[dict]:
+        categories = fo4_options.enabled_categories(self.options, locations.ALWAYS_ON)
+        return locations.locations_for(self.faction, categories)
+
     def create_regions(self) -> None:
         # v0 logic is flat: one region, everything reachable (regions arrive in phase 6).
         region = Region(REGION, self.player, self.multiworld)
         self.multiworld.regions.append(region)
-        region.add_locations({loc["name"]: loc["id"] for loc in locations.locations_for(self.faction)},
+        region.add_locations({loc["name"]: loc["id"] for loc in self.active_locations()},
                              locations.Fallout4Location)
         for goal in self.options.goals.value:
             # An event: no AP ID, holds a locked item that marks the goal as reached.
@@ -43,7 +47,7 @@ class Fallout4World(World):
                              location_type=locations.Fallout4Location, item_type=items.Fallout4Item)
 
     def create_items(self) -> None:
-        count = len(locations.locations_for(self.faction))
+        count = len(self.active_locations())
         self.multiworld.itempool += [self.create_item(items.FILLER_NAME) for _ in range(count)]
 
     def create_item(self, name: str) -> items.Fallout4Item:

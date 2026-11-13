@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, OptionError, OptionSet, PerGameCommonOptions
+from Options import Choice, DefaultOnToggle, OptionError, OptionSet, PerGameCommonOptions
 
 # Goals that have content today. The others are registered now and rejected until their DLC phase.
 IMPLEMENTED_GOALS = {"Base Game"}
@@ -26,10 +26,25 @@ class BaseGameFaction(Choice):
     default = option_brotherhood
 
 
+class LevelGoals(DefaultOnToggle):
+    """Checks for reaching levels 5, 10, 25 and 50 (the level achievements)."""
+    display_name = "Level Goals"
+
+
 @dataclass
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
     base_game_faction: BaseGameFaction
+    level_goals: LevelGoals
+
+
+# Location category -> the option (field name above) that turns it on.
+CATEGORY_TOGGLES = {"level_goal": "level_goals"}
+
+
+def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:
+    # getattr(obj, "name") reads a field by its name, like GDScript's obj.get("name").
+    return set(always_on) | {cat for cat, field in CATEGORY_TOGGLES.items() if getattr(options, field).value}
 
 
 def validate(options: Fallout4Options, player_name: str) -> None:

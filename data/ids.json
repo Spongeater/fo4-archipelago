@@ -63,7 +63,11 @@
     "mq.banished_from_the_institute": 50,
     "mq.end_of_the_line": 51,
     "mq.airship_down": 52,
-    "mq.nuclear_family": 53
+    "mq.nuclear_family": 53,
+    "level.born_survivor": 54,
+    "level.commonwealth_citizen": 55,
+    "level.unstoppable_wanderer": 56,
+    "level.legend_of_the_wastes": 57
   },
   "items": {
     "filler.caps": 1

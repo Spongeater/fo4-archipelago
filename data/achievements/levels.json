@@ -1,0 +1,42 @@
+{
+  "_comment": "Level goals, named after the base-game achievements. Hand-written.",
+  "category": "level_goal",
+  "rows": [
+    {
+      "key": "level.born_survivor",
+      "name": "Born Survivor (Level 5)",
+      "kind": "location",
+      "rule": { "kind": "level_reached", "level": 5 },
+      "logic": { "region": "commonwealth", "requires": [] },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "level.commonwealth_citizen",
+      "name": "Commonwealth Citizen (Level 10)",
+      "kind": "location",
+      "rule": { "kind": "level_reached", "level": 10 },
+      "logic": { "region": "commonwealth", "requires": [] },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "level.unstoppable_wanderer",
+      "name": "Unstoppable Wanderer (Level 25)",
+      "kind": "location",
+      "rule": { "kind": "level_reached", "level": 25 },
+      "logic": { "region": "commonwealth", "requires": [] },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "level.legend_of_the_wastes",
+      "name": "Legend of the Wastes (Level 50)",
+      "kind": "location",
+      "rule": { "kind": "level_reached", "level": 50 },
+      "logic": { "region": "commonwealth", "requires": [] },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}
