@@ -60,3 +60,12 @@ Console test by the user (placeatme, pick up, removeitem, removeperk).
 - Not yet tested: `removeperk` on a skill-bobblehead perk, and undoing a SPECIAL bobblehead (it changes the base value, not a perk).
 
 Consequence: the bonus is granted by the pickup itself, so a later "give the bonus as an AP item" design must remove it on pickup and grant it on receipt (phase 6).
+
+## Phase 4a gate (13 Nov 2026)
+
+Fresh seed, unbound save at level 3.
+
+- Catch-up on load: `ItemAcquired: catch-up scan, player holds 0 of 141`, `LevelReached: ... level 3`. After reload: holds 3 of 141, level 11, no duplicate checks.
+- `item_acquired` fired once each for a perk magazine, a bobblehead and You're SPECIAL! (it does enter the inventory).
+- `LevelIncrease` fires once per level, even for several levels gained at once (3 -> 11 sent 4..11); level 5 and 10 checks fired.
+- Delivery waited for `ExamineMenu` (the pick-up/inspect screen for collectibles) and `PipboyMenu`.
