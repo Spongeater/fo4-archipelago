@@ -69,3 +69,11 @@ Fresh seed, unbound save at level 3.
 - `item_acquired` fired once each for a perk magazine, a bobblehead and You're SPECIAL! (it does enter the inventory).
 - `LevelIncrease` fires once per level, even for several levels gained at once (3 -> 11 sent 4..11); level 5 and 10 checks fired.
 - Delivery waited for `ExamineMenu` (the pick-up/inspect screen for collectibles) and `PipboyMenu`.
+
+## Phase 4b gate: kills (13 Nov 2026)
+
+- `TESDeathEvent` fires twice per death: `dead=false` when dying starts, `dead=true` when dead. Counting only `dead=true` gave one count per kill.
+- `actorKiller` is the player reference for the player's own kills; kills by other actors (dogs, hounds) had `killed by player=false`.
+- Victim race read from `Actor::race` matched HumanRace, RadRoachRace, MirelurkQueenRace and SupermutantBehemothRace as expected.
+- Swan spawned with `placeatme 56B7C` died with a generated base `0xFF001B00`; following the template links reached `DN131_LvlSMBehemothSwan` (0x056B7C), so `actor_killed` fired.
+- `...The Harder They Fall` fired at 5/5. Counters (co-save CNTR) round-trip through save and reload.
