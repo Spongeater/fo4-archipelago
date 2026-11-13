@@ -28,7 +28,8 @@ OUT_CPP = Path("plugin/src/generated/Checks.gen.h")
 OUT_ITEMS_CPP = Path("plugin/src/generated/Items.gen.h")
 OUT_PY = Path("apworld/fallout4/data/generated.py")
 # Rule kind -> the rule field that holds its number (None: no number). Kinds not listed are rejected.
-RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level"}
+RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level",
+              "kill_count": "count", "actor_killed": None}
 NO_FORM_RULES = {"level_reached"}  # rule kinds that do not point at a game form
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected
 
@@ -112,7 +113,7 @@ namespace generated
 		std::string_view plugin;   // plugin that owns the form
 		std::uint32_t    localId;  // local form ID inside that plugin
 		std::string_view edid;     // editor ID, for logs only
-		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level; -1 otherwise
+		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level, kill_count count; -1 otherwise
 		std::string_view dlc;      // content pack: "base", later one per DLC
 	}};
 

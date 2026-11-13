@@ -20,7 +20,7 @@ namespace generated
 		std::string_view plugin;   // plugin that owns the form
 		std::uint32_t    localId;  // local form ID inside that plugin
 		std::string_view edid;     // editor ID, for logs only
-		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level; -1 otherwise
+		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level, kill_count count; -1 otherwise
 		std::string_view dlc;      // content pack: "base", later one per DLC
 	};
 
