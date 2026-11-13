@@ -63,6 +63,12 @@ namespace core::Settings
 		const auto pollMs = ini.GetLongValue("Detect", "iQuestPollMs", static_cast<long>(g_values.questPollMs));
 		g_values.questPollMs = static_cast<std::uint32_t>(std::clamp(pollMs, 100L, 10000L));
 		REX::INFO("Settings: [Detect] iQuestPollMs={}", g_values.questPollMs);
+
+		g_values.server = ini.GetValue("Archipelago", "sServer", "");
+		g_values.slot = ini.GetValue("Archipelago", "sSlot", "");
+		g_values.password = ini.GetValue("Archipelago", "sPassword", "");
+		REX::INFO("Settings: [Archipelago] sServer={} sSlot={} sPassword={}",
+			g_values.server, g_values.slot, g_values.password.empty() ? "(empty)" : "(set)");
 	}
 
 	const Values& Get()

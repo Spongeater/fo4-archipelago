@@ -2,11 +2,13 @@
 #include "core/Messaging.h"
 #include "core/Settings.h"
 #include "detect/Registry.h"
+#include "net/Client.h"
 #include "state/CheckQueue.h"
+#include "state/CoSave.h"
 
 namespace
 {
-	// Phase 1 sink: write each new check to the log. Phase 2 adds the network sink.
+	// Sink: write each new check to the log.
 	void LogCheck(std::string_view a_key)
 	{
 		std::string_view name = "?";
@@ -32,10 +34,11 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 	core::Settings::Load();
 	core::GameInfo::LogRuntime(a_f4se);
 
-	if (!state::CheckQueue::RegisterSerialization()) {
+	if (!state::CoSave::Register()) {
 		return false;
 	}
 	state::CheckQueue::AddSink(LogCheck);
+	state::CheckQueue::AddSink(net::Client::OnCheck);
 
 	// Detectors report into the queue; the queue drops repeats.
 	detect::Registry::Build([](std::string_view a_key) { state::CheckQueue::Add(a_key); });
@@ -43,6 +46,8 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 	if (!core::Messaging::Register()) {
 		return false;
 	}
+
+	net::Client::Start();
 
 	REX::INFO("FO4Archipelago loaded");
 	return true;

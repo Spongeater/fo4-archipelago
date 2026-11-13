@@ -1,0 +1,288 @@
+#include "net/Client.h"
+
+#include "core/Paths.h"
+#include "core/Settings.h"
+#include "generated/Checks.gen.h"
+#include "state/CheckQueue.h"
+#include "state/SlotBinding.h"
+
+// apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
+#include <apclient.hpp>
+#include <apuuid.hpp>
+
+#undef ERROR  // <windows.h> defines ERROR as a number, which breaks REX::ERROR
+
+#include <condition_variable>
+#include <deque>
+#include <mutex>
+#include <thread>
+#include <unordered_map>
+
+namespace net::Client
+{
+	namespace
+	{
+		constexpr auto kGame = "Fallout 4";
+		constexpr int  kItemsHandling = 7;  // every item comes from the server, including our own world's
+		constexpr auto kPollInterval = std::chrono::milliseconds(50);
+		constexpr auto kCertStore = "Data/F4SE/Plugins/FO4Archipelago/cacert.pem";
+
+		// State shared between the game side and the network thread. Everything here is behind g_lock.
+		std::mutex              g_lock;
+		std::deque<std::string> g_newKeys;          // checks fired since the last send
+		bool                    g_gameReady = false;  // a save or new game is loaded
+		bool                    g_gameChanged = false;  // a (different) save loaded: re-verify and resend all
+
+		std::jthread g_thread;
+
+		// Key -> AP location ID, from the generated table. Built once, read-only afterwards.
+		const std::unordered_map<std::string_view, std::int64_t>& LocationIds()
+		{
+			static const auto ids = [] {
+				std::unordered_map<std::string_view, std::int64_t> map;
+				for (const auto& row : generated::kChecks) {
+					map.emplace(row.key, row.apId);
+				}
+				return map;
+			}();
+			return ids;
+		}
+
+		// Everything below runs on the network thread only.
+		class Session
+		{
+		public:
+			Session(const core::Settings::Values& a_settings, std::string a_uuid, std::string a_certStore) :
+				m_settings(a_settings),
+				m_ap(a_uuid, kGame, a_settings.server, a_certStore)
+			{
+				m_ap.set_socket_connected_handler([] { REX::INFO("AP: socket connected"); });
+				m_ap.set_socket_error_handler([](const std::string& a_err) { REX::WARN("AP: socket error: {}", a_err); });
+				m_ap.set_socket_disconnected_handler([this] {
+					REX::WARN("AP: disconnected; checks are kept and resent on reconnect");
+					m_verified = false;
+				});
+				m_ap.set_room_info_handler([this] {
+					REX::INFO("AP: room info received, connecting as slot {}", m_settings.slot);
+					m_ap.ConnectSlot(m_settings.slot, m_settings.password, kItemsHandling);
+				});
+				m_ap.set_slot_connected_handler([this](const nlohmann::json& a_slotData) { OnSlotConnected(a_slotData); });
+				m_ap.set_slot_refused_handler([](const std::list<std::string>& a_errors) {
+					std::string joined;
+					for (const auto& e : a_errors) {
+						joined += (joined.empty() ? "" : ", ") + e;
+					}
+					REX::ERROR("AP: slot refused: {}", joined);
+				});
+				m_ap.set_location_checked_handler([](const std::list<std::int64_t>& a_ids) {
+					REX::INFO("AP: server confirmed {} location(s) checked", a_ids.size());
+				});
+				// Server chat and item messages. The explicit std::function picks one of several overloads.
+				m_ap.set_print_json_handler(std::function<void(const std::list<APClient::TextNode>&)>(
+					[this](const std::list<APClient::TextNode>& a_msg) {
+						REX::INFO("AP: {}", m_ap.render_json(a_msg, APClient::RenderFormat::TEXT));
+					}));
+			}
+
+			void Tick()
+			{
+				m_ap.poll();
+
+				std::vector<std::string> fresh;
+				bool                     gameReady = false;
+				{
+					std::scoped_lock lock(g_lock);
+					gameReady = g_gameReady;
+					if (g_gameChanged) {
+						g_gameChanged = false;
+						m_verified = false;
+						g_newKeys.clear();  // the full resend below covers them
+					}
+					if (m_verified) {
+						fresh.assign(g_newKeys.begin(), g_newKeys.end());
+						g_newKeys.clear();
+					}
+				}
+
+				if (m_ap.get_state() != APClient::State::SLOT_CONNECTED || !gameReady) {
+					return;
+				}
+				if (!m_verified) {
+					if (!VerifyBinding()) {
+						return;
+					}
+					m_verified = true;
+					{
+						std::scoped_lock lock(g_lock);
+						g_newKeys.clear();  // SendAll's snapshot already includes them
+					}
+					SendAll();
+				} else if (!fresh.empty()) {
+					Send(fresh);
+				}
+			}
+
+		private:
+			void OnSlotConnected(const nlohmann::json& a_slotData)
+			{
+				REX::INFO("AP: connected as {} (player {}), seed {}", m_ap.get_slot(), m_ap.get_player_number(), m_ap.get_seed());
+				m_verified = false;  // verify the save against this seed on the next tick
+				m_goalSent = false;
+				m_blockedSeed.clear();
+
+				m_goalKeys.clear();
+				if (a_slotData.contains("goal_keys")) {
+					m_goalKeys = a_slotData["goal_keys"].get<std::vector<std::string>>();
+				}
+				const auto hash = a_slotData.value("data_hash", std::string{});
+				if (hash != generated::kDataHash) {
+					REX::WARN("AP: apworld data {} differs from this DLL's data {}; update one of them", hash, generated::kDataHash);
+				}
+				REX::INFO("AP: slot data: faction {}, goal checks {}", a_slotData.value("base_game_faction", std::string{ "?" }), m_goalKeys.size());
+			}
+
+			// A save belongs to one seed and slot. Bind an unbound save; refuse a mismatch.
+			bool VerifyBinding()
+			{
+				const state::SlotBinding::Binding now{ m_ap.get_seed(), m_ap.get_slot() };
+				const auto                        saved = state::SlotBinding::Get();
+				if (!saved) {
+					state::SlotBinding::Set(now);
+					REX::INFO("AP: this save is now bound to seed {} slot {}", now.seed, now.slot);
+					return true;
+				}
+				if (saved->seed == now.seed && saved->slot == now.slot) {
+					return true;
+				}
+				if (m_blockedSeed != now.seed + "/" + now.slot) {  // log once, not every tick
+					m_blockedSeed = now.seed + "/" + now.slot;
+					REX::ERROR("AP: this save belongs to seed {} slot {}, but the server is seed {} slot {}. Not sending checks.",
+						saved->seed, saved->slot, now.seed, now.slot);
+				}
+				return false;
+			}
+
+			void SendAll()
+			{
+				const auto all = state::CheckQueue::Snapshot();
+				REX::INFO("AP: save verified; resending {} known checks", all.size());
+				Send(all);
+			}
+
+			void Send(const std::vector<std::string>& a_keys)
+			{
+				const auto&             ids = LocationIds();
+				const auto              checked = m_ap.get_checked_locations();
+				std::list<std::int64_t> toSend;
+				for (const auto& key : a_keys) {
+					const auto it = ids.find(key);
+					if (it == ids.end()) {
+						REX::WARN("AP: check {} has no AP ID in this build; skipped", key);
+					} else if (!checked.contains(it->second)) {
+						toSend.push_back(it->second);
+					}
+				}
+				if (!toSend.empty()) {
+					m_ap.LocationChecks(toSend);
+					REX::INFO("AP: sent {} check(s)", toSend.size());
+				}
+				CheckGoal();
+			}
+
+			void CheckGoal()
+			{
+				if (m_goalSent || m_goalKeys.empty()) {
+					return;
+				}
+				for (const auto& key : m_goalKeys) {
+					if (!state::CheckQueue::Contains(key)) {
+						return;
+					}
+				}
+				m_ap.StatusUpdate(APClient::ClientStatus::GOAL);
+				m_goalSent = true;
+				REX::INFO("AP: goal complete, status sent");
+			}
+
+			const core::Settings::Values& m_settings;
+			APClient                      m_ap;
+			std::vector<std::string>      m_goalKeys;
+			std::string                   m_blockedSeed;
+			bool                          m_verified{ false };
+			bool                          m_goalSent{ false };
+		};
+
+		void Run(std::stop_token a_stop)
+		{
+			const auto& settings = core::Settings::Get();
+
+			const auto userDir = core::Paths::F4SEUserDir();
+			const auto uuid = ap_get_uuid((userDir / "FO4Archipelago.uuid").string());
+			const auto certStore = std::filesystem::exists(kCertStore) ? std::string(kCertStore) : std::string{};
+			if (certStore.empty()) {
+				REX::WARN("AP: {} missing; secure connections fall back to the Windows certificate store", kCertStore);
+			}
+
+			// Exceptions must never escape this thread: that would end the game process.
+			try {
+				Session session(settings, uuid, certStore);
+				REX::INFO("AP: network thread started for {}", settings.server);
+
+				std::mutex                  mutex;
+				std::condition_variable_any wake;
+				while (!a_stop.stop_requested()) {
+					try {
+						session.Tick();
+					} catch (const std::exception& e) {
+						REX::ERROR("AP: error in network loop: {}", e.what());
+					}
+					std::unique_lock lock(mutex);
+					wake.wait_for(lock, a_stop, kPollInterval, [] { return false; });
+				}
+			} catch (const std::exception& e) {
+				REX::ERROR("AP: network thread stopped: {}", e.what());
+			}
+		}
+	}
+
+	void Start()
+	{
+		const auto& settings = core::Settings::Get();
+		if (settings.server.empty()) {
+			REX::INFO("AP: no server configured; offline (checks are kept for later)");
+			return;
+		}
+		if (settings.slot.empty()) {
+			REX::ERROR("AP: sServer is set but sSlot is empty; offline");
+			return;
+		}
+		g_thread = std::jthread(Run);
+	}
+
+	void Stop()
+	{
+		if (g_thread.joinable()) {
+			g_thread.request_stop();
+			g_thread.join();
+		}
+	}
+
+	void OnCheck(std::string_view a_key)
+	{
+		std::scoped_lock lock(g_lock);
+		g_newKeys.emplace_back(a_key);
+	}
+
+	void OnPreLoad()
+	{
+		std::scoped_lock lock(g_lock);
+		g_gameReady = false;
+	}
+
+	void OnGameReady()
+	{
+		std::scoped_lock lock(g_lock);
+		g_gameReady = true;
+		g_gameChanged = true;
+	}
+}

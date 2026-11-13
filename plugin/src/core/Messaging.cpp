@@ -2,7 +2,9 @@
 
 #include "core/GameInfo.h"
 #include "detect/Registry.h"
+#include "net/Client.h"
 #include "state/CheckQueue.h"
+#include "state/SlotBinding.h"
 
 namespace core::Messaging
 {
@@ -49,12 +51,14 @@ namespace core::Messaging
 				break;
 			case F4SEMsg::kPreLoadGame:
 				detect::Registry::OnPreLoad();
+				net::Client::OnPreLoad();
 				break;
 			case F4SEMsg::kPostLoadGame:
 				// data is a bool in the pointer: true if the load succeeded.
 				if (a_msg->data) {
-					REX::INFO("Save loaded with {} checks already sent", state::CheckQueue::Size());
+					REX::INFO("Save loaded with {} checks already found", state::CheckQueue::Size());
 					detect::Registry::OnGameLoaded();
+					net::Client::OnGameReady();
 				} else {
 					REX::WARN("Save load failed; detectors stay paused");
 				}
@@ -62,8 +66,10 @@ namespace core::Messaging
 			case F4SEMsg::kNewGame:
 				// A fresh character has no checks. F4SE may not call the co-save revert here.
 				state::CheckQueue::Clear();
-				REX::INFO("New game: check set cleared");
+				state::SlotBinding::Revert();
+				REX::INFO("New game: checks and seed binding cleared");
 				detect::Registry::OnGameLoaded();
+				net::Client::OnGameReady();
 				break;
 			default:
 				break;
