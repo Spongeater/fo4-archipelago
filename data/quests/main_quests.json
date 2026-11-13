@@ -146,7 +146,7 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Memory sequence inside Dangerous Minds. No Complete Quest stage; 1100 is the highest stage and UNVERIFIED as the end. Confirm in-game."
+      "notes": "Memory sequence inside Dangerous Minds. No Complete Quest stage and no completed flag; ends at stage 1100 (confirmed in-game: stage 1100, flags 0x0D00)."
     },
     {
       "key": "mq.the_glowing_sea",

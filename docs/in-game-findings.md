@@ -1,0 +1,30 @@
+# In-game findings
+
+Facts confirmed by running the game (runtime 1.11.240, F4SE 0.7.9, UFO4P loaded). Each entry names the test that showed it. Anything not here is still unverified; see the roadmap's "What is verified and what is not" table.
+
+## F4SE messages (phase 0 and 1, 12 Nov 2026)
+
+- `kGameDataReady` passes `data = 1` (a bool in the pointer).
+- `kGameLoaded` fires once, at the main menu after data loads. It does **not** fire per save.
+- Loading a save sends `kPreLoadGame` then `kPostLoadGame`. The co-save load callback runs between them.
+- `kNewGame` fires when a new game starts.
+- Messages arrive on various threads, not one fixed game thread.
+- Tasks posted with `TaskInterface::AddTask` also ran on varying thread IDs (after a new game: many IDs; after a save load: the startup thread). Tasks never overlapped in our logs. Before item delivery (phase 3) relies on "runs on the main thread", verify what F4SE guarantees here.
+
+## Quest flags, `TESQuest::data.flags` at runtime (phase 1)
+
+| Bit | Meaning (observed) | Evidence |
+| --- | --- | --- |
+| 0x0001 | Running | Set while MQ101 runs; cleared when it finishes (0xAD01 -> 0x0D02). Cleared on Reveille when skipped. |
+| 0x0002 | **Completed** | Set exactly when MQ101 (stage 1000), MQ102 (stage 65) and MQ103 (setstage) completed. |
+| 0x0020 | Probably "shown in Pip-Boy/HUD" | Set on quests while active (0x8501 -> 0xAD21 when MQ102 shows). |
+| 0x0100 | Run once (matches the record flag) | Present from the start on run-once quests. |
+
+Completion fires while the quest may still run: MQ102 went to 0xA523 (running + completed).
+
+## Detection results (phase 1)
+
+- `quest_completed` detects MQ101 to MQ206, Min00, BoS100, BoS101 and RR101 on a live game and on a catch-up scan.
+- **Non-run-once quests can end with flags 0x0000.** MinRecruit00 (The First Step) sat at stage 500 with flags 0x0000 on a save where it was done, so `quest_completed` never fires for it. Min02 (Taking Independence) and MinDefendCastle (Defend the Castle) are also not run-once and are at risk.
+- Shattered (MQ203) ends at stage 1100 with flags 0x0D00 (no completed bit). `quest_stage` 1100 fired on a later save.
+- Co-save `FOAP/CHKS` v1 round-trips: 2 checks saved, quit, relaunch, 2 loaded, no duplicate CHECK lines.
