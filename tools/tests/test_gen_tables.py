@@ -49,6 +49,17 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             gt.check_unique([row("mq.a", {}, name="X"), row("mq.b", {}, name="X")], "location")
 
+    def test_item_rows(self):
+        item = {"key": "filler.caps", "name": "Caps", "kind": "item", "classification": "filler", "dlc": "base",
+                "handler": {"kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25}}
+        text = gt.render_items_cpp([item], REGISTRY)
+        self.assertIn('{ "filler.caps", "Caps", 1, "add_form", "Fallout4.esm", 0x00000F, 25, "base" },', text)
+        for bad in ({"kind": "no_such_handler", "form": "Fallout4.esm:0x0F"},
+                    {"kind": "add_form", "form": "0x0F"},
+                    {"kind": "add_form", "form": "Fallout4.esm:0x0F", "count": 0}):
+            with self.assertRaises(ValueError):
+                gt.render_items_cpp([{**item, "handler": bad}], REGISTRY)
+
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")
         self.assertIn(r'"mq.\"q\""', text)
