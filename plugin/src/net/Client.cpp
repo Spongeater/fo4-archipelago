@@ -202,19 +202,26 @@ namespace net::Client
 			void Send(const std::vector<std::string>& a_keys)
 			{
 				const auto&             ids = LocationIds();
+				const auto              missing = m_ap.get_missing_locations();  // in this seed and not yet checked
 				const auto              checked = m_ap.get_checked_locations();
 				std::list<std::int64_t> toSend;
+				std::size_t             notInSeed = 0;
 				for (const auto& key : a_keys) {
 					const auto it = ids.find(key);
 					if (it == ids.end()) {
 						REX::WARN("AP: check {} has no AP ID in this build; skipped", key);
-					} else if (!checked.contains(it->second)) {
+					} else if (missing.contains(it->second)) {
 						toSend.push_back(it->second);
+					} else if (!checked.contains(it->second)) {
+						++notInSeed;  // e.g. another faction's quest: not a location in this seed
 					}
 				}
 				if (!toSend.empty()) {
 					m_ap.LocationChecks(toSend);
 					REX::INFO("AP: sent {} check(s)", toSend.size());
+				}
+				if (notInSeed > 0) {
+					REX::INFO("AP: {} found check(s) are not locations in this seed; not sent", notInSeed);
 				}
 				CheckGoal();
 			}
