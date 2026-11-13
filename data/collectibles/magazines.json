@@ -1,14 +1,15 @@
 {
-  "_comment": "Hand-curated: the 121 base-game perk magazines (120 PerkMag books plus You're SPECIAL!). #N counts the issues in editor-ID order; it is not always the cover number. edid/form confirmed by tools/validate_collectibles.py.",
+  "_comment": "Hand-curated: the base-game perk magazines (PerkMag books plus You're SPECIAL!). Names are the issue titles from the Fallout wiki's magazine page, matched by form ID. edid/form confirmed by tools/validate_collectibles.py.",
   "category": "perk_magazine",
   "rows": [
     {
       "key": "magazine.astoundingly_awesome_tales_01",
-      "name": "Astoundingly Awesome Tales #1",
+      "name": "Astoundingly Awesome Tales: Attack Of The Fishmen",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales01",
-        "form": "Fallout4.esm:0x16969F"
+        "form": "Fallout4.esm:0x16969F",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -22,11 +23,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_02",
-      "name": "Astoundingly Awesome Tales #2",
+      "name": "Astoundingly Awesome Tales: Rise of the Mutants!",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales02",
-        "form": "Fallout4.esm:0x1696A7"
+        "form": "Fallout4.esm:0x1696A7",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -40,11 +42,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_03",
-      "name": "Astoundingly Awesome Tales #3",
+      "name": "Astoundingly Awesome Tales: Deep Sea Terror!",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales03",
-        "form": "Fallout4.esm:0x1696A0"
+        "form": "Fallout4.esm:0x1696A0",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -58,11 +61,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_04",
-      "name": "Astoundingly Awesome Tales #4",
+      "name": "Astoundingly Awesome Tales: Invasion of the Zetans",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales04",
-        "form": "Fallout4.esm:0x16969D"
+        "form": "Fallout4.esm:0x16969D",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -76,11 +80,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_05",
-      "name": "Astoundingly Awesome Tales #5",
+      "name": "Astoundingly Awesome Tales: When Apes Go Bananas!!!",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales05",
-        "form": "Fallout4.esm:0x1696A2"
+        "form": "Fallout4.esm:0x1696A2",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -94,11 +99,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_06",
-      "name": "Astoundingly Awesome Tales #6",
+      "name": "Astoundingly Awesome Tales: My Brain and I...",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales06",
-        "form": "Fallout4.esm:0x16969A"
+        "form": "Fallout4.esm:0x16969A",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -112,11 +118,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_07",
-      "name": "Astoundingly Awesome Tales #7",
+      "name": "Astoundingly Awesome Tales: The Man Who Could Stop Time",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales07",
-        "form": "Fallout4.esm:0x1696A1"
+        "form": "Fallout4.esm:0x1696A1",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -130,11 +137,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_08",
-      "name": "Astoundingly Awesome Tales #8",
+      "name": "Astoundingly Awesome Tales: Attack of the Metal Men",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales08",
-        "form": "Fallout4.esm:0x16969C"
+        "form": "Fallout4.esm:0x16969C",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -148,11 +156,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_09",
-      "name": "Astoundingly Awesome Tales #9",
+      "name": "Astoundingly Awesome Tales: Have Dog, Will Travel!",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales09",
-        "form": "Fallout4.esm:0x1696A5"
+        "form": "Fallout4.esm:0x1696A5",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -166,11 +175,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_10",
-      "name": "Astoundingly Awesome Tales #10",
+      "name": "Astoundingly Awesome Tales: The Mad Russian's Revenge",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales10",
-        "form": "Fallout4.esm:0x16969E"
+        "form": "Fallout4.esm:0x16969E",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -184,11 +194,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_11",
-      "name": "Astoundingly Awesome Tales #11",
+      "name": "Astoundingly Awesome Tales: The Starlet Sniper",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales11",
-        "form": "Fallout4.esm:0x16969B"
+        "form": "Fallout4.esm:0x16969B",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -202,11 +213,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_12",
-      "name": "Astoundingly Awesome Tales #12",
+      "name": "Astoundingly Awesome Tales: Curse of the Burned!",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales12",
-        "form": "Fallout4.esm:0x1696A6"
+        "form": "Fallout4.esm:0x1696A6",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -220,11 +232,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_13",
-      "name": "Astoundingly Awesome Tales #13",
+      "name": "Astoundingly Awesome Tales: Giant Insects Invade",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales13",
-        "form": "Fallout4.esm:0x1696A3"
+        "form": "Fallout4.esm:0x1696A3",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -238,11 +251,12 @@
     },
     {
       "key": "magazine.astoundingly_awesome_tales_14",
-      "name": "Astoundingly Awesome Tales #14",
+      "name": "Astoundingly Awesome Tales: Rise of the Radiated",
       "kind": "location",
       "game": {
         "edid": "PerkMagAstoundinglyAwesomeTales14",
-        "form": "Fallout4.esm:0x1696A4"
+        "form": "Fallout4.esm:0x1696A4",
+        "name": "Astoundingly Awesome Tales"
       },
       "rule": {
         "kind": "item_acquired"
@@ -256,11 +270,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_01",
-      "name": "Grognak the Barbarian #1",
+      "name": "Grognak the Barbarian: Blood on the Harp",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian01",
-        "form": "Fallout4.esm:0x08E741"
+        "form": "Fallout4.esm:0x08E741",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -274,11 +289,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_02",
-      "name": "Grognak the Barbarian #2",
+      "name": "Grognak the Barbarian: Fatherless Cur!",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian02",
-        "form": "Fallout4.esm:0x08E742"
+        "form": "Fallout4.esm:0x08E742",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -292,11 +308,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_03",
-      "name": "Grognak the Barbarian #3",
+      "name": "Grognak the Barbarian: Jungle of the Bat-Babies",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian03",
-        "form": "Fallout4.esm:0x08E743"
+        "form": "Fallout4.esm:0x08E743",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -310,11 +327,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_04",
-      "name": "Grognak the Barbarian #4",
+      "name": "Grognak the Barbarian: In the Bosom of the Corsair Queen",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian04",
-        "form": "Fallout4.esm:0x08E744"
+        "form": "Fallout4.esm:0x08E744",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -328,11 +346,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_05",
-      "name": "Grognak the Barbarian #5",
+      "name": "Grognak the Barbarian: Demon Slaves, Demon Sands",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian05",
-        "form": "Fallout4.esm:0x08E745"
+        "form": "Fallout4.esm:0x08E745",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -350,7 +369,8 @@
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian06",
-        "form": "Fallout4.esm:0x08E746"
+        "form": "Fallout4.esm:0x08E746",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -368,7 +388,8 @@
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian07",
-        "form": "Fallout4.esm:0x08E747"
+        "form": "Fallout4.esm:0x08E747",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -382,11 +403,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_08",
-      "name": "Grognak the Barbarian #8",
+      "name": "Grognak the Barbarian: Lost in the Snows of Lust!",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian08",
-        "form": "Fallout4.esm:0x08E748"
+        "form": "Fallout4.esm:0x08E748",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -400,11 +422,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_09",
-      "name": "Grognak the Barbarian #9",
+      "name": "Grognak the Barbarian: In the Lair of the Virgin Eater",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian09",
-        "form": "Fallout4.esm:0x08E749"
+        "form": "Fallout4.esm:0x08E749",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -418,11 +441,12 @@
     },
     {
       "key": "magazine.grognak_the_barbarian_10",
-      "name": "Grognak the Barbarian #10",
+      "name": "Grognak the Barbarian: What Sorcery This?",
       "kind": "location",
       "game": {
         "edid": "PerkMagGrognakTheBarbarian10",
-        "form": "Fallout4.esm:0x08E74A"
+        "form": "Fallout4.esm:0x08E74A",
+        "name": "Grognak the Barbarian"
       },
       "rule": {
         "kind": "item_acquired"
@@ -436,11 +460,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_01",
-      "name": "Guns and Bullets #1",
+      "name": "Guns & Bullets: The Future of Hunting?",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets01",
-        "form": "Fallout4.esm:0x092A83"
+        "form": "Fallout4.esm:0x092A83",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -454,11 +479,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_02",
-      "name": "Guns and Bullets #2",
+      "name": "Guns & Bullets: Lasers & Hunting",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets02",
-        "form": "Fallout4.esm:0x092A87"
+        "form": "Fallout4.esm:0x092A87",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -472,11 +498,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_03",
-      "name": "Guns and Bullets #3",
+      "name": "Guns & Bullets: Little Guns For Little Ladies",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets03",
-        "form": "Fallout4.esm:0x092A88"
+        "form": "Fallout4.esm:0x092A88",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -490,11 +517,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_04",
-      "name": "Guns and Bullets #4",
+      "name": "Guns & Bullets: Street Guns of Detroit",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets04",
-        "form": "Fallout4.esm:0x092A89"
+        "form": "Fallout4.esm:0x092A89",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -508,11 +536,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_05",
-      "name": "Guns and Bullets #5",
+      "name": "Guns & Bullets: Avoid those Pesky Gun Laws!",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets05",
-        "form": "Fallout4.esm:0x092A8A"
+        "form": "Fallout4.esm:0x092A8A",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -526,11 +555,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_06",
-      "name": "Guns and Bullets #6",
+      "name": "Guns & Bullets: The Moon: A Communist Doomsday Device?",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets06",
-        "form": "Fallout4.esm:0x092A8B"
+        "form": "Fallout4.esm:0x092A8B",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -544,11 +574,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_07",
-      "name": "Guns and Bullets #7",
+      "name": "Guns & Bullets: Take Aim, Army Style",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets07",
-        "form": "Fallout4.esm:0x092A8C"
+        "form": "Fallout4.esm:0x092A8C",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -562,11 +593,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_08",
-      "name": "Guns and Bullets #8",
+      "name": "Guns & Bullets: Bear Proofing Your Campsite",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets08",
-        "form": "Fallout4.esm:0x092A8D"
+        "form": "Fallout4.esm:0x092A8D",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -580,11 +612,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_09",
-      "name": "Guns and Bullets #9",
+      "name": "Guns & Bullets: Plasma - The Weapon of Tomorrow",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets09",
-        "form": "Fallout4.esm:0x092A8E"
+        "form": "Fallout4.esm:0x092A8E",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -598,11 +631,12 @@
     },
     {
       "key": "magazine.guns_and_bullets_10",
-      "name": "Guns and Bullets #10",
+      "name": "Guns & Bullets: Guide to Hunting Commies!",
       "kind": "location",
       "game": {
         "edid": "PerkMagGunsAndBullets10",
-        "form": "Fallout4.esm:0x092A8F"
+        "form": "Fallout4.esm:0x092A8F",
+        "name": "Guns and Bullets"
       },
       "rule": {
         "kind": "item_acquired"
@@ -616,11 +650,12 @@
     },
     {
       "key": "magazine.hot_rodder_01",
-      "name": "Hot Rodder #1",
+      "name": "Hot Rodder: Shark Paint Schemes!",
       "kind": "location",
       "game": {
         "edid": "PerkMagHotRod01",
-        "form": "Fallout4.esm:0x180A24"
+        "form": "Fallout4.esm:0x180A24",
+        "name": "Hot Rodder"
       },
       "rule": {
         "kind": "item_acquired"
@@ -634,11 +669,12 @@
     },
     {
       "key": "magazine.hot_rodder_02",
-      "name": "Hot Rodder #2",
+      "name": "Hot Rodder: Hot Pink!",
       "kind": "location",
       "game": {
         "edid": "PerkMagHotRod02",
-        "form": "Fallout4.esm:0x185CBF"
+        "form": "Fallout4.esm:0x185CBF",
+        "name": "Hot Rodder"
       },
       "rule": {
         "kind": "item_acquired"
@@ -652,11 +688,12 @@
     },
     {
       "key": "magazine.hot_rodder_03",
-      "name": "Hot Rodder #3",
+      "name": "Hot Rodder: Flame Job!",
       "kind": "location",
       "game": {
         "edid": "PerkMagHotRod03",
-        "form": "Fallout4.esm:0x185CD1"
+        "form": "Fallout4.esm:0x185CD1",
+        "name": "Hot Rodder"
       },
       "rule": {
         "kind": "item_acquired"
@@ -670,11 +707,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_01",
-      "name": "Tales of a Junktown Jerky Vendor #1",
+      "name": "Tales of a Junktown Jerky Vendor: How to Run a Successful Vendor Stand",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor01",
-        "form": "Fallout4.esm:0x092A63"
+        "form": "Fallout4.esm:0x092A63",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -688,11 +726,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_02",
-      "name": "Tales of a Junktown Jerky Vendor #2",
+      "name": "Tales of a Junktown Jerky Vendor: Capitalism & You",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor02",
-        "form": "Fallout4.esm:0x092A64"
+        "form": "Fallout4.esm:0x092A64",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -706,11 +745,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_03",
-      "name": "Tales of a Junktown Jerky Vendor #3",
+      "name": "Tales of a Junktown Jerky Vendor: The Art of Haggling",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor03",
-        "form": "Fallout4.esm:0x092A65"
+        "form": "Fallout4.esm:0x092A65",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -724,11 +764,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_04",
-      "name": "Tales of a Junktown Jerky Vendor #4",
+      "name": "Tales of a Junktown Jerky Vendor: Benefits of Child Labor",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor04",
-        "form": "Fallout4.esm:0x092A66"
+        "form": "Fallout4.esm:0x092A66",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -742,11 +783,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_05",
-      "name": "Tales of a Junktown Jerky Vendor #5",
+      "name": "Tales of a Junktown Jerky Vendor: Take Your Business on the Road",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor05",
-        "form": "Fallout4.esm:0x092A67"
+        "form": "Fallout4.esm:0x092A67",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -760,11 +802,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_06",
-      "name": "Tales of a Junktown Jerky Vendor #6",
+      "name": "Tales of a Junktown Jerky Vendor: The Joy of Wealth",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor06",
-        "form": "Fallout4.esm:0x092A68"
+        "form": "Fallout4.esm:0x092A68",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -778,11 +821,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_07",
-      "name": "Tales of a Junktown Jerky Vendor #7",
+      "name": "Tales of a Junktown Jerky Vendor: Why I Sold My Mother",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor07",
-        "form": "Fallout4.esm:0x092A69"
+        "form": "Fallout4.esm:0x092A69",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -796,11 +840,12 @@
     },
     {
       "key": "magazine.junktown_jerky_vendor_08",
-      "name": "Tales of a Junktown Jerky Vendor #8",
+      "name": "Tales of a Junktown Jerky Vendor: Suit Up & Succeed",
       "kind": "location",
       "game": {
         "edid": "PerkMagJunktownJerkyVendor08",
-        "form": "Fallout4.esm:0x092A6A"
+        "form": "Fallout4.esm:0x092A6A",
+        "name": "Tales of a Junktown Jerky Vendor"
       },
       "rule": {
         "kind": "item_acquired"
@@ -814,11 +859,12 @@
     },
     {
       "key": "magazine.la_coiffe_01",
-      "name": "La Coiffe #1",
+      "name": "La Coiffe: Megaton Hair",
       "kind": "location",
       "game": {
         "edid": "PerkMagLaCoiffe01",
-        "form": "Fallout4.esm:0x09473E"
+        "form": "Fallout4.esm:0x09473E",
+        "name": "La Coiffe"
       },
       "rule": {
         "kind": "item_acquired"
@@ -832,11 +878,12 @@
     },
     {
       "key": "magazine.la_coiffe_05",
-      "name": "La Coiffe #2",
+      "name": "La Coiffe: The Hornet's Nest",
       "kind": "location",
       "game": {
         "edid": "PerkMagLaCoiffe05",
-        "form": "Fallout4.esm:0x1C63ED"
+        "form": "Fallout4.esm:0x1C63ED",
+        "name": "La Coiffe"
       },
       "rule": {
         "kind": "item_acquired"
@@ -850,11 +897,12 @@
     },
     {
       "key": "magazine.live_and_love_01",
-      "name": "Live & Love #1",
+      "name": "Live & Love: Life Long Best Friends!",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove01",
-        "form": "Fallout4.esm:0x184DA7"
+        "form": "Fallout4.esm:0x184DA7",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -868,11 +916,12 @@
     },
     {
       "key": "magazine.live_and_love_02",
-      "name": "Live & Love #2",
+      "name": "Live & Love: Nuke-The-Man!",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove02",
-        "form": "Fallout4.esm:0x184DB9"
+        "form": "Fallout4.esm:0x184DB9",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -886,11 +935,12 @@
     },
     {
       "key": "magazine.live_and_love_03",
-      "name": "Live & Love #3",
+      "name": "Live & Love: Trim the Fat",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove03",
-        "form": "Fallout4.esm:0x184DC6"
+        "form": "Fallout4.esm:0x184DC6",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -904,11 +954,12 @@
     },
     {
       "key": "magazine.live_and_love_04",
-      "name": "Live & Love #4",
+      "name": "Live & Love: The Secretary Charmer",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove04",
-        "form": "Fallout4.esm:0x185CC2"
+        "form": "Fallout4.esm:0x185CC2",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -922,11 +973,12 @@
     },
     {
       "key": "magazine.live_and_love_05",
-      "name": "Live & Love #5",
+      "name": "Live & Love: Talk Yourself Sober",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove05",
-        "form": "Fallout4.esm:0x185CCD"
+        "form": "Fallout4.esm:0x185CCD",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -940,11 +992,12 @@
     },
     {
       "key": "magazine.live_and_love_06",
-      "name": "Live & Love #6",
+      "name": "Live & Love: Advice From Married Men",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove06",
-        "form": "Fallout4.esm:0x1C2E24"
+        "form": "Fallout4.esm:0x1C2E24",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -958,11 +1011,12 @@
     },
     {
       "key": "magazine.live_and_love_07",
-      "name": "Live & Love #7",
+      "name": "Live & Love: Beware The Man Handler",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove07",
-        "form": "Fallout4.esm:0x1C2E26"
+        "form": "Fallout4.esm:0x1C2E26",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -976,11 +1030,12 @@
     },
     {
       "key": "magazine.live_and_love_08",
-      "name": "Live & Love #8",
+      "name": "Live & Love: An Experience to Remember",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove08",
-        "form": "Fallout4.esm:0x1C2E28"
+        "form": "Fallout4.esm:0x1C2E28",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -994,11 +1049,12 @@
     },
     {
       "key": "magazine.live_and_love_09",
-      "name": "Live & Love #9",
+      "name": "Live & Love: I Married a Robot!",
       "kind": "location",
       "game": {
         "edid": "PerkMagLiveAndLove09",
-        "form": "Fallout4.esm:0x1D1CD6"
+        "form": "Fallout4.esm:0x1D1CD6",
+        "name": "Live & Love"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1012,11 +1068,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_01",
-      "name": "Massachusetts Surgical Journal #1",
+      "name": "Massachusetts Surgical Journal: Pay Now, Get Better Later!!",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal01",
-        "form": "Fallout4.esm:0x08E74B"
+        "form": "Fallout4.esm:0x08E74B",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1030,11 +1087,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_02",
-      "name": "Massachusetts Surgical Journal #2",
+      "name": "Massachusetts Surgical Journal: Finding Your Funny Bone",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal02",
-        "form": "Fallout4.esm:0x08E74C"
+        "form": "Fallout4.esm:0x08E74C",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1048,11 +1106,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_03",
-      "name": "Massachusetts Surgical Journal #3",
+      "name": "Massachusetts Surgical Journal: Scars Are Cool!",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal03",
-        "form": "Fallout4.esm:0x08E74D"
+        "form": "Fallout4.esm:0x08E74D",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1066,11 +1125,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_04",
-      "name": "Massachusetts Surgical Journal #4",
+      "name": "Massachusetts Surgical Journal: Let's Play Doctor!",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal04",
-        "form": "Fallout4.esm:0x08E74E"
+        "form": "Fallout4.esm:0x08E74E",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1084,11 +1144,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_05",
-      "name": "Massachusetts Surgical Journal #5",
+      "name": "Massachusetts Surgical Journal: Better Living Through Chems",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal05",
-        "form": "Fallout4.esm:0x08E74F"
+        "form": "Fallout4.esm:0x08E74F",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1102,11 +1163,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_06",
-      "name": "Massachusetts Surgical Journal #6",
+      "name": "Massachusetts Surgical Journal: Cryo-Technology: Haven or Tomb?",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal06",
-        "form": "Fallout4.esm:0x08E750"
+        "form": "Fallout4.esm:0x08E750",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1120,11 +1182,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_07",
-      "name": "Massachusetts Surgical Journal #7",
+      "name": "Massachusetts Surgical Journal: Raised by Robots",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal07",
-        "form": "Fallout4.esm:0x08E751"
+        "form": "Fallout4.esm:0x08E751",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1138,11 +1201,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_08",
-      "name": "Massachusetts Surgical Journal #8",
+      "name": "Massachusetts Surgical Journal: ER Nurses Confess All",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal08",
-        "form": "Fallout4.esm:0x1D1F53"
+        "form": "Fallout4.esm:0x1D1F53",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1156,11 +1220,12 @@
     },
     {
       "key": "magazine.massachusetts_surgical_journal_09",
-      "name": "Massachusetts Surgical Journal #9",
+      "name": "Massachusetts Surgical Journal: Happy Sedation Special",
       "kind": "location",
       "game": {
         "edid": "PerkMagMassSurgicalJournal09",
-        "form": "Fallout4.esm:0x1D1F55"
+        "form": "Fallout4.esm:0x1D1F55",
+        "name": "Massachusetts Surgical Journal"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1174,11 +1239,12 @@
     },
     {
       "key": "magazine.tesla_science_01",
-      "name": "Tesla Science Magazine #1",
+      "name": "Tesla Science: Will Robots Rule the World?",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou01",
-        "form": "Fallout4.esm:0x092A78"
+        "form": "Fallout4.esm:0x092A78",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1192,11 +1258,12 @@
     },
     {
       "key": "magazine.tesla_science_02",
-      "name": "Tesla Science Magazine #2",
+      "name": "Tesla Science: What is Plasma, Anyway?",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou02",
-        "form": "Fallout4.esm:0x092A79"
+        "form": "Fallout4.esm:0x092A79",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1210,11 +1277,12 @@
     },
     {
       "key": "magazine.tesla_science_03",
-      "name": "Tesla Science Magazine #3",
+      "name": "Tesla Science: Rocket Science for Toddlers",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou03",
-        "form": "Fallout4.esm:0x092A7A"
+        "form": "Fallout4.esm:0x092A7A",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1228,11 +1296,12 @@
     },
     {
       "key": "magazine.tesla_science_04",
-      "name": "Tesla Science Magazine #4",
+      "name": "Tesla Science: Tomorrow's Technology for Today's Super Soldiers",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou04",
-        "form": "Fallout4.esm:0x092A7B"
+        "form": "Fallout4.esm:0x092A7B",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1246,11 +1315,12 @@
     },
     {
       "key": "magazine.tesla_science_05",
-      "name": "Tesla Science Magazine #5",
+      "name": "Tesla Science: Giant Super Weapons!",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou05",
-        "form": "Fallout4.esm:0x092A7C"
+        "form": "Fallout4.esm:0x092A7C",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1264,11 +1334,12 @@
     },
     {
       "key": "magazine.tesla_science_06",
-      "name": "Tesla Science Magazine #6",
+      "name": "Tesla Science: Geckos and Gamma Radiation - The Key to Prolonged Life?",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou06",
-        "form": "Fallout4.esm:0x092A7D"
+        "form": "Fallout4.esm:0x092A7D",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1282,11 +1353,12 @@
     },
     {
       "key": "magazine.tesla_science_07",
-      "name": "Tesla Science Magazine #7",
+      "name": "Tesla Science: US Army Goes To Space",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou07",
-        "form": "Fallout4.esm:0x092A7E"
+        "form": "Fallout4.esm:0x092A7E",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1300,11 +1372,12 @@
     },
     {
       "key": "magazine.tesla_science_08",
-      "name": "Tesla Science Magazine #8",
+      "name": "Tesla Science: Rock-o-Bot Takes the Nation by Storm!!",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou08",
-        "form": "Fallout4.esm:0x092A7F"
+        "form": "Fallout4.esm:0x092A7F",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1318,11 +1391,12 @@
     },
     {
       "key": "magazine.tesla_science_09",
-      "name": "Tesla Science Magazine #9",
+      "name": "Tesla Science: Future of Warfare?",
       "kind": "location",
       "game": {
         "edid": "PerkMagNikolaTeslaAndYou09",
-        "form": "Fallout4.esm:0x092A80"
+        "form": "Fallout4.esm:0x092A80",
+        "name": "Tesla Science Magazine"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1336,11 +1410,12 @@
     },
     {
       "key": "magazine.picket_fences_01",
-      "name": "Picket Fences #1",
+      "name": "Picket Fences: The House of Tomorrow...Today!",
       "kind": "location",
       "game": {
         "edid": "PerkMagPicketFences01",
-        "form": "Fallout4.esm:0x184D8B"
+        "form": "Fallout4.esm:0x184D8B",
+        "name": "Picket Fences"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1354,11 +1429,12 @@
     },
     {
       "key": "magazine.picket_fences_02",
-      "name": "Picket Fences #2",
+      "name": "Picket Fences: Modern Hearth!",
       "kind": "location",
       "game": {
         "edid": "PerkMagPicketFences02",
-        "form": "Fallout4.esm:0x184DB7"
+        "form": "Fallout4.esm:0x184DB7",
+        "name": "Picket Fences"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1372,11 +1448,12 @@
     },
     {
       "key": "magazine.picket_fences_03",
-      "name": "Picket Fences #3",
+      "name": "Picket Fences: Essential Upgrades!",
       "kind": "location",
       "game": {
         "edid": "PerkMagPicketFences03",
-        "form": "Fallout4.esm:0x180A36"
+        "form": "Fallout4.esm:0x180A36",
+        "name": "Picket Fences"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1390,11 +1467,12 @@
     },
     {
       "key": "magazine.picket_fences_04",
-      "name": "Picket Fences #4",
+      "name": "Picket Fences: Modern Lawn Care!",
       "kind": "location",
       "game": {
         "edid": "PerkMagPicketFences04",
-        "form": "Fallout4.esm:0x185CDD"
+        "form": "Fallout4.esm:0x185CDD",
+        "name": "Picket Fences"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1408,11 +1486,12 @@
     },
     {
       "key": "magazine.picket_fences_05",
-      "name": "Picket Fences #5",
+      "name": "Picket Fences: Welcome Home!",
       "kind": "location",
       "game": {
         "edid": "PerkMagPicketFences05",
-        "form": "Fallout4.esm:0x185CEE"
+        "form": "Fallout4.esm:0x185CEE",
+        "name": "Picket Fences"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1426,11 +1505,12 @@
     },
     {
       "key": "magazine.robco_fun_01",
-      "name": "RobCo Fun #1",
+      "name": "RobCo Fun: Atomic Command",
       "kind": "location",
       "game": {
         "edid": "PerkMagRobcoFun01",
-        "form": "Fallout4.esm:0x184DA1"
+        "form": "Fallout4.esm:0x184DA1",
+        "name": "RobCo Fun"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1444,11 +1524,12 @@
     },
     {
       "key": "magazine.robco_fun_02",
-      "name": "RobCo Fun #2",
+      "name": "RobCo Fun: Grognak & the Ruby Ruins",
       "kind": "location",
       "game": {
         "edid": "PerkMagRobcoFun02",
-        "form": "Fallout4.esm:0x184DB2"
+        "form": "Fallout4.esm:0x184DB2",
+        "name": "RobCo Fun"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1462,11 +1543,12 @@
     },
     {
       "key": "magazine.robco_fun_04",
-      "name": "RobCo Fun #3",
+      "name": "RobCo Fun: Pipfall",
       "kind": "location",
       "game": {
         "edid": "PerkMagRobcoFun04",
-        "form": "Fallout4.esm:0x184DC4"
+        "form": "Fallout4.esm:0x184DC4",
+        "name": "RobCo Fun"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1480,11 +1562,12 @@
     },
     {
       "key": "magazine.robco_fun_05",
-      "name": "RobCo Fun #4",
+      "name": "RobCo Fun: Zeta Invaders",
       "kind": "location",
       "game": {
         "edid": "PerkMagRobcoFun05",
-        "form": "Fallout4.esm:0x1C1418"
+        "form": "Fallout4.esm:0x1C1418",
+        "name": "RobCo Fun"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1498,11 +1581,12 @@
     },
     {
       "key": "magazine.taboo_tattoos_01",
-      "name": "Taboo Tattoos #1",
+      "name": "Taboo Tattoos: 13",
       "kind": "location",
       "game": {
         "edid": "PerkMagTattoo01",
-        "form": "Fallout4.esm:0x184D9B"
+        "form": "Fallout4.esm:0x184D9B",
+        "name": "Taboo Tattoos"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1516,11 +1600,12 @@
     },
     {
       "key": "magazine.taboo_tattoos_02",
-      "name": "Taboo Tattoos #2",
+      "name": "Taboo Tattoos: Eagle's Nest",
       "kind": "location",
       "game": {
         "edid": "PerkMagTattoo02",
-        "form": "Fallout4.esm:0x184DA5"
+        "form": "Fallout4.esm:0x184DA5",
+        "name": "Taboo Tattoos"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1534,11 +1619,12 @@
     },
     {
       "key": "magazine.taboo_tattoos_03",
-      "name": "Taboo Tattoos #3",
+      "name": "Taboo Tattoos: Skulls Are Hip!!",
       "kind": "location",
       "game": {
         "edid": "PerkMagTattoo03",
-        "form": "Fallout4.esm:0x184DC0"
+        "form": "Fallout4.esm:0x184DC0",
+        "name": "Taboo Tattoos"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1552,11 +1638,12 @@
     },
     {
       "key": "magazine.taboo_tattoos_04",
-      "name": "Taboo Tattoos #4",
+      "name": "Taboo Tattoos: Sailor",
       "kind": "location",
       "game": {
         "edid": "PerkMagTattoo04",
-        "form": "Fallout4.esm:0x180A2A"
+        "form": "Fallout4.esm:0x180A2A",
+        "name": "Taboo Tattoos"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1570,11 +1657,12 @@
     },
     {
       "key": "magazine.taboo_tattoos_05",
-      "name": "Taboo Tattoos #5",
+      "name": "Taboo Tattoos: Anchor",
       "kind": "location",
       "game": {
         "edid": "PerkMagTattoo05",
-        "form": "Fallout4.esm:0x185CE2"
+        "form": "Fallout4.esm:0x185CE2",
+        "name": "Taboo Tattoos"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1588,11 +1676,12 @@
     },
     {
       "key": "magazine.total_hack_01",
-      "name": "Total Hack #1",
+      "name": "Total Hack: Control Robots",
       "kind": "location",
       "game": {
         "edid": "PerkMagTotalHack01",
-        "form": "Fallout4.esm:0x094734"
+        "form": "Fallout4.esm:0x094734",
+        "name": "Total Hack"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1606,11 +1695,12 @@
     },
     {
       "key": "magazine.total_hack_02",
-      "name": "Total Hack #2",
+      "name": "Total Hack: Control Spotlights",
       "kind": "location",
       "game": {
         "edid": "PerkMagTotalHack02",
-        "form": "Fallout4.esm:0x094735"
+        "form": "Fallout4.esm:0x094735",
+        "name": "Total Hack"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1624,11 +1714,12 @@
     },
     {
       "key": "magazine.total_hack_03",
-      "name": "Total Hack #3",
+      "name": "Total Hack: Control Turrets",
       "kind": "location",
       "game": {
         "edid": "PerkMagTotalHack03",
-        "form": "Fallout4.esm:0x094736"
+        "form": "Fallout4.esm:0x094736",
+        "name": "Total Hack"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1642,11 +1733,12 @@
     },
     {
       "key": "magazine.tumblers_today_01",
-      "name": "Tumblers Today #1",
+      "name": "Tumblers Today: Bobby Pins - More Effective Than Lockpicks?",
       "kind": "location",
       "game": {
         "edid": "PerkMagTumblersToday01",
-        "form": "Fallout4.esm:0x092A6D"
+        "form": "Fallout4.esm:0x092A6D",
+        "name": "Tumblers Today"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1660,11 +1752,12 @@
     },
     {
       "key": "magazine.tumblers_today_02",
-      "name": "Tumblers Today #2",
+      "name": "Tumblers Today: Confessions of a Housebreaker",
       "kind": "location",
       "game": {
         "edid": "PerkMagTumblersToday02",
-        "form": "Fallout4.esm:0x092A6F"
+        "form": "Fallout4.esm:0x092A6F",
+        "name": "Tumblers Today"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1678,11 +1771,12 @@
     },
     {
       "key": "magazine.tumblers_today_03",
-      "name": "Tumblers Today #3",
+      "name": "Tumblers Today: Open Any Lock in 5 Seconds Flat",
       "kind": "location",
       "game": {
         "edid": "PerkMagTumblersToday03",
-        "form": "Fallout4.esm:0x092A70"
+        "form": "Fallout4.esm:0x092A70",
+        "name": "Tumblers Today"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1696,11 +1790,12 @@
     },
     {
       "key": "magazine.tumblers_today_04",
-      "name": "Tumblers Today #4",
+      "name": "Tumblers Today: Locksmith Certification Special - Pass With Flying Colors",
       "kind": "location",
       "game": {
         "edid": "PerkMagTumblersToday04",
-        "form": "Fallout4.esm:0x092A71"
+        "form": "Fallout4.esm:0x092A71",
+        "name": "Tumblers Today"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1714,11 +1809,12 @@
     },
     {
       "key": "magazine.tumblers_today_05",
-      "name": "Tumblers Today #5",
+      "name": "Tumblers Today: Mysteries of the Master Key Exposed!",
       "kind": "location",
       "game": {
         "edid": "PerkMagTumblersToday05",
-        "form": "Fallout4.esm:0x092A72"
+        "form": "Fallout4.esm:0x092A72",
+        "name": "Tumblers Today"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1732,11 +1828,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_01",
-      "name": "U.S. Covert Operations Manual #1",
+      "name": "U.S. Covert Operations Manual: Whistling in the Dark",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual01",
-        "form": "Fallout4.esm:0x08E737"
+        "form": "Fallout4.esm:0x08E737",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1750,11 +1847,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_02",
-      "name": "U.S. Covert Operations Manual #2",
+      "name": "U.S. Covert Operations Manual: Urban Camouflage",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual02",
-        "form": "Fallout4.esm:0x08E738"
+        "form": "Fallout4.esm:0x08E738",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1768,11 +1866,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_03",
-      "name": "U.S. Covert Operations Manual #3",
+      "name": "U.S. Covert Operations Manual: Facepaint Fundamentals",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual03",
-        "form": "Fallout4.esm:0x08E739"
+        "form": "Fallout4.esm:0x08E739",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1786,11 +1885,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_04",
-      "name": "U.S. Covert Operations Manual #4",
+      "name": "U.S. Covert Operations Manual: Not the Soldiers You're Looking For",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual04",
-        "form": "Fallout4.esm:0x08E73A"
+        "form": "Fallout4.esm:0x08E73A",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1804,11 +1904,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_05",
-      "name": "U.S. Covert Operations Manual #5",
+      "name": "U.S. Covert Operations Manual: Who Goes There?",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual05",
-        "form": "Fallout4.esm:0x08E73B"
+        "form": "Fallout4.esm:0x08E73B",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1822,11 +1923,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_06",
-      "name": "U.S. Covert Operations Manual #6",
+      "name": "U.S. Covert Operations Manual: Squeaky Floorboard, Sudden Death",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual06",
-        "form": "Fallout4.esm:0x08E73C"
+        "form": "Fallout4.esm:0x08E73C",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1840,11 +1942,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_07",
-      "name": "U.S. Covert Operations Manual #7",
+      "name": "U.S. Covert Operations Manual: Bushes, Boxes, and Beehives Camouflage Special",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual07",
-        "form": "Fallout4.esm:0x08E73D"
+        "form": "Fallout4.esm:0x08E73D",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1858,11 +1961,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_08",
-      "name": "U.S. Covert Operations Manual #8",
+      "name": "U.S. Covert Operations Manual: Getting the Drop on Communists",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual08",
-        "form": "Fallout4.esm:0x08E73E"
+        "form": "Fallout4.esm:0x08E73E",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1876,11 +1980,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_09",
-      "name": "U.S. Covert Operations Manual #9",
+      "name": "U.S. Covert Operations Manual: Look Better in Black",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual09",
-        "form": "Fallout4.esm:0x08E73F"
+        "form": "Fallout4.esm:0x08E73F",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1894,11 +1999,12 @@
     },
     {
       "key": "magazine.us_covert_operations_manual_10",
-      "name": "U.S. Covert Operations Manual #10",
+      "name": "U.S. Covert Operations Manual: Tiptoe Through the Tulips",
       "kind": "location",
       "game": {
         "edid": "PerkMagUSCovertOperationsManual10",
-        "form": "Fallout4.esm:0x08E740"
+        "form": "Fallout4.esm:0x08E740",
+        "name": "U.S. Covert Operations Manual"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1912,11 +2018,12 @@
     },
     {
       "key": "magazine.the_unstoppables_01",
-      "name": "The Unstoppables #1",
+      "name": "The Unstoppables: Dr. Brainwash and His Army of De-Capitalists!",
       "kind": "location",
       "game": {
         "edid": "PerkMagUnstoppables01",
-        "form": "Fallout4.esm:0x135F03"
+        "form": "Fallout4.esm:0x135F03",
+        "name": "The Unstoppables"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1930,11 +2037,12 @@
     },
     {
       "key": "magazine.the_unstoppables_02",
-      "name": "The Unstoppables #2",
+      "name": "The Unstoppables: Who Can Stop The Unstoppable Grog-Na-Rok?!",
       "kind": "location",
       "game": {
         "edid": "PerkMagUnstoppables02",
-        "form": "Fallout4.esm:0x135F04"
+        "form": "Fallout4.esm:0x135F04",
+        "name": "The Unstoppables"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1948,11 +2056,12 @@
     },
     {
       "key": "magazine.the_unstoppables_03",
-      "name": "The Unstoppables #3",
+      "name": "The Unstoppables: Commie-Kazi vs. Manta Man",
       "kind": "location",
       "game": {
         "edid": "PerkMagUnstoppables03",
-        "form": "Fallout4.esm:0x135F05"
+        "form": "Fallout4.esm:0x135F05",
+        "name": "The Unstoppables"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1966,11 +2075,12 @@
     },
     {
       "key": "magazine.the_unstoppables_04",
-      "name": "The Unstoppables #4",
+      "name": "The Unstoppables: Trapped In The Dimension Of The Pterror-Dactyls!",
       "kind": "location",
       "game": {
         "edid": "PerkMagUnstoppables04",
-        "form": "Fallout4.esm:0x135F06"
+        "form": "Fallout4.esm:0x135F06",
+        "name": "The Unstoppables"
       },
       "rule": {
         "kind": "item_acquired"
@@ -1984,11 +2094,12 @@
     },
     {
       "key": "magazine.the_unstoppables_05",
-      "name": "The Unstoppables #5",
+      "name": "The Unstoppables: Visit the Ux-Ron Galaxy!!",
       "kind": "location",
       "game": {
         "edid": "PerkMagUnstoppables05",
-        "form": "Fallout4.esm:0x135F07"
+        "form": "Fallout4.esm:0x135F07",
+        "name": "The Unstoppables"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2002,11 +2113,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_01",
-      "name": "Wasteland Survival Guide #1",
+      "name": "Wasteland Survival Guide: Farming The Wastes",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide01",
-        "form": "Fallout4.esm:0x08E75E"
+        "form": "Fallout4.esm:0x08E75E",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2020,11 +2132,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_02",
-      "name": "Wasteland Survival Guide #2",
+      "name": "Wasteland Survival Guide: Insect Repellent Special",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide02",
-        "form": "Fallout4.esm:0x135F0A"
+        "form": "Fallout4.esm:0x135F0A",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2038,11 +2151,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_03",
-      "name": "Wasteland Survival Guide #3",
+      "name": "Wasteland Survival Guide: The Bright Side of Radiation Poisoning",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide03",
-        "form": "Fallout4.esm:0x135F0D"
+        "form": "Fallout4.esm:0x135F0D",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2056,11 +2170,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_04",
-      "name": "Wasteland Survival Guide #4",
+      "name": "Wasteland Survival Guide: The Scrapyard Home Decoration Guide",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide04",
-        "form": "Fallout4.esm:0x135F0E"
+        "form": "Fallout4.esm:0x135F0E",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2074,11 +2189,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_05",
-      "name": "Wasteland Survival Guide #5",
+      "name": "Wasteland Survival Guide: Guide To Diamond City",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide05",
-        "form": "Fallout4.esm:0x185CBA"
+        "form": "Fallout4.esm:0x185CBA",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2092,11 +2208,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_06",
-      "name": "Wasteland Survival Guide #6",
+      "name": "Wasteland Survival Guide: Commonwealth Coupon Spectacular",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide06",
-        "form": "Fallout4.esm:0x185CBD"
+        "form": "Fallout4.esm:0x185CBD",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2110,11 +2227,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_07",
-      "name": "Wasteland Survival Guide #7",
+      "name": "Wasteland Survival Guide: Water Aerobics for Ghouls",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide07",
-        "form": "Fallout4.esm:0x185CC4"
+        "form": "Fallout4.esm:0x185CC4",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2128,11 +2246,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_08",
-      "name": "Wasteland Survival Guide #8",
+      "name": "Wasteland Survival Guide: Self-Defense Secrets",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide08",
-        "form": "Fallout4.esm:0x185CCA"
+        "form": "Fallout4.esm:0x185CCA",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2146,11 +2265,12 @@
     },
     {
       "key": "magazine.wasteland_survival_guide_09",
-      "name": "Wasteland Survival Guide #9",
+      "name": "Wasteland Survival Guide: Hunting in the Wastes",
       "kind": "location",
       "game": {
         "edid": "PerkMagWastelandSurvivalGuide09",
-        "form": "Fallout4.esm:0x185CD8"
+        "form": "Fallout4.esm:0x185CD8",
+        "name": "Wasteland Survival Guide"
       },
       "rule": {
         "kind": "item_acquired"
@@ -2168,7 +2288,8 @@
       "kind": "location",
       "game": {
         "edid": "PlayerHouse_Ruin_BabyBook01",
-        "form": "Fallout4.esm:0x1A62D4"
+        "form": "Fallout4.esm:0x1A62D4",
+        "name": "You're SPECIAL!"
       },
       "rule": {
         "kind": "item_acquired"

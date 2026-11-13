@@ -8,7 +8,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Strength",
-        "form": "Fallout4.esm:0x178B63"
+        "form": "Fallout4.esm:0x178B63",
+        "name": "Strength Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -26,7 +27,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Perception",
-        "form": "Fallout4.esm:0x178B5D"
+        "form": "Fallout4.esm:0x178B5D",
+        "name": "Perception Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -44,7 +46,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Endurance",
-        "form": "Fallout4.esm:0x178B55"
+        "form": "Fallout4.esm:0x178B55",
+        "name": "Endurance Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -62,7 +65,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Charisma",
-        "form": "Fallout4.esm:0x178B54"
+        "form": "Fallout4.esm:0x178B54",
+        "name": "Charisma Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -80,7 +84,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Intelligence",
-        "form": "Fallout4.esm:0x178B58"
+        "form": "Fallout4.esm:0x178B58",
+        "name": "Intelligence Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -98,7 +103,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Agility",
-        "form": "Fallout4.esm:0x178B51"
+        "form": "Fallout4.esm:0x178B51",
+        "name": "Agility Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -116,7 +122,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Luck",
-        "form": "Fallout4.esm:0x178B5A"
+        "form": "Fallout4.esm:0x178B5A",
+        "name": "Luck Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -134,7 +141,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Barter",
-        "form": "Fallout4.esm:0x178B52"
+        "form": "Fallout4.esm:0x178B52",
+        "name": "Barter Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -152,7 +160,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_BigGuns",
-        "form": "Fallout4.esm:0x178B53"
+        "form": "Fallout4.esm:0x178B53",
+        "name": "Big Guns Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -170,7 +179,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_EnergyWeapons",
-        "form": "Fallout4.esm:0x178B56"
+        "form": "Fallout4.esm:0x178B56",
+        "name": "Energy Weapons Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -188,7 +198,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Explosives",
-        "form": "Fallout4.esm:0x178B57"
+        "form": "Fallout4.esm:0x178B57",
+        "name": "Explosive Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -206,7 +217,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_LockPicking",
-        "form": "Fallout4.esm:0x178B59"
+        "form": "Fallout4.esm:0x178B59",
+        "name": "Lockpicking Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -224,7 +236,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Medicine",
-        "form": "Fallout4.esm:0x178B5B"
+        "form": "Fallout4.esm:0x178B5B",
+        "name": "Medicine Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -242,7 +255,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Melee",
-        "form": "Fallout4.esm:0x178B5C"
+        "form": "Fallout4.esm:0x178B5C",
+        "name": "Melee Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -260,7 +274,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Repair",
-        "form": "Fallout4.esm:0x178B5E"
+        "form": "Fallout4.esm:0x178B5E",
+        "name": "Repair Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -278,7 +293,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Science",
-        "form": "Fallout4.esm:0x178B5F"
+        "form": "Fallout4.esm:0x178B5F",
+        "name": "Science Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -296,7 +312,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_SmallGuns",
-        "form": "Fallout4.esm:0x178B60"
+        "form": "Fallout4.esm:0x178B60",
+        "name": "Small Guns Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -314,7 +331,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Sneak",
-        "form": "Fallout4.esm:0x178B61"
+        "form": "Fallout4.esm:0x178B61",
+        "name": "Sneak Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -332,7 +350,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Speech",
-        "form": "Fallout4.esm:0x178B62"
+        "form": "Fallout4.esm:0x178B62",
+        "name": "Speech Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
@@ -350,7 +369,8 @@
       "kind": "location",
       "game": {
         "edid": "BobbleHead_Unarmed",
-        "form": "Fallout4.esm:0x178B64"
+        "form": "Fallout4.esm:0x178B64",
+        "name": "Unarmed Bobblehead"
       },
       "rule": {
         "kind": "item_acquired"
