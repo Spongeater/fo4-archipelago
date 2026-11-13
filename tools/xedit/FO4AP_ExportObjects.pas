@@ -1,14 +1,15 @@
 {
-  FO4AP_ExportObjects: export every BOOK and MISC record to one TSV file (reference only).
+  FO4AP_ExportObjects: export every BOOK, MISC, RACE and NPC_ record to one TSV file (reference only).
 
   FO4AP_objects.tsv  signature, plugin, local form ID, editor ID, name, winning plugin,
                      keywords, scripts, data
 
   Perk magazines are BOOK records, bobbleheads are MISC records. Keywords, attached scripts
-  and the BOOK DNAM fields help confirm which records are collectibles.
+  and the BOOK DNAM fields help confirm which records are collectibles. RACE records are the
+  kill-count filters; NPC_ records (data = race) name unique targets such as Swan.
   Only the record's original (master) copy defines plugin + local ID. Everything else comes
   from the winning override, so UFO4P edits are visible.
-  Output is reference data for tools/validate_collectibles.py. It never becomes locations directly.
+  Output is reference data for tools/validate_forms.py. It never becomes locations directly.
 
   Use: FO4Edit, load all plugins, right-click anywhere > Apply Script > FO4AP_ExportObjects.
   The file is written beside this script (Edit Scripts folder).
@@ -79,6 +80,10 @@ begin
   win := WinningOverride(master);
   if Signature(win) = 'BOOK' then
     data := DumpChildren(ElementBySignature(win, 'DNAM'))
+  else if Signature(win) = 'NPC_' then
+    data := 'Race=' + GetElementEditValues(win, 'RNAM')
+  else if Signature(win) = 'RACE' then
+    data := ''
   else
     data := DumpChildren(ElementBySignature(win, 'DATA'));
 
@@ -122,11 +127,13 @@ begin
     f := FileByIndex(i);
     ExportGroup(f, 'BOOK');
     ExportGroup(f, 'MISC');
+    ExportGroup(f, 'RACE');
+    ExportGroup(f, 'NPC_');
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK and MISC records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE and NPC_ records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;
