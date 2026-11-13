@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import sys
 from dataclasses import dataclass
@@ -33,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = Path("data/dump/FO4AP_objects.tsv")
 REPORT = Path("data/reports/form_review.md")
-LIST_FOLDERS = ("collectibles", "achievements")
+LIST_FOLDERS = ("collectibles", "achievements", "locations")
 DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 # Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
 RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
@@ -65,11 +66,15 @@ class Result:
 
 
 def load_dump(path: Path) -> list[DumpObject]:
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        # QUOTE_NONE: names contain quotes that are not CSV quoting.
-        reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
-        return [DumpObject(r["signature"], r["plugin"], r["local_id"].upper(), r["edid"], r["name"],
-                           [k for k in (r["keywords"] or "").split(",") if k]) for r in reader]
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # FO4Edit saves in the Windows ANSI code page
+    # QUOTE_NONE: names contain quotes that are not CSV quoting.
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    return [DumpObject(r["signature"], r["plugin"], r["local_id"].upper(), r["edid"], r["name"],
+                       [k for k in (r["keywords"] or "").split(",") if k]) for r in reader]
 
 
 def load_lists(root: Path) -> dict[Path, dict]:
@@ -77,13 +82,20 @@ def load_lists(root: Path) -> dict[Path, dict]:
             for folder in LIST_FOLDERS for p in sorted((root / "data" / folder).glob("*.json"))}
 
 
+def form_key(form: str) -> str:
+    return "form:" + form.lower()
+
+
 def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) -> Result:
     key, edid = row["key"], row.get("game", {}).get("edid", "")
-    matches = by_edid.get(edid.lower(), [])
+    form = row.get("game", {}).get("form", "")
+    # Some records have no editor ID (many map markers); those rows name the form instead.
+    lookup, what = (edid.lower(), f"editor ID {edid!r}") if edid else (form_key(form), f"form {form!r}")
+    matches = by_edid.get(lookup, []) if (edid or form) else []
     if not matches:
-        return Result(key, "error", f"no record with editor ID {edid!r}")
+        return Result(key, "error", f"no record with {what}")
     if len(matches) > 1:
-        return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
+        return Result(key, "error", f"{len(matches)} records with {what}")
     rec = matches[0]
     wanted = RULE_SIGNATURES.get(row.get("rule", {}).get("kind"), set())
     if rec.signature not in wanted:
@@ -135,7 +147,9 @@ def main() -> int:
     objects = load_dump(dump_path)
     by_edid: dict[str, list[DumpObject]] = {}
     for o in objects:
-        by_edid.setdefault(o.edid.lower(), []).append(o)
+        if o.edid:
+            by_edid.setdefault(o.edid.lower(), []).append(o)
+        by_edid.setdefault(form_key(o.form), []).append(o)
 
     lists = load_lists(args.root)
     results, listed = [], set()

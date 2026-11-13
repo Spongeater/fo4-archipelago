@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 # Folders under data/ that hold location rows. Add a folder here when a new kind of list appears.
-LOCATION_FOLDERS = ("quests", "collectibles", "achievements")
+LOCATION_FOLDERS = ("quests", "collectibles", "achievements", "locations")
 ITEM_FOLDERS = ("items",)
 
 

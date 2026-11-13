@@ -51,6 +51,13 @@ class ValidateCollectiblesTest(unittest.TestCase):
         self.assertEqual(vc.check_row(row("HumanRace", "Masshole"), "kill_goal", BY_EDID).status, "error")
         self.assertEqual(vc.check_row(row("BobbleHead_Luck", "X", rule="kill_count"), "kill_goal", BY_EDID).status, "error")
 
+    def test_match_by_form_without_edid(self):
+        r = row("", "Luck Bobblehead")
+        r["game"]["form"] = "Fallout4.esm:0x178B5A"
+        local = {**BY_EDID, vc.form_key("Fallout4.esm:0x178B5A"): [DUMP[0]]}
+        self.assertEqual(vc.check_row(r, "bobblehead", local).status, "ok")
+        self.assertEqual(vc.check_row(row("", "X"), "bobblehead", local).status, "error")
+
     def test_unlisted(self):
         extra = vc.unlisted(DUMP, {"bobblehead_luck", "perkmaggunsandbullets01"})
         self.assertEqual([o.edid for o in extra], ["DLC03_PerkMagIslandersAlmanac01"])
