@@ -50,8 +50,10 @@ namespace core::Settings
 		// Size and write time make it obvious when MO2 serves a stale copy from overwrite/.
 		const auto size = fs::file_size(path, ec);
 		const auto time = fs::last_write_time(path, ec);
-		REX::INFO("Settings: loaded {} ({} bytes, modified {:%F %T})",
-			absolute.string(), size, std::chrono::clock_cast<std::chrono::system_clock>(time));
+		// floor<seconds> drops the sub-second digits; the time is UTC, the log's own clock is local.
+		REX::INFO("Settings: loaded {} ({} bytes, modified {:%F %T} UTC)",
+			absolute.string(), size,
+			std::chrono::floor<std::chrono::seconds>(std::chrono::clock_cast<std::chrono::system_clock>(time)));
 
 		g_values.logLevel = ini.GetValue("Log", "sLevel", g_values.logLevel.c_str());
 		ApplyLogLevel(g_values.logLevel);

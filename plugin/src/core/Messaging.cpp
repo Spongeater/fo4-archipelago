@@ -26,7 +26,9 @@ namespace core::Messaging
 			}
 		}
 
-		// F4SE calls this on the game thread for every message it sends us.
+		// F4SE calls this for every message it sends us. NOT always on the main game thread:
+		// the phase 0 log showed kGameDataReady and load messages on other thread IDs.
+		// Anything that touches game state from here must go through TaskInterface::AddTask.
 		void OnMessage(F4SEMsg::Message* a_msg)
 		{
 			if (!a_msg) {
