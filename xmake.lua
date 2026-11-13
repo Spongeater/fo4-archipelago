@@ -34,6 +34,11 @@ target("FO4Archipelago", function()
     add_packages("simpleini")
     add_defines("NOMINMAX")
 
+    -- Regenerate the C++ check table from data/ (writes only when the data changed).
+    before_build(function (target)
+        os.vrunv("python", { path.join(os.projectdir(), "tools", "gen_tables.py") })
+    end)
+
     add_files("plugin/src/**.cpp")
     add_includedirs("plugin/include", "plugin/src")
     add_headerfiles("plugin/include/**.h", "plugin/src/**.h")
