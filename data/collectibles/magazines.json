@@ -1,0 +1,2184 @@
+{
+  "_comment": "Hand-curated: the 121 base-game perk magazines (120 PerkMag books plus You're SPECIAL!). #N counts the issues in editor-ID order; it is not always the cover number. edid/form confirmed by tools/validate_collectibles.py.",
+  "category": "perk_magazine",
+  "rows": [
+    {
+      "key": "magazine.astoundingly_awesome_tales_01",
+      "name": "Astoundingly Awesome Tales #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales01",
+        "form": "Fallout4.esm:0x16969F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_02",
+      "name": "Astoundingly Awesome Tales #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales02",
+        "form": "Fallout4.esm:0x1696A7"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_03",
+      "name": "Astoundingly Awesome Tales #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales03",
+        "form": "Fallout4.esm:0x1696A0"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_04",
+      "name": "Astoundingly Awesome Tales #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales04",
+        "form": "Fallout4.esm:0x16969D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_05",
+      "name": "Astoundingly Awesome Tales #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales05",
+        "form": "Fallout4.esm:0x1696A2"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_06",
+      "name": "Astoundingly Awesome Tales #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales06",
+        "form": "Fallout4.esm:0x16969A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_07",
+      "name": "Astoundingly Awesome Tales #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales07",
+        "form": "Fallout4.esm:0x1696A1"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_08",
+      "name": "Astoundingly Awesome Tales #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales08",
+        "form": "Fallout4.esm:0x16969C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_09",
+      "name": "Astoundingly Awesome Tales #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales09",
+        "form": "Fallout4.esm:0x1696A5"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_10",
+      "name": "Astoundingly Awesome Tales #10",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales10",
+        "form": "Fallout4.esm:0x16969E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_11",
+      "name": "Astoundingly Awesome Tales #11",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales11",
+        "form": "Fallout4.esm:0x16969B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_12",
+      "name": "Astoundingly Awesome Tales #12",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales12",
+        "form": "Fallout4.esm:0x1696A6"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_13",
+      "name": "Astoundingly Awesome Tales #13",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales13",
+        "form": "Fallout4.esm:0x1696A3"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_14",
+      "name": "Astoundingly Awesome Tales #14",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagAstoundinglyAwesomeTales14",
+        "form": "Fallout4.esm:0x1696A4"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_01",
+      "name": "Grognak the Barbarian #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian01",
+        "form": "Fallout4.esm:0x08E741"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_02",
+      "name": "Grognak the Barbarian #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian02",
+        "form": "Fallout4.esm:0x08E742"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_03",
+      "name": "Grognak the Barbarian #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian03",
+        "form": "Fallout4.esm:0x08E743"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_04",
+      "name": "Grognak the Barbarian #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian04",
+        "form": "Fallout4.esm:0x08E744"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_05",
+      "name": "Grognak the Barbarian #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian05",
+        "form": "Fallout4.esm:0x08E745"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_06",
+      "name": "Grognak the Barbarian #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian06",
+        "form": "Fallout4.esm:0x08E746"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_07",
+      "name": "Grognak the Barbarian #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian07",
+        "form": "Fallout4.esm:0x08E747"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_08",
+      "name": "Grognak the Barbarian #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian08",
+        "form": "Fallout4.esm:0x08E748"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_09",
+      "name": "Grognak the Barbarian #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian09",
+        "form": "Fallout4.esm:0x08E749"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_10",
+      "name": "Grognak the Barbarian #10",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGrognakTheBarbarian10",
+        "form": "Fallout4.esm:0x08E74A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_01",
+      "name": "Guns and Bullets #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets01",
+        "form": "Fallout4.esm:0x092A83"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_02",
+      "name": "Guns and Bullets #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets02",
+        "form": "Fallout4.esm:0x092A87"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_03",
+      "name": "Guns and Bullets #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets03",
+        "form": "Fallout4.esm:0x092A88"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_04",
+      "name": "Guns and Bullets #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets04",
+        "form": "Fallout4.esm:0x092A89"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_05",
+      "name": "Guns and Bullets #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets05",
+        "form": "Fallout4.esm:0x092A8A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_06",
+      "name": "Guns and Bullets #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets06",
+        "form": "Fallout4.esm:0x092A8B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_07",
+      "name": "Guns and Bullets #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets07",
+        "form": "Fallout4.esm:0x092A8C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_08",
+      "name": "Guns and Bullets #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets08",
+        "form": "Fallout4.esm:0x092A8D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_09",
+      "name": "Guns and Bullets #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets09",
+        "form": "Fallout4.esm:0x092A8E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_10",
+      "name": "Guns and Bullets #10",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagGunsAndBullets10",
+        "form": "Fallout4.esm:0x092A8F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.hot_rodder_01",
+      "name": "Hot Rodder #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagHotRod01",
+        "form": "Fallout4.esm:0x180A24"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.hot_rodder_02",
+      "name": "Hot Rodder #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagHotRod02",
+        "form": "Fallout4.esm:0x185CBF"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.hot_rodder_03",
+      "name": "Hot Rodder #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagHotRod03",
+        "form": "Fallout4.esm:0x185CD1"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_01",
+      "name": "Tales of a Junktown Jerky Vendor #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor01",
+        "form": "Fallout4.esm:0x092A63"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_02",
+      "name": "Tales of a Junktown Jerky Vendor #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor02",
+        "form": "Fallout4.esm:0x092A64"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_03",
+      "name": "Tales of a Junktown Jerky Vendor #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor03",
+        "form": "Fallout4.esm:0x092A65"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_04",
+      "name": "Tales of a Junktown Jerky Vendor #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor04",
+        "form": "Fallout4.esm:0x092A66"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_05",
+      "name": "Tales of a Junktown Jerky Vendor #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor05",
+        "form": "Fallout4.esm:0x092A67"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_06",
+      "name": "Tales of a Junktown Jerky Vendor #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor06",
+        "form": "Fallout4.esm:0x092A68"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_07",
+      "name": "Tales of a Junktown Jerky Vendor #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor07",
+        "form": "Fallout4.esm:0x092A69"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_08",
+      "name": "Tales of a Junktown Jerky Vendor #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagJunktownJerkyVendor08",
+        "form": "Fallout4.esm:0x092A6A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.la_coiffe_01",
+      "name": "La Coiffe #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLaCoiffe01",
+        "form": "Fallout4.esm:0x09473E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.la_coiffe_05",
+      "name": "La Coiffe #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLaCoiffe05",
+        "form": "Fallout4.esm:0x1C63ED"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_01",
+      "name": "Live & Love #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove01",
+        "form": "Fallout4.esm:0x184DA7"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_02",
+      "name": "Live & Love #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove02",
+        "form": "Fallout4.esm:0x184DB9"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_03",
+      "name": "Live & Love #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove03",
+        "form": "Fallout4.esm:0x184DC6"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_04",
+      "name": "Live & Love #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove04",
+        "form": "Fallout4.esm:0x185CC2"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_05",
+      "name": "Live & Love #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove05",
+        "form": "Fallout4.esm:0x185CCD"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_06",
+      "name": "Live & Love #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove06",
+        "form": "Fallout4.esm:0x1C2E24"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_07",
+      "name": "Live & Love #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove07",
+        "form": "Fallout4.esm:0x1C2E26"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_08",
+      "name": "Live & Love #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove08",
+        "form": "Fallout4.esm:0x1C2E28"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_09",
+      "name": "Live & Love #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagLiveAndLove09",
+        "form": "Fallout4.esm:0x1D1CD6"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_01",
+      "name": "Massachusetts Surgical Journal #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal01",
+        "form": "Fallout4.esm:0x08E74B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_02",
+      "name": "Massachusetts Surgical Journal #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal02",
+        "form": "Fallout4.esm:0x08E74C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_03",
+      "name": "Massachusetts Surgical Journal #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal03",
+        "form": "Fallout4.esm:0x08E74D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_04",
+      "name": "Massachusetts Surgical Journal #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal04",
+        "form": "Fallout4.esm:0x08E74E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_05",
+      "name": "Massachusetts Surgical Journal #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal05",
+        "form": "Fallout4.esm:0x08E74F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_06",
+      "name": "Massachusetts Surgical Journal #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal06",
+        "form": "Fallout4.esm:0x08E750"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_07",
+      "name": "Massachusetts Surgical Journal #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal07",
+        "form": "Fallout4.esm:0x08E751"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_08",
+      "name": "Massachusetts Surgical Journal #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal08",
+        "form": "Fallout4.esm:0x1D1F53"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_09",
+      "name": "Massachusetts Surgical Journal #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagMassSurgicalJournal09",
+        "form": "Fallout4.esm:0x1D1F55"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_01",
+      "name": "Tesla Science Magazine #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou01",
+        "form": "Fallout4.esm:0x092A78"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_02",
+      "name": "Tesla Science Magazine #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou02",
+        "form": "Fallout4.esm:0x092A79"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_03",
+      "name": "Tesla Science Magazine #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou03",
+        "form": "Fallout4.esm:0x092A7A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_04",
+      "name": "Tesla Science Magazine #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou04",
+        "form": "Fallout4.esm:0x092A7B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_05",
+      "name": "Tesla Science Magazine #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou05",
+        "form": "Fallout4.esm:0x092A7C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_06",
+      "name": "Tesla Science Magazine #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou06",
+        "form": "Fallout4.esm:0x092A7D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_07",
+      "name": "Tesla Science Magazine #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou07",
+        "form": "Fallout4.esm:0x092A7E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_08",
+      "name": "Tesla Science Magazine #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou08",
+        "form": "Fallout4.esm:0x092A7F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_09",
+      "name": "Tesla Science Magazine #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagNikolaTeslaAndYou09",
+        "form": "Fallout4.esm:0x092A80"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.picket_fences_01",
+      "name": "Picket Fences #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagPicketFences01",
+        "form": "Fallout4.esm:0x184D8B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.picket_fences_02",
+      "name": "Picket Fences #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagPicketFences02",
+        "form": "Fallout4.esm:0x184DB7"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.picket_fences_03",
+      "name": "Picket Fences #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagPicketFences03",
+        "form": "Fallout4.esm:0x180A36"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.picket_fences_04",
+      "name": "Picket Fences #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagPicketFences04",
+        "form": "Fallout4.esm:0x185CDD"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.picket_fences_05",
+      "name": "Picket Fences #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagPicketFences05",
+        "form": "Fallout4.esm:0x185CEE"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.robco_fun_01",
+      "name": "RobCo Fun #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagRobcoFun01",
+        "form": "Fallout4.esm:0x184DA1"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.robco_fun_02",
+      "name": "RobCo Fun #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagRobcoFun02",
+        "form": "Fallout4.esm:0x184DB2"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.robco_fun_04",
+      "name": "RobCo Fun #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagRobcoFun04",
+        "form": "Fallout4.esm:0x184DC4"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.robco_fun_05",
+      "name": "RobCo Fun #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagRobcoFun05",
+        "form": "Fallout4.esm:0x1C1418"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.taboo_tattoos_01",
+      "name": "Taboo Tattoos #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTattoo01",
+        "form": "Fallout4.esm:0x184D9B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.taboo_tattoos_02",
+      "name": "Taboo Tattoos #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTattoo02",
+        "form": "Fallout4.esm:0x184DA5"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.taboo_tattoos_03",
+      "name": "Taboo Tattoos #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTattoo03",
+        "form": "Fallout4.esm:0x184DC0"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.taboo_tattoos_04",
+      "name": "Taboo Tattoos #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTattoo04",
+        "form": "Fallout4.esm:0x180A2A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.taboo_tattoos_05",
+      "name": "Taboo Tattoos #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTattoo05",
+        "form": "Fallout4.esm:0x185CE2"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.total_hack_01",
+      "name": "Total Hack #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTotalHack01",
+        "form": "Fallout4.esm:0x094734"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.total_hack_02",
+      "name": "Total Hack #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTotalHack02",
+        "form": "Fallout4.esm:0x094735"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.total_hack_03",
+      "name": "Total Hack #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTotalHack03",
+        "form": "Fallout4.esm:0x094736"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_01",
+      "name": "Tumblers Today #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTumblersToday01",
+        "form": "Fallout4.esm:0x092A6D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_02",
+      "name": "Tumblers Today #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTumblersToday02",
+        "form": "Fallout4.esm:0x092A6F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_03",
+      "name": "Tumblers Today #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTumblersToday03",
+        "form": "Fallout4.esm:0x092A70"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_04",
+      "name": "Tumblers Today #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTumblersToday04",
+        "form": "Fallout4.esm:0x092A71"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_05",
+      "name": "Tumblers Today #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagTumblersToday05",
+        "form": "Fallout4.esm:0x092A72"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_01",
+      "name": "U.S. Covert Operations Manual #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual01",
+        "form": "Fallout4.esm:0x08E737"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_02",
+      "name": "U.S. Covert Operations Manual #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual02",
+        "form": "Fallout4.esm:0x08E738"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_03",
+      "name": "U.S. Covert Operations Manual #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual03",
+        "form": "Fallout4.esm:0x08E739"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_04",
+      "name": "U.S. Covert Operations Manual #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual04",
+        "form": "Fallout4.esm:0x08E73A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_05",
+      "name": "U.S. Covert Operations Manual #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual05",
+        "form": "Fallout4.esm:0x08E73B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_06",
+      "name": "U.S. Covert Operations Manual #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual06",
+        "form": "Fallout4.esm:0x08E73C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_07",
+      "name": "U.S. Covert Operations Manual #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual07",
+        "form": "Fallout4.esm:0x08E73D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_08",
+      "name": "U.S. Covert Operations Manual #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual08",
+        "form": "Fallout4.esm:0x08E73E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_09",
+      "name": "U.S. Covert Operations Manual #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual09",
+        "form": "Fallout4.esm:0x08E73F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_10",
+      "name": "U.S. Covert Operations Manual #10",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUSCovertOperationsManual10",
+        "form": "Fallout4.esm:0x08E740"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_01",
+      "name": "The Unstoppables #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUnstoppables01",
+        "form": "Fallout4.esm:0x135F03"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_02",
+      "name": "The Unstoppables #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUnstoppables02",
+        "form": "Fallout4.esm:0x135F04"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_03",
+      "name": "The Unstoppables #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUnstoppables03",
+        "form": "Fallout4.esm:0x135F05"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_04",
+      "name": "The Unstoppables #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUnstoppables04",
+        "form": "Fallout4.esm:0x135F06"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_05",
+      "name": "The Unstoppables #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagUnstoppables05",
+        "form": "Fallout4.esm:0x135F07"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_01",
+      "name": "Wasteland Survival Guide #1",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide01",
+        "form": "Fallout4.esm:0x08E75E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_02",
+      "name": "Wasteland Survival Guide #2",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide02",
+        "form": "Fallout4.esm:0x135F0A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_03",
+      "name": "Wasteland Survival Guide #3",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide03",
+        "form": "Fallout4.esm:0x135F0D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_04",
+      "name": "Wasteland Survival Guide #4",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide04",
+        "form": "Fallout4.esm:0x135F0E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_05",
+      "name": "Wasteland Survival Guide #5",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide05",
+        "form": "Fallout4.esm:0x185CBA"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_06",
+      "name": "Wasteland Survival Guide #6",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide06",
+        "form": "Fallout4.esm:0x185CBD"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_07",
+      "name": "Wasteland Survival Guide #7",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide07",
+        "form": "Fallout4.esm:0x185CC4"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_08",
+      "name": "Wasteland Survival Guide #8",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide08",
+        "form": "Fallout4.esm:0x185CCA"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_09",
+      "name": "Wasteland Survival Guide #9",
+      "kind": "location",
+      "game": {
+        "edid": "PerkMagWastelandSurvivalGuide09",
+        "form": "Fallout4.esm:0x185CD8"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.youre_special",
+      "name": "You're SPECIAL!",
+      "kind": "location",
+      "game": {
+        "edid": "PlayerHouse_Ruin_BabyBook01",
+        "form": "Fallout4.esm:0x1A62D4"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

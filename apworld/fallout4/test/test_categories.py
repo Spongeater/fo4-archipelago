@@ -22,6 +22,24 @@ class TestLevelGoalsOff(Fallout4TestBase):
         self.assertFalse(LEVEL_GOALS & location_names(self))
 
 
+class TestCollectiblesOn(Fallout4TestBase):
+    def test_counts(self):
+        cats = [loc["category"] for loc in self.world.active_locations()]
+        self.assertEqual(cats.count("bobblehead"), 20)
+        self.assertEqual(cats.count("perk_magazine"), 121)
+        self.assertIn("Luck Bobblehead", location_names(self))
+        self.assertIn("You're SPECIAL!", location_names(self))
+
+
+class TestCollectiblesOff(Fallout4TestBase):
+    options = {"bobbleheads": False, "perk_magazines": False}
+
+    def test_absent(self):
+        cats = {loc["category"] for loc in self.world.active_locations()}
+        self.assertFalse({"bobblehead", "perk_magazine"} & cats)
+        self.assertNotIn("Luck Bobblehead", location_names(self))
+
+
 class TestCategoryTable(Fallout4TestBase):
     run_default_tests = False
 

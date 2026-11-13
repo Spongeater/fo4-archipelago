@@ -26,6 +26,16 @@ class BaseGameFaction(Choice):
     default = option_brotherhood
 
 
+class Bobbleheads(DefaultOnToggle):
+    """Checks for picking up each of the 20 bobbleheads."""
+    display_name = "Bobbleheads"
+
+
+class PerkMagazines(DefaultOnToggle):
+    """Checks for picking up each of the 121 perk magazines (including You're SPECIAL!)."""
+    display_name = "Perk Magazines"
+
+
 class LevelGoals(DefaultOnToggle):
     """Checks for reaching levels 5, 10, 25 and 50 (the level achievements)."""
     display_name = "Level Goals"
@@ -35,11 +45,13 @@ class LevelGoals(DefaultOnToggle):
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
     base_game_faction: BaseGameFaction
+    bobbleheads: Bobbleheads
+    perk_magazines: PerkMagazines
     level_goals: LevelGoals
 
 
 # Location category -> the option (field name above) that turns it on.
-CATEGORY_TOGGLES = {"level_goal": "level_goals"}
+CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "level_goal": "level_goals"}
 
 
 def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:

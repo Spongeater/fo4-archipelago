@@ -1,0 +1,366 @@
+{
+  "_comment": "Hand-curated: the 20 base-game bobbleheads. edid/form confirmed by tools/validate_collectibles.py.",
+  "category": "bobblehead",
+  "rows": [
+    {
+      "key": "bobblehead.strength",
+      "name": "Strength Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Strength",
+        "form": "Fallout4.esm:0x178B63"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.perception",
+      "name": "Perception Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Perception",
+        "form": "Fallout4.esm:0x178B5D"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.endurance",
+      "name": "Endurance Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Endurance",
+        "form": "Fallout4.esm:0x178B55"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.charisma",
+      "name": "Charisma Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Charisma",
+        "form": "Fallout4.esm:0x178B54"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.intelligence",
+      "name": "Intelligence Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Intelligence",
+        "form": "Fallout4.esm:0x178B58"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.agility",
+      "name": "Agility Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Agility",
+        "form": "Fallout4.esm:0x178B51"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.luck",
+      "name": "Luck Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Luck",
+        "form": "Fallout4.esm:0x178B5A"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.barter",
+      "name": "Barter Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Barter",
+        "form": "Fallout4.esm:0x178B52"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.big_guns",
+      "name": "Big Guns Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_BigGuns",
+        "form": "Fallout4.esm:0x178B53"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.energy_weapons",
+      "name": "Energy Weapons Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_EnergyWeapons",
+        "form": "Fallout4.esm:0x178B56"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.explosives",
+      "name": "Explosive Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Explosives",
+        "form": "Fallout4.esm:0x178B57"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.lock_picking",
+      "name": "Lockpicking Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_LockPicking",
+        "form": "Fallout4.esm:0x178B59"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.medicine",
+      "name": "Medicine Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Medicine",
+        "form": "Fallout4.esm:0x178B5B"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.melee",
+      "name": "Melee Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Melee",
+        "form": "Fallout4.esm:0x178B5C"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.repair",
+      "name": "Repair Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Repair",
+        "form": "Fallout4.esm:0x178B5E"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.science",
+      "name": "Science Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Science",
+        "form": "Fallout4.esm:0x178B5F"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.small_guns",
+      "name": "Small Guns Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_SmallGuns",
+        "form": "Fallout4.esm:0x178B60"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.sneak",
+      "name": "Sneak Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Sneak",
+        "form": "Fallout4.esm:0x178B61"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.speech",
+      "name": "Speech Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Speech",
+        "form": "Fallout4.esm:0x178B62"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.unarmed",
+      "name": "Unarmed Bobblehead",
+      "kind": "location",
+      "game": {
+        "edid": "BobbleHead_Unarmed",
+        "form": "Fallout4.esm:0x178B64"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}
