@@ -44,6 +44,14 @@ F4SE/Plugins/FO4Archipelago.ini
 
 Enable it in MO2 and launch through F4SE. Requires F4SE and Address Library for 1.11.240.
 
+## Papyrus shim
+
+Sources: `esp/scripts/*.psc`. The build compiles changed scripts with the Creation Kit's compiler into
+`build/papyrus/` (`python tools/papyrus.py --all` forces all). It needs `XSE_FO4_GAME_PATH` set to the Fallout 4
+folder and the vanilla sources unzipped to `Data/Scripts/Source/Base`; without them the step is skipped.
+`xmake install` copies the `.pex` files to `Scripts/` and the sources to `Scripts/Source/User/`, where the
+Creation Kit finds them when it is started through MO2.
+
 ## Files at runtime
 
 | File | Path |

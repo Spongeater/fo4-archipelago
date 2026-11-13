@@ -53,9 +53,11 @@ target("FO4Archipelago", function()
         "_WIN32_WINNT=0x0A00")        -- Windows 10 API level for asio
     add_syslinks("crypt32", "ws2_32", "mswsock", "advapi32", "user32")
 
-    -- Regenerate the C++ check table from data/ (writes only when the data changed).
+    -- Regenerate the C++ check table from data/ (writes only when the data changed), and compile
+    -- changed Papyrus scripts (skipped with a note when the Creation Kit compiler is not installed).
     before_build(function (target)
         os.vrunv("python", { path.join(os.projectdir(), "tools", "gen_tables.py") })
+        os.vrunv("python", { path.join(os.projectdir(), "tools", "papyrus.py") })
     end)
 
     add_files("plugin/src/**.cpp")
@@ -68,4 +70,7 @@ target("FO4Archipelago", function()
     add_installfiles("esp/(*.esp)")
     add_installfiles("plugin/dist/(*.ini)", { prefixdir = "F4SE/Plugins" })
     add_installfiles("plugin/dist/(FO4Archipelago/*.pem)", { prefixdir = "F4SE/Plugins" })
+    -- Papyrus shim: compiled scripts to Data/Scripts/, sources to Data/Scripts/Source/User/ for the CK.
+    add_installfiles("build/papyrus/(*.pex)", { prefixdir = "Scripts" })
+    add_installfiles("esp/scripts/(*.psc)", { prefixdir = "Scripts/Source/User" })
 end)
