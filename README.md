@@ -50,3 +50,32 @@ Enable it in MO2 and launch through F4SE. Requires F4SE and Address Library for 
 | --- | --- |
 | Settings | `Data/F4SE/Plugins/FO4Archipelago.ini`. MO2 may shadow it with a copy in `overwrite/F4SE/Plugins/`; the log prints the path, size and timestamp of the file it read. |
 | Log | `Documents/My Games/Fallout4/F4SE/FO4Archipelago.log` |
+
+## Local Archipelago server (testing)
+
+Needs the Archipelago checkout in `refs/archipelago` (release 0.6.8) with its venv in `refs/archipelago/.venv`.
+
+```
+python tools/apworld.py test      # links apworld/fallout4 into refs/archipelago/worlds and runs its tests
+cd refs/archipelago
+.venv\Scripts\python Generate.py --player_files_path ..\..\tools\local\players
+.venv\Scripts\python MultiServer.py output\AP_<seed>.zip
+```
+
+The server listens on `localhost:38281`. In `FO4Archipelago.ini`:
+
+```
+[Archipelago]
+sServer=localhost:38281
+sSlot=Lucas
+```
+
+`sSlot` must match `name:` in `tools/local/players/Fallout4.yaml`. For other Archipelago installs, `python tools/apworld.py build` writes `build/fallout4.apworld`.
+
+## Network files
+
+| File | Path |
+| --- | --- |
+| CA certificates for `wss://` | `Data/F4SE/Plugins/FO4Archipelago/cacert.pem` (curl's CA extract, Mozilla data, MPL 2.0) |
+| Client ID | `Documents/My Games/Fallout4/F4SE/FO4Archipelago.uuid` |
+| Data package cache | `%LOCALAPPDATA%/Archipelago/Cache` (shared with Archipelago's own client) |

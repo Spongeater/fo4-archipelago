@@ -1,0 +1,6 @@
+# Sample player file for local testing. Change name to match sSlot in FO4Archipelago.ini.
+name: Lucas
+game: Fallout 4
+Fallout 4:
+  goals: ["Base Game"]
+  base_game_faction: brotherhood
