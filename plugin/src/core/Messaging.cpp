@@ -6,6 +6,7 @@
 #include "detect/Registry.h"
 #include "net/Client.h"
 #include "state/CheckQueue.h"
+#include "state/CoSave.h"
 #include "state/Counters.h"
 #include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
@@ -88,6 +89,15 @@ namespace core::Messaging
 		}
 	}
 
+	void OnGameUnloaded()
+	{
+		// Same as the start of a load: stop detecting, sending and delivering until a save or a
+		// new game is ready again (kPostLoadGame / kNewGame resume everything).
+		detect::Registry::OnPreLoad();
+		deliver::Deliverer::Pause();
+		net::Client::OnPreLoad();
+	}
+
 	bool Register()
 	{
 		const auto* messaging = F4SE::GetMessagingInterface();
@@ -95,6 +105,7 @@ namespace core::Messaging
 			REX::CRITICAL("Failed to register F4SE messaging listener");
 			return false;
 		}
+		state::CoSave::SetRevertHandler(OnGameUnloaded);
 		return true;
 	}
 }

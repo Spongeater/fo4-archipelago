@@ -5,4 +5,7 @@
 namespace core::Messaging
 {
 	bool Register();
+
+	// The game state was cleared (co-save revert): before a load, or on quitting to the main menu.
+	void OnGameUnloaded();
 }

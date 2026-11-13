@@ -11,12 +11,18 @@ namespace state::CoSave
 	{
 		constexpr auto kUniqueID = FourCC("FOAP");
 
+		std::function<void()> g_revertHandler;  // set once at startup, before any game is loaded
+
 		void OnRevert(const F4SE::SerializationInterface*)
 		{
+			REX::INFO("Co-save: revert (game state cleared)");
 			CheckQueue::Revert();
 			SlotBinding::Revert();
 			ReceivedIndex::Revert();
 			Counters::Revert();
+			if (g_revertHandler) {
+				g_revertHandler();
+			}
 		}
 
 		void OnSave(const F4SE::SerializationInterface* a_intfc)
@@ -61,6 +67,11 @@ namespace state::CoSave
 		intfc->SetSaveCallback(OnSave);
 		intfc->SetLoadCallback(OnLoad);
 		return true;
+	}
+
+	void SetRevertHandler(std::function<void()> a_handler)
+	{
+		g_revertHandler = std::move(a_handler);
 	}
 
 	bool WriteString(const F4SE::SerializationInterface* a_intfc, std::string_view a_str)
