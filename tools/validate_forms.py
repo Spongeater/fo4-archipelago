@@ -1,17 +1,20 @@
-"""Validate the hand-curated collectible lists against the FO4Edit object dump.
+"""Validate the hand-curated collectible and kill lists against the FO4Edit object dump.
 
 Usage (from the repo root):
-    python tools/validate_collectibles.py            # check and write the review report
-    python tools/validate_collectibles.py --write    # also fill confirmed game.form and game.name into the list files
+    python tools/validate_forms.py            # check and write the review report
+    python tools/validate_forms.py --write    # also fill confirmed game.form and game.name into the list files
 
 Inputs:
-    data/collectibles/*.json        hand-written lists (the only source of these locations)
+    data/collectibles/*.json, data/achievements/*.json   hand-written lists (the only source of these locations)
     data/dump/FO4AP_objects.tsv     from tools/xedit/FO4AP_ExportObjects.pas (reference only, git-ignored)
 Output:
-    data/reports/collectible_review.md
+    data/reports/form_review.md
 
-Each row is matched by game.edid, and each entry in game.also (copies of the same collectible that
-fire the same check) by its own edid. Errors: no record, several records, wrong record type or plugin.
+Rows whose rule points at game forms are checked; the rule kind decides the record type
+(item_acquired: BOOK or MISC, kill_count: RACE, actor_killed: NPC_).
+Each row is matched by game.edid, and each entry in game.also by its own edid. game.also means
+"any of these": copies of one collectible, or every race a kill count accepts.
+Errors: no record, several records, wrong record type or plugin.
 Warnings: the record's in-game name differs from game.name (the record changed since it was filled),
 or the expected keyword is missing. Row names are free text (for example wiki issue titles). The report also lists records that carry
 a collectible keyword but are on no list, so nothing is missed by accident. The dump never adds rows.
@@ -28,9 +31,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = Path("data/dump/FO4AP_objects.tsv")
-REPORT = Path("data/reports/collectible_review.md")
+REPORT = Path("data/reports/form_review.md")
+LIST_FOLDERS = ("collectibles", "achievements")
 DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
-SIGNATURES = {"BOOK", "MISC"}
+# Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
+RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
@@ -67,19 +72,20 @@ def load_dump(path: Path) -> list[DumpObject]:
 
 def load_lists(root: Path) -> dict[Path, dict]:
     return {p: json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted((root / "data" / "collectibles").glob("*.json"))}
+            for folder in LIST_FOLDERS for p in sorted((root / "data" / folder).glob("*.json"))}
 
 
 def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) -> Result:
     key, edid = row["key"], row.get("game", {}).get("edid", "")
     matches = by_edid.get(edid.lower(), [])
     if not matches:
-        return Result(key, "error", f"no BOOK/MISC record with editor ID {edid!r}")
+        return Result(key, "error", f"no record with editor ID {edid!r}")
     if len(matches) > 1:
         return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
     rec = matches[0]
-    if rec.signature not in SIGNATURES:
-        return Result(key, "error", f"{edid} is a {rec.signature}, not BOOK or MISC")
+    wanted = RULE_SIGNATURES.get(row.get("rule", {}).get("kind"), set())
+    if rec.signature not in wanted:
+        return Result(key, "error", f"{edid} is a {rec.signature}, expected {' or '.join(sorted(wanted))}")
     plugin = DLC_PLUGIN.get(row.get("dlc", "base"))
     if plugin and rec.plugin.lower() != plugin.lower():
         return Result(key, "error", f"{edid} is in {rec.plugin}, expected {plugin}", rec)
@@ -101,7 +107,7 @@ def unlisted(objects: list[DumpObject], listed: set[str]) -> list[DumpObject]:
 
 def render_report(results: list[Result], extra: list[DumpObject]) -> str:
     counts = {s: sum(r.status == s for r in results) for s in ("ok", "warn", "error")}
-    lines = ["# Collectible review", "",
+    lines = ["# Form review", "",
              f"{len(results)} rows: {counts['ok']} ok, {counts['warn']} warnings, {counts['error']} errors.", "",
              "## Rows that need a look", "", "| Key | Status | Note |", "| --- | --- | --- |"]
     lines += [f"| {r.key} | {r.status} | {r.message} |" for r in results if r.status != "ok"] or ["| (none) | | |"]
@@ -134,6 +140,8 @@ def main() -> int:
     for path, doc in lists.items():
         changed = False
         for row in doc["rows"]:
+            if row.get("rule", {}).get("kind") not in RULE_SIGNATURES:
+                continue  # e.g. level_reached: no game form
             # game.also: extra records (copies of the same collectible) that fire the same check.
             for entry in [row["game"], *row["game"].get("also", [])]:
                 listed.add(entry.get("edid", "").lower())

@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated: the 20 base-game bobbleheads. edid/form confirmed by tools/validate_collectibles.py.",
+  "_comment": "Hand-curated: the 20 base-game bobbleheads. edid/form confirmed by tools/validate_forms.py.",
   "category": "bobblehead",
   "rows": [
     {

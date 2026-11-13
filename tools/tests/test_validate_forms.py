@@ -1,16 +1,17 @@
-"""Tests for tools/validate_collectibles.py. Run: python -m unittest discover -s tools/tests"""
+"""Tests for tools/validate_forms.py. Run: python -m unittest discover -s tools/tests"""
 
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import validate_collectibles as vc  # noqa: E402
+import validate_forms as vc  # noqa: E402
 
 DUMP = [
     vc.DumpObject("MISC", "Fallout4.esm", "178B5A", "BobbleHead_Luck", "Luck Bobblehead", ["BobbleheadKeyword"]),
     vc.DumpObject("BOOK", "Fallout4.esm", "092A83", "PerkMagGunsAndBullets01", "Guns and Bullets", ["PerkMagKeyword"]),
     vc.DumpObject("BOOK", "DLCCoast.esm", "04EF8B", "DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac", ["PerkMagKeyword"]),
+    vc.DumpObject("RACE", "Fallout4.esm", "013746", "HumanRace", "Human", []),
     vc.DumpObject("MISC", "Fallout4.esm", "000001", "Dupe", "A", []),
     vc.DumpObject("MISC", "Fallout4.esm", "000002", "Dupe", "B", []),
 ]
@@ -19,9 +20,9 @@ for o in DUMP:
     BY_EDID.setdefault(o.edid.lower(), []).append(o)
 
 
-def row(edid, name, dlc="base", game_name=None):
+def row(edid, name, dlc="base", game_name=None, rule="item_acquired"):
     game = {"edid": edid} if game_name is None else {"edid": edid, "name": game_name}
-    return {"key": "k", "name": name, "game": game, "dlc": dlc}
+    return {"key": "k", "name": name, "game": game, "dlc": dlc, "rule": {"kind": rule}}
 
 
 class ValidateCollectiblesTest(unittest.TestCase):
@@ -44,6 +45,11 @@ class ValidateCollectiblesTest(unittest.TestCase):
         self.assertEqual(vc.check_row(row("Dupe", "A"), "bobblehead", BY_EDID).status, "error")
         self.assertEqual(vc.check_row(row("DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac"), "perk_magazine",
                                       BY_EDID).status, "error")  # base row pointing at a DLC record
+
+    def test_record_type_follows_rule(self):
+        self.assertEqual(vc.check_row(row("HumanRace", "Masshole", rule="kill_count"), "kill_goal", BY_EDID).status, "ok")
+        self.assertEqual(vc.check_row(row("HumanRace", "Masshole"), "kill_goal", BY_EDID).status, "error")
+        self.assertEqual(vc.check_row(row("BobbleHead_Luck", "X", rule="kill_count"), "kill_goal", BY_EDID).status, "error")
 
     def test_unlisted(self):
         extra = vc.unlisted(DUMP, {"bobblehead_luck", "perkmaggunsandbullets01"})

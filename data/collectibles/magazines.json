@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated: the 119 base-game perk magazine checks (PerkMag books plus You're SPECIAL!). Names are the issue titles from the Fallout wiki's magazine page, matched by form ID. edid/form confirmed by tools/validate_collectibles.py.",
+  "_comment": "Hand-curated: the 119 base-game perk magazine checks (PerkMag books plus You're SPECIAL!). Names are the issue titles from the Fallout wiki's magazine page, matched by form ID. edid/form confirmed by tools/validate_forms.py.",
   "category": "perk_magazine",
   "rows": [
     {
