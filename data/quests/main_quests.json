@@ -129,6 +129,26 @@
       "dlc": "base"
     },
     {
+      "key": "mq.shattered",
+      "name": "Shattered",
+      "kind": "location",
+      "game": {
+        "edid": "MQ203",
+        "form": "Fallout4.esm:0x0229EA"
+      },
+      "rule": {
+        "kind": "quest_stage",
+        "stage": 1100
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Memory sequence inside Dangerous Minds. No Complete Quest stage; 1100 is the highest stage and UNVERIFIED as the end. Confirm in-game."
+    },
+    {
       "key": "mq.the_glowing_sea",
       "name": "The Glowing Sea",
       "kind": "location",
@@ -381,7 +401,10 @@
         "minutemen"
       ],
       "dlc": "base",
-      "notes": "Separate quest record per faction."
+      "notes": "Separate quest record per faction.",
+      "goal_for": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.reveille",
@@ -705,7 +728,10 @@
         "brotherhood"
       ],
       "dlc": "base",
-      "notes": "Symbolic ending after The Nuclear Option."
+      "notes": "Symbolic ending after The Nuclear Option.",
+      "goal_for": [
+        "brotherhood"
+      ]
     },
     {
       "key": "mq.road_to_freedom",
@@ -714,6 +740,26 @@
       "game": {
         "edid": "RR101",
         "form": "Fallout4.esm:0x0459D2"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.tradecraft",
+      "name": "Tradecraft",
+      "kind": "location",
+      "game": {
+        "edid": "RR102",
+        "form": "Fallout4.esm:0x06FA37"
       },
       "rule": {
         "kind": "quest_completed"
@@ -934,7 +980,33 @@
         "railroad"
       ],
       "dlc": "base",
-      "notes": "Separate quest record per faction."
+      "notes": "Separate quest record per faction.",
+      "goal_for": [
+        "railroad"
+      ]
+    },
+    {
+      "key": "mq.banished_from_the_institute",
+      "name": "Banished from the Institute",
+      "kind": "location",
+      "game": {
+        "edid": "InstKickOut",
+        "form": "Fallout4.esm:0x16D036"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood",
+        "minutemen",
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Happens on every non-Institute ending."
     },
     {
       "key": "mq.end_of_the_line",
@@ -994,7 +1066,10 @@
       "exclusive_to": [
         "institute"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "goal_for": [
+        "institute"
+      ]
     }
   ]
 }
