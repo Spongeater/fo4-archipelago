@@ -1,0 +1,159 @@
+"""Validate the hand-curated collectible lists against the FO4Edit object dump.
+
+Usage (from the repo root):
+    python tools/validate_collectibles.py            # check and write the review report
+    python tools/validate_collectibles.py --write    # also fill confirmed game.form into the list files
+
+Inputs:
+    data/collectibles/*.json        hand-written lists (the only source of these locations)
+    data/dump/FO4AP_objects.tsv     from tools/xedit/FO4AP_ExportObjects.pas (reference only, git-ignored)
+Output:
+    data/reports/collectible_review.md
+
+Each row is matched by game.edid. Errors: no record, several records, wrong record type or plugin.
+Warnings: the in-game name or the expected keyword differs. The report also lists records that carry
+a collectible keyword but are on no list, so nothing is missed by accident. The dump never adds rows.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DUMP = Path("data/dump/FO4AP_objects.tsv")
+REPORT = Path("data/reports/collectible_review.md")
+DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
+SIGNATURES = {"BOOK", "MISC"}
+# Category -> keyword its records are expected to carry. Also used to find unlisted records.
+CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
+
+
+@dataclass
+class DumpObject:
+    signature: str
+    plugin: str
+    local_id: str
+    edid: str
+    name: str
+    keywords: list[str]
+
+    @property
+    def form(self) -> str:
+        return f"{self.plugin}:0x{self.local_id}"
+
+
+@dataclass
+class Result:
+    key: str
+    status: str  # "ok", "warn" or "error"
+    message: str
+    record: DumpObject | None = None
+
+
+def load_dump(path: Path) -> list[DumpObject]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        # QUOTE_NONE: names contain quotes that are not CSV quoting.
+        reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+        return [DumpObject(r["signature"], r["plugin"], r["local_id"].upper(), r["edid"], r["name"],
+                           [k for k in (r["keywords"] or "").split(",") if k]) for r in reader]
+
+
+def load_lists(root: Path) -> dict[Path, dict]:
+    return {p: json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted((root / "data" / "collectibles").glob("*.json"))}
+
+
+def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) -> Result:
+    key, edid = row["key"], row.get("game", {}).get("edid", "")
+    matches = by_edid.get(edid.lower(), [])
+    if not matches:
+        return Result(key, "error", f"no BOOK/MISC record with editor ID {edid!r}")
+    if len(matches) > 1:
+        return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
+    rec = matches[0]
+    if rec.signature not in SIGNATURES:
+        return Result(key, "error", f"{edid} is a {rec.signature}, not BOOK or MISC")
+    plugin = DLC_PLUGIN.get(row.get("dlc", "base"))
+    if plugin and rec.plugin.lower() != plugin.lower():
+        return Result(key, "error", f"{edid} is in {rec.plugin}, expected {plugin}", rec)
+
+    notes = []
+    if not row["name"].startswith(rec.name):
+        notes.append(f"in-game name is {rec.name!r}")
+    keyword = CATEGORY_KEYWORD.get(category)
+    if keyword and keyword not in rec.keywords:
+        notes.append(f"no {keyword}")
+    return Result(key, "warn" if notes else "ok", "; ".join(notes), rec)
+
+
+def unlisted(objects: list[DumpObject], listed: set[str]) -> list[DumpObject]:
+    keywords = set(CATEGORY_KEYWORD.values())
+    return [o for o in objects if keywords & set(o.keywords) and o.edid.lower() not in listed]
+
+
+def render_report(results: list[Result], extra: list[DumpObject]) -> str:
+    counts = {s: sum(r.status == s for r in results) for s in ("ok", "warn", "error")}
+    lines = ["# Collectible review", "",
+             f"{len(results)} rows: {counts['ok']} ok, {counts['warn']} warnings, {counts['error']} errors.", "",
+             "## Rows that need a look", "", "| Key | Status | Note |", "| --- | --- | --- |"]
+    lines += [f"| {r.key} | {r.status} | {r.message} |" for r in results if r.status != "ok"] or ["| (none) | | |"]
+    lines += ["", "## Collectible records on no list", "",
+              "Records with a bobblehead or perk-magazine keyword that no list names. DLC and Creation Club",
+              "records are expected here until their phase.", "", "| Plugin | Form | Editor ID | Name |",
+              "| --- | --- | --- | --- |"]
+    lines += [f"| {o.plugin} | 0x{o.local_id} | {o.edid} | {o.name} |"
+              for o in sorted(extra, key=lambda o: (o.plugin.lower(), o.edid))] or ["| (none) | | | |"]
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--write", action="store_true", help="fill game.form on rows that matched")
+    ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
+    args = ap.parse_args()
+
+    dump_path = args.root / DUMP
+    if not dump_path.exists():
+        print(f"{DUMP} not found; run tools/xedit/FO4AP_ExportObjects.pas in FO4Edit first", file=sys.stderr)
+        return 1
+    objects = load_dump(dump_path)
+    by_edid: dict[str, list[DumpObject]] = {}
+    for o in objects:
+        by_edid.setdefault(o.edid.lower(), []).append(o)
+
+    lists = load_lists(args.root)
+    results, listed = [], set()
+    for path, doc in lists.items():
+        changed = False
+        for row in doc["rows"]:
+            listed.add(row.get("game", {}).get("edid", "").lower())
+            res = check_row(row, row.get("category") or doc.get("category", ""), by_edid)
+            results.append(res)
+            if args.write and res.status != "error" and row["game"].get("form") != res.record.form:
+                row["game"]["form"] = res.record.form
+                changed = True
+        if changed:
+            path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+    extra = unlisted(objects, listed)
+    report = args.root / REPORT
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(render_report(results, extra), encoding="utf-8", newline="\n")
+
+    for r in results:
+        if r.status != "ok":
+            print(f"  {r.status:5} {r.key}: {r.message}")
+    errors = sum(r.status == "error" for r in results)
+    print(f"{len(results)} rows: {sum(r.status == 'ok' for r in results)} ok, "
+          f"{sum(r.status == 'warn' for r in results)} warnings, {errors} errors; "
+          f"{len(extra)} unlisted collectible records. Report: {REPORT}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

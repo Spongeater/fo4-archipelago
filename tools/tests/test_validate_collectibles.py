@@ -1,0 +1,52 @@
+"""Tests for tools/validate_collectibles.py. Run: python -m unittest discover -s tools/tests"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import validate_collectibles as vc  # noqa: E402
+
+DUMP = [
+    vc.DumpObject("MISC", "Fallout4.esm", "178B5A", "BobbleHead_Luck", "Luck Bobblehead", ["BobbleheadKeyword"]),
+    vc.DumpObject("BOOK", "Fallout4.esm", "092A83", "PerkMagGunsAndBullets01", "Guns and Bullets", ["PerkMagKeyword"]),
+    vc.DumpObject("BOOK", "DLCCoast.esm", "04EF8B", "DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac", ["PerkMagKeyword"]),
+    vc.DumpObject("MISC", "Fallout4.esm", "000001", "Dupe", "A", []),
+    vc.DumpObject("MISC", "Fallout4.esm", "000002", "Dupe", "B", []),
+]
+BY_EDID = {}
+for o in DUMP:
+    BY_EDID.setdefault(o.edid.lower(), []).append(o)
+
+
+def row(edid, name, dlc="base"):
+    return {"key": "k", "name": name, "game": {"edid": edid}, "dlc": dlc}
+
+
+class ValidateCollectiblesTest(unittest.TestCase):
+    def test_ok_and_form(self):
+        res = vc.check_row(row("BobbleHead_Luck", "Luck Bobblehead"), "bobblehead", BY_EDID)
+        self.assertEqual(res.status, "ok")
+        self.assertEqual(res.record.form, "Fallout4.esm:0x178B5A")
+
+    def test_issue_suffix_matches_series_name(self):
+        res = vc.check_row(row("PerkMagGunsAndBullets01", "Guns and Bullets #1"), "perk_magazine", BY_EDID)
+        self.assertEqual(res.status, "ok")
+
+    def test_warnings(self):
+        self.assertEqual(vc.check_row(row("BobbleHead_Luck", "Lucky Bobblehead"), "bobblehead", BY_EDID).status, "warn")
+        self.assertEqual(vc.check_row(row("BobbleHead_Luck", "Luck Bobblehead"), "perk_magazine", BY_EDID).status, "warn")
+
+    def test_errors(self):
+        self.assertEqual(vc.check_row(row("Nope", "X"), "bobblehead", BY_EDID).status, "error")
+        self.assertEqual(vc.check_row(row("Dupe", "A"), "bobblehead", BY_EDID).status, "error")
+        self.assertEqual(vc.check_row(row("DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac"), "perk_magazine",
+                                      BY_EDID).status, "error")  # base row pointing at a DLC record
+
+    def test_unlisted(self):
+        extra = vc.unlisted(DUMP, {"bobblehead_luck", "perkmaggunsandbullets01"})
+        self.assertEqual([o.edid for o in extra], ["DLC03_PerkMagIslandersAlmanac01"])
+
+
+if __name__ == "__main__":
+    unittest.main()
