@@ -10,7 +10,8 @@ Inputs:
 Output:
     data/reports/collectible_review.md
 
-Each row is matched by game.edid. Errors: no record, several records, wrong record type or plugin.
+Each row is matched by game.edid, and each entry in game.also (copies of the same collectible that
+fire the same check) by its own edid. Errors: no record, several records, wrong record type or plugin.
 Warnings: the record's in-game name differs from game.name (the record changed since it was filled),
 or the expected keyword is missing. Row names are free text (for example wiki issue titles). The report also lists records that carry
 a collectible keyword but are on no list, so nothing is missed by accident. The dump never adds rows.
@@ -133,14 +134,18 @@ def main() -> int:
     for path, doc in lists.items():
         changed = False
         for row in doc["rows"]:
-            listed.add(row.get("game", {}).get("edid", "").lower())
-            res = check_row(row, row.get("category") or doc.get("category", ""), by_edid)
-            results.append(res)
-            if args.write and res.status != "error":
-                for field, value in (("form", res.record.form), ("name", res.record.name)):
-                    if row["game"].get(field) != value:
-                        row["game"][field] = value
-                        changed = True
+            # game.also: extra records (copies of the same collectible) that fire the same check.
+            for entry in [row["game"], *row["game"].get("also", [])]:
+                listed.add(entry.get("edid", "").lower())
+                res = check_row({**row, "game": entry}, row.get("category") or doc.get("category", ""), by_edid)
+                if entry is not row["game"]:
+                    res.key = f"{row['key']} (also {entry.get('edid')})"
+                results.append(res)
+                if args.write and res.status != "error":
+                    for field, value in (("form", res.record.form), ("name", res.record.name)):
+                        if entry.get(field) != value:
+                            entry[field] = value
+                            changed = True
         if changed:
             path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 

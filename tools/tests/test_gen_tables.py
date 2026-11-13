@@ -43,6 +43,13 @@ class GenTablesTest(unittest.TestCase):
         text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")
         self.assertIn('{ "mq.a", "Mq.A", 1, "level_reached", "", 0x000000, "MQ101", 25, "base" },', text)
 
+    def test_also_forms_share_key_and_id(self):
+        r = row("mq.a", {"kind": "item_acquired"})
+        r["game"]["also"] = [{"edid": "Copy", "form": "Fallout4.esm:0x000ABC"}]
+        lines = gt.render_cpp([r], REGISTRY, "").splitlines()
+        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base" },', lines)
+        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x000ABC, "Copy", -1, "base" },', lines)
+
     def test_category_from_file(self):
         import datafiles
         import tempfile

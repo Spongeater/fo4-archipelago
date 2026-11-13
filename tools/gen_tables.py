@@ -63,12 +63,18 @@ def ap_id(registry: dict, section: str, key: str) -> int:
 
 
 def location_to_cpp(row: dict, registry: dict) -> str:
+    """One C++ row per game form: game itself plus each game.also entry (copies of the same
+    collectible). They share the key and AP ID, so any of them fires the same check."""
+    entries = [row.get("game", {}), *row.get("game", {}).get("also", [])]
+    return "\n".join(_cpp_row(row, entry, registry) for entry in entries)
+
+
+def _cpp_row(row: dict, game: dict, registry: dict) -> str:
     rule = row["rule"]
     if rule["kind"] not in RULE_KINDS:
         raise ValueError(f"{row['key']}: unknown rule kind {rule['kind']!r}")
     if not row.get("category"):
         raise ValueError(f"{row['key']}: no category (set \"category\" at the top of its file)")
-    game = row.get("game", {})
     plugin, local = "", "0"
     if rule["kind"] not in NO_FORM_RULES:
         form = game.get("form")
