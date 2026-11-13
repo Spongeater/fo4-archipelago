@@ -1,0 +1,21 @@
+// The one list of detectors. A new rule kind = a new Detector subclass + one line here.
+
+#include "detect/QuestCompletedDetector.h"
+#include "detect/QuestStageDetector.h"
+#include "detect/Registry.h"
+
+#include "core/Settings.h"
+
+namespace detect
+{
+	std::vector<std::unique_ptr<Detector>> CreateDetectors(const Emit& a_emit)
+	{
+		// Both quest detectors share one watcher, so each quest is polled once per tick.
+		auto questWatcher = std::make_shared<QuestWatcher>(std::chrono::milliseconds(core::Settings::Get().questPollMs));
+
+		std::vector<std::unique_ptr<Detector>> list;
+		list.push_back(std::make_unique<QuestCompletedDetector>(a_emit, questWatcher));
+		list.push_back(std::make_unique<QuestStageDetector>(a_emit, questWatcher));
+		return list;
+	}
+}
