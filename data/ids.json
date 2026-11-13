@@ -211,7 +211,12 @@
     "kill.animal_control": 200,
     "kill.the_harder_they_fall": 201,
     "kill.swan": 202,
-    "achievement.future_retro": 203
+    "achievement.future_retro": 203,
+    "location.sanctuary": 204,
+    "location.red_rocket_truck_stop": 205,
+    "location.concord": 206,
+    "location.vault_111": 207,
+    "location.diamond_city": 208
   },
   "items": {
     "filler.caps": 1

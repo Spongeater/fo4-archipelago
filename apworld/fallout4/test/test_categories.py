@@ -53,6 +53,21 @@ class TestUniqueKillsOff(Fallout4TestBase):
         self.assertLessEqual(ACHIEVEMENTS, names)
 
 
+STARTER_LOCATIONS = {"Sanctuary", "Red Rocket Truck Stop", "Concord", "Vault 111", "Diamond City"}
+
+
+class TestLocationsOn(Fallout4TestBase):
+    def test_present_by_default(self):
+        self.assertLessEqual(STARTER_LOCATIONS, location_names(self))
+
+
+class TestLocationsOff(Fallout4TestBase):
+    options = {"location_discovery": False}
+
+    def test_absent(self):
+        self.assertFalse(STARTER_LOCATIONS & location_names(self))
+
+
 class TestCategoryTable(Fallout4TestBase):
     run_default_tests = False
 

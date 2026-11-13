@@ -45,6 +45,12 @@ class Achievements(DefaultOnToggle):
     display_name = "Achievements"
 
 
+class LocationDiscovery(DefaultOnToggle):
+    """Checks for discovering locations (the map marker becomes fast-travelable). Version 0.1 has a
+    starter set: Sanctuary, Red Rocket Truck Stop, Concord, Vault 111 and Diamond City."""
+    display_name = "Location Discovery"
+
+
 class UniqueKills(DefaultOnToggle):
     """Checks for killing specific named creatures. Currently Swan."""
     display_name = "Unique Kills"
@@ -58,11 +64,12 @@ class Fallout4Options(PerGameCommonOptions):
     perk_magazines: PerkMagazines
     achievements: Achievements
     unique_kills: UniqueKills
+    location_discovery: LocationDiscovery
 
 
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
-                    "unique_kill": "unique_kills"}
+                    "unique_kill": "unique_kills", "location": "location_discovery"}
 
 
 def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:

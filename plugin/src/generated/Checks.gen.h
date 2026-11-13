@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "512659465f69";
+	inline constexpr std::string_view kDataHash = "1249ffe8b729";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -257,5 +257,10 @@ namespace generated
 		{ "level.unstoppable_wanderer", "Unstoppable Wanderer (Level 25)", 56, "level_reached", "", 0x000000, "", 25, "base" },
 		{ "level.legend_of_the_wastes", "Legend of the Wastes (Level 50)", 57, "level_reached", "", 0x000000, "", 50, "base" },
 		{ "kill.swan", "Kill Swan", 202, "actor_killed", "Fallout4.esm", 0x056B7C, "DN131_LvlSMBehemothSwan", -1, "base" },
+		{ "location.sanctuary", "Sanctuary", 204, "marker_discovered", "Fallout4.esm", 0x072A48, "SanctuaryMapMarker", -1, "base" },
+		{ "location.red_rocket_truck_stop", "Red Rocket Truck Stop", 205, "marker_discovered", "Fallout4.esm", 0x024FBE, "RedRocketTruckStopMapMarker", -1, "base" },
+		{ "location.concord", "Concord", 206, "marker_discovered", "Fallout4.esm", 0x082138, "", -1, "base" },
+		{ "location.vault_111", "Vault 111", 207, "marker_discovered", "Fallout4.esm", 0x09F272, "", -1, "base" },
+		{ "location.diamond_city", "Diamond City", 208, "marker_discovered", "Fallout4.esm", 0x01CAD5, "DiamondCityMapMarkerRef", -1, "base" },
 	});
 }

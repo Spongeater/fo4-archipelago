@@ -1,0 +1,101 @@
+{
+  "_comment": "Location discovery (map markers). Starter list for phase 4; the full hand-written list is phase 5. Markers confirmed by tools/validate_forms.py.",
+  "category": "location",
+  "rows": [
+    {
+      "key": "location.sanctuary",
+      "name": "Sanctuary",
+      "kind": "location",
+      "game": {
+        "edid": "SanctuaryMapMarker",
+        "form": "Fallout4.esm:0x072A48",
+        "name": "Sanctuary"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.red_rocket_truck_stop",
+      "name": "Red Rocket Truck Stop",
+      "kind": "location",
+      "game": {
+        "edid": "RedRocketTruckStopMapMarker",
+        "form": "Fallout4.esm:0x024FBE",
+        "name": "Red Rocket Truck Stop"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.concord",
+      "name": "Concord",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x082138",
+        "name": "Concord"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Marker has no editor ID."
+    },
+    {
+      "key": "location.vault_111",
+      "name": "Vault 111",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x09F272",
+        "name": "Vault 111"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Marker has no editor ID."
+    },
+    {
+      "key": "location.diamond_city",
+      "name": "Diamond City",
+      "kind": "location",
+      "game": {
+        "edid": "DiamondCityMapMarkerRef",
+        "form": "Fallout4.esm:0x01CAD5",
+        "name": "Diamond City"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}
