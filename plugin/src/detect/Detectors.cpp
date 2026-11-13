@@ -1,6 +1,8 @@
 // The one list of detectors. A new rule kind = a new Detector subclass + one line here.
 
+#include "detect/ActorKilledDetector.h"
 #include "detect/ItemAcquiredDetector.h"
+#include "detect/KillCountDetector.h"
 #include "detect/LevelReachedDetector.h"
 #include "detect/QuestCompletedDetector.h"
 #include "detect/QuestStageDetector.h"
@@ -20,6 +22,8 @@ namespace detect
 		list.push_back(std::make_unique<QuestStageDetector>(a_emit, questWatcher));
 		list.push_back(std::make_unique<ItemAcquiredDetector>(a_emit));
 		list.push_back(std::make_unique<LevelReachedDetector>(a_emit));
+		list.push_back(std::make_unique<KillCountDetector>(a_emit));
+		list.push_back(std::make_unique<ActorKilledDetector>(a_emit));
 		return list;
 	}
 }
