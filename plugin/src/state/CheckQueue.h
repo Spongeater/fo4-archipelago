@@ -1,9 +1,11 @@
 #pragma once
 
 #include <functional>
+#include <vector>
 
-// De-duplicated set of check keys that have fired, saved in the F4SE co-save.
-// Detectors call Add(); sinks (the log now, the network in phase 2) hear about new keys once.
+// De-duplicated set of check keys that have fired, saved in the co-save (record CHKS).
+// Detectors call Add(); sinks (the log, the network) hear about each new key once.
+// Keys stay forever: the network resends any the server has not confirmed.
 namespace state::CheckQueue
 {
 	// std::function is a callable value, like a GDScript Callable.
@@ -14,10 +16,13 @@ namespace state::CheckQueue
 	// Returns true if the key was new. Safe to call every poll: repeats are ignored.
 	bool Add(std::string_view a_key);
 
-	bool        Contains(std::string_view a_key);
-	std::size_t Size();
-	void        Clear();
+	bool                     Contains(std::string_view a_key);
+	std::size_t              Size();
+	std::vector<std::string> Snapshot();  // copy of all keys, for the network thread
+	void                     Clear();
 
-	// Registers the co-save callbacks. Call from F4SEPlugin_Load.
-	bool RegisterSerialization();
+	// Co-save hooks, called by state::CoSave.
+	void Revert();
+	void Save(const F4SE::SerializationInterface* a_intfc);
+	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length);
 }
