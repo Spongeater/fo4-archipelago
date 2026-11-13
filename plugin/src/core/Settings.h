@@ -6,7 +6,8 @@ namespace core::Settings
 {
 	struct Values
 	{
-		std::string logLevel{ "info" };  // trace, debug, info, warn, error
+		std::string   logLevel{ "info" };  // trace, debug, info, warn, error
+		std::uint32_t questPollMs{ 1000 };  // how often tracked quests are checked
 	};
 
 	// Reads the INI and logs which file was used (MO2 can shadow it from overwrite/).

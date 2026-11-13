@@ -58,6 +58,11 @@ namespace core::Settings
 		g_values.logLevel = ini.GetValue("Log", "sLevel", g_values.logLevel.c_str());
 		ApplyLogLevel(g_values.logLevel);
 		REX::INFO("Settings: [Log] sLevel={}", g_values.logLevel);
+
+		// clamp keeps a typo (0 or 999999) from stalling or flooding the game thread.
+		const auto pollMs = ini.GetLongValue("Detect", "iQuestPollMs", static_cast<long>(g_values.questPollMs));
+		g_values.questPollMs = static_cast<std::uint32_t>(std::clamp(pollMs, 100L, 10000L));
+		REX::INFO("Settings: [Detect] iQuestPollMs={}", g_values.questPollMs);
 	}
 
 	const Values& Get()

@@ -1,6 +1,8 @@
 #include "core/Messaging.h"
 
 #include "core/GameInfo.h"
+#include "detect/Registry.h"
+#include "state/CheckQueue.h"
 
 namespace core::Messaging
 {
@@ -43,6 +45,25 @@ namespace core::Messaging
 				// Logged once to confirm in-game before anything relies on it.
 				REX::INFO("kGameDataReady data={}", reinterpret_cast<std::uintptr_t>(a_msg->data));
 				GameInfo::LogLoadedMasters();
+				detect::Registry::OnDataReady();
+				break;
+			case F4SEMsg::kPreLoadGame:
+				detect::Registry::OnPreLoad();
+				break;
+			case F4SEMsg::kPostLoadGame:
+				// data is a bool in the pointer: true if the load succeeded.
+				if (a_msg->data) {
+					REX::INFO("Save loaded with {} checks already sent", state::CheckQueue::Size());
+					detect::Registry::OnGameLoaded();
+				} else {
+					REX::WARN("Save load failed; detectors stay paused");
+				}
+				break;
+			case F4SEMsg::kNewGame:
+				// A fresh character has no checks. F4SE may not call the co-save revert here.
+				state::CheckQueue::Clear();
+				REX::INFO("New game: check set cleared");
+				detect::Registry::OnGameLoaded();
 				break;
 			default:
 				break;
