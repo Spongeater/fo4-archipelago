@@ -19,8 +19,9 @@ for o in DUMP:
     BY_EDID.setdefault(o.edid.lower(), []).append(o)
 
 
-def row(edid, name, dlc="base"):
-    return {"key": "k", "name": name, "game": {"edid": edid}, "dlc": dlc}
+def row(edid, name, dlc="base", game_name=None):
+    game = {"edid": edid} if game_name is None else {"edid": edid, "name": game_name}
+    return {"key": "k", "name": name, "game": game, "dlc": dlc}
 
 
 class ValidateCollectiblesTest(unittest.TestCase):
@@ -29,12 +30,13 @@ class ValidateCollectiblesTest(unittest.TestCase):
         self.assertEqual(res.status, "ok")
         self.assertEqual(res.record.form, "Fallout4.esm:0x178B5A")
 
-    def test_issue_suffix_matches_series_name(self):
-        res = vc.check_row(row("PerkMagGunsAndBullets01", "Guns and Bullets #1"), "perk_magazine", BY_EDID)
+    def test_row_name_is_free_text(self):
+        res = vc.check_row(row("PerkMagGunsAndBullets01", "Guns & Bullets: The Future of Hunting?"), "perk_magazine", BY_EDID)
         self.assertEqual(res.status, "ok")
 
     def test_warnings(self):
-        self.assertEqual(vc.check_row(row("BobbleHead_Luck", "Lucky Bobblehead"), "bobblehead", BY_EDID).status, "warn")
+        changed = row("BobbleHead_Luck", "Luck Bobblehead", game_name="Old Name")
+        self.assertEqual(vc.check_row(changed, "bobblehead", BY_EDID).status, "warn")
         self.assertEqual(vc.check_row(row("BobbleHead_Luck", "Luck Bobblehead"), "perk_magazine", BY_EDID).status, "warn")
 
     def test_errors(self):

@@ -2,7 +2,7 @@
 
 Usage (from the repo root):
     python tools/validate_collectibles.py            # check and write the review report
-    python tools/validate_collectibles.py --write    # also fill confirmed game.form into the list files
+    python tools/validate_collectibles.py --write    # also fill confirmed game.form and game.name into the list files
 
 Inputs:
     data/collectibles/*.json        hand-written lists (the only source of these locations)
@@ -11,7 +11,8 @@ Output:
     data/reports/collectible_review.md
 
 Each row is matched by game.edid. Errors: no record, several records, wrong record type or plugin.
-Warnings: the in-game name or the expected keyword differs. The report also lists records that carry
+Warnings: the record's in-game name differs from game.name (the record changed since it was filled),
+or the expected keyword is missing. Row names are free text (for example wiki issue titles). The report also lists records that carry
 a collectible keyword but are on no list, so nothing is missed by accident. The dump never adds rows.
 """
 
@@ -83,8 +84,9 @@ def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) ->
         return Result(key, "error", f"{edid} is in {rec.plugin}, expected {plugin}", rec)
 
     notes = []
-    if not row["name"].startswith(rec.name):
-        notes.append(f"in-game name is {rec.name!r}")
+    saved = row.get("game", {}).get("name")
+    if saved is not None and saved != rec.name:
+        notes.append(f"in-game name is now {rec.name!r}, list says {saved!r}")
     keyword = CATEGORY_KEYWORD.get(category)
     if keyword and keyword not in rec.keywords:
         notes.append(f"no {keyword}")
@@ -134,9 +136,11 @@ def main() -> int:
             listed.add(row.get("game", {}).get("edid", "").lower())
             res = check_row(row, row.get("category") or doc.get("category", ""), by_edid)
             results.append(res)
-            if args.write and res.status != "error" and row["game"].get("form") != res.record.form:
-                row["game"]["form"] = res.record.form
-                changed = True
+            if args.write and res.status != "error":
+                for field, value in (("form", res.record.form), ("name", res.record.name)):
+                    if row["game"].get(field) != value:
+                        row["game"][field] = value
+                        changed = True
         if changed:
             path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
