@@ -1,0 +1,60 @@
+#include "core/Messaging.h"
+
+#include "core/GameInfo.h"
+
+namespace core::Messaging
+{
+	namespace
+	{
+		using F4SEMsg = F4SE::MessagingInterface;
+
+		std::string_view MessageName(std::uint32_t a_type)
+		{
+			switch (a_type) {
+			case F4SEMsg::kPostLoad:      return "kPostLoad"sv;
+			case F4SEMsg::kPostPostLoad:  return "kPostPostLoad"sv;
+			case F4SEMsg::kPreLoadGame:   return "kPreLoadGame"sv;
+			case F4SEMsg::kPostLoadGame:  return "kPostLoadGame"sv;
+			case F4SEMsg::kPreSaveGame:   return "kPreSaveGame"sv;
+			case F4SEMsg::kPostSaveGame:  return "kPostSaveGame"sv;
+			case F4SEMsg::kDeleteGame:    return "kDeleteGame"sv;
+			case F4SEMsg::kInputLoaded:   return "kInputLoaded"sv;
+			case F4SEMsg::kNewGame:       return "kNewGame"sv;
+			case F4SEMsg::kGameLoaded:    return "kGameLoaded"sv;
+			case F4SEMsg::kGameDataReady: return "kGameDataReady"sv;
+			default:                      return "unknown"sv;
+			}
+		}
+
+		// F4SE calls this on the game thread for every message it sends us.
+		void OnMessage(F4SEMsg::Message* a_msg)
+		{
+			if (!a_msg) {
+				return;
+			}
+
+			REX::INFO("Message {} ({})", MessageName(a_msg->type), a_msg->type);
+
+			switch (a_msg->type) {
+			case F4SEMsg::kGameDataReady:
+				// F4SE is believed to pass a bool in the pointer itself (true = data ready).
+				// Logged once to confirm in-game before anything relies on it.
+				REX::INFO("kGameDataReady data={}", reinterpret_cast<std::uintptr_t>(a_msg->data));
+				GameInfo::LogLoadedMasters();
+				break;
+			default:
+				break;
+			}
+		}
+	}
+
+	bool Register()
+	{
+		const auto* messaging = F4SE::GetMessagingInterface();
+		if (!messaging || !messaging->RegisterListener(OnMessage)) {
+			REX::CRITICAL("Failed to register F4SE messaging listener");
+			return false;
+		}
+		return true;
+	}
+}

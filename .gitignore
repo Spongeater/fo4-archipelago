@@ -1,0 +1,18 @@
+# xmake / build output
+.xmake/
+build/
+vsxmake*/
+*.sln
+*.vcxproj*
+
+# Read-only reference clones (see CLAUDE.md)
+refs/
+
+# Editors
+.vs/
+.vscode/
+*.user
+
+# Python
+__pycache__/
+*.pyc

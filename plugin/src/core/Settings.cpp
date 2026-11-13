@@ -1,0 +1,65 @@
+#include "core/Settings.h"
+
+#include <SimpleIni.h>
+#include <spdlog/spdlog.h>
+
+// SimpleIni pulls in <windows.h>, which #defines ERROR as a plain number and breaks REX::ERROR.
+#undef ERROR
+
+namespace core::Settings
+{
+	namespace
+	{
+		// Anonymous namespace = file-private, like a GDScript var nobody else can see.
+		Values g_values;
+
+		constexpr auto kIniPath = "Data/F4SE/Plugins/FO4Archipelago.ini"sv;
+
+		void ApplyLogLevel(const std::string& a_level)
+		{
+			const auto level = spdlog::level::from_str(a_level);  // unknown names map to "off"
+			if (level == spdlog::level::off) {
+				REX::WARN("Settings: unknown log level '{}', keeping current level", a_level);
+				return;
+			}
+			spdlog::set_level(level);
+			spdlog::flush_on(level);
+		}
+	}
+
+	void Load()
+	{
+		namespace fs = std::filesystem;
+		std::error_code ec;  // filesystem calls report errors here instead of throwing
+
+		const fs::path path{ kIniPath };
+		const auto     absolute = fs::absolute(path, ec);
+
+		if (!fs::exists(path, ec)) {
+			REX::WARN("Settings: no INI at {}, using defaults", absolute.string());
+			return;
+		}
+
+		CSimpleIniA ini;
+		ini.SetUnicode();
+		if (ini.LoadFile(path.string().c_str()) < 0) {
+			REX::ERROR("Settings: failed to parse {}, using defaults", absolute.string());
+			return;
+		}
+
+		// Size and write time make it obvious when MO2 serves a stale copy from overwrite/.
+		const auto size = fs::file_size(path, ec);
+		const auto time = fs::last_write_time(path, ec);
+		REX::INFO("Settings: loaded {} ({} bytes, modified {:%F %T})",
+			absolute.string(), size, std::chrono::clock_cast<std::chrono::system_clock>(time));
+
+		g_values.logLevel = ini.GetValue("Log", "sLevel", g_values.logLevel.c_str());
+		ApplyLogLevel(g_values.logLevel);
+		REX::INFO("Settings: [Log] sLevel={}", g_values.logLevel);
+	}
+
+	const Values& Get()
+	{
+		return g_values;
+	}
+}
