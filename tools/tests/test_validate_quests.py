@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import validate_quests as vq  # noqa: E402
 
 QUESTS_TSV = """plugin\tlocal_id\tedid\tname\twinning_plugin\tdnam
-Fallout4.esm\t01ED86\tMQ101\t\tFallout4.esm\tFlags=Start Game Enabled
+Fallout4.esm\t01ED86\tMQ101\t\tFallout4.esm\tFlags=1; Type=Misc
 Fallout4.esm\t01ED87\tMQ102\tOut of Time\tUnofficial Fallout 4 Patch.esp\t
 Fallout4.esm\t000A01\tBoS302\tThe Nuclear Option\tFallout4.esm\t
 Fallout4.esm\t000A02\tRR303\tThe Nuclear Option\tFallout4.esm\t
@@ -19,8 +19,9 @@ Fallout4.esm\t000B00\tMinutemenCentral\t\tFallout4.esm\t
 """
 STAGES_TSV = """plugin\tlocal_id\tedid\tstage\tindx\tlog_entry\tlog_flags
 Fallout4.esm\t01ED86\tMQ101\t10\t\t0\t
-Fallout4.esm\t01ED86\tMQ101\t1000\t\t0\tComplete Quest
-Fallout4.esm\t01ED87\tMQ102\t200\t\t0\tComplete Quest, Fail Quest
+Fallout4.esm\t01ED86\tMQ101\t1000\t\t0\t1
+Fallout4.esm\t01ED87\tMQ102\t200\t\t0\t11
+Fallout4.esm\t01ED87\tMQ102\t300\t\t0\tComplete Quest
 """
 
 
@@ -51,12 +52,20 @@ class ValidateQuestsTest(unittest.TestCase):
         self.assertEqual(vq.normalize_name("The Nuclear Option (Railroad)"), "the nuclear option")
         self.assertEqual(vq.normalize_name("Rockets’ Red Glare"), "rockets' red glare")
 
+    def test_bit_string_flags(self):
+        self.assertTrue(vq.has_flag("1", 0, "complete quest"))
+        self.assertFalse(vq.has_flag("01", 0, "complete quest"))
+        self.assertTrue(vq.has_flag("01", 1, "fail quest"))
+        self.assertFalse(vq.has_flag("0" * 64, 0, "complete quest"))
+        self.assertTrue(vq.has_flag("00000000101", 8, "run once"))
+        self.assertTrue(vq.has_flag("Complete Quest", 0, "complete quest"))  # name form still works
+
     def test_match_by_form_edid_and_name(self):
         dump = vq.load_dump(self.root / "data" / "dump")
         by_form = vq.validate_row(row("mq.a", "War Never Changes", "MQ101", "Fallout4.esm:0x01ED86"), dump)
         self.assertEqual((by_form.status, by_form.quest.complete_stages), ("ok", [1000]))
         by_edid = vq.validate_row(row("mq.b", "Out of Time", "mq102"), dump)
-        self.assertEqual((by_edid.status, by_edid.quest.fail_stages), ("ok", [200]))
+        self.assertEqual((by_edid.status, by_edid.quest.fail_stages, by_edid.quest.complete_stages), ("ok", [200], [200, 300]))
         by_name = vq.validate_row(row("mq.c", "Mankind - Redefined"), dump)
         self.assertEqual((by_name.status, by_name.quest.edid), ("ok", "Inst301"))
 

@@ -25,8 +25,8 @@
       "name": "Out of Time",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ102",
+        "form": "Fallout4.esm:0x01CC2A"
       },
       "rule": {
         "kind": "quest_completed"
@@ -43,8 +43,8 @@
       "name": "Jewel of the Commonwealth",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ103",
+        "form": "Fallout4.esm:0x0229E5"
       },
       "rule": {
         "kind": "quest_completed"
@@ -61,8 +61,8 @@
       "name": "Unlikely Valentine",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ104",
+        "form": "Fallout4.esm:0x01F25E"
       },
       "rule": {
         "kind": "quest_completed"
@@ -79,8 +79,8 @@
       "name": "Getting a Clue",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ105",
+        "form": "Fallout4.esm:0x0229E6"
       },
       "rule": {
         "kind": "quest_completed"
@@ -97,8 +97,8 @@
       "name": "Reunions",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ106",
+        "form": "Fallout4.esm:0x0229E7"
       },
       "rule": {
         "kind": "quest_completed"
@@ -116,7 +116,7 @@
       "kind": "location",
       "game": {
         "edid": "MQ202",
-        "form": null
+        "form": "Fallout4.esm:0x0229E9"
       },
       "rule": {
         "kind": "quest_completed"
@@ -134,7 +134,7 @@
       "kind": "location",
       "game": {
         "edid": "MQ204",
-        "form": null
+        "form": "Fallout4.esm:0x06B500"
       },
       "rule": {
         "kind": "quest_completed"
@@ -152,7 +152,7 @@
       "kind": "location",
       "game": {
         "edid": "MQ205",
-        "form": null
+        "form": "Fallout4.esm:0x0229EB"
       },
       "rule": {
         "kind": "quest_completed"
@@ -170,7 +170,7 @@
       "kind": "location",
       "game": {
         "edid": "MQ206",
-        "form": null
+        "form": "Fallout4.esm:0x0B1752"
       },
       "rule": {
         "kind": "quest_completed"
@@ -188,7 +188,7 @@
       "kind": "location",
       "game": {
         "edid": "MQ207",
-        "form": null
+        "form": "Fallout4.esm:0x0229EC"
       },
       "rule": {
         "kind": "quest_completed"
@@ -206,7 +206,7 @@
       "kind": "location",
       "game": {
         "edid": "Min00",
-        "form": null
+        "form": "Fallout4.esm:0x1A001C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -225,8 +225,8 @@
       "name": "The First Step",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MinRecruit00",
+        "form": "Fallout4.esm:0x11B36E"
       },
       "rule": {
         "kind": "quest_completed"
@@ -245,8 +245,8 @@
       "name": "Taking Independence",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Min02",
+        "form": "Fallout4.esm:0x03A457"
       },
       "rule": {
         "kind": "quest_completed"
@@ -265,8 +265,8 @@
       "name": "Old Guns",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Min03",
+        "form": "Fallout4.esm:0x0AA778"
       },
       "rule": {
         "kind": "quest_completed"
@@ -285,8 +285,8 @@
       "name": "Inside Job",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Min207",
+        "form": "Fallout4.esm:0x136329"
       },
       "rule": {
         "kind": "quest_completed"
@@ -306,8 +306,8 @@
       "name": "Form Ranks",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Min301",
+        "form": "Fallout4.esm:0x0DDFDB"
       },
       "rule": {
         "kind": "quest_completed"
@@ -326,8 +326,8 @@
       "name": "With Our Powers Combined",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MinDestBoS",
+        "form": "Fallout4.esm:0x0DFB3C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -347,8 +347,8 @@
       "name": "Defend the Castle",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MinDefendCastle",
+        "form": "Fallout4.esm:0x0BDB04"
       },
       "rule": {
         "kind": "quest_completed"
@@ -367,8 +367,8 @@
       "name": "The Nuclear Option (Minutemen)",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ302Min",
+        "form": "Fallout4.esm:0x10C64A"
       },
       "rule": {
         "kind": "quest_completed"
@@ -388,8 +388,8 @@
       "name": "Reveille",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS000",
+        "form": "Fallout4.esm:0x1826BF"
       },
       "rule": {
         "kind": "quest_completed"
@@ -409,8 +409,8 @@
       "name": "Fire Support",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS100",
+        "form": "Fallout4.esm:0x05DDAB"
       },
       "rule": {
         "kind": "quest_completed"
@@ -429,8 +429,8 @@
       "name": "Call to Arms",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS101",
+        "form": "Fallout4.esm:0x06F5C1"
       },
       "rule": {
         "kind": "quest_completed"
@@ -449,8 +449,8 @@
       "name": "Semper Invicta",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS200",
+        "form": "Fallout4.esm:0x02BF20"
       },
       "rule": {
         "kind": "quest_completed"
@@ -469,8 +469,8 @@
       "name": "Shadow of Steel",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS201",
+        "form": "Fallout4.esm:0x02BF21"
       },
       "rule": {
         "kind": "quest_completed"
@@ -489,8 +489,8 @@
       "name": "Tour of Duty",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS201B",
+        "form": "Fallout4.esm:0x0537FC"
       },
       "rule": {
         "kind": "quest_completed"
@@ -509,8 +509,8 @@
       "name": "Show No Mercy",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS202",
+        "form": "Fallout4.esm:0x0537FF"
       },
       "rule": {
         "kind": "quest_completed"
@@ -529,8 +529,8 @@
       "name": "From Within",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS203",
+        "form": "Fallout4.esm:0x09FF4E"
       },
       "rule": {
         "kind": "quest_completed"
@@ -549,8 +549,8 @@
       "name": "Outside the Wire",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS204",
+        "form": "Fallout4.esm:0x13C640"
       },
       "rule": {
         "kind": "quest_completed"
@@ -569,8 +569,8 @@
       "name": "Liberty Reprimed",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS301",
+        "form": "Fallout4.esm:0x0AE51C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -589,8 +589,8 @@
       "name": "Blind Betrayal",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS302",
+        "form": "Fallout4.esm:0x0B9F9D"
       },
       "rule": {
         "kind": "quest_completed"
@@ -609,8 +609,8 @@
       "name": "Tactical Thinking",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS302B",
+        "form": "Fallout4.esm:0x107A1C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -629,8 +629,8 @@
       "name": "Spoils of War",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS303",
+        "form": "Fallout4.esm:0x0FDC8C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -650,8 +650,8 @@
       "name": "Ad Victoriam",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS304",
+        "form": "Fallout4.esm:0x173ED9"
       },
       "rule": {
         "kind": "quest_completed"
@@ -670,8 +670,8 @@
       "name": "The Nuclear Option (Brotherhood)",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ302BoS",
+        "form": "Fallout4.esm:0x10C64B"
       },
       "rule": {
         "kind": "quest_completed"
@@ -691,8 +691,8 @@
       "name": "A New Dawn",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "BoS305",
+        "form": "Fallout4.esm:0x182EAE"
       },
       "rule": {
         "kind": "quest_completed"
@@ -712,8 +712,8 @@
       "name": "Road to Freedom",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "RR101",
+        "form": "Fallout4.esm:0x0459D2"
       },
       "rule": {
         "kind": "quest_completed"
@@ -732,8 +732,8 @@
       "name": "Underground Undercover",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "RR201",
+        "form": "Fallout4.esm:0x0B2D48"
       },
       "rule": {
         "kind": "quest_completed"
@@ -753,8 +753,8 @@
       "name": "Synth Retention",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst301",
+        "form": "Fallout4.esm:0x0E2058"
       },
       "rule": {
         "kind": "quest_completed"
@@ -774,8 +774,8 @@
       "name": "The Battle of Bunker Hill",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst302",
+        "form": "Fallout4.esm:0x0A8258"
       },
       "rule": {
         "kind": "quest_completed"
@@ -796,8 +796,8 @@
       "name": "Mankind - Redefined",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst303",
+        "form": "Fallout4.esm:0x02B4E9"
       },
       "rule": {
         "kind": "quest_completed"
@@ -817,8 +817,8 @@
       "name": "Mass Fusion",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "InstMassFusion",
+        "form": "Fallout4.esm:0x15BD39"
       },
       "rule": {
         "kind": "quest_completed"
@@ -838,8 +838,8 @@
       "name": "Pinned",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MinVsInst",
+        "form": "Fallout4.esm:0x055BE4"
       },
       "rule": {
         "kind": "quest_completed"
@@ -859,8 +859,8 @@
       "name": "Powering Up",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst305",
+        "form": "Fallout4.esm:0x0A274B"
       },
       "rule": {
         "kind": "quest_completed"
@@ -880,8 +880,8 @@
       "name": "Precipice of War",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "RR302",
+        "form": "Fallout4.esm:0x02C8CB"
       },
       "rule": {
         "kind": "quest_completed"
@@ -900,8 +900,8 @@
       "name": "Rockets' Red Glare",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "RR303",
+        "form": "Fallout4.esm:0x043275"
       },
       "rule": {
         "kind": "quest_completed"
@@ -920,8 +920,8 @@
       "name": "The Nuclear Option (Railroad)",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "MQ302RR",
+        "form": "Fallout4.esm:0x10C64C"
       },
       "rule": {
         "kind": "quest_completed"
@@ -941,8 +941,8 @@
       "name": "End of the Line",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst306",
+        "form": "Fallout4.esm:0x0AC7B3"
       },
       "rule": {
         "kind": "quest_completed"
@@ -961,8 +961,8 @@
       "name": "Airship Down",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst307",
+        "form": "Fallout4.esm:0x0BACFF"
       },
       "rule": {
         "kind": "quest_completed"
@@ -981,8 +981,8 @@
       "name": "Nuclear Family",
       "kind": "location",
       "game": {
-        "edid": null,
-        "form": null
+        "edid": "Inst308",
+        "form": "Fallout4.esm:0x0BAD00"
       },
       "rule": {
         "kind": "quest_completed"
