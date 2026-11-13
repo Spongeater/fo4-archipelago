@@ -77,3 +77,13 @@ Fresh seed, unbound save at level 3.
 - Victim race read from `Actor::race` matched HumanRace, RadRoachRace, MirelurkQueenRace and SupermutantBehemothRace as expected.
 - Swan spawned with `placeatme 56B7C` died with a generated base `0xFF001B00`; following the template links reached `DN131_LvlSMBehemothSwan` (0x056B7C), so `actor_killed` fired.
 - `...The Harder They Fall` fired at 5/5. Counters (co-save CNTR) round-trip through save and reload.
+
+## Phase 4c gate: holotape games (13 Nov 2026)
+
+- Playing a holotape game from the Pip-Boy sends `TESEquipEvent` with `equipped=true` and the NOTE's form ID (Atomic Command 0x0006167B, Pipfall 0x00072802). Future Retro fired once.
+- Weapons send equip and unequip events too (0x0015B043); they are ignored unless listed.
+
+## Quitting to the main menu (seen in the 4c log)
+
+- F4SE sends no message when the player quits to the main menu, but it does call the co-save revert callback, and the quest data resets (MQ101 stage 1000 -> 0).
+- Before the fix, the network thread still thought a game was loaded and bound the cleared state to the seed. The revert callback now pauses detectors, delivery and sending until kPostLoadGame or kNewGame. Not yet checked: whether revert ever runs after kNewGame (that would leave a new game paused).
