@@ -33,11 +33,25 @@ namespace detect
 		if (!m_inGame || !a_event.dead || !a_event.actorDying) {
 			return RE::BSEventNotifyControl::kContinue;
 		}
-		const auto it = m_byNPC.find(a_event.actorDying->GetObjectReference());
-		if (it != m_byNPC.end()) {
-			for (const auto key : it->second) {
-				REX::INFO("ActorKilled: {} died", key);
-				emit(key);
+		auto* base = a_event.actorDying->GetObjectReference();
+		auto* npc = base ? base->As<RE::TESNPC>() : nullptr;
+
+		// A leveled actor (Swan is DN131_LvlSMBehemothSwan) may get a generated base record at runtime.
+		// Try the base itself, then its face-NPC chain, then its base template.
+		std::vector<RE::TESForm*> candidates{ base };
+		for (auto* face = npc ? npc->faceNPC : nullptr; face; face = face->faceNPC) {
+			candidates.push_back(face);
+		}
+		if (npc && npc->baseTemplateForm) {
+			candidates.push_back(npc->baseTemplateForm);
+		}
+		for (auto* form : candidates) {
+			if (const auto it = m_byNPC.find(form); it != m_byNPC.end()) {
+				for (const auto key : it->second) {
+					REX::INFO("ActorKilled: {} died (dying base 0x{:08X}, matched 0x{:08X})", key, base->GetFormID(), form->GetFormID());
+					emit(key);
+				}
+				break;
 			}
 		}
 		return RE::BSEventNotifyControl::kContinue;
