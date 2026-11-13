@@ -206,7 +206,11 @@
     "magazine.wasteland_survival_guide_07": 195,
     "magazine.wasteland_survival_guide_08": 196,
     "magazine.wasteland_survival_guide_09": 197,
-    "magazine.youre_special": 198
+    "magazine.youre_special": 198,
+    "kill.masshole": 199,
+    "kill.animal_control": 200,
+    "kill.the_harder_they_fall": 201,
+    "kill.swan": 202
   },
   "items": {
     "filler.caps": 1

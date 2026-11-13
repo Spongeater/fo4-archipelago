@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "44890eb8c6e6";
+	inline constexpr std::string_view kDataHash = "b51b315e8065";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -220,9 +220,37 @@ namespace generated
 		{ "magazine.wasteland_survival_guide_08", "Wasteland Survival Guide: Self-Defense Secrets", 196, "item_acquired", "Fallout4.esm", 0x185CCA, "PerkMagWastelandSurvivalGuide08", -1, "base" },
 		{ "magazine.wasteland_survival_guide_09", "Wasteland Survival Guide: Hunting in the Wastes", 197, "item_acquired", "Fallout4.esm", 0x185CD8, "PerkMagWastelandSurvivalGuide09", -1, "base" },
 		{ "magazine.youre_special", "You're SPECIAL!", 198, "item_acquired", "Fallout4.esm", 0x1A62D4, "PlayerHouse_Ruin_BabyBook01", -1, "base" },
+		{ "kill.masshole", "Masshole (Kill 300 People)", 199, "kill_count", "Fallout4.esm", 0x013746, "HumanRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x184C4D, "AlienRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x029463, "BloatflyRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x02456D, "BloodbugRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x02047E, "BrahminRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0C9ACF, "CatRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x01DB4A, "DeathclawRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x01D698, "DogmeatRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x187AF9, "RaiderDogRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x03578A, "ViciousDogRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0A96BF, "FeralGhoulGlowingRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0D9804, "GorillaRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x023FFC, "MirelurkRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x064C60, "MirelurkHunterRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0B7F91, "MirelurkKingRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0E12A6, "MirelurkQueenRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x01D810, "MoleratRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x090C33, "FEVHoundRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x04716C, "RadRoachRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0636AB, "RadScorpionRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x07ED1D, "RadStagRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x05FBB1, "StingwingRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x01A009, "SuperMutantRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0BB7D9, "SupermutantBehemothRace", 300, "base" },
+		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x0A0F2F, "YaoGuaiRace", 300, "base" },
+		{ "kill.the_harder_they_fall", "...The Harder They Fall (Kill 5 Giant Creatures)", 201, "kill_count", "Fallout4.esm", 0x0BB7D9, "SupermutantBehemothRace", 5, "base" },
+		{ "kill.the_harder_they_fall", "...The Harder They Fall (Kill 5 Giant Creatures)", 201, "kill_count", "Fallout4.esm", 0x0E12A6, "MirelurkQueenRace", 5, "base" },
 		{ "level.born_survivor", "Born Survivor (Level 5)", 54, "level_reached", "", 0x000000, "", 5, "base" },
 		{ "level.commonwealth_citizen", "Commonwealth Citizen (Level 10)", 55, "level_reached", "", 0x000000, "", 10, "base" },
 		{ "level.unstoppable_wanderer", "Unstoppable Wanderer (Level 25)", 56, "level_reached", "", 0x000000, "", 25, "base" },
 		{ "level.legend_of_the_wastes", "Legend of the Wastes (Level 50)", 57, "level_reached", "", 0x000000, "", 50, "base" },
+		{ "kill.swan", "Kill Swan", 202, "actor_killed", "Fallout4.esm", 0x056B7C, "DN131_LvlSMBehemothSwan", -1, "base" },
 	});
 }

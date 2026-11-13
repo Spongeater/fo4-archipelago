@@ -1,0 +1,194 @@
+{
+  "_comment": "Kill-count achievements. Hand-written; races confirmed by tools/validate_forms.py.",
+  "category": "kill_goal",
+  "rows": [
+    {
+      "key": "kill.masshole",
+      "name": "Masshole (Kill 300 People)",
+      "kind": "location",
+      "game": {
+        "edid": "HumanRace",
+        "also": [],
+        "form": "Fallout4.esm:0x013746",
+        "name": "Human"
+      },
+      "rule": {
+        "kind": "kill_count",
+        "count": 300
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Humans only (achievement Masshole). Gen 3 synths use HumanRace and count."
+    },
+    {
+      "key": "kill.animal_control",
+      "name": "Animal Control (Kill 300 Creatures)",
+      "kind": "location",
+      "game": {
+        "edid": "AlienRace",
+        "also": [
+          {
+            "edid": "BloatflyRace",
+            "form": "Fallout4.esm:0x029463",
+            "name": "Bloatfly"
+          },
+          {
+            "edid": "BloodbugRace",
+            "form": "Fallout4.esm:0x02456D",
+            "name": "Bloodbug"
+          },
+          {
+            "edid": "BrahminRace",
+            "form": "Fallout4.esm:0x02047E",
+            "name": "Brahmin"
+          },
+          {
+            "edid": "CatRace",
+            "form": "Fallout4.esm:0x0C9ACF",
+            "name": "Cat"
+          },
+          {
+            "edid": "DeathclawRace",
+            "form": "Fallout4.esm:0x01DB4A",
+            "name": "Deathclaw"
+          },
+          {
+            "edid": "DogmeatRace",
+            "form": "Fallout4.esm:0x01D698",
+            "name": ""
+          },
+          {
+            "edid": "RaiderDogRace",
+            "form": "Fallout4.esm:0x187AF9",
+            "name": ""
+          },
+          {
+            "edid": "ViciousDogRace",
+            "form": "Fallout4.esm:0x03578A",
+            "name": ""
+          },
+          {
+            "edid": "FeralGhoulGlowingRace",
+            "form": "Fallout4.esm:0x0A96BF",
+            "name": "Feral Ghoul"
+          },
+          {
+            "edid": "GorillaRace",
+            "form": "Fallout4.esm:0x0D9804",
+            "name": "Gorilla"
+          },
+          {
+            "edid": "MirelurkRace",
+            "form": "Fallout4.esm:0x023FFC",
+            "name": "Mirelurk"
+          },
+          {
+            "edid": "MirelurkHunterRace",
+            "form": "Fallout4.esm:0x064C60",
+            "name": "MirelurkHunter"
+          },
+          {
+            "edid": "MirelurkKingRace",
+            "form": "Fallout4.esm:0x0B7F91",
+            "name": "MirelurkKing"
+          },
+          {
+            "edid": "MirelurkQueenRace",
+            "form": "Fallout4.esm:0x0E12A6",
+            "name": "Mirelurk Queen"
+          },
+          {
+            "edid": "MoleratRace",
+            "form": "Fallout4.esm:0x01D810",
+            "name": "Molerat"
+          },
+          {
+            "edid": "FEVHoundRace",
+            "form": "Fallout4.esm:0x090C33",
+            "name": "Molerat"
+          },
+          {
+            "edid": "RadRoachRace",
+            "form": "Fallout4.esm:0x04716C",
+            "name": "RadRoach"
+          },
+          {
+            "edid": "RadScorpionRace",
+            "form": "Fallout4.esm:0x0636AB",
+            "name": "RadScorpion"
+          },
+          {
+            "edid": "RadStagRace",
+            "form": "Fallout4.esm:0x07ED1D",
+            "name": "Radstag"
+          },
+          {
+            "edid": "StingwingRace",
+            "form": "Fallout4.esm:0x05FBB1",
+            "name": "Stingwing"
+          },
+          {
+            "edid": "SuperMutantRace",
+            "form": "Fallout4.esm:0x01A009",
+            "name": ""
+          },
+          {
+            "edid": "SupermutantBehemothRace",
+            "form": "Fallout4.esm:0x0BB7D9",
+            "name": "Behemoth"
+          },
+          {
+            "edid": "YaoGuaiRace",
+            "form": "Fallout4.esm:0x0A0F2F",
+            "name": "Yao Guai"
+          }
+        ],
+        "form": "Fallout4.esm:0x184C4D",
+        "name": ""
+      },
+      "rule": {
+        "kind": "kill_count",
+        "count": 300
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Creatures from the wiki's creature list. Crow, Radgull, Barnacle and Whale have no race. DLC creatures: phase 9."
+    },
+    {
+      "key": "kill.the_harder_they_fall",
+      "name": "...The Harder They Fall (Kill 5 Giant Creatures)",
+      "kind": "location",
+      "game": {
+        "edid": "SupermutantBehemothRace",
+        "also": [
+          {
+            "edid": "MirelurkQueenRace",
+            "form": "Fallout4.esm:0x0E12A6",
+            "name": "Mirelurk Queen"
+          }
+        ],
+        "form": "Fallout4.esm:0x0BB7D9",
+        "name": "Behemoth"
+      },
+      "rule": {
+        "kind": "kill_count",
+        "count": 5
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Behemoths and Mirelurk Queens."
+    }
+  ]
+}

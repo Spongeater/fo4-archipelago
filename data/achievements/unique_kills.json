@@ -1,0 +1,26 @@
+{
+  "_comment": "Named creatures whose death is a check. Hand-written; NPCs confirmed by tools/validate_forms.py.",
+  "category": "unique_kill",
+  "rows": [
+    {
+      "key": "kill.swan",
+      "name": "Kill Swan",
+      "kind": "location",
+      "game": {
+        "edid": "DN131_LvlSMBehemothSwan",
+        "form": "Fallout4.esm:0x056B7C",
+        "name": "Swan"
+      },
+      "rule": {
+        "kind": "actor_killed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Swan, the behemoth in Swan's Pond. Fires on his death whoever kills him."
+    }
+  ]
+}

@@ -40,6 +40,22 @@ class TestCollectiblesOff(Fallout4TestBase):
         self.assertNotIn("Luck Bobblehead", location_names(self))
 
 
+KILLS = {"Masshole (Kill 300 People)", "Animal Control (Kill 300 Creatures)",
+         "...The Harder They Fall (Kill 5 Giant Creatures)"}
+
+
+class TestKillsOn(Fallout4TestBase):
+    def test_present_by_default(self):
+        self.assertLessEqual(KILLS | {"Kill Swan"}, location_names(self))
+
+
+class TestKillsOff(Fallout4TestBase):
+    options = {"kill_goals": False, "unique_kills": False}
+
+    def test_absent(self):
+        self.assertFalse((KILLS | {"Kill Swan"}) & location_names(self))
+
+
 class TestCategoryTable(Fallout4TestBase):
     run_default_tests = False
 
