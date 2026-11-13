@@ -1,0 +1,48 @@
+{
+  "_comment": "Future Retro achievement. Hand-written; holotapes confirmed by tools/validate_forms.py.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "achievement.future_retro",
+      "name": "Future Retro",
+      "kind": "location",
+      "game": {
+        "edid": "AtomicCommand_HolotapeGame",
+        "also": [
+          {
+            "edid": "Grognak_HolotapeGame",
+            "form": "Fallout4.esm:0x0727FA",
+            "name": "Grognak & The Ruby Ruins"
+          },
+          {
+            "edid": "Pipfall_HolotapeGame",
+            "form": "Fallout4.esm:0x072802",
+            "name": "Pipfall"
+          },
+          {
+            "edid": "RedMenace_HolotapeGame",
+            "form": "Fallout4.esm:0x0E5082",
+            "name": "Red Menace"
+          },
+          {
+            "edid": "ZetaInvaders_HolotapeGame",
+            "form": "Fallout4.esm:0x072803",
+            "name": "Zeta Invaders"
+          }
+        ],
+        "form": "Fallout4.esm:0x06167B",
+        "name": "Atomic Command"
+      },
+      "rule": {
+        "kind": "item_equipped"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Achievement Future Retro: play a holotape game. Any of the five base-game games fires it. Automatron's game: phase 9."
+    }
+  ]
+}

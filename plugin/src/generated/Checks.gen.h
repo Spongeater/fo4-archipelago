@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "f40fccc0dfc8";
+	inline constexpr std::string_view kDataHash = "512659465f69";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -220,6 +220,11 @@ namespace generated
 		{ "magazine.wasteland_survival_guide_08", "Wasteland Survival Guide: Self-Defense Secrets", 196, "item_acquired", "Fallout4.esm", 0x185CCA, "PerkMagWastelandSurvivalGuide08", -1, "base" },
 		{ "magazine.wasteland_survival_guide_09", "Wasteland Survival Guide: Hunting in the Wastes", 197, "item_acquired", "Fallout4.esm", 0x185CD8, "PerkMagWastelandSurvivalGuide09", -1, "base" },
 		{ "magazine.youre_special", "You're SPECIAL!", 198, "item_acquired", "Fallout4.esm", 0x1A62D4, "PlayerHouse_Ruin_BabyBook01", -1, "base" },
+		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x06167B, "AtomicCommand_HolotapeGame", -1, "base" },
+		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x0727FA, "Grognak_HolotapeGame", -1, "base" },
+		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x072802, "Pipfall_HolotapeGame", -1, "base" },
+		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x0E5082, "RedMenace_HolotapeGame", -1, "base" },
+		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x072803, "ZetaInvaders_HolotapeGame", -1, "base" },
 		{ "kill.masshole", "Masshole (Kill 300 People)", 199, "kill_count", "Fallout4.esm", 0x013746, "HumanRace", 300, "base" },
 		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x184C4D, "AlienRace", 300, "base" },
 		{ "kill.animal_control", "Animal Control (Kill 300 Creatures)", 200, "kill_count", "Fallout4.esm", 0x029463, "BloatflyRace", 300, "base" },

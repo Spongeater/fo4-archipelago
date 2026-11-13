@@ -210,7 +210,8 @@
     "kill.masshole": 199,
     "kill.animal_control": 200,
     "kill.the_harder_they_fall": 201,
-    "kill.swan": 202
+    "kill.swan": 202,
+    "achievement.future_retro": 203
   },
   "items": {
     "filler.caps": 1

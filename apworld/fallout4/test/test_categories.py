@@ -5,7 +5,7 @@ from .bases import Fallout4TestBase
 ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
                 "Unstoppable Wanderer (Level 25)", "Legend of the Wastes (Level 50)",
                 "Masshole (Kill 300 People)", "Animal Control (Kill 300 Creatures)",
-                "...The Harder They Fall (Kill 5 Giant Creatures)"}
+                "...The Harder They Fall (Kill 5 Giant Creatures)", "Future Retro"}
 
 
 def location_names(test: Fallout4TestBase) -> set[str]:
