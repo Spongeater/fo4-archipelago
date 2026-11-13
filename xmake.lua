@@ -20,6 +20,12 @@ includes("extern/commonlibf4")
 -- INI parser. Same version CommonLibF4 itself pins for its optional INI support.
 add_requires("simpleini v4.25")
 
+-- Archipelago client (apclientpp) dependencies. The header-only libraries whose versions must
+-- match each other (asio, websocketpp, wswrap, apclientpp) are pinned submodules in extern/.
+add_requires("nlohmann_json v3.12.0", "valijson v1.1.3")
+add_requires("zlib v1.3.2")                                     -- websocket compression
+add_requires("openssl3 3.6.5", { configs = { shared = false } }) -- wss://, linked into the DLL
+
 target("FO4Archipelago", function()
     add_rules("commonlibf4.plugin", {
         name        = "FO4Archipelago",
@@ -31,8 +37,21 @@ target("FO4Archipelago", function()
     -- Data folder when XSE_FO4_MODS_PATH is unset. Only copy on an explicit `xmake install`.
     set_values("commonlib.plugin.install", false)
 
-    add_packages("simpleini")
+    add_packages("simpleini", "nlohmann_json", "valijson", "zlib", "openssl3")
     add_defines("NOMINMAX")
+
+    -- sysincludedirs: third-party headers, so their warnings are not ours.
+    add_sysincludedirs(
+        "extern/apclientpp",
+        "extern/wswrap/include",
+        "extern/websocketpp",
+        "extern/asio/asio/include")
+    add_defines(
+        "ASIO_STANDALONE",            -- asio without Boost
+        "ASIO_NO_WIN32_LEAN_AND_MEAN", -- keep wincrypt in windows.h (wswrap loads Windows certs)
+        "_WEBSOCKETPP_CPP11_STL_",    -- websocketpp uses the standard library, not Boost
+        "_WIN32_WINNT=0x0A00")        -- Windows 10 API level for asio
+    add_syslinks("crypt32", "ws2_32", "mswsock", "advapi32", "user32")
 
     -- Regenerate the C++ check table from data/ (writes only when the data changed).
     before_build(function (target)
@@ -48,4 +67,5 @@ target("FO4Archipelago", function()
     -- the INI next to the DLL (Data/F4SE/Plugins/).
     add_installfiles("esp/(*.esp)")
     add_installfiles("plugin/dist/(*.ini)", { prefixdir = "F4SE/Plugins" })
+    add_installfiles("plugin/dist/(FO4Archipelago/*.pem)", { prefixdir = "F4SE/Plugins" })
 end)
