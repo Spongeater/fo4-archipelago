@@ -11,7 +11,7 @@ namespace detect
 
 	bool QuestStageDetector::AddRow(const generated::CheckRow& a_row)
 	{
-		if (a_row.stage < 0) {
+		if (a_row.value < 0) {
 			REX::WARN("Check {}: quest_stage row has no stage, skipped", a_row.key);
 			return false;
 		}
@@ -19,7 +19,7 @@ namespace detect
 		if (!quest) {
 			return false;
 		}
-		m_watcher->Track(quest, QuestLabel(a_row), [key = a_row.key, target = a_row.stage, emit = emit](const QuestWatcher::Snapshot& a_now) {
+		m_watcher->Track(quest, QuestLabel(a_row), [key = a_row.key, target = a_row.value, emit = emit](const QuestWatcher::Snapshot& a_now) {
 			if (a_now.stage >= target) {
 				emit(key);
 			}

@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "4f17e8113a9c";
+	inline constexpr std::string_view kDataHash = "923a07ea1f0d";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -20,7 +20,7 @@ namespace generated
 		std::string_view plugin;   // plugin that owns the form
 		std::uint32_t    localId;  // local form ID inside that plugin
 		std::string_view edid;     // editor ID, for logs only
-		std::int32_t     stage;    // quest_stage: target stage; -1 otherwise
+		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level; -1 otherwise
 		std::string_view dlc;      // content pack: "base", later one per DLC
 	};
 
@@ -79,5 +79,9 @@ namespace generated
 		{ "mq.end_of_the_line", "End of the Line", 51, "quest_completed", "Fallout4.esm", 0x0AC7B3, "Inst306", -1, "base" },
 		{ "mq.airship_down", "Airship Down", 52, "quest_completed", "Fallout4.esm", 0x0BACFF, "Inst307", -1, "base" },
 		{ "mq.nuclear_family", "Nuclear Family", 53, "quest_completed", "Fallout4.esm", 0x0BAD00, "Inst308", -1, "base" },
+		{ "level.born_survivor", "Born Survivor (Level 5)", 54, "level_reached", "", 0x000000, "", 5, "base" },
+		{ "level.commonwealth_citizen", "Commonwealth Citizen (Level 10)", 55, "level_reached", "", 0x000000, "", 10, "base" },
+		{ "level.unstoppable_wanderer", "Unstoppable Wanderer (Level 25)", 56, "level_reached", "", 0x000000, "", 25, "base" },
+		{ "level.legend_of_the_wastes", "Legend of the Wastes (Level 50)", 57, "level_reached", "", 0x000000, "", 50, "base" },
 	});
 }

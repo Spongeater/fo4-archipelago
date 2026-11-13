@@ -16,6 +16,8 @@ import json
 import sys
 from pathlib import Path
 
+import datafiles  # tools/datafiles.py: the script's own folder is on the import path
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = Path("data/ids.json")
 BLOCK_SIZE = 100_000
@@ -35,11 +37,7 @@ SECTIONS = {"location": "locations", "item": "items"}
 
 
 def load_rows(root: Path) -> list[dict]:
-    rows = []
-    for folder in ("quests", "items"):
-        for path in sorted((root / "data" / folder).glob("*.json")):
-            rows += json.loads(path.read_text(encoding="utf-8"))["rows"]
-    return rows
+    return datafiles.location_rows(root) + datafiles.item_rows(root)
 
 
 def load_registry(root: Path) -> dict:

@@ -12,7 +12,7 @@ REGISTRY = {"locations": {"mq.a": 1, "mq.b": 2, 'mq."q"': 3}, "items": {"filler.
 
 def row(key, rule, form="Fallout4.esm:0x01ED86", name=None, **extra):
     return {"key": key, "name": name or key.title(), "kind": "location", "game": {"edid": "MQ101", "form": form},
-            "rule": rule, "dlc": "base", **extra}
+            "rule": rule, "dlc": "base", "category": "main_quest", **extra}
 
 
 class GenTablesTest(unittest.TestCase):
@@ -35,15 +35,33 @@ class GenTablesTest(unittest.TestCase):
         ns = {}
         exec(text, ns)  # the generated module must be valid Python
         self.assertEqual(ns["DATA_HASH"], "abc")
-        self.assertEqual(ns["LOCATIONS"][0], {"key": "mq.a", "name": "Mq.A", "id": 1, "dlc": "base",
+        self.assertEqual(ns["LOCATIONS"][0], {"key": "mq.a", "name": "Mq.A", "id": 1, "category": "main_quest", "dlc": "base",
                                               "exclusive_to": ["railroad"], "goal_for": ["railroad"]})
         self.assertEqual(ns["ITEMS"][0]["id"], 1)
+
+    def test_level_row_needs_no_form(self):
+        text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")
+        self.assertIn('{ "mq.a", "Mq.A", 1, "level_reached", "", 0x000000, "MQ101", 25, "base" },', text)
+
+    def test_category_from_file(self):
+        import datafiles
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "data" / "achievements"
+            folder.mkdir(parents=True)
+            (folder / "x.json").write_text('{"category": "level_goal", "rows": ['
+                                           '{"key": "a", "kind": "location"}, '
+                                           '{"key": "b", "kind": "location", "category": "other"}]}')
+            rows = datafiles.location_rows(Path(tmp))
+        self.assertEqual([r["category"] for r in rows], ["level_goal", "other"])
 
     def test_rejects_bad_rows(self):
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "no_such_detector"})], REGISTRY, "")
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "quest_completed"}, form=None)], REGISTRY, "")
+        with self.assertRaises(ValueError):
+            gt.render_cpp([row("mq.a", {"kind": "quest_completed"}, category=None)], REGISTRY, "")
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.zzz", {"kind": "quest_completed"})], REGISTRY, "")  # no AP ID
         with self.assertRaises(ValueError):

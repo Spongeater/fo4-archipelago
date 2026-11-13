@@ -21,11 +21,15 @@ import json
 import sys
 from pathlib import Path
 
+import datafiles  # tools/datafiles.py: the script's own folder is on the import path
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT_CPP = Path("plugin/src/generated/Checks.gen.h")
 OUT_ITEMS_CPP = Path("plugin/src/generated/Items.gen.h")
 OUT_PY = Path("apworld/fallout4/data/generated.py")
-RULE_KINDS = {"quest_completed", "quest_stage"}  # kinds the DLL has a detector for; others are rejected
+# Rule kind -> the rule field that holds its number (None: no number). Kinds not listed are rejected.
+RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level"}
+NO_FORM_RULES = {"level_reached"}  # rule kinds that do not point at a game form
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected
 
 
@@ -35,14 +39,8 @@ def cpp_str(s: str) -> str:
 
 
 def load(root: Path) -> tuple[list[dict], list[dict], dict]:
-    def rows(folder: str) -> list[dict]:
-        out = []
-        for path in sorted((root / "data" / folder).glob("*.json")):
-            out += json.loads(path.read_text(encoding="utf-8"))["rows"]
-        return out
-
     registry = json.loads((root / "data" / "ids.json").read_text(encoding="utf-8"))
-    return rows("quests"), rows("items"), registry
+    return datafiles.location_rows(root), datafiles.item_rows(root), registry
 
 
 def data_hash(locations: list[dict], items: list[dict], registry: dict) -> str:
@@ -68,14 +66,20 @@ def location_to_cpp(row: dict, registry: dict) -> str:
     rule = row["rule"]
     if rule["kind"] not in RULE_KINDS:
         raise ValueError(f"{row['key']}: unknown rule kind {rule['kind']!r}")
-    form = row["game"].get("form")
-    if not form:
-        raise ValueError(f"{row['key']}: game.form missing; run tools/validate_quests.py --write")
-    plugin, _, local = form.rpartition(":")
-    stage = int(rule["stage"]) if rule["kind"] == "quest_stage" else -1
+    if not row.get("category"):
+        raise ValueError(f"{row['key']}: no category (set \"category\" at the top of its file)")
+    game = row.get("game", {})
+    plugin, local = "", "0"
+    if rule["kind"] not in NO_FORM_RULES:
+        form = game.get("form")
+        if not form:
+            raise ValueError(f"{row['key']}: game.form missing; run the list's validator with --write")
+        plugin, _, local = form.rpartition(":")
+    value_field = RULE_KINDS[rule["kind"]]
+    value = int(rule[value_field]) if value_field else -1
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'locations', row['key'])}, "
             f"{cpp_str(rule['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, "
-            f"{cpp_str(row['game'].get('edid') or '')}, {stage}, {cpp_str(row.get('dlc', 'base'))} }},")
+            f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))} }},")
 
 
 def render_cpp(locations: list[dict], registry: dict, digest: str) -> str:
@@ -102,7 +106,7 @@ namespace generated
 		std::string_view plugin;   // plugin that owns the form
 		std::uint32_t    localId;  // local form ID inside that plugin
 		std::string_view edid;     // editor ID, for logs only
-		std::int32_t     stage;    // quest_stage: target stage; -1 otherwise
+		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level; -1 otherwise
 		std::string_view dlc;      // content pack: "base", later one per DLC
 	}};
 
@@ -162,7 +166,7 @@ namespace generated
 
 def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str) -> str:
     locs = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "locations", r["key"]),
-             "dlc": r.get("dlc", "base"), "exclusive_to": r.get("exclusive_to", []),
+             "category": r["category"], "dlc": r.get("dlc", "base"), "exclusive_to": r.get("exclusive_to", []),
              "goal_for": r.get("goal_for", [])} for r in locations]
     its = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "items", r["key"]),
             "dlc": r.get("dlc", "base"), "classification": r["classification"]} for r in items]
@@ -176,8 +180,7 @@ def render_py(locations: list[dict], items: list[dict], registry: dict, digest: 
 
 
 def render_all(root: Path) -> dict[Path, str]:
-    quests, items, registry = load(root)
-    locations = [r for r in quests if r.get("kind") == "location"]
+    locations, items, registry = load(root)
     check_unique(locations, "location")
     check_unique(items, "item")
     digest = data_hash(locations, items, registry)

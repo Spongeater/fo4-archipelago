@@ -1,5 +1,6 @@
 {
   "_comment": "Hand-curated main quests. Never generated from the FO4Edit dump. edid/form are filled only when confirmed; tools/validate_quests.py checks every row against data/dump/.",
+  "category": "main_quest",
   "rows": [
     {
       "key": "mq.war_never_changes",
