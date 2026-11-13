@@ -1,0 +1,1000 @@
+{
+  "_comment": "Hand-curated main quests. Never generated from the FO4Edit dump. edid/form are filled only when confirmed; tools/validate_quests.py checks every row against data/dump/.",
+  "rows": [
+    {
+      "key": "mq.war_never_changes",
+      "name": "War Never Changes",
+      "kind": "location",
+      "game": {
+        "edid": "MQ101",
+        "form": "Fallout4.esm:0x01ED86"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Hidden quest: prewar intro until the cryopod."
+    },
+    {
+      "key": "mq.out_of_time",
+      "name": "Out of Time",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.jewel_of_the_commonwealth",
+      "name": "Jewel of the Commonwealth",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.unlikely_valentine",
+      "name": "Unlikely Valentine",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.getting_a_clue",
+      "name": "Getting a Clue",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.reunions",
+      "name": "Reunions",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.dangerous_minds",
+      "name": "Dangerous Minds",
+      "kind": "location",
+      "game": {
+        "edid": "MQ202",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_glowing_sea",
+      "name": "The Glowing Sea",
+      "kind": "location",
+      "game": {
+        "edid": "MQ204",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.hunter_hunted",
+      "name": "Hunter/Hunted",
+      "kind": "location",
+      "game": {
+        "edid": "MQ205",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_molecular_level",
+      "name": "The Molecular Level",
+      "kind": "location",
+      "game": {
+        "edid": "MQ206",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.institutionalized",
+      "name": "Institutionalized",
+      "kind": "location",
+      "game": {
+        "edid": "MQ207",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.when_freedom_calls",
+      "name": "When Freedom Calls",
+      "kind": "location",
+      "game": {
+        "edid": "Min00",
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_first_step",
+      "name": "The First Step",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.taking_independence",
+      "name": "Taking Independence",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.old_guns",
+      "name": "Old Guns",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.inside_job",
+      "name": "Inside Job",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "notes": "Can be done after The First Step."
+    },
+    {
+      "key": "mq.form_ranks",
+      "name": "Form Ranks",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.with_our_powers_combined",
+      "name": "With Our Powers Combined",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "notes": "If hostile with the Brotherhood, can be done after The Nuclear Option."
+    },
+    {
+      "key": "mq.defend_the_castle",
+      "name": "Defend the Castle",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_nuclear_option_minutemen",
+      "name": "The Nuclear Option (Minutemen)",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "notes": "Separate quest record per faction."
+    },
+    {
+      "key": "mq.reveille",
+      "name": "Reveille",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "notes": "Can be skipped."
+    },
+    {
+      "key": "mq.fire_support",
+      "name": "Fire Support",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.call_to_arms",
+      "name": "Call to Arms",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.semper_invicta",
+      "name": "Semper Invicta",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.shadow_of_steel",
+      "name": "Shadow of Steel",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.tour_of_duty",
+      "name": "Tour of Duty",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.show_no_mercy",
+      "name": "Show No Mercy",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.from_within",
+      "name": "From Within",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.outside_the_wire",
+      "name": "Outside the Wire",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.liberty_reprimed",
+      "name": "Liberty Reprimed",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.blind_betrayal",
+      "name": "Blind Betrayal",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.tactical_thinking",
+      "name": "Tactical Thinking",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.spoils_of_war",
+      "name": "Spoils of War",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "notes": "Brotherhood counterpart of Mass Fusion; a different quest record. Can be done earlier."
+    },
+    {
+      "key": "mq.ad_victoriam",
+      "name": "Ad Victoriam",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_nuclear_option_brotherhood",
+      "name": "The Nuclear Option (Brotherhood)",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "notes": "Separate quest record per faction."
+    },
+    {
+      "key": "mq.a_new_dawn",
+      "name": "A New Dawn",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "notes": "Symbolic ending after The Nuclear Option."
+    },
+    {
+      "key": "mq.road_to_freedom",
+      "name": "Road to Freedom",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.underground_undercover",
+      "name": "Underground Undercover",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Stays active in the background until after Powering Up."
+    },
+    {
+      "key": "mq.synth_retention",
+      "name": "Synth Retention",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_battle_of_bunker_hill",
+      "name": "The Battle of Bunker Hill",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Institute quest; the Railroad does it undercover. No Brotherhood version."
+    },
+    {
+      "key": "mq.mankind_redefined",
+      "name": "Mankind - Redefined",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.mass_fusion",
+      "name": "Mass Fusion",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.pinned",
+      "name": "Pinned",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.powering_up",
+      "name": "Powering Up",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.precipice_of_war",
+      "name": "Precipice of War",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.rockets_red_glare",
+      "name": "Rockets' Red Glare",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.the_nuclear_option_railroad",
+      "name": "The Nuclear Option (Railroad)",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Separate quest record per faction."
+    },
+    {
+      "key": "mq.end_of_the_line",
+      "name": "End of the Line",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.airship_down",
+      "name": "Airship Down",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "mq.nuclear_family",
+      "name": "Nuclear Family",
+      "kind": "location",
+      "game": {
+        "edid": null,
+        "form": null
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base"
+    }
+  ]
+}

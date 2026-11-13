@@ -1,0 +1,88 @@
+"""Tests for tools/validate_quests.py. Run: python -m unittest discover -s tools/tests"""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import validate_quests as vq  # noqa: E402
+
+QUESTS_TSV = """plugin\tlocal_id\tedid\tname\twinning_plugin\tdnam
+Fallout4.esm\t01ED86\tMQ101\t\tFallout4.esm\tFlags=Start Game Enabled
+Fallout4.esm\t01ED87\tMQ102\tOut of Time\tUnofficial Fallout 4 Patch.esp\t
+Fallout4.esm\t000A01\tBoS302\tThe Nuclear Option\tFallout4.esm\t
+Fallout4.esm\t000A02\tRR303\tThe Nuclear Option\tFallout4.esm\t
+Fallout4.esm\t000A03\tInst301\tMankind—Redefined\tFallout4.esm\t
+Fallout4.esm\t000B00\tMinutemenCentral\t\tFallout4.esm\t
+"""
+STAGES_TSV = """plugin\tlocal_id\tedid\tstage\tindx\tlog_entry\tlog_flags
+Fallout4.esm\t01ED86\tMQ101\t10\t\t0\t
+Fallout4.esm\t01ED86\tMQ101\t1000\t\t0\tComplete Quest
+Fallout4.esm\t01ED87\tMQ102\t200\t\t0\tComplete Quest, Fail Quest
+"""
+
+
+def row(key, name, edid=None, form=None):
+    return {"key": key, "name": name, "kind": "location", "game": {"edid": edid, "form": form},
+            "rule": {"kind": "quest_completed"}, "logic": {}, "exclusive_to": [], "dlc": "base"}
+
+
+class ValidateQuestsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "data" / "dump").mkdir(parents=True)
+        (self.root / "data" / "quests").mkdir(parents=True)
+        (self.root / "data" / "dump" / "quests.tsv").write_text(QUESTS_TSV, encoding="utf-8")
+        (self.root / "data" / "dump" / "stages.tsv").write_text(STAGES_TSV, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_list(self, rows):
+        path = self.root / "data" / "quests" / "main_quests.json"
+        path.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+        return path
+
+    def test_normalize_name(self):
+        self.assertEqual(vq.normalize_name("Mankind - Redefined"), vq.normalize_name("Mankind—Redefined"))
+        self.assertEqual(vq.normalize_name("The Nuclear Option (Railroad)"), "the nuclear option")
+        self.assertEqual(vq.normalize_name("Rockets’ Red Glare"), "rockets' red glare")
+
+    def test_match_by_form_edid_and_name(self):
+        dump = vq.load_dump(self.root / "data" / "dump")
+        by_form = vq.validate_row(row("mq.a", "War Never Changes", "MQ101", "Fallout4.esm:0x01ED86"), dump)
+        self.assertEqual((by_form.status, by_form.quest.complete_stages), ("ok", [1000]))
+        by_edid = vq.validate_row(row("mq.b", "Out of Time", "mq102"), dump)
+        self.assertEqual((by_edid.status, by_edid.quest.fail_stages), ("ok", [200]))
+        by_name = vq.validate_row(row("mq.c", "Mankind - Redefined"), dump)
+        self.assertEqual((by_name.status, by_name.quest.edid), ("ok", "Inst301"))
+
+    def test_ambiguous_name_and_mismatch(self):
+        dump = vq.load_dump(self.root / "data" / "dump")
+        amb = vq.validate_row(row("mq.n", "The Nuclear Option (Railroad)"), dump)
+        self.assertEqual((amb.status, len(amb.candidates)), ("ambiguous", 2))
+        bad = vq.validate_row(row("mq.x", "Out of Time", "MQ102", "Fallout4.esm:0x000001"), dump)
+        self.assertEqual(bad.status, "error")
+        missing = vq.validate_row(row("mq.y", "No Such Quest"), dump)
+        self.assertEqual(missing.status, "error")
+
+    def test_run_writes_report_and_fills_only_listed_rows(self):
+        path = self.write_list([row("mq.a", "War Never Changes", "MQ101"), row("mq.b", "Out of Time")])
+        self.assertEqual(vq.run(self.root, write=True), 0)
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+        self.assertEqual(rows[1]["game"], {"edid": "MQ102", "form": "Fallout4.esm:0x01ED87"})
+        self.assertEqual(len(rows), 2)  # nothing added from the dump
+        report = (self.root / "data" / "reports" / "quest_review.md").read_text(encoding="utf-8")
+        self.assertIn("MinutemenCentral", report)  # unlisted record reported
+        self.assertNotIn("| MQ101 | `Fallout4.esm:0x01ED86` |  |", report.split("not on any list")[1])
+
+    def test_duplicate_record_is_error(self):
+        self.write_list([row("mq.a", "Out of Time"), row("mq.b", "Out of Time", "MQ102")])
+        self.assertEqual(vq.run(self.root, write=False), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

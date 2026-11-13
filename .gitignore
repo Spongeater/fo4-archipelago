@@ -16,3 +16,7 @@ refs/
 # Python
 __pycache__/
 *.pyc
+
+# Game-data dumps and reports derived from them (reference only)
+data/dump/
+data/reports/
