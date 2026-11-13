@@ -1,6 +1,7 @@
 #include "state/CoSave.h"
 
 #include "state/CheckQueue.h"
+#include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
 
 namespace state::CoSave
@@ -13,12 +14,14 @@ namespace state::CoSave
 		{
 			CheckQueue::Revert();
 			SlotBinding::Revert();
+			ReceivedIndex::Revert();
 		}
 
 		void OnSave(const F4SE::SerializationInterface* a_intfc)
 		{
 			CheckQueue::Save(a_intfc);
 			SlotBinding::Save(a_intfc);
+			ReceivedIndex::Save(a_intfc);
 		}
 
 		void OnLoad(const F4SE::SerializationInterface* a_intfc)
@@ -26,11 +29,13 @@ namespace state::CoSave
 			// Start clean: a save without our records (older build, or no mod) means no state.
 			CheckQueue::Revert();
 			SlotBinding::Revert();
+			ReceivedIndex::Revert();
 
 			std::uint32_t type = 0, version = 0, length = 0;
 			while (a_intfc->GetNextRecordInfo(type, version, length)) {
 				bool known = CheckQueue::Load(a_intfc, type, version, length) ||
-				             SlotBinding::Load(a_intfc, type, version, length);
+				             SlotBinding::Load(a_intfc, type, version, length) ||
+			             ReceivedIndex::Load(a_intfc, type, version, length);
 				if (!known) {
 					// Unread data is skipped by F4SE when the next record is requested.
 					REX::WARN("Co-save: skipping unknown record {:08X} v{}", type, version);

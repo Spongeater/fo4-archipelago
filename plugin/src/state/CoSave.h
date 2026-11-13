@@ -1,7 +1,7 @@
 #pragma once
 
 // F4SE co-save: one registration, records routed to the module that owns them.
-// Records: CHKS (CheckQueue), SLOT (SlotBinding). Unique ID 'FOAP'.
+// Records: CHKS (CheckQueue), SLOT (SlotBinding), ITEM (ReceivedIndex). Unique ID 'FOAP'.
 namespace state::CoSave
 {
 	constexpr std::uint32_t FourCC(const char (&a_s)[5])
