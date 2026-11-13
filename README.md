@@ -20,13 +20,15 @@ Requirements: Visual Studio 2026 with the C++ desktop workload (MSVC 14.51), xma
 
 ```
 git submodule update --init --recursive
-xmake f -m releasedbg     # once; use -m debug for a debug build (more log output)
+xmake f -p windows -m releasedbg --vs_sdkver=10.0.28000.0   # once; -m debug for more log output
 xmake
 ```
 
+Run these from PowerShell. From Git Bash, xmake did not find the Windows SDK headers (`string.h`), even with `--vs_sdkver`.
+
 ## Install (Mod Organizer 2)
 
-Set the user environment variable `XSE_FO4_MODS_PATH` to your MO2 `mods` folder, then:
+Set the user environment variable `XSE_FO4_MODS_PATH` to your MO2 `mods` folder, then run the command below. Without it, CommonLibF4 falls back to `XSE_FO4_GAME_PATH` and installs straight into the game's `Data` folder, which bypasses MO2. A plain `xmake` build never installs.
 
 ```
 xmake install
