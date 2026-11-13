@@ -5,6 +5,7 @@
 #include "detect/ItemEquippedDetector.h"
 #include "detect/KillCountDetector.h"
 #include "detect/LevelReachedDetector.h"
+#include "detect/MarkerDiscoveredDetector.h"
 #include "detect/QuestCompletedDetector.h"
 #include "detect/QuestStageDetector.h"
 #include "detect/Registry.h"
@@ -26,6 +27,7 @@ namespace detect
 		list.push_back(std::make_unique<KillCountDetector>(a_emit));
 		list.push_back(std::make_unique<ActorKilledDetector>(a_emit));
 		list.push_back(std::make_unique<ItemEquippedDetector>(a_emit));
+		list.push_back(std::make_unique<MarkerDiscoveredDetector>(a_emit));
 		return list;
 	}
 }

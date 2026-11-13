@@ -2,9 +2,33 @@ ScriptName FO4AP_ShimQuestScript extends Quest
 {Thin Papyrus shim for FO4Archipelago. Only reports what scripts can see to the DLL; holds no Archipelago logic.
 Attached to the start-game-enabled quest FO4AP_ShimQuest in FO4Archipelago.esp.}
 
+int Property MarkerTimerID = 1 AutoReadOnly
+float Property MarkerPollSeconds = 5.0 AutoReadOnly
+
 Event OnQuestInit()
 	FO4AP.Log("Shim quest started")
+	StartTimer(MarkerPollSeconds, MarkerTimerID) ; timers are saved with the game, so polling survives reloads
 EndEvent
+
+Event OnTimer(int aiTimerID)
+	If aiTimerID == MarkerTimerID
+		PollMarkers()
+		StartTimer(MarkerPollSeconds, MarkerTimerID)
+	EndIf
+EndEvent
+
+; Location discovery: report every watched marker the player can now fast travel to (phase 4 spike B).
+; The DLL decides which markers matter and ignores repeats.
+Function PollMarkers()
+	ObjectReference[] markers = FO4AP.GetMarkersToWatch()
+	int i = 0
+	While i < markers.Length
+		If markers[i] && markers[i].CanFastTravelToMarker()
+			FO4AP.MarkerDiscovered(markers[i])
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers
 ; Logs every map marker in the loaded area: is it visible on the map, can the player fast travel to it.

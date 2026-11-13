@@ -1,0 +1,42 @@
+#pragma once
+
+#include "detect/Detector.h"
+
+#include <atomic>
+#include <unordered_map>
+
+namespace detect
+{
+	// Rule kind "marker_discovered": fires when the row's map marker (a placed REFR) is discovered.
+	// CommonLibF4 does not lay out map-marker data, so the Papyrus shim polls CanFastTravelToMarker
+	// (phase 4 spike B) on the markers this detector hands it, and reports the ones that turned true.
+	// Polling also covers catch-up: markers found before the mod report on the first poll.
+	class MarkerDiscoveredDetector final : public Detector
+	{
+	public:
+		explicit MarkerDiscoveredDetector(Emit a_emit);
+		~MarkerDiscoveredDetector() override;
+
+		[[nodiscard]] std::string_view Kind() const override { return "marker_discovered"sv; }
+
+		bool AddRow(const generated::CheckRow& a_row) override;
+		void Start() override;
+		void OnPreLoad() override { m_inGame = false; }
+		void OnGameLoaded() override { m_inGame = true; }
+
+		// For the Papyrus natives (any thread). Empty until a game is loaded.
+		static std::vector<RE::TESObjectREFR*> PendingMarkers();  // listed markers whose check has not fired
+		static void                            ReportDiscovered(RE::TESObjectREFR* a_marker);
+
+	private:
+		struct Entry
+		{
+			RE::TESObjectREFR*            marker;
+			std::vector<std::string_view> keys;
+		};
+		std::unordered_map<std::uint32_t, Entry> m_byFormID;  // filled at data ready, read-only afterwards
+		std::atomic<bool>                        m_inGame{ false };
+
+		static inline std::atomic<MarkerDiscoveredDetector*> s_instance{ nullptr };  // the one registered detector
+	};
+}
