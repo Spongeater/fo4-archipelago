@@ -49,3 +49,14 @@ Local MultiServer 0.6.8, apworld installed as a `.apworld` in the stock Launcher
 - Confirmed by the user: caps went up 25 per delivery and a HUD message showed for each.
 - Delivery tasks ran on several different thread IDs (the startup thread and others), like quest polls. `AddObjectToContainer` from those tasks caused no crash.
 - `LocationChecks` for a location that is not in the seed (another faction's quest) is silently ignored by the server, so the DLL now filters sends to the seed's missing locations.
+
+## Spike A: collectible bonuses (phase 4, 12 Nov 2026)
+
+Console test by the user (placeatme, pick up, removeitem, removeperk).
+
+- SPECIAL bobblehead (Luck): base Luck went 5 -> 6 on pickup and stayed 6 after the bobblehead was removed.
+- Skill bobbleheads: the perk stays after the item is removed (same as SPECIAL).
+- Perk magazine: the perk stays after the item is removed; `player.removeperk` takes it away.
+- Not yet tested: `removeperk` on a skill-bobblehead perk, and undoing a SPECIAL bobblehead (it changes the base value, not a perk).
+
+Consequence: the bonus is granted by the pickup itself, so a later "give the bonus as an AP item" design must remove it on pickup and grant it on receipt (phase 6).
