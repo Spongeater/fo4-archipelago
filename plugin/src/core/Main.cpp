@@ -4,6 +4,7 @@
 #include "deliver/Registry.h"
 #include "detect/Registry.h"
 #include "net/Client.h"
+#include "papyrus/Natives.h"
 #include "state/CheckQueue.h"
 #include "state/CoSave.h"
 
@@ -46,6 +47,9 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 	deliver::Registry::Build();
 
 	if (!core::Messaging::Register()) {
+		return false;
+	}
+	if (!papyrus::Natives::Register()) {
 		return false;
 	}
 
