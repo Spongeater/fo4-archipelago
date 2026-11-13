@@ -11,7 +11,7 @@ Output:
     data/reports/form_review.md
 
 Rows whose rule points at game forms are checked; the rule kind decides the record type
-(item_acquired: BOOK or MISC, kill_count: RACE, actor_killed: NPC_).
+(item_acquired: BOOK or MISC, kill_count: RACE, actor_killed: NPC_, item_equipped: NOTE).
 Each row is matched by game.edid, and each entry in game.also by its own edid. game.also means
 "any of these": copies of one collectible, or every race a kill count accepts.
 Errors: no record, several records, wrong record type or plugin.
@@ -35,7 +35,8 @@ REPORT = Path("data/reports/form_review.md")
 LIST_FOLDERS = ("collectibles", "achievements")
 DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 # Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
-RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"}}
+RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
+                   "item_equipped": {"NOTE"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
