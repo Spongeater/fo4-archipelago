@@ -1,8 +1,8 @@
 {
   FO4AP_ExportQuests: export every QUST record to two TSV files (reference only).
 
-  quests.tsv  plugin, local form ID, editor ID, name, winning plugin, flags, type
-  stages.tsv  plugin, local form ID, editor ID, stage index, stage flags, log entry index, log entry flags
+  FO4AP_quests.tsv  plugin, local form ID, editor ID, name, winning plugin, flags, type
+  FO4AP_stages.tsv  plugin, local form ID, editor ID, stage index, stage flags, log entry index, log entry flags
 
   Only the record's original (master) copy defines plugin + local ID. Name, flags and
   stages come from the winning override, so UFO4P edits are visible.
@@ -100,14 +100,11 @@ begin
     end;
   end;
 
-  outDir := ProgramPath + 'FO4AP_Export\';
-  if not InputQuery('FO4AP export', 'Output folder (copy files to data/dump/ afterwards):', outDir) then begin
-    Result := 1;
-    Exit;
-  end;
-  ForceDirectories(outDir);
-  slQuests.SaveToFile(IncludeTrailingPathDelimiter(outDir) + 'quests.tsv');
-  slStages.SaveToFile(IncludeTrailingPathDelimiter(outDir) + 'stages.tsv');
+  // Write beside this script, like the bundled export scripts do. An InputQuery prompt
+  // and ForceDirectories here produced a garbled path in FO4Edit 4.1.5f.
+  outDir := ScriptsPath;
+  slQuests.SaveToFile(outDir + 'FO4AP_quests.tsv');
+  slStages.SaveToFile(outDir + 'FO4AP_stages.tsv');
   AddMessage(Format('FO4AP: %d quests, %d stage rows written to %s',
     [slQuests.Count - 1, slStages.Count - 1, outDir]));
 

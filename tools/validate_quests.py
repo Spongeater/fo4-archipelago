@@ -6,8 +6,8 @@ Usage (from the repo root):
 
 Inputs:
     data/quests/*.json      hand-written lists (the only source of locations)
-    data/dump/quests.tsv    from tools/xedit/FO4AP_ExportQuests.pas (reference only, git-ignored)
-    data/dump/stages.tsv
+    data/dump/FO4AP_quests.tsv    from tools/xedit/FO4AP_ExportQuests.pas (reference only, git-ignored)
+    data/dump/FO4AP_stages.tsv
 Output:
     data/reports/quest_review.md
 
@@ -77,11 +77,11 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 def load_dump(dump_dir: Path) -> list[DumpQuest]:
     quests: dict[tuple[str, str], DumpQuest] = {}
-    for r in read_tsv(dump_dir / "quests.tsv"):
+    for r in read_tsv(dump_dir / "FO4AP_quests.tsv"):
         q = DumpQuest(r["plugin"], r["local_id"].upper().zfill(6), r["edid"], r["name"],
                       r["winning_plugin"], r.get("dnam", ""))
         quests[(q.plugin.lower(), q.local_id)] = q
-    for r in read_tsv(dump_dir / "stages.tsv"):
+    for r in read_tsv(dump_dir / "FO4AP_stages.tsv"):
         q = quests.get((r["plugin"].lower(), r["local_id"].upper().zfill(6)))
         if q is None or not r["stage"].strip().lstrip("-").isdigit():
             continue
@@ -199,8 +199,8 @@ def render_report(results: list[RowResult], unlisted: list[DumpQuest], plugins: 
 
 def run(root: Path, write: bool) -> int:
     dump_dir = root / "data" / "dump"
-    if not (dump_dir / "quests.tsv").exists():
-        print(f"missing {dump_dir / 'quests.tsv'}; run tools/xedit/FO4AP_ExportQuests.pas first", file=sys.stderr)
+    if not (dump_dir / "FO4AP_quests.tsv").exists():
+        print(f"missing {dump_dir / 'FO4AP_quests.tsv'}; run tools/xedit/FO4AP_ExportQuests.pas first", file=sys.stderr)
         return 2
     dump = load_dump(dump_dir)
     lists = load_lists(root / "data" / "quests")

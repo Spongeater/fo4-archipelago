@@ -35,8 +35,8 @@ class ValidateQuestsTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "data" / "dump").mkdir(parents=True)
         (self.root / "data" / "quests").mkdir(parents=True)
-        (self.root / "data" / "dump" / "quests.tsv").write_text(QUESTS_TSV, encoding="utf-8")
-        (self.root / "data" / "dump" / "stages.tsv").write_text(STAGES_TSV, encoding="utf-8")
+        (self.root / "data" / "dump" / "FO4AP_quests.tsv").write_text(QUESTS_TSV, encoding="utf-8")
+        (self.root / "data" / "dump" / "FO4AP_stages.tsv").write_text(STAGES_TSV, encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
