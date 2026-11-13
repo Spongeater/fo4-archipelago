@@ -1,0 +1,67 @@
+from collections.abc import Mapping
+from typing import Any
+
+from BaseClasses import ItemClassification, Region
+from worlds.AutoWorld import World
+
+from . import items, locations
+from . import options as fo4_options  # renamed: World already has an attribute called options
+from .data.generated import DATA_HASH
+from .web_world import Fallout4WebWorld
+
+REGION = "Commonwealth"
+GOAL_EVENTS = {"Base Game": "Base Game Ending"}  # goal -> event location name; DLC goals added later
+
+
+class Fallout4World(World):
+    """Fallout 4: survive the Commonwealth, find your son, choose a faction."""
+
+    game = locations.GAME
+    web = Fallout4WebWorld()
+    options_dataclass = fo4_options.Fallout4Options
+    options: fo4_options.Fallout4Options  # a colon, not "=": this is a type hint
+    location_name_to_id = locations.LOCATION_NAME_TO_ID
+    item_name_to_id = items.ITEM_NAME_TO_ID
+    origin_region_name = REGION
+
+    def generate_early(self) -> None:
+        fo4_options.validate(self.options, self.player_name)
+
+    @property
+    def faction(self) -> str:
+        return self.options.base_game_faction.current_key  # e.g. "brotherhood"
+
+    def create_regions(self) -> None:
+        # v0 logic is flat: one region, everything reachable (regions arrive in phase 6).
+        region = Region(REGION, self.player, self.multiworld)
+        self.multiworld.regions.append(region)
+        region.add_locations({loc["name"]: loc["id"] for loc in locations.locations_for(self.faction)},
+                             locations.Fallout4Location)
+        for goal in self.options.goals.value:
+            # An event: no AP ID, holds a locked item that marks the goal as reached.
+            region.add_event(GOAL_EVENTS[goal], f"{goal} Complete",
+                             location_type=locations.Fallout4Location, item_type=items.Fallout4Item)
+
+    def create_items(self) -> None:
+        count = len(locations.locations_for(self.faction))
+        self.multiworld.itempool += [self.create_item(items.FILLER_NAME) for _ in range(count)]
+
+    def create_item(self, name: str) -> items.Fallout4Item:
+        return items.create(self.player, name)
+
+    def get_filler_item_name(self) -> str:
+        return items.FILLER_NAME
+
+    def set_rules(self) -> None:
+        needed = [f"{goal} Complete" for goal in self.options.goals.value]
+        self.multiworld.completion_condition[self.player] = lambda state: state.has_all(needed, self.player)
+
+    def fill_slot_data(self) -> Mapping[str, Any]:
+        # The DLL reads this. goal_keys: every listed check must fire before it reports the goal.
+        goal_keys = [loc["key"] for loc in locations.goal_locations(self.faction)]
+        return {
+            "data_hash": DATA_HASH,
+            "goals": sorted(self.options.goals.value),
+            "base_game_faction": self.faction,
+            "goal_keys": goal_keys,
+        }

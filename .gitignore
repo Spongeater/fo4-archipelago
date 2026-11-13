@@ -20,3 +20,6 @@ __pycache__/
 # Game-data dumps and reports derived from them (reference only)
 data/dump/
 data/reports/
+
+# Built apworld zips and other build output
+/build/
