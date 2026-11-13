@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "941964e3f82e";
+	inline constexpr std::string_view kDataHash = "44890eb8c6e6";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -114,12 +114,12 @@ namespace generated
 		{ "magazine.astoundingly_awesome_tales_13", "Astoundingly Awesome Tales: Giant Insects Invade", 90, "item_acquired", "Fallout4.esm", 0x1696A3, "PerkMagAstoundinglyAwesomeTales13", -1, "base" },
 		{ "magazine.astoundingly_awesome_tales_14", "Astoundingly Awesome Tales: Rise of the Radiated", 91, "item_acquired", "Fallout4.esm", 0x1696A4, "PerkMagAstoundinglyAwesomeTales14", -1, "base" },
 		{ "magazine.grognak_the_barbarian_01", "Grognak the Barbarian: Blood on the Harp", 92, "item_acquired", "Fallout4.esm", 0x08E741, "PerkMagGrognakTheBarbarian01", -1, "base" },
+		{ "magazine.grognak_the_barbarian_01", "Grognak the Barbarian: Blood on the Harp", 92, "item_acquired", "Fallout4.esm", 0x08E747, "PerkMagGrognakTheBarbarian07", -1, "base" },
 		{ "magazine.grognak_the_barbarian_02", "Grognak the Barbarian: Fatherless Cur!", 93, "item_acquired", "Fallout4.esm", 0x08E742, "PerkMagGrognakTheBarbarian02", -1, "base" },
 		{ "magazine.grognak_the_barbarian_03", "Grognak the Barbarian: Jungle of the Bat-Babies", 94, "item_acquired", "Fallout4.esm", 0x08E743, "PerkMagGrognakTheBarbarian03", -1, "base" },
 		{ "magazine.grognak_the_barbarian_04", "Grognak the Barbarian: In the Bosom of the Corsair Queen", 95, "item_acquired", "Fallout4.esm", 0x08E744, "PerkMagGrognakTheBarbarian04", -1, "base" },
 		{ "magazine.grognak_the_barbarian_05", "Grognak the Barbarian: Demon Slaves, Demon Sands", 96, "item_acquired", "Fallout4.esm", 0x08E745, "PerkMagGrognakTheBarbarian05", -1, "base" },
-		{ "magazine.grognak_the_barbarian_06", "Grognak the Barbarian #6", 97, "item_acquired", "Fallout4.esm", 0x08E746, "PerkMagGrognakTheBarbarian06", -1, "base" },
-		{ "magazine.grognak_the_barbarian_07", "Grognak the Barbarian #7", 98, "item_acquired", "Fallout4.esm", 0x08E747, "PerkMagGrognakTheBarbarian07", -1, "base" },
+		{ "magazine.grognak_the_barbarian_05", "Grognak the Barbarian: Demon Slaves, Demon Sands", 96, "item_acquired", "Fallout4.esm", 0x08E746, "PerkMagGrognakTheBarbarian06", -1, "base" },
 		{ "magazine.grognak_the_barbarian_08", "Grognak the Barbarian: Lost in the Snows of Lust!", 99, "item_acquired", "Fallout4.esm", 0x08E748, "PerkMagGrognakTheBarbarian08", -1, "base" },
 		{ "magazine.grognak_the_barbarian_09", "Grognak the Barbarian: In the Lair of the Virgin Eater", 100, "item_acquired", "Fallout4.esm", 0x08E749, "PerkMagGrognakTheBarbarian09", -1, "base" },
 		{ "magazine.grognak_the_barbarian_10", "Grognak the Barbarian: What Sorcery This?", 101, "item_acquired", "Fallout4.esm", 0x08E74A, "PerkMagGrognakTheBarbarian10", -1, "base" },

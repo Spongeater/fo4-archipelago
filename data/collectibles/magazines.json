@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated: the base-game perk magazines (PerkMag books plus You're SPECIAL!). Names are the issue titles from the Fallout wiki's magazine page, matched by form ID. edid/form confirmed by tools/validate_collectibles.py.",
+  "_comment": "Hand-curated: the 119 base-game perk magazine checks (PerkMag books plus You're SPECIAL!). Names are the issue titles from the Fallout wiki's magazine page, matched by form ID. edid/form confirmed by tools/validate_collectibles.py.",
   "category": "perk_magazine",
   "rows": [
     {
@@ -275,7 +275,14 @@
       "game": {
         "edid": "PerkMagGrognakTheBarbarian01",
         "form": "Fallout4.esm:0x08E741",
-        "name": "Grognak the Barbarian"
+        "name": "Grognak the Barbarian",
+        "also": [
+          {
+            "edid": "PerkMagGrognakTheBarbarian07",
+            "form": "Fallout4.esm:0x08E747",
+            "name": "Grognak the Barbarian"
+          }
+        ]
       },
       "rule": {
         "kind": "item_acquired"
@@ -285,7 +292,8 @@
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "notes": "PerkMagGrognakTheBarbarian07 is the same issue (same model); either one fires the check."
     },
     {
       "key": "magazine.grognak_the_barbarian_02",
@@ -351,7 +359,14 @@
       "game": {
         "edid": "PerkMagGrognakTheBarbarian05",
         "form": "Fallout4.esm:0x08E745",
-        "name": "Grognak the Barbarian"
+        "name": "Grognak the Barbarian",
+        "also": [
+          {
+            "edid": "PerkMagGrognakTheBarbarian06",
+            "form": "Fallout4.esm:0x08E746",
+            "name": "Grognak the Barbarian"
+          }
+        ]
       },
       "rule": {
         "kind": "item_acquired"
@@ -361,45 +376,8 @@
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
-    },
-    {
-      "key": "magazine.grognak_the_barbarian_06",
-      "name": "Grognak the Barbarian #6",
-      "kind": "location",
-      "game": {
-        "edid": "PerkMagGrognakTheBarbarian06",
-        "form": "Fallout4.esm:0x08E746",
-        "name": "Grognak the Barbarian"
-      },
-      "rule": {
-        "kind": "item_acquired"
-      },
-      "logic": {
-        "region": "commonwealth",
-        "requires": []
-      },
-      "exclusive_to": [],
-      "dlc": "base"
-    },
-    {
-      "key": "magazine.grognak_the_barbarian_07",
-      "name": "Grognak the Barbarian #7",
-      "kind": "location",
-      "game": {
-        "edid": "PerkMagGrognakTheBarbarian07",
-        "form": "Fallout4.esm:0x08E747",
-        "name": "Grognak the Barbarian"
-      },
-      "rule": {
-        "kind": "item_acquired"
-      },
-      "logic": {
-        "region": "commonwealth",
-        "requires": []
-      },
-      "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "notes": "PerkMagGrognakTheBarbarian06 is a copy of this issue placed elsewhere; either one fires the check."
     },
     {
       "key": "magazine.grognak_the_barbarian_08",

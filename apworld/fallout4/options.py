@@ -32,7 +32,8 @@ class Bobbleheads(DefaultOnToggle):
 
 
 class PerkMagazines(DefaultOnToggle):
-    """Checks for picking up each of the 121 perk magazines (including You're SPECIAL!)."""
+    """Checks for picking up each of the 119 perk magazines (including You're SPECIAL!). Where the game has
+    two copies of one issue, either copy counts."""
     display_name = "Perk Magazines"
 
 

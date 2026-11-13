@@ -107,8 +107,6 @@
     "magazine.grognak_the_barbarian_03": 94,
     "magazine.grognak_the_barbarian_04": 95,
     "magazine.grognak_the_barbarian_05": 96,
-    "magazine.grognak_the_barbarian_06": 97,
-    "magazine.grognak_the_barbarian_07": 98,
     "magazine.grognak_the_barbarian_08": 99,
     "magazine.grognak_the_barbarian_09": 100,
     "magazine.grognak_the_barbarian_10": 101,
@@ -214,7 +212,10 @@
     "filler.caps": 1
   },
   "retired": {
-    "locations": {},
+    "locations": {
+      "magazine.grognak_the_barbarian_06": 97,
+      "magazine.grognak_the_barbarian_07": 98
+    },
     "items": {}
   }
 }

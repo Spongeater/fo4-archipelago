@@ -26,7 +26,7 @@ class TestCollectiblesOn(Fallout4TestBase):
     def test_counts(self):
         cats = [loc["category"] for loc in self.world.active_locations()]
         self.assertEqual(cats.count("bobblehead"), 20)
-        self.assertEqual(cats.count("perk_magazine"), 121)
+        self.assertEqual(cats.count("perk_magazine"), 119)
         self.assertIn("Luck Bobblehead", location_names(self))
         self.assertIn("You're SPECIAL!", location_names(self))
 
