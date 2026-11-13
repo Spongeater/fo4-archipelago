@@ -146,7 +146,7 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Memory sequence inside Dangerous Minds. No Complete Quest stage and no completed flag; ends at stage 1100 (confirmed in-game: stage 1100, flags 0x0D00)."
+      "notes": "Memory sequence inside Dangerous Minds. No completed flag; at stage 1100 it hands control back to MQ202 (confirmed in-game: stage 1100, flags 0x0D00)."
     },
     {
       "key": "mq.the_glowing_sea",
@@ -249,7 +249,8 @@
         "form": "Fallout4.esm:0x11B36E"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage",
+        "stage": 500
       },
       "logic": {
         "region": "commonwealth",
@@ -258,7 +259,8 @@
       "exclusive_to": [
         "minutemen"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "notes": "Not run-once: flags reset to 0x0000 when it ends, so the completed flag is unusable. Ends at stage 500 (confirmed by Lucas)."
     },
     {
       "key": "mq.taking_independence",
@@ -269,7 +271,8 @@
         "form": "Fallout4.esm:0x03A457"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage",
+        "stage": 650
       },
       "logic": {
         "region": "commonwealth",
@@ -278,7 +281,8 @@
       "exclusive_to": [
         "minutemen"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "notes": "Not run-once, same risk as The First Step. Completes at 650 or 1000; stage >= 650 covers both. Unverified in-game."
     },
     {
       "key": "mq.old_guns",
@@ -371,7 +375,8 @@
         "form": "Fallout4.esm:0x0BDB04"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage",
+        "stage": 450
       },
       "logic": {
         "region": "commonwealth",
@@ -380,7 +385,8 @@
       "exclusive_to": [
         "minutemen"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "notes": "Not run-once, same risk as The First Step. Completes at 450, 480 or 500; stage >= 450 covers all. Unverified in-game."
     },
     {
       "key": "mq.the_nuclear_option_minutemen",
