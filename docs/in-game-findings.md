@@ -39,3 +39,13 @@ Local MultiServer 0.6.8, apworld installed as a `.apworld` in the stock Launcher
 - Same save against a new seed: `this save belongs to seed … Not sending checks.`
 - With no scheme in `sServer`, apclientpp tries `wss://` first. Against a plain local server that fails (`TLS handshake failed` in our log, `400 Bad Request` in the server's), and `ws://` connects about 3 s later. Harmless.
 - The connection opens at plugin load, before the main menu. Binding is checked only once a save or new game is ready.
+
+## Receive and deliver (phase 3, 12 Nov 2026)
+
+- On load of a bound save with index 0, the 4 items already on the server were delivered (5 per tick), each once.
+- `/send Lucas Caps` from the server console: delivered once; sender shows as "Server", location "Cheat Console".
+- Delivery waited while `PauseMenu` and `PipboyMenu` were open and went through on close.
+- Reload: `Co-save: loaded 6 received items`, no redelivery. Server restart and reconnect: no redelivery.
+- Confirmed by the user: caps went up 25 per delivery and a HUD message showed for each.
+- Delivery tasks ran on several different thread IDs (the startup thread and others), like quest polls. `AddObjectToContainer` from those tasks caused no crash.
+- `LocationChecks` for a location that is not in the seed (another faction's quest) is silently ignored by the server, so the DLL now filters sends to the seed's missing locations.
