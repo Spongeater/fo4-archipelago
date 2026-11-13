@@ -87,3 +87,10 @@ Fresh seed, unbound save at level 3.
 
 - F4SE sends no message when the player quits to the main menu, but it does call the co-save revert callback, and the quest data resets (MQ101 stage 1000 -> 0).
 - Before the fix, the network thread still thought a game was loaded and bound the cleared state to the seed. The revert callback now pauses detectors, delivery and sending until kPostLoadGame or kNewGame. Not yet checked: whether revert ever runs after kNewGame (that would leave a new game paused).
+
+## Phase 4d: Papyrus bridge and spikes B and C (13 Nov 2026)
+
+- F4SE Papyrus registration works: `FO4AP.Log` bound at startup; the start-game-enabled quest `FO4AP_ShimQuest` ran `OnQuestInit` on a new game.
+- Spike B: map marker 0x024FBE read `IsMapMarkerVisible=False`, `CanFastTravelToMarker=False` before discovery and both `True` right after (user: "they change instantly"). Discovery can be polled. Plan to use `CanFastTravelToMarker`, because `AddToMap(false)` can show a marker that is not yet discovered.
+- `FindAllReferencesOfType(MapMarker 0x10, 30000)` from the player returned only 2 markers, so a full scan needs a marker list, not a radius search.
+- Spike C: `Game.QueryStat` returned 0 for all 16 names, but every call was made on a fresh character before any kill. Inconclusive; retest on a save with known Pip-Boy stats.
