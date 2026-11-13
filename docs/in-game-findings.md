@@ -28,3 +28,14 @@ Completion fires while the quest may still run: MQ102 went to 0xA523 (running + 
 - **Non-run-once quests can end with flags 0x0000.** MinRecruit00 (The First Step) sat at stage 500 with flags 0x0000 on a save where it was done, so `quest_completed` never fires for it. Min02 (Taking Independence) and MinDefendCastle (Defend the Castle) are also not run-once and are at risk.
 - Shattered (MQ203) ends at stage 1100 with flags 0x0D00 (no completed bit). `quest_stage` 1100 fired on a later save.
 - Co-save `FOAP/CHKS` v1 round-trips: 2 checks saved, quit, relaunch, 2 loaded, no duplicate CHECK lines.
+
+## Connect and send (phase 2 gate, 12 Nov 2026)
+
+Local MultiServer 0.6.8, apworld installed as a `.apworld` in the stock Launcher.
+
+- New game: War Never Changes, Out of Time and Jewel of the Commonwealth were each sent once and confirmed by the server.
+- Server stopped, Unlikely Valentine finished offline, server restarted: on reconnect the server confirmed 3, the DLL resent the 4th (`resending 4 known checks`, `sent 1 check(s)`).
+- Quit and reload: `resending 4 known checks`, no `sent` line (all already confirmed).
+- Same save against a new seed: `this save belongs to seed … Not sending checks.`
+- With no scheme in `sServer`, apclientpp tries `wss://` first. Against a plain local server that fails (`TLS handshake failed` in our log, `400 Bad Request` in the server's), and `ws://` connects about 3 s later. Harmless.
+- The connection opens at plugin load, before the main menu. Binding is checked only once a save or new game is ready.
