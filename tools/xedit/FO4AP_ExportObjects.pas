@@ -1,0 +1,136 @@
+{
+  FO4AP_ExportObjects: export every BOOK and MISC record to one TSV file (reference only).
+
+  FO4AP_objects.tsv  signature, plugin, local form ID, editor ID, name, winning plugin,
+                     keywords, scripts, data
+
+  Perk magazines are BOOK records, bobbleheads are MISC records. Keywords, attached scripts
+  and the BOOK DNAM fields help confirm which records are collectibles.
+  Only the record's original (master) copy defines plugin + local ID. Everything else comes
+  from the winning override, so UFO4P edits are visible.
+  Output is reference data for tools/validate_collectibles.py. It never becomes locations directly.
+
+  Use: FO4Edit, load all plugins, right-click anywhere > Apply Script > FO4AP_ExportObjects.
+  The file is written beside this script (Edit Scripts folder).
+}
+unit FO4AP_ExportObjects;
+
+var
+  slObjects: TStringList;
+
+function Clean(s: string): string;
+begin
+  // Tabs and line breaks would break the TSV columns.
+  s := StringReplace(s, #9, ' ', [rfReplaceAll]);
+  s := StringReplace(s, #13, ' ', [rfReplaceAll]);
+  Result := StringReplace(s, #10, ' ', [rfReplaceAll]);
+end;
+
+// "name=value; name=value" for every child of an element, so field names are not guessed.
+function DumpChildren(e: IInterface): string;
+var
+  i: integer;
+  c: IInterface;
+begin
+  Result := '';
+  if not Assigned(e) then Exit;
+  for i := 0 to Pred(ElementCount(e)) do begin
+    c := ElementByIndex(e, i);
+    if Result <> '' then Result := Result + '; ';
+    Result := Result + Name(c) + '=' + GetEditValue(c);
+  end;
+end;
+
+// Editor IDs of the record's keywords, comma separated.
+function Keywords(rec: IInterface): string;
+var
+  kwda: IInterface;
+  i: integer;
+begin
+  Result := '';
+  kwda := ElementBySignature(rec, 'KWDA');
+  if not Assigned(kwda) then Exit;
+  for i := 0 to Pred(ElementCount(kwda)) do begin
+    if Result <> '' then Result := Result + ',';
+    Result := Result + EditorID(LinksTo(ElementByIndex(kwda, i)));
+  end;
+end;
+
+// Names of the Papyrus scripts attached to the record, comma separated.
+function Scripts(rec: IInterface): string;
+var
+  list: IInterface;
+  i: integer;
+begin
+  Result := '';
+  list := ElementByPath(rec, 'VMAD\Scripts');
+  if not Assigned(list) then Exit;
+  for i := 0 to Pred(ElementCount(list)) do begin
+    if Result <> '' then Result := Result + ',';
+    Result := Result + GetElementEditValues(ElementByIndex(list, i), 'scriptName');
+  end;
+end;
+
+procedure ExportObject(master: IInterface);
+var
+  win: IInterface;
+  data: string;
+begin
+  win := WinningOverride(master);
+  if Signature(win) = 'BOOK' then
+    data := DumpChildren(ElementBySignature(win, 'DNAM'))
+  else
+    data := DumpChildren(ElementBySignature(win, 'DATA'));
+
+  // FixedFormID is file-relative; the low 24 bits are the local ID.
+  slObjects.Add(
+    Signature(master) + #9 +
+    GetFileName(GetFile(master)) + #9 +
+    IntToHex(FixedFormID(master) and $00FFFFFF, 6) + #9 +
+    EditorID(master) + #9 +
+    Clean(GetElementEditValues(win, 'FULL')) + #9 +
+    GetFileName(GetFile(win)) + #9 +
+    Keywords(win) + #9 +
+    Scripts(win) + #9 +
+    Clean(data));
+end;
+
+procedure ExportGroup(f: IInterface; sig: string);
+var
+  grp, rec: IInterface;
+  j: integer;
+begin
+  grp := GroupBySignature(f, sig);
+  for j := 0 to Pred(ElementCount(grp)) do begin
+    rec := ElementByIndex(grp, j);
+    // Only originals; overrides are reached through WinningOverride.
+    if Signature(rec) = sig then
+      if IsMaster(rec) then
+        ExportObject(rec);
+  end;
+end;
+
+function Initialize: integer;
+var
+  i: integer;
+  f: IInterface;
+begin
+  slObjects := TStringList.Create;
+  slObjects.Add('signature'#9'plugin'#9'local_id'#9'edid'#9'name'#9'winning_plugin'#9'keywords'#9'scripts'#9'data');
+
+  for i := 0 to Pred(FileCount) do begin
+    f := FileByIndex(i);
+    ExportGroup(f, 'BOOK');
+    ExportGroup(f, 'MISC');
+  end;
+
+  // Written beside this script, like FO4AP_ExportQuests.
+  slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
+  AddMessage(Format('FO4AP: %d BOOK and MISC records written to %s',
+    [slObjects.Count - 1, ScriptsPath]));
+
+  slObjects.Free;
+  Result := 0;
+end;
+
+end.
