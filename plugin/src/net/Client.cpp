@@ -2,6 +2,7 @@
 
 #include "core/Paths.h"
 #include "core/Settings.h"
+#include "deliver/Inbox.h"
 #include "generated/Checks.gen.h"
 #include "state/CheckQueue.h"
 #include "state/SlotBinding.h"
@@ -74,6 +75,7 @@ namespace net::Client
 					}
 					REX::ERROR("AP: slot refused: {}", joined);
 				});
+				m_ap.set_items_received_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnItems(a_items); });
 				m_ap.set_location_checked_handler([](const std::list<std::int64_t>& a_ids) {
 					REX::INFO("AP: server confirmed {} location(s) checked", a_ids.size());
 				});
@@ -111,11 +113,16 @@ namespace net::Client
 					if (!VerifyBinding()) {
 						return;
 					}
-					m_verified = true;
 					{
 						std::scoped_lock lock(g_lock);
+						if (g_gameChanged || !g_gameReady) {
+							return;  // another load started meanwhile; verify again next tick
+						}
+						m_verified = true;
 						g_newKeys.clear();  // SendAll's snapshot already includes them
+						deliver::Inbox::SetOpen(true);  // under g_lock, so a load cannot slip in between
 					}
+					REX::INFO("AP: item delivery open, {} item(s) received from the server", deliver::Inbox::Size());
 					SendAll();
 				} else if (!fresh.empty()) {
 					Send(fresh);
@@ -129,6 +136,7 @@ namespace net::Client
 				m_verified = false;  // verify the save against this seed on the next tick
 				m_goalSent = false;
 				m_blockedSeed.clear();
+				deliver::Inbox::Reset();  // the server now resends every item from index 0
 
 				m_goalKeys.clear();
 				if (a_slotData.contains("goal_keys")) {
@@ -139,6 +147,28 @@ namespace net::Client
 					REX::WARN("AP: apworld data {} differs from this DLL's data {}; update one of them", hash, generated::kDataHash);
 				}
 				REX::INFO("AP: slot data: faction {}, goal checks {}", a_slotData.value("base_game_faction", std::string{ "?" }), m_goalKeys.size());
+			}
+
+			// The server sends items in order with an index; on connect it resends all of them from 0.
+			void OnItems(const std::list<APClient::NetworkItem>& a_items)
+			{
+				for (const auto& item : a_items) {
+					deliver::Inbox::Inbound in{
+						.index = static_cast<std::uint32_t>(item.index),
+						.apId = item.item,
+						.itemName = m_ap.get_item_name(item.item, kGame),
+						.sender = m_ap.get_player_alias(item.player),
+						.location = m_ap.get_location_name(item.location, m_ap.get_player_game(item.player)),
+						.own = item.player == m_ap.get_player_number(),
+					};
+					if (!deliver::Inbox::Put(std::move(in))) {
+						// An index is missing (a packet was lost). Ask the server to resend everything.
+						REX::WARN("AP: item #{} arrived but only {} are known; resyncing", item.index, deliver::Inbox::Size());
+						m_ap.Sync();
+						return;
+					}
+				}
+				REX::INFO("AP: received {} item(s), {} in total", a_items.size(), deliver::Inbox::Size());
 			}
 
 			// A save belongs to one seed and slot. Bind an unbound save; refuse a mismatch.
@@ -156,7 +186,7 @@ namespace net::Client
 				}
 				if (m_blockedSeed != now.seed + "/" + now.slot) {  // log once, not every tick
 					m_blockedSeed = now.seed + "/" + now.slot;
-					REX::ERROR("AP: this save belongs to seed {} slot {}, but the server is seed {} slot {}. Not sending checks.",
+					REX::ERROR("AP: this save belongs to seed {} slot {}, but the server is seed {} slot {}. Not sending checks or delivering items.",
 						saved->seed, saved->slot, now.seed, now.slot);
 				}
 				return false;
@@ -277,6 +307,7 @@ namespace net::Client
 	{
 		std::scoped_lock lock(g_lock);
 		g_gameReady = false;
+		deliver::Inbox::SetOpen(false);  // no delivery until the next save is verified
 	}
 
 	void OnGameReady()
@@ -284,5 +315,6 @@ namespace net::Client
 		std::scoped_lock lock(g_lock);
 		g_gameReady = true;
 		g_gameChanged = true;
+		deliver::Inbox::SetOpen(false);  // closed at once; the network thread reopens it after verifying
 	}
 }

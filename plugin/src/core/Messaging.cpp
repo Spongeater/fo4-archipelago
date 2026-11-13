@@ -1,9 +1,12 @@
 #include "core/Messaging.h"
 
 #include "core/GameInfo.h"
+#include "deliver/Deliverer.h"
+#include "deliver/Registry.h"
 #include "detect/Registry.h"
 #include "net/Client.h"
 #include "state/CheckQueue.h"
+#include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
 
 namespace core::Messaging
@@ -48,17 +51,21 @@ namespace core::Messaging
 				REX::INFO("kGameDataReady data={}", reinterpret_cast<std::uintptr_t>(a_msg->data));
 				GameInfo::LogLoadedMasters();
 				detect::Registry::OnDataReady();
+				deliver::Registry::OnDataReady();
+				deliver::Deliverer::Start();
 				break;
 			case F4SEMsg::kPreLoadGame:
 				detect::Registry::OnPreLoad();
+				deliver::Deliverer::Pause();
 				net::Client::OnPreLoad();
 				break;
 			case F4SEMsg::kPostLoadGame:
 				// data is a bool in the pointer: true if the load succeeded.
 				if (a_msg->data) {
-					REX::INFO("Save loaded with {} checks already found", state::CheckQueue::Size());
+					REX::INFO("Save loaded with {} checks found, {} items received", state::CheckQueue::Size(), state::ReceivedIndex::Get());
 					detect::Registry::OnGameLoaded();
 					net::Client::OnGameReady();
+					deliver::Deliverer::Resume();
 				} else {
 					REX::WARN("Save load failed; detectors stay paused");
 				}
@@ -67,9 +74,11 @@ namespace core::Messaging
 				// A fresh character has no checks. F4SE may not call the co-save revert here.
 				state::CheckQueue::Clear();
 				state::SlotBinding::Revert();
-				REX::INFO("New game: checks and seed binding cleared");
+				state::ReceivedIndex::Revert();
+				REX::INFO("New game: checks, seed binding and received items cleared");
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();
+				deliver::Deliverer::Resume();
 				break;
 			default:
 				break;

@@ -1,6 +1,7 @@
 #include "core/GameInfo.h"
 #include "core/Messaging.h"
 #include "core/Settings.h"
+#include "deliver/Registry.h"
 #include "detect/Registry.h"
 #include "net/Client.h"
 #include "state/CheckQueue.h"
@@ -42,6 +43,7 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 
 	// Detectors report into the queue; the queue drops repeats.
 	detect::Registry::Build([](std::string_view a_key) { state::CheckQueue::Add(a_key); });
+	deliver::Registry::Build();
 
 	if (!core::Messaging::Register()) {
 		return false;

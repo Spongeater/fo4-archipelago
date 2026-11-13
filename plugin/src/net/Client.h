@@ -13,5 +13,5 @@ namespace net::Client
 
 	// Game lifecycle (any thread).
 	void OnPreLoad();    // a save starts loading: stop sending until it is ready
-	void OnGameReady();  // a save loaded or a new game started: verify the seed, resend everything
+	void OnGameReady();  // a save loaded or a new game started: verify the seed, resend everything, reopen delivery
 }

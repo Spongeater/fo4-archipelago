@@ -1,0 +1,145 @@
+#include "deliver/Deliverer.h"
+
+#include "deliver/Inbox.h"
+#include "deliver/Registry.h"
+#include "state/ReceivedIndex.h"
+
+#include <atomic>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
+
+namespace deliver::Deliverer
+{
+	namespace
+	{
+		constexpr auto        kInterval = std::chrono::milliseconds(500);
+		constexpr std::size_t kPerTick = 5;  // spread a big backlog over several ticks
+
+		// While one of these is open, items wait. Pausing menus, and menus that show the inventory.
+		constexpr std::array kBlockingMenus{
+			"LoadingMenu"sv, "MainMenu"sv, "PauseMenu"sv, "PipboyMenu"sv,
+			"ContainerMenu"sv, "BarterMenu"sv, "ExamineMenu"sv, "LooksMenu"sv,
+		};
+
+		std::jthread      g_thread;
+		std::atomic<bool> g_inGame{ false };
+		std::atomic<bool> g_taskPending{ false };
+		std::string       g_lastWait;  // game task only: last logged wait reason, to log changes once
+
+		// Why delivery must wait right now, or empty if it is safe.
+		std::string WaitReason()
+		{
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			if (!player) {
+				return "no player";
+			}
+			if (player->IsDead(true)) {
+				return "player is dead";
+			}
+			auto* ui = RE::UI::GetSingleton();
+			if (!ui) {
+				return "no UI";
+			}
+			for (const auto name : kBlockingMenus) {
+				if (ui->GetMenuOpen(RE::BSFixedString(name))) {
+					return std::string(name) + " open";
+				}
+			}
+			return {};
+		}
+
+		void ShowHUD(const generated::ItemRow* a_row, const Inbox::Inbound& a_item)
+		{
+			const auto name = a_row ? std::string(a_row->name) : a_item.itemName;
+			const auto count = (a_row && a_row->count > 1) ? std::format(" x{}", a_row->count) : std::string{};
+			const auto text = a_item.own ? std::format("Received {}{} ({})", name, count, a_item.location) :
+			                               std::format("Received {}{} from {} ({})", name, count, a_item.sender, a_item.location);
+			RE::SendHUDMessage::ShowHUDMessage(text.c_str(), "", false, false);
+		}
+
+		// Game task.
+		void Tick()
+		{
+			if (!g_inGame) {
+				return;  // a load started after this task was posted
+			}
+			auto next = state::ReceivedIndex::Get();
+			if (!Inbox::Get(next)) {
+				return;  // nothing new, or the save is not verified yet
+			}
+
+			const auto reason = WaitReason();
+			if (reason != g_lastWait) {
+				g_lastWait = reason;
+				if (!reason.empty()) {
+					REX::INFO("Deliver: waiting ({}), {} item(s) pending", reason, Inbox::Size() - next);
+				}
+			}
+			if (!reason.empty()) {
+				return;
+			}
+
+			for (std::size_t n = 0; n < kPerTick; ++n) {
+				const auto item = Inbox::Get(next);
+				if (!item) {
+					break;
+				}
+				const auto* row = Registry::Find(item->apId);
+				if (row) {
+					Registry::Deliver(*row);
+					REX::INFO("Deliver: #{} {} x{} from {} ({})", item->index, row->name, row->count, item->sender, item->location);
+				} else {
+					// Unknown here (newer apworld, or the form failed to resolve). Skip it so later items still arrive.
+					REX::WARN("Deliver: #{} {} (AP ID {}) has no handler in this build; skipped", item->index, item->itemName, item->apId);
+				}
+				ShowHUD(row, *item);
+				state::ReceivedIndex::Set(++next);
+			}
+		}
+	}
+
+	void Start()
+	{
+		if (g_thread.joinable()) {
+			return;
+		}
+		// Timer thread. It never touches game data: it only posts Tick() to the game.
+		g_thread = std::jthread([](std::stop_token a_stop) {
+			std::mutex                  mutex;
+			std::condition_variable_any wake;
+			while (!a_stop.stop_requested()) {
+				std::unique_lock lock(mutex);
+				wake.wait_for(lock, a_stop, kInterval, [] { return false; });
+				if (a_stop.stop_requested()) {
+					break;
+				}
+				// exchange(true) returns the old value: skip if the last task has not run yet.
+				if (g_inGame && !g_taskPending.exchange(true)) {
+					F4SE::GetTaskInterface()->AddTask([] {
+						Tick();
+						g_taskPending = false;
+					});
+				}
+			}
+		});
+	}
+
+	void Stop()
+	{
+		if (g_thread.joinable()) {
+			g_thread.request_stop();
+			g_thread.join();
+		}
+	}
+
+	void Pause()
+	{
+		g_inGame = false;
+	}
+
+	void Resume()
+	{
+		g_inGame = true;
+	}
+}
