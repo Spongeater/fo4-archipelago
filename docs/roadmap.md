@@ -141,7 +141,7 @@ Each system ships thin and is overhauled when its phase arrives.
 | Quest detection | Polling, completed flag only (phase 1) | Stage rules, SetStage hook or Papyrus shim, counters (phase 5) |
 | Check queue | De-duplicated set in the co-save (phase 1) | Entries cleared only when the server confirms (phase 2) |
 | AP connection | One slot, INI settings, simple retry (phase 2) | MCM status and buttons, backoff, error display (phase 7) |
-| Item delivery | Add-form filler only (phase 3) | Per-item handlers: weapons, perks, companions (phase 6) |
+| Item delivery | Add-form filler only (phase 3) | Per-item handlers: weapons, perks, companions. Hold all items until Out of Time (MQ102) reaches stage 10: the player's inventory is wiped before that point, so anything given earlier is lost (phase 6) |
 | Data pipeline | Hand-written JSON, generated DLL header (phase 1) | Apworld generated from the same JSON, drift check (phase 2), DLC blocks (phase 9) |
 | Gating | None (phases 1 to 5) | ESP globals, perk conditions, story gates (phase 6) |
 | Apworld logic | Flat, everything reachable (phase 2) | Regions and access rules (phase 6) |
