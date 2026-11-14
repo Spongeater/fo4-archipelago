@@ -107,3 +107,8 @@ Fresh seed, unbound save at level 3.
 - Mid-game save: the first poll after load reported Red Rocket, Sanctuary, Concord and Vault 111 within 5 s; Diamond City (not yet found) stayed pending. Catch-up works.
 - New game: Vault 111 was reported during the pre-war intro (MQ101 stage 10). Its marker record has Map Flags `11` (visible + can travel to), so `CanFastTravelToMarker` is true from the start. 13 markers in the load order have these flags: base game Vault 75, Vault 111, Mercer Safehouse, Relay Tower, Weatherby Savings & Loan; Far Harbor 6; Nuka-World 2. They need a per-row rule in the phase 5 list (for example a quest-stage gate).
 - `rule.after` gate (13 Nov 2026): on a new game, Vault 111 no longer fired during the intro; it fired right after the cryo pod (War Never Changes completed). The other starter locations fired as before. Phase 4 gate passed.
+
+## stat_threshold (phase 5a, 13 Nov 2026)
+
+- Pip-Boy stats polled through the shim (`GetStatsToWatch` string[] / `ReportStat` string+int) worked without issue; string arrays cross the bridge fine.
+- Loading a save with 300+ creature kills sent Animal Control (Animals Killed + Creatures Killed) on the first poll; new kills raised the reported count.
