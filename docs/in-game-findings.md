@@ -100,3 +100,9 @@ Fresh seed, unbound save at level 3.
 
 - Returning `std::vector<RE::TESObjectREFR*>` from a native (`FO4AP.GetMarkersToWatch`, as `ObjectReference[]`) crashed the game on the Papyrus VM thread at the first marker poll: CommonLibF4 `PackVariable<TESObjectREFR>` -> `VirtualMachine::CreateObject` -> null read (Addictol log, Fallout4.exe+211EDD0).
 - Fix: only plain values cross the bridge. The native returns form IDs (`int[]`); the script resolves them with `Game.GetForm` and reports back by ID. Rule for later natives: do not pass forms or references from C++ to Papyrus until object packing is understood.
+
+## Location discovery gate (13 Nov 2026)
+
+- No crash with the form-ID bridge; console open with polling running was fine. The 20:06 crash log came from the old DLL (installed 20:09).
+- Mid-game save: the first poll after load reported Red Rocket, Sanctuary, Concord and Vault 111 within 5 s; Diamond City (not yet found) stayed pending. Catch-up works.
+- New game: Vault 111 was reported during the pre-war intro (MQ101 stage 10). Its marker record has Map Flags `11` (visible + can travel to), so `CanFastTravelToMarker` is true from the start. 13 markers in the load order have these flags: base game Vault 75, Vault 111, Mercer Safehouse, Relay Tower, Weatherby Savings & Loan; Far Harbor 6; Nuka-World 2. They need a per-row rule in the phase 5 list (for example a quest-stage gate).
