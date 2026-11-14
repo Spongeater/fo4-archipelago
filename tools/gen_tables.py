@@ -16,6 +16,7 @@ Both outputs carry the same DATA_HASH so the DLL can tell when the apworld diffe
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import sys
@@ -30,8 +31,9 @@ OUT_PY = Path("apworld/fallout4/data/generated.py")
 # Rule kind -> the rule field that holds its number (None: no number). Kinds not listed are rejected.
 RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level",
               "kill_count": "count", "actor_killed": None, "item_equipped": None,
-              "marker_discovered": None}
-NO_FORM_RULES = {"level_reached"}  # rule kinds that do not point at a game form
+              "marker_discovered": None, "stat_threshold": "count"}
+NO_FORM_RULES = {"level_reached", "stat_threshold"}  # rule kinds that do not point at a game form
+STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected
 
 
@@ -89,7 +91,27 @@ def _cpp_row(row: dict, game: dict, registry: dict) -> str:
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'locations', row['key'])}, "
             f"{cpp_str(rule['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, "
             f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))}, "
-            f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage} }},")
+            f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage}, {cpp_str(rule_text(row))} }},")
+
+
+@functools.cache  # read the file once, like a GDScript static var filled on first use
+def known_stats() -> frozenset[str]:
+    return frozenset(json.loads((ROOT / STATS_FILE).read_text(encoding="utf-8"))["stats"])
+
+
+def rule_text(row: dict) -> str:
+    """The rule's text parameter. stat_threshold: its Pip-Boy stat labels joined by '|' (the row fires
+    when their sum reaches rule.count). Empty for other rule kinds."""
+    rule = row["rule"]
+    if rule["kind"] != "stat_threshold":
+        return ""
+    stats = rule.get("stats") or []
+    if not stats:
+        raise ValueError(f"{row['key']}: stat_threshold needs rule.stats")
+    unknown = [s for s in stats if s not in known_stats()]
+    if unknown:
+        raise ValueError(f"{row['key']}: unknown Pip-Boy stat(s) {unknown}; see {STATS_FILE}")
+    return "|".join(stats)
 
 
 def after_gate(row: dict) -> tuple[str, int, int]:
@@ -138,6 +160,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
+		std::string_view text;  // the rule's text parameter: stat_threshold stat labels, '|'-separated; else empty
 	}};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.

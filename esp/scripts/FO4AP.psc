@@ -10,3 +10,9 @@ int[] Function GetMarkersToWatch() native global
 
 ; Tell the DLL that the marker with this form ID is now discovered (CanFastTravelToMarker turned true).
 Function MarkerDiscovered(int aiFormID) native global
+
+; Pip-Boy stat labels the DLL needs (stat_threshold checks that have not fired). Empty while no game is loaded.
+string[] Function GetStatsToWatch() native global
+
+; Hand the DLL the current value of one Pip-Boy stat (from Game.QueryStat).
+Function ReportStat(string asName, int aiValue) native global

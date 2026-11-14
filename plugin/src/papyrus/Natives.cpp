@@ -1,6 +1,7 @@
 #include "papyrus/Natives.h"
 
 #include "detect/MarkerDiscoveredDetector.h"
+#include "detect/StatThresholdDetector.h"
 
 namespace papyrus::Natives
 {
@@ -36,6 +37,18 @@ namespace papyrus::Natives
 			detect::MarkerDiscoveredDetector::ReportDiscovered(static_cast<std::uint32_t>(a_formID));
 		}
 
+		// FO4AP.GetStatsToWatch(): Pip-Boy stat labels the DLL needs (stat_threshold rows not yet fired).
+		std::vector<std::string> GetStatsToWatch(std::monostate)
+		{
+			return detect::StatThresholdDetector::StatsToWatch();
+		}
+
+		// FO4AP.ReportStat(string asName, int aiValue): the current value of one stat (Game.QueryStat).
+		void ReportStat(std::monostate, std::string a_name, std::int32_t a_value)
+		{
+			detect::StatThresholdDetector::ReportStat(a_name, a_value);
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -44,6 +57,8 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "Log"sv, Log, true);
 			a_vm->BindNativeMethod(kScript, "GetMarkersToWatch"sv, GetMarkersToWatch, true);
 			a_vm->BindNativeMethod(kScript, "MarkerDiscovered"sv, MarkerDiscovered, true);
+			a_vm->BindNativeMethod(kScript, "GetStatsToWatch"sv, GetStatsToWatch, true);
+			a_vm->BindNativeMethod(kScript, "ReportStat"sv, ReportStat, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

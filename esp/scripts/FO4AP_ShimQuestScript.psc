@@ -13,6 +13,7 @@ EndEvent
 Event OnTimer(int aiTimerID)
 	If aiTimerID == MarkerTimerID
 		PollMarkers()
+		PollStats()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -42,6 +43,16 @@ Function TestMarkers()
 	While i < markers.Length
 		ObjectReference m = markers[i]
 		FO4AP.Log("TestMarkers: " + m + " visible=" + m.IsMapMarkerVisible() + " fastTravel=" + m.CanFastTravelToMarker() + " distance=" + (player.GetDistance(m) as int))
+		i += 1
+	EndWhile
+EndFunction
+
+; Stat checks: report every Pip-Boy stat the DLL asks for. The DLL sums them and decides (phase 4 spike C).
+Function PollStats()
+	string[] names = FO4AP.GetStatsToWatch()
+	int i = 0
+	While i < names.Length
+		FO4AP.ReportStat(names[i], Game.QueryStat(names[i]))
 		i += 1
 	EndWhile
 EndFunction
