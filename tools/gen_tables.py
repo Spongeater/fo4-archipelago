@@ -32,7 +32,7 @@ OUT_PY = Path("apworld/fallout4/data/generated.py")
 RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level",
               "kill_count": "count", "actor_killed": None, "item_equipped": None,
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
-              "location_cleared": None}
+              "location_cleared": None, "quest_stage_done": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected
@@ -114,8 +114,14 @@ def known_stats() -> frozenset[str]:
 
 def rule_text(row: dict) -> str:
     """The rule's text parameter. stat_threshold: its Pip-Boy stat labels joined by '|' (the row fires
-    when their sum reaches rule.count). Empty for other rule kinds."""
+    when their sum reaches rule.count). quest_stage_done: its stages joined by '|' (any one fires the row).
+    Empty for other rule kinds."""
     rule = row["rule"]
+    if rule["kind"] == "quest_stage_done":
+        stages = [int(s) for s in rule.get("stages") or []]
+        if not stages or min(stages) < 0:
+            raise ValueError(f"{row['key']}: quest_stage_done needs rule.stages (non-negative)")
+        return "|".join(str(s) for s in stages)
     if rule["kind"] != "stat_threshold":
         return ""
     stats = rule.get("stats") or []
@@ -173,7 +179,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter: stat_threshold stat labels, '|'-separated; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages; else empty
 	}};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.

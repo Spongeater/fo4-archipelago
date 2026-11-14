@@ -50,6 +50,12 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "" },', lines)
         self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x000ABC, "Copy", -1, "base", "", 0x000000, 0, "" },', lines)
 
+    def test_quest_stage_done_stages_in_text(self):
+        text = gt.render_cpp([row("mq.a", {"kind": "quest_stage_done", "stages": [500, 1100]})], REGISTRY, "")
+        self.assertIn('"quest_stage_done", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "500|1100" }', text)
+        with self.assertRaises(ValueError):
+            gt.render_cpp([row("mq.a", {"kind": "quest_stage_done"})], REGISTRY, "")
+
     def test_alternatives_add_rows_with_their_own_rule(self):
         r = row("location.w", {"kind": "marker_discovered"})
         r["alternatives"] = [{"rule": {"kind": "quest_stage", "stage": 1300},

@@ -15,6 +15,7 @@ Event OnTimer(int aiTimerID)
 		PollMarkers()
 		PollStats()
 		PollWorkshops()
+		PollQuestStages()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -43,6 +44,19 @@ Function PollWorkshops()
 			FO4AP.WorkshopOwned(ids[i])
 		EndIf
 		i += 1
+	EndWhile
+EndFunction
+
+; Quest stages: report every watched (quest, stage) pair whose stage is done. The DLL ignores repeats.
+Function PollQuestStages()
+	int[] pairs = FO4AP.GetQuestStagesToWatch()
+	int i = 0
+	While i + 1 < pairs.Length
+		Quest q = Game.GetForm(pairs[i]) as Quest
+		If q && q.IsStageDone(pairs[i + 1])
+			FO4AP.QuestStageDone(pairs[i], pairs[i + 1])
+		EndIf
+		i += 2
 	EndWhile
 EndFunction
 

@@ -22,3 +22,9 @@ int[] Function GetWorkshopsToWatch() native global
 
 ; Tell the DLL that the workshop with this form ID now belongs to the player (WorkshopScript.OwnedByPlayer).
 Function WorkshopOwned(int aiFormID) native global
+
+; Flat pairs the DLL wants checked: quest form ID, stage, quest form ID, stage, ... Empty while no game is loaded.
+int[] Function GetQuestStagesToWatch() native global
+
+; Tell the DLL that Quest.IsStageDone is true for this quest and stage.
+Function QuestStageDone(int aiQuestFormID, int aiStage) native global

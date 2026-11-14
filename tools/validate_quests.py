@@ -40,6 +40,7 @@ class DumpQuest:
     dnam: str
     complete_stages: list[int] = field(default_factory=list)
     fail_stages: list[int] = field(default_factory=list)
+    stages: set[int] = field(default_factory=set)  # every stage the record has
 
     @property
     def form(self) -> str:
@@ -118,6 +119,7 @@ def load_dump(dump_dir: Path) -> list[DumpQuest]:
         if q is None or not r["stage"].strip().lstrip("-").isdigit():
             continue
         stage = int(r["stage"])
+        q.stages.add(stage)
         flags = r.get("log_flags", "")
         if has_flag(flags, LOG_COMPLETE_BIT, "complete quest") and stage not in q.complete_stages:
             q.complete_stages.append(stage)
@@ -173,8 +175,19 @@ def validate_row(row: dict, dump: list[DumpQuest]) -> RowResult:
         res.messages.append(f"name differs: list '{row['name']}', game '{q.name}'")
     if not q.name:
         res.messages.append("record has no display name (hidden quest)")
-    if row["rule"]["kind"] == "quest_completed" and not q.complete_stages:
+    kind = row["rule"]["kind"]
+    if kind == "quest_completed" and not q.complete_stages:
         res.messages.append("no stage with a Complete Quest log entry; may need quest_stage")
+    if kind == "quest_completed" and not q.run_once:
+        res.messages.append("not run-once: the completed flag can reset; consider quest_stage_done")
+    if kind == "quest_stage_done":
+        missing = [s for s in row["rule"].get("stages", []) if s not in q.stages]
+        if missing:
+            res.status = "error"
+            res.messages.append(f"stage(s) {missing} not on the quest (stages: {sorted(q.stages)})")
+        fails = [s for s in row["rule"].get("stages", []) if s in q.fail_stages]
+        if fails:
+            res.messages.append(f"stage(s) {fails} also carry a Fail Quest log entry")
     return res
 
 

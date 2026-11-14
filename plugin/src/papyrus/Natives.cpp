@@ -1,6 +1,7 @@
 #include "papyrus/Natives.h"
 
 #include "detect/MarkerDiscoveredDetector.h"
+#include "detect/QuestStageDoneDetector.h"
 #include "detect/StatThresholdDetector.h"
 #include "detect/WorkshopOwnedDetector.h"
 
@@ -66,6 +67,18 @@ namespace papyrus::Natives
 			detect::WorkshopOwnedDetector::ReportOwned(static_cast<std::uint32_t>(a_formID));
 		}
 
+		// FO4AP.GetQuestStagesToWatch(): flat pairs (quest form ID, stage, ...) the DLL wants IsStageDone checked for.
+		std::vector<std::int32_t> GetQuestStagesToWatch(std::monostate)
+		{
+			return detect::QuestStageDoneDetector::PendingPairs();
+		}
+
+		// FO4AP.QuestStageDone(int aiQuestFormID, int aiStage): the shim saw IsStageDone turn true.
+		void QuestStageDone(std::monostate, std::int32_t a_questFormID, std::int32_t a_stage)
+		{
+			detect::QuestStageDoneDetector::ReportStageDone(static_cast<std::uint32_t>(a_questFormID), a_stage);
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -78,6 +91,8 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "ReportStat"sv, ReportStat, true);
 			a_vm->BindNativeMethod(kScript, "GetWorkshopsToWatch"sv, GetWorkshopsToWatch, true);
 			a_vm->BindNativeMethod(kScript, "WorkshopOwned"sv, WorkshopOwned, true);
+			a_vm->BindNativeMethod(kScript, "GetQuestStagesToWatch"sv, GetQuestStagesToWatch, true);
+			a_vm->BindNativeMethod(kScript, "QuestStageDone"sv, QuestStageDone, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}
