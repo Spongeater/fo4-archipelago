@@ -47,8 +47,8 @@ class Achievements(DefaultOnToggle):
 
 
 class LocationDiscovery(DefaultOnToggle):
-    """Checks for discovering locations (the map marker becomes fast-travelable). Version 0.1 has a
-    starter set: Sanctuary, Red Rocket Truck Stop, Concord, Vault 111 and Diamond City."""
+    """Checks for discovering locations: one per marked base-game location (238), sent when its map
+    marker becomes fast-travelable. Locations found before the mod count on the first load."""
     display_name = "Location Discovery"
 
 
