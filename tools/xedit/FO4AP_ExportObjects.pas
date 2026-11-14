@@ -131,8 +131,21 @@ begin
     Clean('Base=' + GetElementEditValues(win, 'NAME') + '; Location=' + EditorID(loc) + '; Cell=' + EditorID(cell)));
 end;
 
+// True if WorkshopScript is attached to the reference itself or to its base object (base-game
+// workbenches carry it on the base CONT; some DLC refs carry it on the ref).
+function IsWorkshop(win: IInterface): boolean;
+var
+  base: IInterface;
+begin
+  Result := Pos('WorkshopScript', Scripts(win)) > 0;
+  if Result then Exit;
+  base := LinksTo(ElementBySignature(win, 'NAME'));
+  if Assigned(base) then
+    Result := Pos('WorkshopScript', Scripts(WinningOverride(base))) > 0;
+end;
+
 // Placed references: map markers (REFR whose base object is the MapMarker static, Fallout4.esm 0x10)
-// and workshops (REFR with WorkshopScript attached; listed with the pseudo-keyword "Workshop").
+// and workshops (REFR whose own or base object's scripts include WorkshopScript; pseudo-keyword "Workshop").
 procedure ExportPlacedRefs(f: IInterface);
 var
   i: integer;
@@ -142,7 +155,7 @@ begin
     rec := RecordByIndex(f, i);
     if Signature(rec) <> 'REFR' then Continue;
     if not IsMaster(rec) then Continue;
-    if Pos('WorkshopScript', Scripts(WinningOverride(rec))) > 0 then begin
+    if IsWorkshop(WinningOverride(rec)) then begin
       ExportWorkshop(rec);
       Continue;
     end;
