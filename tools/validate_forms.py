@@ -39,7 +39,7 @@ DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 # Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
 RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
                    "item_equipped": {"NOTE"}, "marker_discovered": {"REFR"},
-                   "workshop_owned": {"REFR"}}
+                   "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 

@@ -31,7 +31,8 @@ OUT_PY = Path("apworld/fallout4/data/generated.py")
 # Rule kind -> the rule field that holds its number (None: no number). Kinds not listed are rejected.
 RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": None, "level_reached": "level",
               "kill_count": "count", "actor_killed": None, "item_equipped": None,
-              "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None}
+              "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
+              "location_cleared": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected

@@ -1,5 +1,5 @@
 {
-  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_ and NOTE record, every placed map marker
+  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_, NOTE and LCTN record, every placed map marker
   (REFR of the MapMarker static) and every placed workshop (REFR with WorkshopScript attached),
   to one TSV file (reference only).
 
@@ -9,7 +9,8 @@
   Perk magazines are BOOK records, bobbleheads are MISC records. Keywords, attached scripts
   and the BOOK DNAM fields help confirm which records are collectibles. RACE records are the
   kill-count filters; NPC_ records (data = race) name unique targets such as Swan. NOTE records are
-  holotapes; data holds their type and program fields, which mark the holotape games. For map markers,
+  holotapes; data holds their type and program fields, which mark the holotape games. LCTN records are
+  locations (cleared checks); data names the parent location and the world map marker. For map markers,
   name is the marker's map name and data lists the Map Marker fields (type, flags). For workshops, name
   is the name of the ref's location (XLRL, else its cell's location) and data names the base object and cell.
   The placed-reference pass walks every record of every plugin, so the script takes a few minutes.
@@ -90,6 +91,9 @@ begin
     data := 'Race=' + GetElementEditValues(win, 'RNAM')
   else if Signature(win) = 'RACE' then
     data := ''
+  else if Signature(win) = 'LCTN' then
+    // Parent location and world map marker (MNAM), both as "EDID [SIG:ID]" edit values.
+    data := 'Parent=' + GetElementEditValues(win, 'PNAM') + '; Marker=' + GetElementEditValues(win, 'MNAM')
   else if Signature(win) = 'NOTE' then
     data := 'DNAM=' + GetElementEditValues(win, 'DNAM') + '; PNAM=' + GetElementEditValues(win, 'PNAM') +
       '; SNAM=' + GetElementEditValues(win, 'SNAM')
@@ -210,12 +214,13 @@ begin
     ExportGroup(f, 'RACE');
     ExportGroup(f, 'NPC_');
     ExportGroup(f, 'NOTE');
+    ExportGroup(f, 'LCTN');
     ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, map marker and workshop records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, LCTN, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;
