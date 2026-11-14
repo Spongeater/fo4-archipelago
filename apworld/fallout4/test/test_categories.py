@@ -57,7 +57,8 @@ class TestUniqueKillsOff(Fallout4TestBase):
         self.assertLessEqual(ACHIEVEMENTS, names)
 
 
-STARTER_LOCATIONS = {"Sanctuary", "Red Rocket Truck Stop", "Concord", "Vault 111", "Diamond City"}
+STARTER_LOCATIONS = {"Sanctuary Discovered", "Red Rocket Truck Stop Discovered", "Concord Discovered",
+                     "Vault 111 Discovered", "Diamond City Discovered"}
 
 
 class TestLocationsOn(Fallout4TestBase):

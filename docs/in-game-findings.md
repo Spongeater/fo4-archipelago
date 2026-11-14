@@ -131,3 +131,8 @@ Fresh seed, unbound save at level 3.
 - `workshop_owned` (shim polls WorkshopScript.OwnedByPlayer): on a mid-game save the first poll sent all 11 owned settlements, including Farm01 (Tenpines Bluff), Farm02 (Nordhagen Beach) and Farm03 (Oberland Station); the user confirmed the list. Unlocking Coastal Cottage sent its check within the poll.
 - Home Plate sets OwnedByPlayer on purchase like any other settlement.
 - FO4Edit reports the attached script as `workshopscript` (lower case); the export matches it case-insensitively.
+
+## Cleared locations (phase 5, 14 Nov 2026)
+
+- Per location (`location_cleared`): loading a mid-game save sent 16 checks on the first poll. Several had `cleared=false everCleared=true` (Corvega, The Castle, Starlight Drive In, Sunshine Tidings, USAF Satellite Station Olivia): enemies came back or the location became a settlement, so reading everCleared matters. Clearing Hardware Town sent its check within the poll.
+- Counted: with cleared_location_count 20, all 20 "Locations Cleared" checks fired on a save with 21 cleared, so the stat label "Dungeons Cleared" is the Pip-Boy's Locations Cleared.

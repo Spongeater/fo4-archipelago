@@ -4,7 +4,7 @@
   "rows": [
     {
       "key": "location.abernathy_farm",
-      "name": "Abernathy Farm",
+      "name": "Abernathy Farm Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x06F5D4",
@@ -22,7 +22,7 @@
     },
     {
       "key": "location.andrew_station",
-      "name": "Andrew Station",
+      "name": "Andrew Station Discovered",
       "kind": "location",
       "game": {
         "edid": "AndrewStationMapMarkerRef",
@@ -41,7 +41,7 @@
     },
     {
       "key": "location.arcjet_systems",
-      "name": "ArcJet Systems",
+      "name": "ArcJet Systems Discovered",
       "kind": "location",
       "game": {
         "edid": "ArcjetSystemsMapMarkerRef",
@@ -60,7 +60,7 @@
     },
     {
       "key": "location.atlantic_offices",
-      "name": "Atlantic Offices",
+      "name": "Atlantic Offices Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD9E",
@@ -78,7 +78,7 @@
     },
     {
       "key": "location.atom_cats_garage",
-      "name": "Atom Cats Garage",
+      "name": "Atom Cats Garage Discovered",
       "kind": "location",
       "game": {
         "edid": "AtomCatGarageMapMarkerRef",
@@ -97,7 +97,7 @@
     },
     {
       "key": "location.back_street_apparel",
-      "name": "Back Street Apparel",
+      "name": "Back Street Apparel Discovered",
       "kind": "location",
       "game": {
         "edid": "BackStreetApparelMapMarkerRef",
@@ -116,7 +116,7 @@
     },
     {
       "key": "location.badtfl_regional_office",
-      "name": "BADTFL Regional Office",
+      "name": "BADTFL Regional Office Discovered",
       "kind": "location",
       "game": {
         "edid": "BADTFLRegionalOfficeMapMarker",
@@ -135,7 +135,7 @@
     },
     {
       "key": "location.beantown_brewery",
-      "name": "Beantown Brewery",
+      "name": "Beantown Brewery Discovered",
       "kind": "location",
       "game": {
         "edid": "BeantownBreweryMapMarker",
@@ -154,7 +154,7 @@
     },
     {
       "key": "location.bedford_station",
-      "name": "Bedford Station",
+      "name": "Bedford Station Discovered",
       "kind": "location",
       "game": {
         "edid": "BedfordStationMapMarker",
@@ -173,7 +173,7 @@
     },
     {
       "key": "location.big_johns_salvage",
-      "name": "Big John's Salvage",
+      "name": "Big John's Salvage Discovered",
       "kind": "location",
       "game": {
         "edid": "BigJohnsSalvageMapMarkerRef",
@@ -192,7 +192,7 @@
     },
     {
       "key": "location.boston_airport",
-      "name": "Boston Airport",
+      "name": "Boston Airport Discovered",
       "kind": "location",
       "game": {
         "edid": "BoSAirportMapMarker",
@@ -211,7 +211,7 @@
     },
     {
       "key": "location.boston_bugle_building",
-      "name": "Boston Bugle Building",
+      "name": "Boston Bugle Building Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09FB56",
@@ -229,7 +229,7 @@
     },
     {
       "key": "location.boston_common",
-      "name": "Boston Common",
+      "name": "Boston Common Discovered",
       "kind": "location",
       "game": {
         "edid": "BostonCommonMapMarkerRef",
@@ -248,7 +248,7 @@
     },
     {
       "key": "location.boston_mayoral_shelter",
-      "name": "Boston Mayoral Shelter",
+      "name": "Boston Mayoral Shelter Discovered",
       "kind": "location",
       "game": {
         "edid": "BostonMayoralShelterMapMarkerRef",
@@ -267,7 +267,7 @@
     },
     {
       "key": "location.boston_police_rationing_site",
-      "name": "Boston Police Rationing Site",
+      "name": "Boston Police Rationing Site Discovered",
       "kind": "location",
       "game": {
         "edid": "BostonPoliceRationingSiteMapMarkerRef",
@@ -286,7 +286,7 @@
     },
     {
       "key": "location.boston_public_library",
-      "name": "Boston Public Library",
+      "name": "Boston Public Library Discovered",
       "kind": "location",
       "game": {
         "edid": "BostonPublicLibraryMapMarkerRef",
@@ -305,7 +305,7 @@
     },
     {
       "key": "location.boylston_club",
-      "name": "Boylston Club",
+      "name": "Boylston Club Discovered",
       "kind": "location",
       "game": {
         "edid": "BoylstonClubMapMarkerREF",
@@ -324,7 +324,7 @@
     },
     {
       "key": "location.breakheart_banks",
-      "name": "Breakheart Banks",
+      "name": "Breakheart Banks Discovered",
       "kind": "location",
       "game": {
         "edid": "BreakheartBanksMapMarker",
@@ -343,7 +343,7 @@
     },
     {
       "key": "location.bunker_hill",
-      "name": "Bunker Hill",
+      "name": "Bunker Hill Discovered",
       "kind": "location",
       "game": {
         "edid": "BunkerHillMonumentMapMarker",
@@ -362,7 +362,7 @@
     },
     {
       "key": "location.c_i_t_ruins",
-      "name": "C.I.T. Ruins",
+      "name": "C.I.T. Ruins Discovered",
       "kind": "location",
       "game": {
         "edid": "CITRuinsMapMarker",
@@ -381,7 +381,7 @@
     },
     {
       "key": "location.cabot_house",
-      "name": "Cabot House",
+      "name": "Cabot House Discovered",
       "kind": "location",
       "game": {
         "edid": "CabotHouseMapMarkerRef",
@@ -400,7 +400,7 @@
     },
     {
       "key": "location.cambridge_campus_diner",
-      "name": "Cambridge Campus Diner",
+      "name": "Cambridge Campus Diner Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A96D4",
@@ -418,7 +418,7 @@
     },
     {
       "key": "location.cambridge_police_station",
-      "name": "Cambridge Police Station",
+      "name": "Cambridge Police Station Discovered",
       "kind": "location",
       "game": {
         "edid": "CambridgePDMapMarkerRef",
@@ -437,7 +437,7 @@
     },
     {
       "key": "location.cambridge_polymer_labs",
-      "name": "Cambridge Polymer Labs",
+      "name": "Cambridge Polymer Labs Discovered",
       "kind": "location",
       "game": {
         "edid": "CambridgePolymerLabsMapMarker",
@@ -456,7 +456,7 @@
     },
     {
       "key": "location.campus_law_offices",
-      "name": "Campus Law Offices",
+      "name": "Campus Law Offices Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A96DE",
@@ -474,7 +474,7 @@
     },
     {
       "key": "location.capsized_factory",
-      "name": "Capsized Factory",
+      "name": "Capsized Factory Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD96",
@@ -492,7 +492,7 @@
     },
     {
       "key": "location.charles_view_amphitheater",
-      "name": "Charles View Amphitheater",
+      "name": "Charles View Amphitheater Discovered",
       "kind": "location",
       "game": {
         "edid": "CharlesViewAmpitheatreMapMarkerRef",
@@ -511,7 +511,7 @@
     },
     {
       "key": "location.chestnut_hillock_reservoir",
-      "name": "Chestnut Hillock Reservoir",
+      "name": "Chestnut Hillock Reservoir Discovered",
       "kind": "location",
       "game": {
         "edid": "ChestnutHillockReservoirMapMarkerRef",
@@ -530,7 +530,7 @@
     },
     {
       "key": "location.coast_guard_pier",
-      "name": "Coast Guard Pier",
+      "name": "Coast Guard Pier Discovered",
       "kind": "location",
       "game": {
         "edid": "CoastGuardPierMapMarkerRef",
@@ -549,7 +549,7 @@
     },
     {
       "key": "location.coastal_cottage",
-      "name": "Coastal Cottage",
+      "name": "Coastal Cottage Discovered",
       "kind": "location",
       "game": {
         "edid": "CoastalCottageMapMarkerREF",
@@ -568,7 +568,7 @@
     },
     {
       "key": "location.college_square",
-      "name": "College Square",
+      "name": "College Square Discovered",
       "kind": "location",
       "game": {
         "edid": "CollegeSquareMapMarker",
@@ -587,7 +587,7 @@
     },
     {
       "key": "location.collegiate_administration_building",
-      "name": "Collegiate Administration Building",
+      "name": "Collegiate Administration Building Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A96D2",
@@ -605,7 +605,7 @@
     },
     {
       "key": "location.combat_zone",
-      "name": "Combat Zone",
+      "name": "Combat Zone Discovered",
       "kind": "location",
       "game": {
         "edid": "CombatZoneMapMarker",
@@ -624,7 +624,7 @@
     },
     {
       "key": "location.concord",
-      "name": "Concord",
+      "name": "Concord Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x082138",
@@ -642,7 +642,7 @@
     },
     {
       "key": "location.corvega_assembly_plant",
-      "name": "Corvega Assembly Plant",
+      "name": "Corvega Assembly Plant Discovered",
       "kind": "location",
       "game": {
         "edid": "CorvegaAssemblyPlantMapMarker",
@@ -661,7 +661,7 @@
     },
     {
       "key": "location.county_crossing",
-      "name": "County Crossing",
+      "name": "County Crossing Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1DA",
@@ -679,7 +679,7 @@
     },
     {
       "key": "location.covenant",
-      "name": "Covenant",
+      "name": "Covenant Discovered",
       "kind": "location",
       "game": {
         "edid": "CovenantMapMarker",
@@ -698,7 +698,7 @@
     },
     {
       "key": "location.crater_house",
-      "name": "Crater House",
+      "name": "Crater House Discovered",
       "kind": "location",
       "game": {
         "edid": "CraterHouseMapMarker",
@@ -717,7 +717,7 @@
     },
     {
       "key": "location.crater_of_atom",
-      "name": "Crater of Atom",
+      "name": "Crater of Atom Discovered",
       "kind": "location",
       "game": {
         "edid": "GlowingSeaCraterMapMarkerREF",
@@ -736,7 +736,7 @@
     },
     {
       "key": "location.croup_manor",
-      "name": "Croup Manor",
+      "name": "Croup Manor Discovered",
       "kind": "location",
       "game": {
         "edid": "CroupManorMapMarker",
@@ -755,7 +755,7 @@
     },
     {
       "key": "location.custom_house_tower",
-      "name": "Custom House Tower",
+      "name": "Custom House Tower Discovered",
       "kind": "location",
       "game": {
         "edid": "CustomHouseTowerMapMarkerRef",
@@ -774,7 +774,7 @@
     },
     {
       "key": "location.cutler_bend",
-      "name": "Cutler Bend",
+      "name": "Cutler Bend Discovered",
       "kind": "location",
       "game": {
         "edid": "CutlerBendMapMarkerRef",
@@ -793,7 +793,7 @@
     },
     {
       "key": "location.d_b_technical_high_school",
-      "name": "D.B. Technical High School",
+      "name": "D.B. Technical High School Discovered",
       "kind": "location",
       "game": {
         "edid": "DBTechHighSchoolMapMarkerRef",
@@ -812,7 +812,7 @@
     },
     {
       "key": "location.dark_hollow_pond",
-      "name": "Dark Hollow Pond",
+      "name": "Dark Hollow Pond Discovered",
       "kind": "location",
       "game": {
         "edid": "DarkHollowPondMapMarker",
@@ -831,7 +831,7 @@
     },
     {
       "key": "location.dartmouth_professional_building",
-      "name": "Dartmouth Professional Building",
+      "name": "Dartmouth Professional Building Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x225BB1",
@@ -849,7 +849,7 @@
     },
     {
       "key": "location.decayed_reactor_site",
-      "name": "Decayed Reactor Site",
+      "name": "Decayed Reactor Site Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADDA2",
@@ -867,7 +867,7 @@
     },
     {
       "key": "location.decrepit_factory",
-      "name": "Decrepit Factory",
+      "name": "Decrepit Factory Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADDA0",
@@ -885,7 +885,7 @@
     },
     {
       "key": "location.diamond_city",
-      "name": "Diamond City",
+      "name": "Diamond City Discovered",
       "kind": "location",
       "game": {
         "edid": "DiamondCityMapMarkerRef",
@@ -904,7 +904,7 @@
     },
     {
       "key": "location.diamond_city_market",
-      "name": "Diamond City Market",
+      "name": "Diamond City Market Discovered",
       "kind": "location",
       "game": {
         "edid": "DiamondCityMarketMapMarkerREF",
@@ -923,7 +923,7 @@
     },
     {
       "key": "location.drumlin_diner",
-      "name": "Drumlin Diner",
+      "name": "Drumlin Diner Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0EDCEE",
@@ -941,7 +941,7 @@
     },
     {
       "key": "location.dunwich_borers",
-      "name": "Dunwich Borers",
+      "name": "Dunwich Borers Discovered",
       "kind": "location",
       "game": {
         "edid": "DunwichBorersMapMarker",
@@ -960,7 +960,7 @@
     },
     {
       "key": "location.east_boston_police_station",
-      "name": "East Boston Police Station",
+      "name": "East Boston Police Station Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x186BD0",
@@ -978,7 +978,7 @@
     },
     {
       "key": "location.east_boston_preparatory_school",
-      "name": "East Boston Preparatory School",
+      "name": "East Boston Preparatory School Discovered",
       "kind": "location",
       "game": {
         "edid": "EastBostonPrepSchoolMapMarker",
@@ -997,7 +997,7 @@
     },
     {
       "key": "location.easy_city_downs",
-      "name": "Easy City Downs",
+      "name": "Easy City Downs Discovered",
       "kind": "location",
       "game": {
         "edid": "EasyCityDownsMapMarkerRef",
@@ -1016,7 +1016,7 @@
     },
     {
       "key": "location.edge_of_the_glowing_sea",
-      "name": "Edge of the Glowing Sea",
+      "name": "Edge of the Glowing Sea Discovered",
       "kind": "location",
       "game": {
         "edid": "GlowingSeaEdgeMapMarker",
@@ -1035,7 +1035,7 @@
     },
     {
       "key": "location.egret_tours_marina",
-      "name": "Egret Tours Marina",
+      "name": "Egret Tours Marina Discovered",
       "kind": "location",
       "game": {
         "edid": "EgretToursMarinaMapMarkerRef",
@@ -1054,7 +1054,7 @@
     },
     {
       "key": "location.electrical_hobbyists_club",
-      "name": "Electrical Hobbyist's Club",
+      "name": "Electrical Hobbyist's Club Discovered",
       "kind": "location",
       "game": {
         "edid": "CountyWaterTowerMapMarkerRef",
@@ -1073,7 +1073,7 @@
     },
     {
       "key": "location.fairline_hill_estates",
-      "name": "Fairline Hill Estates",
+      "name": "Fairline Hill Estates Discovered",
       "kind": "location",
       "game": {
         "edid": "FairlineHillsMapMarker",
@@ -1092,7 +1092,7 @@
     },
     {
       "key": "location.fallen_skybridge",
-      "name": "Fallen Skybridge",
+      "name": "Fallen Skybridge Discovered",
       "kind": "location",
       "game": {
         "edid": "FallenSkybridgeMapMarker",
@@ -1111,7 +1111,7 @@
     },
     {
       "key": "location.fallons_department_store",
-      "name": "Fallon's Department Store",
+      "name": "Fallon's Department Store Discovered",
       "kind": "location",
       "game": {
         "edid": "FallonsDepartmentStoreMapMarkerRef",
@@ -1130,7 +1130,7 @@
     },
     {
       "key": "location.faneuil_hall",
-      "name": "Faneuil Hall",
+      "name": "Faneuil Hall Discovered",
       "kind": "location",
       "game": {
         "edid": "FaneuilHallMapMarkerRef",
@@ -1149,7 +1149,7 @@
     },
     {
       "key": "location.federal_ration_stockpile",
-      "name": "Federal Ration Stockpile",
+      "name": "Federal Ration Stockpile Discovered",
       "kind": "location",
       "game": {
         "edid": "FederalRationStockPile",
@@ -1168,7 +1168,7 @@
     },
     {
       "key": "location.federal_supply_cache_84ne",
-      "name": "Federal supply cache 84NE",
+      "name": "Federal supply cache 84NE Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD9C",
@@ -1186,7 +1186,7 @@
     },
     {
       "key": "location.federal_surveillance_center_k_21b",
-      "name": "Federal Surveillance Center K-21B",
+      "name": "Federal Surveillance Center K-21B Discovered",
       "kind": "location",
       "game": {
         "edid": "FederalSurveillanceMapMarkerRef",
@@ -1205,7 +1205,7 @@
     },
     {
       "key": "location.fens_street_sewer",
-      "name": "Fens Street Sewer",
+      "name": "Fens Street Sewer Discovered",
       "kind": "location",
       "game": {
         "edid": "FensStreetSewerMapMarkerRef",
@@ -1224,7 +1224,7 @@
     },
     {
       "key": "location.fiddlers_green_trailer_estates",
-      "name": "Fiddler's Green Trailer Estates",
+      "name": "Fiddler's Green Trailer Estates Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x078C76",
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "location.finch_farm",
-      "name": "Finch Farm",
+      "name": "Finch Farm Discovered",
       "kind": "location",
       "game": {
         "edid": "FinchFarmMapMarkerRef",
@@ -1261,7 +1261,7 @@
     },
     {
       "key": "location.forest_grove_marsh",
-      "name": "Forest Grove Marsh",
+      "name": "Forest Grove Marsh Discovered",
       "kind": "location",
       "game": {
         "edid": "ForestGroveMarshMapMarkerRef",
@@ -1280,7 +1280,7 @@
     },
     {
       "key": "location.forgotten_church",
-      "name": "Forgotten Church",
+      "name": "Forgotten Church Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD98",
@@ -1298,7 +1298,7 @@
     },
     {
       "key": "location.fort_hagen",
-      "name": "Fort Hagen",
+      "name": "Fort Hagen Discovered",
       "kind": "location",
       "game": {
         "edid": "FortHagenMapMarker",
@@ -1317,7 +1317,7 @@
     },
     {
       "key": "location.fort_hagen_filling_station",
-      "name": "Fort Hagen Filling Station",
+      "name": "Fort Hagen Filling Station Discovered",
       "kind": "location",
       "game": {
         "edid": "FortHagenMapMarker001",
@@ -1336,7 +1336,7 @@
     },
     {
       "key": "location.fort_hagen_satellite_array",
-      "name": "Fort Hagen Satellite Array",
+      "name": "Fort Hagen Satellite Array Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x02B4D0",
@@ -1354,7 +1354,7 @@
     },
     {
       "key": "location.fort_strong",
-      "name": "Fort Strong",
+      "name": "Fort Strong Discovered",
       "kind": "location",
       "game": {
         "edid": "FortStrongMapMarkerRef",
@@ -1373,7 +1373,7 @@
     },
     {
       "key": "location.four_leaf_fishpacking_plant",
-      "name": "Four Leaf Fishpacking Plant",
+      "name": "Four Leaf Fishpacking Plant Discovered",
       "kind": "location",
       "game": {
         "edid": "FourLeafFishpackingMapMarkerRef",
@@ -1392,7 +1392,7 @@
     },
     {
       "key": "location.fraternal_post_115",
-      "name": "Fraternal Post 115",
+      "name": "Fraternal Post 115 Discovered",
       "kind": "location",
       "game": {
         "edid": "FraternalPost115MapMarker",
@@ -1411,7 +1411,7 @@
     },
     {
       "key": "location.garden_terrace",
-      "name": "Garden Terrace",
+      "name": "Garden Terrace Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x06F322",
@@ -1429,7 +1429,7 @@
     },
     {
       "key": "location.general_atomics_factory",
-      "name": "General Atomics Factory",
+      "name": "General Atomics Factory Discovered",
       "kind": "location",
       "game": {
         "edid": "GeneralAtomicsFactoryMapMarker",
@@ -1448,7 +1448,7 @@
     },
     {
       "key": "location.general_atomics_galleria",
-      "name": "General Atomics Galleria",
+      "name": "General Atomics Galleria Discovered",
       "kind": "location",
       "game": {
         "edid": "GeneralAtomicsCommercialCenterMapMarkerRef",
@@ -1467,7 +1467,7 @@
     },
     {
       "key": "location.gibson_point_pier",
-      "name": "Gibson Point Pier",
+      "name": "Gibson Point Pier Discovered",
       "kind": "location",
       "game": {
         "edid": "GibsonPointPierMapMarker",
@@ -1486,7 +1486,7 @@
     },
     {
       "key": "location.goodneighbor",
-      "name": "Goodneighbor",
+      "name": "Goodneighbor Discovered",
       "kind": "location",
       "game": {
         "edid": "GoodneighborMapMarker",
@@ -1505,7 +1505,7 @@
     },
     {
       "key": "location.gorski_cabin",
-      "name": "Gorski Cabin",
+      "name": "Gorski Cabin Discovered",
       "kind": "location",
       "game": {
         "edid": "MurkyCabinMapMarker",
@@ -1524,7 +1524,7 @@
     },
     {
       "key": "location.graygarden",
-      "name": "Graygarden",
+      "name": "Graygarden Discovered",
       "kind": "location",
       "game": {
         "edid": "GraygardenMapMarker",
@@ -1543,7 +1543,7 @@
     },
     {
       "key": "location.greater_mass_blood_clinic",
-      "name": "Greater Mass Blood Clinic",
+      "name": "Greater Mass Blood Clinic Discovered",
       "kind": "location",
       "game": {
         "edid": "GreaterMassBloodClinicMapMarker",
@@ -1562,7 +1562,7 @@
     },
     {
       "key": "location.greenetech_genetics",
-      "name": "Greenetech Genetics",
+      "name": "Greenetech Genetics Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x07D6B6",
@@ -1580,7 +1580,7 @@
     },
     {
       "key": "location.greentop_nursery",
-      "name": "Greentop Nursery",
+      "name": "Greentop Nursery Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1F0",
@@ -1598,7 +1598,7 @@
     },
     {
       "key": "location.gunners_plaza",
-      "name": "Gunners Plaza",
+      "name": "Gunners Plaza Discovered",
       "kind": "location",
       "game": {
         "edid": "GNNMapMarkerRef",
@@ -1617,7 +1617,7 @@
     },
     {
       "key": "location.gwinnett_brewery",
-      "name": "Gwinnett Brewery",
+      "name": "Gwinnett Brewery Discovered",
       "kind": "location",
       "game": {
         "edid": "GwinnettBreweryMapMarkerRef2",
@@ -1636,7 +1636,7 @@
     },
     {
       "key": "location.hallucigen_inc",
-      "name": "HalluciGen, Inc.",
+      "name": "HalluciGen, Inc. Discovered",
       "kind": "location",
       "game": {
         "edid": "HalluciGenMapMarkerRef",
@@ -1655,7 +1655,7 @@
     },
     {
       "key": "location.hangmans_alley",
-      "name": "Hangman's Alley",
+      "name": "Hangman's Alley Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x16CA1D",
@@ -1673,7 +1673,7 @@
     },
     {
       "key": "location.harbormaster_hotel",
-      "name": "Harbormaster Hotel",
+      "name": "Harbormaster Hotel Discovered",
       "kind": "location",
       "game": {
         "edid": "WaterfrontHotelMapMarkerREF",
@@ -1692,7 +1692,7 @@
     },
     {
       "key": "location.hardware_town",
-      "name": "Hardware Town",
+      "name": "Hardware Town Discovered",
       "kind": "location",
       "game": {
         "edid": "HardwareTownMapMarkerRef",
@@ -1711,7 +1711,7 @@
     },
     {
       "key": "location.haymarket_mall",
-      "name": "Haymarket Mall",
+      "name": "Haymarket Mall Discovered",
       "kind": "location",
       "game": {
         "edid": "HaymarketMallMapMarkerRef",
@@ -1730,7 +1730,7 @@
     },
     {
       "key": "location.hesters_consumer_robotics",
-      "name": "Hester's Consumer Robotics",
+      "name": "Hester's Consumer Robotics Discovered",
       "kind": "location",
       "game": {
         "edid": "HestersConsumerRobotics",
@@ -1749,7 +1749,7 @@
     },
     {
       "key": "location.home_plate",
-      "name": "Home Plate",
+      "name": "Home Plate Discovered",
       "kind": "location",
       "game": {
         "edid": "DiamondCityPlayerHouseMapMarker",
@@ -1768,7 +1768,7 @@
     },
     {
       "key": "location.hopesmarch_pentecostal_church",
-      "name": "Hopesmarch Pentecostal Church",
+      "name": "Hopesmarch Pentecostal Church Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD8E",
@@ -1786,7 +1786,7 @@
     },
     {
       "key": "location.hub_city_auto_wreckers",
-      "name": "Hub City Auto Wreckers",
+      "name": "Hub City Auto Wreckers Discovered",
       "kind": "location",
       "game": {
         "edid": "HubCityAutoWreckersMapMarker",
@@ -1805,7 +1805,7 @@
     },
     {
       "key": "location.hubris_comics",
-      "name": "Hubris Comics",
+      "name": "Hubris Comics Discovered",
       "kind": "location",
       "game": {
         "edid": "HubrisComicsMapMarkerRef",
@@ -1824,7 +1824,7 @@
     },
     {
       "key": "location.hugos_hole",
-      "name": "Hugo's Hole",
+      "name": "Hugo's Hole Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x13BF2C",
@@ -1842,7 +1842,7 @@
     },
     {
       "key": "location.hyde_park",
-      "name": "Hyde Park",
+      "name": "Hyde Park Discovered",
       "kind": "location",
       "game": {
         "edid": "HydeParkMapMarkerRef",
@@ -1861,7 +1861,7 @@
     },
     {
       "key": "location.irish_pride_industries_shipyard",
-      "name": "Irish Pride Industries Shipyard",
+      "name": "Irish Pride Industries Shipyard Discovered",
       "kind": "location",
       "game": {
         "edid": "IrishPrideIndustriesShipyardMapMarker",
@@ -1880,7 +1880,7 @@
     },
     {
       "key": "location.jalbert_brothers_disposal",
-      "name": "Jalbert Brothers Disposal",
+      "name": "Jalbert Brothers Disposal Discovered",
       "kind": "location",
       "game": {
         "edid": "JalbertBrothersDisposalMapMarkerRef",
@@ -1899,7 +1899,7 @@
     },
     {
       "key": "location.jamaica_plain",
-      "name": "Jamaica Plain",
+      "name": "Jamaica Plain Discovered",
       "kind": "location",
       "game": {
         "edid": "JamaicaPlainMapMarkerRef",
@@ -1918,7 +1918,7 @@
     },
     {
       "key": "location.kendall_hospital",
-      "name": "Kendall Hospital",
+      "name": "Kendall Hospital Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x16A6B9",
@@ -1936,7 +1936,7 @@
     },
     {
       "key": "location.kingsport_lighthouse",
-      "name": "Kingsport Lighthouse",
+      "name": "Kingsport Lighthouse Discovered",
       "kind": "location",
       "game": {
         "edid": "KingsportLighthouseMapMarker",
@@ -1955,7 +1955,7 @@
     },
     {
       "key": "location.lake_cochituate",
-      "name": "Lake Cochituate",
+      "name": "Lake Cochituate Discovered",
       "kind": "location",
       "game": {
         "edid": "LakeCochituateMapMarkerRef",
@@ -1974,7 +1974,7 @@
     },
     {
       "key": "location.lake_quannapowitt",
-      "name": "Lake Quannapowitt",
+      "name": "Lake Quannapowitt Discovered",
       "kind": "location",
       "game": {
         "edid": "LakeQuannapowittMapMarkerRef",
@@ -1993,7 +1993,7 @@
     },
     {
       "key": "location.layton_towers",
-      "name": "Layton Towers",
+      "name": "Layton Towers Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A2218",
@@ -2011,7 +2011,7 @@
     },
     {
       "key": "location.lexington",
-      "name": "Lexington",
+      "name": "Lexington Discovered",
       "kind": "location",
       "game": {
         "edid": "LexingtonMapMarker",
@@ -2030,7 +2030,7 @@
     },
     {
       "key": "location.lexington_apartments",
-      "name": "Lexington Apartments",
+      "name": "Lexington Apartments Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x137A64",
@@ -2048,7 +2048,7 @@
     },
     {
       "key": "location.libertalia",
-      "name": "Libertalia",
+      "name": "Libertalia Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x02B967",
@@ -2067,7 +2067,7 @@
     },
     {
       "key": "location.listening_post_bravo",
-      "name": "Listening Post Bravo",
+      "name": "Listening Post Bravo Discovered",
       "kind": "location",
       "game": {
         "edid": "ListeningPostBravoMapMarker",
@@ -2086,7 +2086,7 @@
     },
     {
       "key": "location.lonely_chapel",
-      "name": "Lonely Chapel",
+      "name": "Lonely Chapel Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x248CCE",
@@ -2104,7 +2104,7 @@
     },
     {
       "key": "location.longneck_lukowskis_cannery",
-      "name": "Longneck Lukowski's Cannery",
+      "name": "Longneck Lukowski's Cannery Discovered",
       "kind": "location",
       "game": {
         "edid": "LongneckLukowskisMapMarker",
@@ -2123,7 +2123,7 @@
     },
     {
       "key": "location.lynn_pier_parking",
-      "name": "Lynn Pier Parking",
+      "name": "Lynn Pier Parking Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0BB900",
@@ -2141,7 +2141,7 @@
     },
     {
       "key": "location.lynn_woods",
-      "name": "Lynn Woods",
+      "name": "Lynn Woods Discovered",
       "kind": "location",
       "game": {
         "edid": "LynnWoodsMapMarker",
@@ -2160,7 +2160,7 @@
     },
     {
       "key": "location.mahkra_fishpacking",
-      "name": "Mahkra Fishpacking",
+      "name": "Mahkra Fishpacking Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x05483F",
@@ -2178,7 +2178,7 @@
     },
     {
       "key": "location.malden_center",
-      "name": "Malden Center",
+      "name": "Malden Center Discovered",
       "kind": "location",
       "game": {
         "edid": "MaldenCenterMapMarker",
@@ -2197,7 +2197,7 @@
     },
     {
       "key": "location.malden_middle_school",
-      "name": "Malden Middle School",
+      "name": "Malden Middle School Discovered",
       "kind": "location",
       "game": {
         "edid": "MaldenMiddleSchoolMapMarker",
@@ -2216,7 +2216,7 @@
     },
     {
       "key": "location.mass_bay_medical_center",
-      "name": "Mass Bay Medical Center",
+      "name": "Mass Bay Medical Center Discovered",
       "kind": "location",
       "game": {
         "edid": "BostonMedicalCenterMapMarker",
@@ -2235,7 +2235,7 @@
     },
     {
       "key": "location.mass_fusion_building",
-      "name": "Mass Fusion Building",
+      "name": "Mass Fusion Building Discovered",
       "kind": "location",
       "game": {
         "edid": "MassFusionBuildingMapMarker",
@@ -2254,7 +2254,7 @@
     },
     {
       "key": "location.mass_fusion_containment_shed",
-      "name": "Mass Fusion Containment Shed",
+      "name": "Mass Fusion Containment Shed Discovered",
       "kind": "location",
       "game": {
         "edid": "MassFusionContainmentShedMapMarker",
@@ -2273,7 +2273,7 @@
     },
     {
       "key": "location.mass_fusion_disposal_site",
-      "name": "Mass Fusion Disposal Site",
+      "name": "Mass Fusion Disposal Site Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0479FA",
@@ -2291,7 +2291,7 @@
     },
     {
       "key": "location.mass_fusion_executive_suite",
-      "name": "Mass Fusion Executive Suite",
+      "name": "Mass Fusion Executive Suite Discovered",
       "kind": "location",
       "game": {
         "edid": "MassFusionBuildingRoofMapMarkerRef",
@@ -2310,7 +2310,7 @@
     },
     {
       "key": "location.mass_gravel_and_sand",
-      "name": "Mass Gravel & Sand",
+      "name": "Mass Gravel & Sand Discovered",
       "kind": "location",
       "game": {
         "edid": "MassGravelAndSandMapMarker",
@@ -2329,7 +2329,7 @@
     },
     {
       "key": "location.mass_pike_interchange",
-      "name": "Mass Pike Interchange",
+      "name": "Mass Pike Interchange Discovered",
       "kind": "location",
       "game": {
         "edid": "MassPikeInterchangeMapMarkerRef",
@@ -2348,7 +2348,7 @@
     },
     {
       "key": "location.massachusetts_state_house",
-      "name": "Massachusetts State House",
+      "name": "Massachusetts State House Discovered",
       "kind": "location",
       "game": {
         "edid": "MassStHouseMapMarker",
@@ -2367,7 +2367,7 @@
     },
     {
       "key": "location.med_tek_research",
-      "name": "Med-Tek Research",
+      "name": "Med-Tek Research Discovered",
       "kind": "location",
       "game": {
         "edid": "MedTekResearchMapMarker",
@@ -2386,7 +2386,7 @@
     },
     {
       "key": "location.medford_memorial_hospital",
-      "name": "Medford Memorial Hospital",
+      "name": "Medford Memorial Hospital Discovered",
       "kind": "location",
       "game": {
         "edid": "MedfordMemorialMapMarker",
@@ -2405,7 +2405,7 @@
     },
     {
       "key": "location.medical_center_metro",
-      "name": "Medical Center Metro",
+      "name": "Medical Center Metro Discovered",
       "kind": "location",
       "game": {
         "edid": "MedicalCenterMetroMapMarker",
@@ -2424,7 +2424,7 @@
     },
     {
       "key": "location.milton_general_hospital",
-      "name": "Milton General Hospital",
+      "name": "Milton General Hospital Discovered",
       "kind": "location",
       "game": {
         "edid": "MiltonGeneralHospitalMapMarker",
@@ -2443,7 +2443,7 @@
     },
     {
       "key": "location.monsignor_plaza",
-      "name": "Monsignor Plaza",
+      "name": "Monsignor Plaza Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A970C",
@@ -2461,7 +2461,7 @@
     },
     {
       "key": "location.murkwater_construction_site",
-      "name": "Murkwater Construction Site",
+      "name": "Murkwater Construction Site Discovered",
       "kind": "location",
       "game": {
         "edid": "MurkwaterConstructionSiteMapMarkerREF",
@@ -2480,7 +2480,7 @@
     },
     {
       "key": "location.museum_of_freedom",
-      "name": "Museum of Freedom",
+      "name": "Museum of Freedom Discovered",
       "kind": "location",
       "game": {
         "edid": "ConcordMuseumMapMarker",
@@ -2499,7 +2499,7 @@
     },
     {
       "key": "location.museum_of_witchcraft",
-      "name": "Museum of Witchcraft",
+      "name": "Museum of Witchcraft Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0B3CBA",
@@ -2517,7 +2517,7 @@
     },
     {
       "key": "location.mystic_pines",
-      "name": "Mystic Pines",
+      "name": "Mystic Pines Discovered",
       "kind": "location",
       "game": {
         "edid": "MysticPinesMapMarker",
@@ -2536,7 +2536,7 @@
     },
     {
       "key": "location.nahant_chapel",
-      "name": "Nahant Chapel",
+      "name": "Nahant Chapel Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0E8CC0",
@@ -2554,7 +2554,7 @@
     },
     {
       "key": "location.nahant_oceanological_society",
-      "name": "Nahant Oceanological Society",
+      "name": "Nahant Oceanological Society Discovered",
       "kind": "location",
       "game": {
         "edid": "NahantOceanologicalSocietyMapMarker",
@@ -2573,7 +2573,7 @@
     },
     {
       "key": "location.nahant_sherrifs_department",
-      "name": "Nahant Sherrif's Department",
+      "name": "Nahant Sherrif's Department Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x18673B",
@@ -2591,7 +2591,7 @@
     },
     {
       "key": "location.nahant_wharf",
-      "name": "Nahant Wharf",
+      "name": "Nahant Wharf Discovered",
       "kind": "location",
       "game": {
         "edid": "LibertaliaDocksMapMarker",
@@ -2610,7 +2610,7 @@
     },
     {
       "key": "location.natick_banks",
-      "name": "Natick Banks",
+      "name": "Natick Banks Discovered",
       "kind": "location",
       "game": {
         "edid": "NatickBanksMapMarkerRef",
@@ -2629,7 +2629,7 @@
     },
     {
       "key": "location.natick_police_department",
-      "name": "Natick Police Department",
+      "name": "Natick Police Department Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x183ACB",
@@ -2647,7 +2647,7 @@
     },
     {
       "key": "location.national_guard_training_yard",
-      "name": "National Guard Training Yard",
+      "name": "National Guard Training Yard Discovered",
       "kind": "location",
       "game": {
         "edid": "NationalGuardTrainingYardMapMarkerRef",
@@ -2666,7 +2666,7 @@
     },
     {
       "key": "location.neponset_park",
-      "name": "Neponset Park",
+      "name": "Neponset Park Discovered",
       "kind": "location",
       "game": {
         "edid": "NeponsetParkMapMarkerRef",
@@ -2685,7 +2685,7 @@
     },
     {
       "key": "location.nhandm_freight_depot",
-      "name": "NH&M Freight Depot",
+      "name": "NH&M Freight Depot Discovered",
       "kind": "location",
       "game": {
         "edid": "NHMFreightDepotMapMarkerRef",
@@ -2704,7 +2704,7 @@
     },
     {
       "key": "location.nordhagen_beach",
-      "name": "Nordhagen Beach",
+      "name": "Nordhagen Beach Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1BF",
@@ -2722,7 +2722,7 @@
     },
     {
       "key": "location.glowing_sea_cave_north",
-      "name": "North Cave",
+      "name": "North Cave Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD90",
@@ -2740,7 +2740,7 @@
     },
     {
       "key": "location.oneill_family_manufacturing",
-      "name": "O'Neill Family Manufacturing",
+      "name": "O'Neill Family Manufacturing Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD94",
@@ -2758,7 +2758,7 @@
     },
     {
       "key": "location.oberland_station",
-      "name": "Oberland Station",
+      "name": "Oberland Station Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1CF",
@@ -2776,7 +2776,7 @@
     },
     {
       "key": "location.old_corner_bookstore",
-      "name": "Old Corner Bookstore",
+      "name": "Old Corner Bookstore Discovered",
       "kind": "location",
       "game": {
         "edid": "OldCornerBookstoreMapMarker",
@@ -2795,7 +2795,7 @@
     },
     {
       "key": "location.old_granary_burying_ground",
-      "name": "Old Granary Burying Ground",
+      "name": "Old Granary Burying Ground Discovered",
       "kind": "location",
       "game": {
         "edid": "OldGranaryBuryingGround",
@@ -2814,7 +2814,7 @@
     },
     {
       "key": "location.old_gullet_sinkhole",
-      "name": "Old Gullet Sinkhole",
+      "name": "Old Gullet Sinkhole Discovered",
       "kind": "location",
       "game": {
         "edid": "OldGulletSinkholeMapMarker",
@@ -2833,7 +2833,7 @@
     },
     {
       "key": "location.old_north_church",
-      "name": "Old North Church",
+      "name": "Old North Church Discovered",
       "kind": "location",
       "game": {
         "edid": "OldNorthMapMarkerRef",
@@ -2852,7 +2852,7 @@
     },
     {
       "key": "location.outpost_zimonja",
-      "name": "Outpost Zimonja",
+      "name": "Outpost Zimonja Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x02495A",
@@ -2870,7 +2870,7 @@
     },
     {
       "key": "location.park_street_station",
-      "name": "Park Street Station",
+      "name": "Park Street Station Discovered",
       "kind": "location",
       "game": {
         "edid": "Vault114MapMarkerRef",
@@ -2889,7 +2889,7 @@
     },
     {
       "key": "location.parkview_apartments",
-      "name": "Parkview Apartments",
+      "name": "Parkview Apartments Discovered",
       "kind": "location",
       "game": {
         "edid": "FensPOImarker01",
@@ -2908,7 +2908,7 @@
     },
     {
       "key": "location.parsons_creamery",
-      "name": "Parsons Creamery",
+      "name": "Parsons Creamery Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x04D53E",
@@ -2926,7 +2926,7 @@
     },
     {
       "key": "location.parsons_state_insane_asylum",
-      "name": "Parsons State Insane Asylum",
+      "name": "Parsons State Insane Asylum Discovered",
       "kind": "location",
       "game": {
         "edid": "ParsonsStateMentalHospitalMapMarker",
@@ -2945,7 +2945,7 @@
     },
     {
       "key": "location.peabody_house",
-      "name": "Peabody House",
+      "name": "Peabody House Discovered",
       "kind": "location",
       "game": {
         "edid": "PeabodyHouseMapMarker",
@@ -2964,7 +2964,7 @@
     },
     {
       "key": "location.pickman_gallery",
-      "name": "Pickman Gallery",
+      "name": "Pickman Gallery Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x08CB75",
@@ -2982,7 +2982,7 @@
     },
     {
       "key": "location.police_precinct_8",
-      "name": "Police Precinct 8",
+      "name": "Police Precinct 8 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x14849F",
@@ -3000,7 +3000,7 @@
     },
     {
       "key": "location.poseiden_energy_turbine_18_f",
-      "name": "Poseiden Energy Turbine 18-F",
+      "name": "Poseiden Energy Turbine 18-F Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x02BA4B",
@@ -3018,7 +3018,7 @@
     },
     {
       "key": "location.poseidon_energy",
-      "name": "Poseidon Energy",
+      "name": "Poseidon Energy Discovered",
       "kind": "location",
       "game": {
         "edid": "PoseidonEnergyMapMarkerRef",
@@ -3037,7 +3037,7 @@
     },
     {
       "key": "location.poseidon_reservoir",
-      "name": "Poseidon Reservoir",
+      "name": "Poseidon Reservoir Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09BC21",
@@ -3055,7 +3055,7 @@
     },
     {
       "key": "location.postal_square",
-      "name": "Postal Square",
+      "name": "Postal Square Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x063D67",
@@ -3073,7 +3073,7 @@
     },
     {
       "key": "location.quincy_police_station",
-      "name": "Quincy Police Station",
+      "name": "Quincy Police Station Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x18673A",
@@ -3091,7 +3091,7 @@
     },
     {
       "key": "location.quincy_quarries",
-      "name": "Quincy Quarries",
+      "name": "Quincy Quarries Discovered",
       "kind": "location",
       "game": {
         "edid": "QuincyQuarriesMapMarkerRef",
@@ -3110,7 +3110,7 @@
     },
     {
       "key": "location.quincy_ruins",
-      "name": "Quincy Ruins",
+      "name": "Quincy Ruins Discovered",
       "kind": "location",
       "game": {
         "edid": "QuincyRuinsMapMarkerRef",
@@ -3129,7 +3129,7 @@
     },
     {
       "key": "location.radio_tower_3sm_u81",
-      "name": "Radio Tower 3SM-U81",
+      "name": "Radio Tower 3SM-U81 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1D1AE7",
@@ -3147,7 +3147,7 @@
     },
     {
       "key": "location.railroad_hq",
-      "name": "Railroad HQ",
+      "name": "Railroad HQ Discovered",
       "kind": "location",
       "game": {
         "edid": "RailroadHQMapMarkerRef",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "location.ranger_cabin",
-      "name": "Ranger Cabin",
+      "name": "Ranger Cabin Discovered",
       "kind": "location",
       "game": {
         "edid": "RangerCabinMarker",
@@ -3185,7 +3185,7 @@
     },
     {
       "key": "location.recon_bunker_theta",
-      "name": "Recon Bunker Theta",
+      "name": "Recon Bunker Theta Discovered",
       "kind": "location",
       "game": {
         "edid": "ReconBunkerThetaMapMarkerRef",
@@ -3204,7 +3204,7 @@
     },
     {
       "key": "location.red_rocket_truck_stop",
-      "name": "Red Rocket Truck Stop",
+      "name": "Red Rocket Truck Stop Discovered",
       "kind": "location",
       "game": {
         "edid": "RedRocketTruckStopMapMarker",
@@ -3223,7 +3223,7 @@
     },
     {
       "key": "location.reeb_marina",
-      "name": "Reeb Marina",
+      "name": "Reeb Marina Discovered",
       "kind": "location",
       "game": {
         "edid": "ReebMarinaMapMarker",
@@ -3242,7 +3242,7 @@
     },
     {
       "key": "location.relay_tower_0bb_915",
-      "name": "Relay Tower 0BB-915",
+      "name": "Relay Tower 0BB-915 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x191F03",
@@ -3260,7 +3260,7 @@
     },
     {
       "key": "location.relay_tower_0db_521",
-      "name": "Relay Tower 0DB-521",
+      "name": "Relay Tower 0DB-521 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1AC2E1",
@@ -3278,7 +3278,7 @@
     },
     {
       "key": "location.relay_tower_0mc_810",
-      "name": "Relay Tower 0MC-810",
+      "name": "Relay Tower 0MC-810 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1E22FB",
@@ -3296,7 +3296,7 @@
     },
     {
       "key": "location.relay_tower_0sc_527",
-      "name": "Relay Tower 0SC-527",
+      "name": "Relay Tower 0SC-527 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1D8826",
@@ -3314,7 +3314,7 @@
     },
     {
       "key": "location.relay_tower_1dl_109",
-      "name": "Relay Tower 1DL-109",
+      "name": "Relay Tower 1DL-109 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1D2068",
@@ -3332,7 +3332,7 @@
     },
     {
       "key": "location.revere_beach_station",
-      "name": "Revere Beach Station",
+      "name": "Revere Beach Station Discovered",
       "kind": "location",
       "game": {
         "edid": "RevereBeachStationMapMarker",
@@ -3351,7 +3351,7 @@
     },
     {
       "key": "location.revere_satellite_array",
-      "name": "Revere Satellite Array",
+      "name": "Revere Satellite Array Discovered",
       "kind": "location",
       "game": {
         "edid": "RevereSatelliteArrayMapMarkerRef",
@@ -3370,7 +3370,7 @@
     },
     {
       "key": "location.roadside_pines_motel",
-      "name": "Roadside Pines Motel",
+      "name": "Roadside Pines Motel Discovered",
       "kind": "location",
       "game": {
         "edid": "RoadsidePinesMapMarkerRef",
@@ -3389,7 +3389,7 @@
     },
     {
       "key": "location.robotics_disposal_ground",
-      "name": "Robotics Disposal Ground",
+      "name": "Robotics Disposal Ground Discovered",
       "kind": "location",
       "game": {
         "edid": "RoboticsDisposalGroundMapMarker",
@@ -3408,7 +3408,7 @@
     },
     {
       "key": "location.robotics_pioneer_park",
-      "name": "Robotics Pioneer Park",
+      "name": "Robotics Pioneer Park Discovered",
       "kind": "location",
       "game": {
         "edid": "RoboticsPioneerParkMapMarkerRef",
@@ -3427,7 +3427,7 @@
     },
     {
       "key": "location.rocky_cave",
-      "name": "Rocky Cave",
+      "name": "Rocky Cave Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0B4654",
@@ -3445,7 +3445,7 @@
     },
     {
       "key": "location.rocky_narrows_park",
-      "name": "Rocky Narrows Park",
+      "name": "Rocky Narrows Park Discovered",
       "kind": "location",
       "game": {
         "edid": "RockyNarrowsParkMapMarkerRef",
@@ -3464,7 +3464,7 @@
     },
     {
       "key": "location.rook_family_house",
-      "name": "Rook Family House",
+      "name": "Rook Family House Discovered",
       "kind": "location",
       "game": {
         "edid": "BarneysBunkerMapMarker",
@@ -3483,7 +3483,7 @@
     },
     {
       "key": "location.rotten_landfill",
-      "name": "Rotten Landfill",
+      "name": "Rotten Landfill Discovered",
       "kind": "location",
       "game": {
         "edid": "RottenLandfillMapMarker",
@@ -3502,7 +3502,7 @@
     },
     {
       "key": "location.salem",
-      "name": "Salem",
+      "name": "Salem Discovered",
       "kind": "location",
       "game": {
         "edid": "SalemMapMarker001",
@@ -3521,7 +3521,7 @@
     },
     {
       "key": "location.sanctuary",
-      "name": "Sanctuary",
+      "name": "Sanctuary Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x072A48",
@@ -3539,7 +3539,7 @@
     },
     {
       "key": "location.saugus_ironworks",
-      "name": "Saugus Ironworks",
+      "name": "Saugus Ironworks Discovered",
       "kind": "location",
       "game": {
         "edid": "SaugusIronWorksMapMarker",
@@ -3558,7 +3558,7 @@
     },
     {
       "key": "location.scrap_palace",
-      "name": "Scrap Palace",
+      "name": "Scrap Palace Discovered",
       "kind": "location",
       "game": {
         "edid": "ScrapPalaceMapMarkerRef",
@@ -3577,7 +3577,7 @@
     },
     {
       "key": "location.sentinel_site",
-      "name": "Sentinel Site",
+      "name": "Sentinel Site Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADDA4",
@@ -3595,7 +3595,7 @@
     },
     {
       "key": "location.shaw_high_school",
-      "name": "Shaw High School",
+      "name": "Shaw High School Discovered",
       "kind": "location",
       "game": {
         "edid": "CheleaCommunitySchoolExt",
@@ -3614,7 +3614,7 @@
     },
     {
       "key": "location.skylanes_flight_1665",
-      "name": "Skylanes Flight 1665",
+      "name": "Skylanes Flight 1665 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD8C",
@@ -3632,7 +3632,7 @@
     },
     {
       "key": "location.skylanes_flight_1981",
-      "name": "Skylanes Flight 1981",
+      "name": "Skylanes Flight 1981 Discovered",
       "kind": "location",
       "game": {
         "edid": "SkylanesFlight1981MapMarker",
@@ -3651,7 +3651,7 @@
     },
     {
       "key": "location.slocums_joe_corporate_hq",
-      "name": "Slocum's Joe Corporate HQ",
+      "name": "Slocum's Joe Corporate HQ Discovered",
       "kind": "location",
       "game": {
         "edid": "SlocumsJoeCorporateHQMapMarker",
@@ -3670,7 +3670,7 @@
     },
     {
       "key": "location.somerville_place",
-      "name": "Somerville Place",
+      "name": "Somerville Place Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1E5",
@@ -3688,7 +3688,7 @@
     },
     {
       "key": "location.south_boston_high_school",
-      "name": "South Boston High School",
+      "name": "South Boston High School Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0A16E8",
@@ -3706,7 +3706,7 @@
     },
     {
       "key": "location.south_boston_military_checkpoint",
-      "name": "South Boston Military Checkpoint",
+      "name": "South Boston Military Checkpoint Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x02BD1E",
@@ -3724,7 +3724,7 @@
     },
     {
       "key": "location.south_boston_police_department",
-      "name": "South Boston Police Department",
+      "name": "South Boston Police Department Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x176078",
@@ -3742,7 +3742,7 @@
     },
     {
       "key": "location.glowing_sea_cave_south",
-      "name": "South Cave",
+      "name": "South Cave Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0ADD93",
@@ -3760,7 +3760,7 @@
     },
     {
       "key": "location.spectacle_island",
-      "name": "Spectacle Island",
+      "name": "Spectacle Island Discovered",
       "kind": "location",
       "game": {
         "edid": "SpectacleIslandMapMarker",
@@ -3779,7 +3779,7 @@
     },
     {
       "key": "location.starlight_drive_in",
-      "name": "Starlight Drive In",
+      "name": "Starlight Drive In Discovered",
       "kind": "location",
       "game": {
         "edid": "StarlightDriveInMapMarker",
@@ -3798,7 +3798,7 @@
     },
     {
       "key": "location.suffolk_county_charter_school",
-      "name": "Suffolk County Charter School",
+      "name": "Suffolk County Charter School Discovered",
       "kind": "location",
       "game": {
         "edid": "SuffolkCountyCharterSchoolMapMarkerRef",
@@ -3817,7 +3817,7 @@
     },
     {
       "key": "location.sunshine_tidings_co_op",
-      "name": "Sunshine Tidings Co-op",
+      "name": "Sunshine Tidings Co-op Discovered",
       "kind": "location",
       "game": {
         "edid": "SunshineTidingsCoopMapMarker",
@@ -3836,7 +3836,7 @@
     },
     {
       "key": "location.super_duper_mart",
-      "name": "Super-Duper Mart",
+      "name": "Super-Duper Mart Discovered",
       "kind": "location",
       "game": {
         "edid": "SuperDuperMartMapMarker",
@@ -3855,7 +3855,7 @@
     },
     {
       "key": "location.swans_pond",
-      "name": "Swan's Pond",
+      "name": "Swan's Pond Discovered",
       "kind": "location",
       "game": {
         "edid": "SwansPondMapMarkerRef",
@@ -3874,7 +3874,7 @@
     },
     {
       "key": "location.taffington_boathouse",
-      "name": "Taffington Boathouse",
+      "name": "Taffington Boathouse Discovered",
       "kind": "location",
       "game": {
         "edid": "TaffingtonBoatHouseMapMarker",
@@ -3893,7 +3893,7 @@
     },
     {
       "key": "location.tenpines_bluff",
-      "name": "Tenpines Bluff",
+      "name": "Tenpines Bluff Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B1B1",
@@ -3911,7 +3911,7 @@
     },
     {
       "key": "location.the_castle",
-      "name": "The Castle",
+      "name": "The Castle Discovered",
       "kind": "location",
       "game": {
         "edid": "CastleMapMarkerRef",
@@ -3930,7 +3930,7 @@
     },
     {
       "key": "location.the_gwinnett_restaurant",
-      "name": "The Gwinnett Restaurant",
+      "name": "The Gwinnett Restaurant Discovered",
       "kind": "location",
       "game": {
         "edid": "GwinnettBreweryMapMarkerRef",
@@ -3949,7 +3949,7 @@
     },
     {
       "key": "location.the_institute",
-      "name": "The Institute",
+      "name": "The Institute Discovered",
       "kind": "location",
       "game": {
         "edid": "InstituteMapMarker",
@@ -3968,7 +3968,7 @@
     },
     {
       "key": "location.the_prydwen",
-      "name": "The Prydwen",
+      "name": "The Prydwen Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x090E59",
@@ -3986,7 +3986,7 @@
     },
     {
       "key": "location.the_shamrock_taphouse",
-      "name": "The Shamrock Taphouse",
+      "name": "The Shamrock Taphouse Discovered",
       "kind": "location",
       "game": {
         "edid": "ShamrockTaphouseMapMarker",
@@ -4005,7 +4005,7 @@
     },
     {
       "key": "location.the_slog",
-      "name": "The Slog",
+      "name": "The Slog Discovered",
       "kind": "location",
       "game": {
         "edid": "TheSlogMapMarker",
@@ -4024,7 +4024,7 @@
     },
     {
       "key": "location.thicket_excavations",
-      "name": "Thicket Excavations",
+      "name": "Thicket Excavations Discovered",
       "kind": "location",
       "game": {
         "edid": "ThicketExcavationsMapMarker",
@@ -4043,7 +4043,7 @@
     },
     {
       "key": "location.ticonderoga",
-      "name": "Ticonderoga",
+      "name": "Ticonderoga Discovered",
       "kind": "location",
       "game": {
         "edid": "TiconderogaMapMarker",
@@ -4062,7 +4062,7 @@
     },
     {
       "key": "location.trinity_plaza",
-      "name": "Trinity Plaza",
+      "name": "Trinity Plaza Discovered",
       "kind": "location",
       "game": {
         "edid": "TrinityPlazaMapMarkerRef",
@@ -4081,7 +4081,7 @@
     },
     {
       "key": "location.trinity_tower",
-      "name": "Trinity Tower",
+      "name": "Trinity Tower Discovered",
       "kind": "location",
       "game": {
         "edid": "TrinityTowerMapMarker",
@@ -4100,7 +4100,7 @@
     },
     {
       "key": "location.tucker_memorial_bridge",
-      "name": "Tucker Memorial Bridge",
+      "name": "Tucker Memorial Bridge Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x248478",
@@ -4118,7 +4118,7 @@
     },
     {
       "key": "location.university_point",
-      "name": "University Point",
+      "name": "University Point Discovered",
       "kind": "location",
       "game": {
         "edid": "MassStateCampusMapMarkerRef",
@@ -4137,7 +4137,7 @@
     },
     {
       "key": "location.usaf_satellite_station_olivia",
-      "name": "USAF Satellite Station Olivia",
+      "name": "USAF Satellite Station Olivia Discovered",
       "kind": "location",
       "game": {
         "edid": "USAFSatelliteMapMarkerRef",
@@ -4156,7 +4156,7 @@
     },
     {
       "key": "location.uss_constitution",
-      "name": "USS Constitution",
+      "name": "USS Constitution Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09B040",
@@ -4175,7 +4175,7 @@
     },
     {
       "key": "location.vault_111",
-      "name": "Vault 111",
+      "name": "Vault 111 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x09F272",
@@ -4199,7 +4199,7 @@
     },
     {
       "key": "location.vault_114",
-      "name": "Vault 114",
+      "name": "Vault 114 Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x0BA770",
@@ -4217,7 +4217,7 @@
     },
     {
       "key": "location.vault_81",
-      "name": "Vault 81",
+      "name": "Vault 81 Discovered",
       "kind": "location",
       "game": {
         "edid": "Vault81MapMarker",
@@ -4236,7 +4236,7 @@
     },
     {
       "key": "location.vault_95",
-      "name": "Vault 95",
+      "name": "Vault 95 Discovered",
       "kind": "location",
       "game": {
         "edid": "Vault95MapMarkerRef",
@@ -4255,7 +4255,7 @@
     },
     {
       "key": "location.vault_tec_regional_hq",
-      "name": "Vault-Tec Regional HQ",
+      "name": "Vault-Tec Regional HQ Discovered",
       "kind": "location",
       "game": {
         "edid": "VaultTecLocalOfficeRef",
@@ -4274,7 +4274,7 @@
     },
     {
       "key": "location.walden_pond",
-      "name": "Walden Pond",
+      "name": "Walden Pond Discovered",
       "kind": "location",
       "game": {
         "edid": "WaldenPondMapMarker",
@@ -4293,7 +4293,7 @@
     },
     {
       "key": "location.warwick_homestead",
-      "name": "Warwick Homestead",
+      "name": "Warwick Homestead Discovered",
       "kind": "location",
       "game": {
         "edid": "WarwickHomesteadMapMarkerRef",
@@ -4312,7 +4312,7 @@
     },
     {
       "key": "location.wattz_consumer_electronics",
-      "name": "Wattz Consumer Electronics",
+      "name": "Wattz Consumer Electronics Discovered",
       "kind": "location",
       "game": {
         "edid": "WattzStationMapMarker",
@@ -4331,7 +4331,7 @@
     },
     {
       "key": "location.waypoint_echo",
-      "name": "Waypoint Echo",
+      "name": "Waypoint Echo Discovered",
       "kind": "location",
       "game": {
         "edid": "BoS301WaypointMMRef",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "location.weatherby_savings_and_loan",
-      "name": "Weatherby Savings & Loan",
+      "name": "Weatherby Savings & Loan Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x1F2639",
@@ -4386,7 +4386,7 @@
     },
     {
       "key": "location.west_everett_estates",
-      "name": "West Everett Estates",
+      "name": "West Everett Estates Discovered",
       "kind": "location",
       "game": {
         "edid": "WestEverettEstatesMapMarker",
@@ -4405,7 +4405,7 @@
     },
     {
       "key": "location.west_roxbury_station",
-      "name": "West Roxbury Station",
+      "name": "West Roxbury Station Discovered",
       "kind": "location",
       "game": {
         "edid": "ForestHillsStationMapMarkerRef",
@@ -4424,7 +4424,7 @@
     },
     {
       "key": "location.westing_estate",
-      "name": "Westing Estate",
+      "name": "Westing Estate Discovered",
       "kind": "location",
       "game": {
         "edid": "FloodedPlaygroundMapMarkerRef",
@@ -4443,7 +4443,7 @@
     },
     {
       "key": "location.weston_water_treatment_plant",
-      "name": "Weston Water Treatment Plant",
+      "name": "Weston Water Treatment Plant Discovered",
       "kind": "location",
       "game": {
         "edid": "WestonWaterTreatmentMapMarkerRef",
@@ -4462,7 +4462,7 @@
     },
     {
       "key": "location.wicked_shipping_fleet_lockup",
-      "name": "Wicked Shipping Fleet Lockup",
+      "name": "Wicked Shipping Fleet Lockup Discovered",
       "kind": "location",
       "game": {
         "edid": "WickedShippingFleetLockupMapMarker",
@@ -4481,7 +4481,7 @@
     },
     {
       "key": "location.wildwood_cemetery",
-      "name": "Wildwood Cemetery",
+      "name": "Wildwood Cemetery Discovered",
       "kind": "location",
       "game": {
         "edid": "WildwoodCemeteryMapMarker",
@@ -4500,7 +4500,7 @@
     },
     {
       "key": "location.wilson_atomatoys_corporate_hq",
-      "name": "Wilson Atomatoys Corporate HQ",
+      "name": "Wilson Atomatoys Corporate HQ Discovered",
       "kind": "location",
       "game": {
         "edid": "AtomatoysCorporateHQMapMarkerRef",
@@ -4519,7 +4519,7 @@
     },
     {
       "key": "location.wilson_atomatoys_factory",
-      "name": "Wilson Atomatoys Factory",
+      "name": "Wilson Atomatoys Factory Discovered",
       "kind": "location",
       "game": {
         "edid": "AtomatoysFactoryMapMarkerRef",
@@ -4538,7 +4538,7 @@
     },
     {
       "key": "location.wreck_of_the_fms_northern_star",
-      "name": "Wreck of the FMS Northern Star",
+      "name": "Wreck of the FMS Northern Star Discovered",
       "kind": "location",
       "game": {
         "edid": "NorthernStarMapMarkerRef",
@@ -4557,7 +4557,7 @@
     },
     {
       "key": "location.wreck_of_the_uss_riptide",
-      "name": "Wreck of the USS Riptide",
+      "name": "Wreck of the USS Riptide Discovered",
       "kind": "location",
       "game": {
         "form": "Fallout4.esm:0x249680",
@@ -4575,7 +4575,7 @@
     },
     {
       "key": "location.wrvr_broadcast_station",
-      "name": "WRVR Broadcast Station",
+      "name": "WRVR Broadcast Station Discovered",
       "kind": "location",
       "game": {
         "edid": "WRVRBroadcastCenterMapMarkerRef",
@@ -4594,7 +4594,7 @@
     },
     {
       "key": "location.yangtze",
-      "name": "Yangtze",
+      "name": "Yangtze Discovered",
       "kind": "location",
       "game": {
         "edid": "YangtzeMapMarkerRef",
