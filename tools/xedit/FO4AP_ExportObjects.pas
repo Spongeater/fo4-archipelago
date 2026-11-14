@@ -139,12 +139,13 @@ function IsWorkshop(win: IInterface): boolean;
 var
   base: IInterface;
 begin
-  Result := Pos('WorkshopScript', Scripts(win)) > 0;
+  // FO4Edit can report the name in lower case (workshopscript), so compare upper-cased.
+  Result := Pos('WORKSHOPSCRIPT', UpperCase(Scripts(win))) > 0;
   if Result then Exit;
   base := LinksTo(ElementBySignature(win, 'NAME'));
   if not Assigned(base) then Exit;
   // Base-game settlement workbenches use the WorkshopWorkbench base objects.
-  Result := (Pos('WorkshopScript', Scripts(WinningOverride(base))) > 0) or
+  Result := (Pos('WORKSHOPSCRIPT', UpperCase(Scripts(WinningOverride(base)))) > 0) or
     (Pos('WORKSHOPWORKBENCH', UpperCase(EditorID(base))) > 0);
 end;
 
