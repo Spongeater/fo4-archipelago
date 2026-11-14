@@ -80,6 +80,26 @@ class Workshops(DefaultOnToggle):
     display_name = "Workshops"
 
 
+class ClearedLocations(Choice):
+    """Checks for clearing locations of enemies. Locations cleared before the mod count on the first load.
+    Per Location: one check per marked location that can be cleared (161), named after it.
+    Counted: Locations Cleared 1 to cleared_location_count, from the Pip-Boy's Locations Cleared count.
+    Disabled: no cleared-location checks."""
+    display_name = "Cleared Locations"
+    option_disabled = 0
+    option_per_location = 1
+    option_counted = 2
+    default = option_per_location
+
+
+class ClearedLocationCount(Range):
+    """How many counted cleared-location checks there are (only used when cleared_locations is counted)."""
+    display_name = "Cleared Location Count"
+    range_start = 1
+    range_end = 100
+    default = 20
+
+
 class UniqueKills(DefaultOnToggle):
     """Checks for killing specific named creatures. Currently Swan."""
     display_name = "Unique Kills"
@@ -98,6 +118,8 @@ class Fallout4Options(PerGameCommonOptions):
     unique_kills: UniqueKills
     location_discovery: LocationDiscovery
     workshops: Workshops
+    cleared_locations: ClearedLocations
+    cleared_location_count: ClearedLocationCount
 
 
 # Location category -> the option (field name above) that turns it on.
@@ -106,12 +128,17 @@ CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazine
                     "legendary_kill": "legendary_kills", "workshop": "workshops"}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
-CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count"}
+CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count"}
+# Categories picked by a Choice instead of a Toggle: category -> (option field, the option value that turns it on).
+CATEGORY_CHOICES = {"location_cleared": ("cleared_locations", ClearedLocations.option_per_location),
+                    "location_cleared_count": ("cleared_locations", ClearedLocations.option_counted)}
 
 
 def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:
     # getattr(obj, "name") reads a field by its name, like GDScript's obj.get("name").
-    return set(always_on) | {cat for cat, field in CATEGORY_TOGGLES.items() if getattr(options, field).value}
+    toggled = {cat for cat, field in CATEGORY_TOGGLES.items() if getattr(options, field).value}
+    chosen = {cat for cat, (field, value) in CATEGORY_CHOICES.items() if getattr(options, field).value == value}
+    return set(always_on) | toggled | chosen
 
 
 def category_limits(options: Fallout4Options) -> dict[str, int]:

@@ -1,0 +1,2006 @@
+{
+  "_comment": "Counted cleared locations: one check per location cleared, 1 to 100, from the Pip-Boy stat 'Dungeons Cleared' (shown in the Pip-Boy as Locations Cleared). The apworld keeps tiers up to cleared_location_count.",
+  "category": "location_cleared_count",
+  "rows": [
+    {
+      "key": "cleared_count.001",
+      "name": "Locations Cleared 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 1,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 1
+    },
+    {
+      "key": "cleared_count.002",
+      "name": "Locations Cleared 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 2,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 2
+    },
+    {
+      "key": "cleared_count.003",
+      "name": "Locations Cleared 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 3,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 3
+    },
+    {
+      "key": "cleared_count.004",
+      "name": "Locations Cleared 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 4,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 4
+    },
+    {
+      "key": "cleared_count.005",
+      "name": "Locations Cleared 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 5,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 5
+    },
+    {
+      "key": "cleared_count.006",
+      "name": "Locations Cleared 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 6,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 6
+    },
+    {
+      "key": "cleared_count.007",
+      "name": "Locations Cleared 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 7,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 7
+    },
+    {
+      "key": "cleared_count.008",
+      "name": "Locations Cleared 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 8,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 8
+    },
+    {
+      "key": "cleared_count.009",
+      "name": "Locations Cleared 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 9,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 9
+    },
+    {
+      "key": "cleared_count.010",
+      "name": "Locations Cleared 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 10,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 10
+    },
+    {
+      "key": "cleared_count.011",
+      "name": "Locations Cleared 11",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 11,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 11
+    },
+    {
+      "key": "cleared_count.012",
+      "name": "Locations Cleared 12",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 12,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 12
+    },
+    {
+      "key": "cleared_count.013",
+      "name": "Locations Cleared 13",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 13,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 13
+    },
+    {
+      "key": "cleared_count.014",
+      "name": "Locations Cleared 14",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 14,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 14
+    },
+    {
+      "key": "cleared_count.015",
+      "name": "Locations Cleared 15",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 15,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 15
+    },
+    {
+      "key": "cleared_count.016",
+      "name": "Locations Cleared 16",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 16,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 16
+    },
+    {
+      "key": "cleared_count.017",
+      "name": "Locations Cleared 17",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 17,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 17
+    },
+    {
+      "key": "cleared_count.018",
+      "name": "Locations Cleared 18",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 18,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 18
+    },
+    {
+      "key": "cleared_count.019",
+      "name": "Locations Cleared 19",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 19,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 19
+    },
+    {
+      "key": "cleared_count.020",
+      "name": "Locations Cleared 20",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 20,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 20
+    },
+    {
+      "key": "cleared_count.021",
+      "name": "Locations Cleared 21",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 21,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 21
+    },
+    {
+      "key": "cleared_count.022",
+      "name": "Locations Cleared 22",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 22,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 22
+    },
+    {
+      "key": "cleared_count.023",
+      "name": "Locations Cleared 23",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 23,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 23
+    },
+    {
+      "key": "cleared_count.024",
+      "name": "Locations Cleared 24",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 24,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 24
+    },
+    {
+      "key": "cleared_count.025",
+      "name": "Locations Cleared 25",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 25,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 25
+    },
+    {
+      "key": "cleared_count.026",
+      "name": "Locations Cleared 26",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 26,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 26
+    },
+    {
+      "key": "cleared_count.027",
+      "name": "Locations Cleared 27",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 27,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 27
+    },
+    {
+      "key": "cleared_count.028",
+      "name": "Locations Cleared 28",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 28,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 28
+    },
+    {
+      "key": "cleared_count.029",
+      "name": "Locations Cleared 29",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 29,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 29
+    },
+    {
+      "key": "cleared_count.030",
+      "name": "Locations Cleared 30",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 30,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 30
+    },
+    {
+      "key": "cleared_count.031",
+      "name": "Locations Cleared 31",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 31,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 31
+    },
+    {
+      "key": "cleared_count.032",
+      "name": "Locations Cleared 32",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 32,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 32
+    },
+    {
+      "key": "cleared_count.033",
+      "name": "Locations Cleared 33",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 33,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 33
+    },
+    {
+      "key": "cleared_count.034",
+      "name": "Locations Cleared 34",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 34,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 34
+    },
+    {
+      "key": "cleared_count.035",
+      "name": "Locations Cleared 35",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 35,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 35
+    },
+    {
+      "key": "cleared_count.036",
+      "name": "Locations Cleared 36",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 36,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 36
+    },
+    {
+      "key": "cleared_count.037",
+      "name": "Locations Cleared 37",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 37,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 37
+    },
+    {
+      "key": "cleared_count.038",
+      "name": "Locations Cleared 38",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 38,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 38
+    },
+    {
+      "key": "cleared_count.039",
+      "name": "Locations Cleared 39",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 39,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 39
+    },
+    {
+      "key": "cleared_count.040",
+      "name": "Locations Cleared 40",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 40,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 40
+    },
+    {
+      "key": "cleared_count.041",
+      "name": "Locations Cleared 41",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 41,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 41
+    },
+    {
+      "key": "cleared_count.042",
+      "name": "Locations Cleared 42",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 42,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 42
+    },
+    {
+      "key": "cleared_count.043",
+      "name": "Locations Cleared 43",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 43,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 43
+    },
+    {
+      "key": "cleared_count.044",
+      "name": "Locations Cleared 44",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 44,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 44
+    },
+    {
+      "key": "cleared_count.045",
+      "name": "Locations Cleared 45",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 45,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 45
+    },
+    {
+      "key": "cleared_count.046",
+      "name": "Locations Cleared 46",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 46,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 46
+    },
+    {
+      "key": "cleared_count.047",
+      "name": "Locations Cleared 47",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 47,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 47
+    },
+    {
+      "key": "cleared_count.048",
+      "name": "Locations Cleared 48",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 48,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 48
+    },
+    {
+      "key": "cleared_count.049",
+      "name": "Locations Cleared 49",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 49,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 49
+    },
+    {
+      "key": "cleared_count.050",
+      "name": "Locations Cleared 50",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 50,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 50
+    },
+    {
+      "key": "cleared_count.051",
+      "name": "Locations Cleared 51",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 51,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 51
+    },
+    {
+      "key": "cleared_count.052",
+      "name": "Locations Cleared 52",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 52,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 52
+    },
+    {
+      "key": "cleared_count.053",
+      "name": "Locations Cleared 53",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 53,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 53
+    },
+    {
+      "key": "cleared_count.054",
+      "name": "Locations Cleared 54",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 54,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 54
+    },
+    {
+      "key": "cleared_count.055",
+      "name": "Locations Cleared 55",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 55,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 55
+    },
+    {
+      "key": "cleared_count.056",
+      "name": "Locations Cleared 56",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 56,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 56
+    },
+    {
+      "key": "cleared_count.057",
+      "name": "Locations Cleared 57",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 57,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 57
+    },
+    {
+      "key": "cleared_count.058",
+      "name": "Locations Cleared 58",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 58,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 58
+    },
+    {
+      "key": "cleared_count.059",
+      "name": "Locations Cleared 59",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 59,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 59
+    },
+    {
+      "key": "cleared_count.060",
+      "name": "Locations Cleared 60",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 60,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 60
+    },
+    {
+      "key": "cleared_count.061",
+      "name": "Locations Cleared 61",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 61,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 61
+    },
+    {
+      "key": "cleared_count.062",
+      "name": "Locations Cleared 62",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 62,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 62
+    },
+    {
+      "key": "cleared_count.063",
+      "name": "Locations Cleared 63",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 63,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 63
+    },
+    {
+      "key": "cleared_count.064",
+      "name": "Locations Cleared 64",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 64,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 64
+    },
+    {
+      "key": "cleared_count.065",
+      "name": "Locations Cleared 65",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 65,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 65
+    },
+    {
+      "key": "cleared_count.066",
+      "name": "Locations Cleared 66",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 66,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 66
+    },
+    {
+      "key": "cleared_count.067",
+      "name": "Locations Cleared 67",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 67,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 67
+    },
+    {
+      "key": "cleared_count.068",
+      "name": "Locations Cleared 68",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 68,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 68
+    },
+    {
+      "key": "cleared_count.069",
+      "name": "Locations Cleared 69",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 69,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 69
+    },
+    {
+      "key": "cleared_count.070",
+      "name": "Locations Cleared 70",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 70,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 70
+    },
+    {
+      "key": "cleared_count.071",
+      "name": "Locations Cleared 71",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 71,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 71
+    },
+    {
+      "key": "cleared_count.072",
+      "name": "Locations Cleared 72",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 72,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 72
+    },
+    {
+      "key": "cleared_count.073",
+      "name": "Locations Cleared 73",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 73,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 73
+    },
+    {
+      "key": "cleared_count.074",
+      "name": "Locations Cleared 74",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 74,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 74
+    },
+    {
+      "key": "cleared_count.075",
+      "name": "Locations Cleared 75",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 75,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 75
+    },
+    {
+      "key": "cleared_count.076",
+      "name": "Locations Cleared 76",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 76,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 76
+    },
+    {
+      "key": "cleared_count.077",
+      "name": "Locations Cleared 77",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 77,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 77
+    },
+    {
+      "key": "cleared_count.078",
+      "name": "Locations Cleared 78",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 78,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 78
+    },
+    {
+      "key": "cleared_count.079",
+      "name": "Locations Cleared 79",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 79,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 79
+    },
+    {
+      "key": "cleared_count.080",
+      "name": "Locations Cleared 80",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 80,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 80
+    },
+    {
+      "key": "cleared_count.081",
+      "name": "Locations Cleared 81",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 81,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 81
+    },
+    {
+      "key": "cleared_count.082",
+      "name": "Locations Cleared 82",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 82,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 82
+    },
+    {
+      "key": "cleared_count.083",
+      "name": "Locations Cleared 83",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 83,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 83
+    },
+    {
+      "key": "cleared_count.084",
+      "name": "Locations Cleared 84",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 84,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 84
+    },
+    {
+      "key": "cleared_count.085",
+      "name": "Locations Cleared 85",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 85,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 85
+    },
+    {
+      "key": "cleared_count.086",
+      "name": "Locations Cleared 86",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 86,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 86
+    },
+    {
+      "key": "cleared_count.087",
+      "name": "Locations Cleared 87",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 87,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 87
+    },
+    {
+      "key": "cleared_count.088",
+      "name": "Locations Cleared 88",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 88,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 88
+    },
+    {
+      "key": "cleared_count.089",
+      "name": "Locations Cleared 89",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 89,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 89
+    },
+    {
+      "key": "cleared_count.090",
+      "name": "Locations Cleared 90",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 90,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 90
+    },
+    {
+      "key": "cleared_count.091",
+      "name": "Locations Cleared 91",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 91,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 91
+    },
+    {
+      "key": "cleared_count.092",
+      "name": "Locations Cleared 92",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 92,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 92
+    },
+    {
+      "key": "cleared_count.093",
+      "name": "Locations Cleared 93",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 93,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 93
+    },
+    {
+      "key": "cleared_count.094",
+      "name": "Locations Cleared 94",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 94,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 94
+    },
+    {
+      "key": "cleared_count.095",
+      "name": "Locations Cleared 95",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 95,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 95
+    },
+    {
+      "key": "cleared_count.096",
+      "name": "Locations Cleared 96",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 96,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 96
+    },
+    {
+      "key": "cleared_count.097",
+      "name": "Locations Cleared 97",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 97,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 97
+    },
+    {
+      "key": "cleared_count.098",
+      "name": "Locations Cleared 98",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 98,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 98
+    },
+    {
+      "key": "cleared_count.099",
+      "name": "Locations Cleared 99",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 99,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 99
+    },
+    {
+      "key": "cleared_count.100",
+      "name": "Locations Cleared 100",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 100,
+        "stats": [
+          "Dungeons Cleared"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 100
+    }
+  ]
+}

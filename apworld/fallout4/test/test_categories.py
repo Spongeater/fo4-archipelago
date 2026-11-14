@@ -1,5 +1,5 @@
 from ..data.generated import LOCATIONS
-from ..options import CATEGORY_TOGGLES
+from ..options import CATEGORY_CHOICES, CATEGORY_TOGGLES
 from .bases import Fallout4TestBase
 
 ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
@@ -77,7 +77,7 @@ class TestCategoryTable(Fallout4TestBase):
 
     def test_every_category_is_main_or_toggled(self):
         for loc in LOCATIONS:
-            self.assertIn(loc["category"], {"main_quest", *CATEGORY_TOGGLES}, loc["key"])
+            self.assertIn(loc["category"], {"main_quest", *CATEGORY_TOGGLES, *CATEGORY_CHOICES}, loc["key"])
 
 
 class TestTouchdownOffByDefault(Fallout4TestBase):
@@ -139,3 +139,30 @@ class TestWorkshopsOff(Fallout4TestBase):
     def test_none(self):
         self.assertFalse(workshops(self))
         self.assertNotIn("Sanctuary Hills Workshop", location_names(self))
+
+
+def cleared(test: Fallout4TestBase) -> tuple[int, int]:
+    cats = [loc["category"] for loc in test.world.active_locations()]
+    return cats.count("location_cleared"), cats.count("location_cleared_count")
+
+
+class TestClearedDefault(Fallout4TestBase):
+    def test_per_location(self):
+        self.assertEqual(cleared(self), (161, 0))
+        self.assertIn("Corvega Assembly Plant Cleared", location_names(self))
+
+
+class TestClearedCounted(Fallout4TestBase):
+    options = {"cleared_locations": "counted", "cleared_location_count": 35}
+
+    def test_counted(self):
+        self.assertEqual(cleared(self), (0, 35))
+        self.assertIn("Locations Cleared 35", location_names(self))
+        self.assertNotIn("Locations Cleared 36", location_names(self))
+
+
+class TestClearedDisabled(Fallout4TestBase):
+    options = {"cleared_locations": "disabled"}
+
+    def test_none(self):
+        self.assertEqual(cleared(self), (0, 0))

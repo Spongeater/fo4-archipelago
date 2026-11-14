@@ -1,0 +1,3086 @@
+{
+  "_comment": "Locations cleared: one per marked base-game location (data/locations/locations.json) that has a clearable location record (LCTN with LocTypeClearable) of its own, matched by world map marker or name. Fires when the location's cleared or everCleared flag is set. Left out: places that start friendly (Diamond City, Home Plate, Bunker Hill, Covenant, Abernathy Farm, Finch Farm, Graygarden, The Slog, Warwick Homestead, The Prydwen, Yangtze); Park Street Station and The Gwinnett Restaurant, whose records belong to Vault 114 and Gwinnett Brewery; marked locations without a clearable record of their own. 'also' lists extra records under the same marker.",
+  "category": "location_cleared",
+  "rows": [
+    {
+      "key": "cleared.andrew_station",
+      "name": "Andrew Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "AndrewStationLocation",
+        "form": "Fallout4.esm:0x0475FB",
+        "name": "Andrew Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.arcjet_systems",
+      "name": "ArcJet Systems Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ArcjetSystemsLocation",
+        "form": "Fallout4.esm:0x0807EA",
+        "name": "Arcjet Systems"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.atom_cats_garage",
+      "name": "Atom Cats Garage Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "AtomCatsGarageLocation",
+        "form": "Fallout4.esm:0x04852B",
+        "name": "Atom Cats Garage"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.back_street_apparel",
+      "name": "Back Street Apparel Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BackStreetApparelLocation",
+        "form": "Fallout4.esm:0x04E4D7",
+        "name": "Back Street Apparel"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.badtfl_regional_office",
+      "name": "BADTFL Regional Office Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BADTFLLocation",
+        "form": "Fallout4.esm:0x0317EA",
+        "name": "BADTFL Regional Office"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.beantown_brewery",
+      "name": "Beantown Brewery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BeantownBreweryLocation",
+        "form": "Fallout4.esm:0x03A508",
+        "name": "Beantown Brewery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.bedford_station",
+      "name": "Bedford Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BedfordStationLocation",
+        "form": "Fallout4.esm:0x024F8D",
+        "name": "Bedford Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.big_johns_salvage",
+      "name": "Big John's Salvage Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BigJohnsSalvageLocation",
+        "form": "Fallout4.esm:0x05B75F",
+        "name": "Big John's Salvage"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.boston_airport",
+      "name": "Boston Airport Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BostonAirportLocation",
+        "form": "Fallout4.esm:0x084AB0",
+        "name": "Boston Airport"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.boston_mayoral_shelter",
+      "name": "Boston Mayoral Shelter Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BostonMayoralShelterLocation",
+        "form": "Fallout4.esm:0x048DE6",
+        "name": "Boston Mayoral Shelter"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.boston_police_rationing_site",
+      "name": "Boston Police Rationing Site Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BostonPoliceRationingSiteLocation",
+        "form": "Fallout4.esm:0x043DD4",
+        "name": "Boston Police Rationing Site"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.boston_public_library",
+      "name": "Boston Public Library Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BostonPublicLibrary",
+        "form": "Fallout4.esm:0x090848",
+        "name": "Boston Public Library"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.breakheart_banks",
+      "name": "Breakheart Banks Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BreakheartBanksLocation",
+        "form": "Fallout4.esm:0x02B97F",
+        "name": "Breakheart Banks"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.cambridge_police_station",
+      "name": "Cambridge Police Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CambridgePDLocation",
+        "form": "Fallout4.esm:0x01FA4A",
+        "name": "Cambridge Police Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.cambridge_polymer_labs",
+      "name": "Cambridge Polymer Labs Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CambridgePolymerLabsLocation",
+        "form": "Fallout4.esm:0x025560",
+        "name": "Cambridge Polymer Labs"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.charles_view_amphitheater",
+      "name": "Charles View Amphitheater Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CharlesViewAmphitheaterLocation",
+        "form": "Fallout4.esm:0x05E1FB",
+        "name": "Charles View Amphitheater"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.chestnut_hillock_reservoir",
+      "name": "Chestnut Hillock Reservoir Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ChestnutHillockReservoirLocation",
+        "form": "Fallout4.esm:0x050C0A",
+        "name": "Chestnut Hillock Reservoir"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.coast_guard_pier",
+      "name": "Coast Guard Pier Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CoastGuardPierLocation",
+        "form": "Fallout4.esm:0x021A80",
+        "name": "Coast Guard Pier"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.coastal_cottage",
+      "name": "Coastal Cottage Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "POICoastalCottage_WorkshopLocation",
+        "form": "Fallout4.esm:0x176926",
+        "name": "Coastal Cottage"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.college_square",
+      "name": "College Square Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CollegeSquareLocation",
+        "form": "Fallout4.esm:0x0233C3",
+        "name": "College Square"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.combat_zone",
+      "name": "Combat Zone Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CombatZoneLocation",
+        "form": "Fallout4.esm:0x01905B",
+        "name": "Combat Zone"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.corvega_assembly_plant",
+      "name": "Corvega Assembly Plant Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CorvegaAssemblyPlantLocation",
+        "form": "Fallout4.esm:0x024F93",
+        "name": "Corvega Assembly Plant"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.crater_house",
+      "name": "Crater House Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CraterHouseLocation",
+        "form": "Fallout4.esm:0x09BD04",
+        "name": "Crater House"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.croup_manor",
+      "name": "Croup Manor Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CroupManorLocation",
+        "form": "Fallout4.esm:0x03C0FE",
+        "name": "Croup Manor"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.custom_house_tower",
+      "name": "Custom House Tower Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CustomHouseLocation",
+        "form": "Fallout4.esm:0x03ADC3",
+        "name": "Custom House"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.cutler_bend",
+      "name": "Cutler Bend Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "CutlerBendLocation",
+        "form": "Fallout4.esm:0x021A81",
+        "name": "Cutler Bend"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.d_b_technical_high_school",
+      "name": "D.B. Technical High School Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DBTechHighSchoolLocation",
+        "form": "Fallout4.esm:0x03AC8A",
+        "name": "D.B. Technical High School"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.dartmouth_professional_building",
+      "name": "Dartmouth Professional Building Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DartmouthProfessionalLocation",
+        "form": "Fallout4.esm:0x225BAF",
+        "name": "Dartmouth Professional Building"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.drumlin_diner",
+      "name": "Drumlin Diner Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DrumlinDinerLocation",
+        "form": "Fallout4.esm:0x0ED94E",
+        "name": "Drumlin Diner"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.dunwich_borers",
+      "name": "Dunwich Borers Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DunwichBorersLocation",
+        "form": "Fallout4.esm:0x049B78",
+        "name": "Dunwich Borers"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.east_boston_preparatory_school",
+      "name": "East Boston Preparatory School Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "EastBostonPrepLocation",
+        "form": "Fallout4.esm:0x042B33",
+        "name": "East Boston Preparatory School"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.easy_city_downs",
+      "name": "Easy City Downs Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "EasyCityDownsLocation",
+        "form": "Fallout4.esm:0x05885C",
+        "name": "Easy City Downs"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.electrical_hobbyists_club",
+      "name": "Electrical Hobbyist's Club Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "POIJoel06Location",
+        "form": "Fallout4.esm:0x16FCE0",
+        "name": "Electrical Hobbyist's Club"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fairline_hill_estates",
+      "name": "Fairline Hill Estates Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FairlineHillEstatesLocation",
+        "form": "Fallout4.esm:0x08BDB0",
+        "name": "Fairline Hill Estates"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fallons_department_store",
+      "name": "Fallon's Department Store Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FallonsDepartmentStoreLocation",
+        "form": "Fallout4.esm:0x03D7E4",
+        "name": "Fallon's Department Store"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.faneuil_hall",
+      "name": "Faneuil Hall Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FaneuilHallLocation",
+        "form": "Fallout4.esm:0x05885F",
+        "name": "Faneuil Hall"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.federal_ration_stockpile",
+      "name": "Federal Ration Stockpile Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FederalRationStockpileLocation",
+        "form": "Fallout4.esm:0x036010",
+        "name": "Federal Ration Stockpile"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.federal_surveillance_center_k_21b",
+      "name": "Federal Surveillance Center K-21B Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FederalSurvCenterLocation",
+        "form": "Fallout4.esm:0x04896A",
+        "name": "Federal Surveillance Center"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fens_street_sewer",
+      "name": "Fens Street Sewer Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FensStreetSewerLocation",
+        "form": "Fallout4.esm:0x04280E",
+        "name": "Fens Street Sewer"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fiddlers_green_trailer_estates",
+      "name": "Fiddler's Green Trailer Estates Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FiddlersGreenLocation",
+        "form": "Fallout4.esm:0x211741",
+        "name": "Fiddler's Green Trailer Estates"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.forest_grove_marsh",
+      "name": "Forest Grove Marsh Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ForestGroveMarshLocation",
+        "form": "Fallout4.esm:0x021A82",
+        "name": "Forest Grove Marsh"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fort_hagen",
+      "name": "Fort Hagen Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FortHagenLocation",
+        "form": "Fallout4.esm:0x0BAACA",
+        "name": "Fort Hagen",
+        "also": [
+          {
+            "edid": "FortHagenInteriorLocation",
+            "form": "Fallout4.esm:0x148C5E",
+            "name": "Fort Hagen"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fort_hagen_satellite_array",
+      "name": "Fort Hagen Satellite Array Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FortHagenSatelliteArrayLocation",
+        "form": "Fallout4.esm:0x026ED8",
+        "name": "Fort Hagen Satellite Array"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fort_strong",
+      "name": "Fort Strong Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FortStrongLocation",
+        "form": "Fallout4.esm:0x039D8F",
+        "name": "Fort Strong"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.four_leaf_fishpacking_plant",
+      "name": "Four Leaf Fishpacking Plant Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FourLeafFishpackingLocation",
+        "form": "Fallout4.esm:0x042811",
+        "name": "Four Leaf Fishpacking Plant"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.fraternal_post_115",
+      "name": "Fraternal Post 115 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FraternalPost115Location",
+        "form": "Fallout4.esm:0x042B40",
+        "name": "Fraternal Post 115"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.general_atomics_factory",
+      "name": "General Atomics Factory Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GeneralAtomicsFactoryLocation",
+        "form": "Fallout4.esm:0x0428E2",
+        "name": "General Atomics Factory"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.general_atomics_galleria",
+      "name": "General Atomics Galleria Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GeneralAtomicsGalleriaLocation",
+        "form": "Fallout4.esm:0x039D8E",
+        "name": "General Atomics Galleria"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.gibson_point_pier",
+      "name": "Gibson Point Pier Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GibsonPointPierLocation",
+        "form": "Fallout4.esm:0x0D948F",
+        "name": "Gibson Point Pier"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.gorski_cabin",
+      "name": "Gorski Cabin Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GorskiCabinLocation",
+        "form": "Fallout4.esm:0x024FA9",
+        "name": "Gorski Cabin"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.greater_mass_blood_clinic",
+      "name": "Greater Mass Blood Clinic Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GreaterMassBloodClinicLocation",
+        "form": "Fallout4.esm:0x04F500",
+        "name": "Greater Mass Blood Clinic"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.greenetech_genetics",
+      "name": "Greenetech Genetics Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GreenetechGeneticsLocation",
+        "form": "Fallout4.esm:0x07D6B8",
+        "name": "Greenetech Genetics",
+        "also": [
+          {
+            "edid": "GreenetechGeneticsLocationInterior",
+            "form": "Fallout4.esm:0x164FE0",
+            "name": "Greenetech Genetics"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.gunners_plaza",
+      "name": "Gunners Plaza Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GNNLocation",
+        "form": "Fallout4.esm:0x0291CE",
+        "name": "GNN"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.gwinnett_brewery",
+      "name": "Gwinnett Brewery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "GwinnettBreweryLocation",
+        "form": "Fallout4.esm:0x048D92",
+        "name": "Gwinnett Brewery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hallucigen_inc",
+      "name": "HalluciGen, Inc. Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HalluciGenLocation",
+        "form": "Fallout4.esm:0x0342E7",
+        "name": "HalluciGen, Inc."
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hangmans_alley",
+      "name": "Hangman's Alley Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "FensRaiderCampLocation",
+        "form": "Fallout4.esm:0x1B8C53",
+        "name": "Hangman's Alley"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.harbormaster_hotel",
+      "name": "Harbormaster Hotel Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WaterfrontHotelLocation",
+        "form": "Fallout4.esm:0x224D27",
+        "name": "Harbormaster Hotel"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hardware_town",
+      "name": "Hardware Town Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HardwareTownLocation",
+        "form": "Fallout4.esm:0x03E0CC",
+        "name": "Hardware Town"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.haymarket_mall",
+      "name": "Haymarket Mall Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HaymarketMallLocation",
+        "form": "Fallout4.esm:0x1B3F3B",
+        "name": "Haymarket Mall"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hesters_consumer_robotics",
+      "name": "Hester's Consumer Robotics Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HestersConsumerRoboticsLocation",
+        "form": "Fallout4.esm:0x024FA7",
+        "name": "Hester's Consumer Robotics"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hub_city_auto_wreckers",
+      "name": "Hub City Auto Wreckers Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HubCityAutoWreckersLocation",
+        "form": "Fallout4.esm:0x04D135",
+        "name": "Hub City Auto Wreckers"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hubris_comics",
+      "name": "Hubris Comics Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HubrisComicsLocation",
+        "form": "Fallout4.esm:0x045610",
+        "name": "Hubris Comics"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.hyde_park",
+      "name": "Hyde Park Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "HydeParkLocation",
+        "form": "Fallout4.esm:0x099E5C",
+        "name": "Hyde Park"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.irish_pride_industries_shipyard",
+      "name": "Irish Pride Industries Shipyard Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "IrishPrideShipyardLocation",
+        "form": "Fallout4.esm:0x047995",
+        "name": "Irish Pride Industries Shipyard"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.jalbert_brothers_disposal",
+      "name": "Jalbert Brothers Disposal Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "JalbertBrothersLocation",
+        "form": "Fallout4.esm:0x0517DA",
+        "name": "Jalbert Brothers Disposal"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.jamaica_plain",
+      "name": "Jamaica Plain Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "JamaicaPlainLocation",
+        "form": "Fallout4.esm:0x050C08",
+        "name": "Jamaica Plain"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.kendall_hospital",
+      "name": "Kendall Hospital Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "Cambridge_KendallHospitalLocation",
+        "form": "Fallout4.esm:0x19D3F8",
+        "name": "Kendall Hospital"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.kingsport_lighthouse",
+      "name": "Kingsport Lighthouse Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "KingsportLighthouseLocation",
+        "form": "Fallout4.esm:0x05A5E4",
+        "name": "Kingsport Lighthouse"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.lake_cochituate",
+      "name": "Lake Cochituate Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LakeCochituateLocation",
+        "form": "Fallout4.esm:0x03F2C5",
+        "name": "Lake Cochituate"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.lake_quannapowitt",
+      "name": "Lake Quannapowitt Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LakeQuannapowittLocation",
+        "form": "Fallout4.esm:0x04D47D",
+        "name": "Lake Quannapowitt"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.layton_towers",
+      "name": "Layton Towers Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LaytonTowersLocation",
+        "form": "Fallout4.esm:0x162480",
+        "name": "Layton Towers"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.lexington",
+      "name": "Lexington Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LexingtonLocation",
+        "form": "Fallout4.esm:0x024FA8",
+        "name": "Lexington"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.libertalia",
+      "name": "Libertalia Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LibertaliaLocation",
+        "form": "Fallout4.esm:0x0E3746",
+        "name": "Libertalia"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.listening_post_bravo",
+      "name": "Listening Post Bravo Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ListeningPostBravoLocation",
+        "form": "Fallout4.esm:0x0D10A8",
+        "name": "Listening Post Bravo"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.longneck_lukowskis_cannery",
+      "name": "Longneck Lukowski's Cannery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LongneckLukowskisLocation",
+        "form": "Fallout4.esm:0x03B6F3",
+        "name": "Longneck Lukowski's Cannery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.lynn_woods",
+      "name": "Lynn Woods Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "LynnWoodsLocation",
+        "form": "Fallout4.esm:0x059F1B",
+        "name": "Lynn Woods"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mahkra_fishpacking",
+      "name": "Mahkra Fishpacking Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MahkraFishpackingLocation",
+        "form": "Fallout4.esm:0x053D9B",
+        "name": "Mahkra Fishpacking"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.malden_center",
+      "name": "Malden Center Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MaldenCenterLocation",
+        "form": "Fallout4.esm:0x038DD9",
+        "name": "Malden Center"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mass_bay_medical_center",
+      "name": "Mass Bay Medical Center Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "Theater_MassBayMedicalCenterLoctation",
+        "form": "Fallout4.esm:0x19D3EB",
+        "name": "Mass Bay Medical Center"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mass_fusion_building",
+      "name": "Mass Fusion Building Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MassFusionLocation",
+        "form": "Fallout4.esm:0x084A6E",
+        "name": "Mass Fusion Building"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mass_fusion_disposal_site",
+      "name": "Mass Fusion Disposal Site Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MassFusionCoolantDisposalLocation",
+        "form": "Fallout4.esm:0x1680C6",
+        "name": "Mass Fusion Disposal Site"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mass_gravel_and_sand",
+      "name": "Mass Gravel & Sand Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MassGravelAndSandLocation",
+        "form": "Fallout4.esm:0x058BEF",
+        "name": "Mass Gravel and Sand"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mass_pike_interchange",
+      "name": "Mass Pike Interchange Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MassPikeInterchangeLocation",
+        "form": "Fallout4.esm:0x04788D",
+        "name": "Mass Pike Interchange"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.massachusetts_state_house",
+      "name": "Massachusetts State House Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MassStateHouseLocation",
+        "form": "Fallout4.esm:0x1B157F",
+        "name": "Massachusetts State House"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.med_tek_research",
+      "name": "Med-Tek Research Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MedTekResearchLocation",
+        "form": "Fallout4.esm:0x042B42",
+        "name": "Med-Tek Research"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.medford_memorial_hospital",
+      "name": "Medford Memorial Hospital Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MedfordMemorialLocation",
+        "form": "Fallout4.esm:0x04AE47",
+        "name": "Medford Memorial Hospital"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.milton_general_hospital",
+      "name": "Milton General Hospital Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MiltonGeneralLocation",
+        "form": "Fallout4.esm:0x034313",
+        "name": "Milton General Hospital"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.monsignor_plaza",
+      "name": "Monsignor Plaza Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "Cambridge_MonsignorPlazaLocation",
+        "form": "Fallout4.esm:0x19D3FA",
+        "name": "Monsignor Plaza"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.murkwater_construction_site",
+      "name": "Murkwater Construction Site Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "POIBryanB01_WorkshopLocation",
+        "form": "Fallout4.esm:0x178E7A",
+        "name": "Murkwater Construction Site"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.museum_of_freedom",
+      "name": "Museum of Freedom Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ConcordMuseumLocation",
+        "form": "Fallout4.esm:0x01D807",
+        "name": "Museum of Freedom"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.museum_of_witchcraft",
+      "name": "Museum of Witchcraft Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SalemWitchMuseumLocation",
+        "form": "Fallout4.esm:0x02C144",
+        "name": "Museum of Witchcraft"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.mystic_pines",
+      "name": "Mystic Pines Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MysticPinesLocation",
+        "form": "Fallout4.esm:0x04E011",
+        "name": "Mystic Pines"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.nahant_chapel",
+      "name": "Nahant Chapel Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NahantChapelLocation",
+        "form": "Fallout4.esm:0x0E8CC1",
+        "name": "Nahant Chapel"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.nahant_oceanological_society",
+      "name": "Nahant Oceanological Society Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NahantOceanSocietyLocation",
+        "form": "Fallout4.esm:0x0461A8",
+        "name": "The Nahant Oceanological Society"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.natick_banks",
+      "name": "Natick Banks Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NatickBanksLocation",
+        "form": "Fallout4.esm:0x08BDB2",
+        "name": "Natick Banks"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.national_guard_training_yard",
+      "name": "National Guard Training Yard Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NationalGuardTrainingYardLocation",
+        "form": "Fallout4.esm:0x0533A8",
+        "name": "National Guard Training Yard"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.neponset_park",
+      "name": "Neponset Park Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NeponsetParkLocation",
+        "form": "Fallout4.esm:0x032B40",
+        "name": "Neponset Park"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.nhandm_freight_depot",
+      "name": "NH&M Freight Depot Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "NHMFreightDepotLocation",
+        "form": "Fallout4.esm:0x072215",
+        "name": "NH&M Freight Depot"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.old_corner_bookstore",
+      "name": "Old Corner Bookstore Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "OldCornerBookstoreLocation",
+        "form": "Fallout4.esm:0x1B166D",
+        "name": "Old Corner Bookstore"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.old_gullet_sinkhole",
+      "name": "Old Gullet Sinkhole Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "OldGulletSinkholeLocation",
+        "form": "Fallout4.esm:0x03A871",
+        "name": "Old Gullet Sinkhole"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.old_north_church",
+      "name": "Old North Church Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "OldNorthChurchLocation",
+        "form": "Fallout4.esm:0x066EFD",
+        "name": "Old North Church"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.outpost_zimonja",
+      "name": "Outpost Zimonja Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RelayTowerZimonjaLocation",
+        "form": "Fallout4.esm:0x055402",
+        "name": "Outpost Zimonja"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.parsons_creamery",
+      "name": "Parsons Creamery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "MS09POILocation",
+        "form": "Fallout4.esm:0x072F30",
+        "name": "Parsons Creamery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.parsons_state_insane_asylum",
+      "name": "Parsons State Insane Asylum Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ParsonsStateLocation",
+        "form": "Fallout4.esm:0x03FA43",
+        "name": "Parsons State Insane Asylum"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.pickman_gallery",
+      "name": "Pickman Gallery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "PickmanGalleryLocation",
+        "form": "Fallout4.esm:0x042B44",
+        "name": "Pickman Gallery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.poseiden_energy_turbine_18_f",
+      "name": "Poseiden Energy Turbine 18-F Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "PoseidonEnergyTurbineLocation",
+        "form": "Fallout4.esm:0x0456B6",
+        "name": "Poseidon Energy Turbine #18-F"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.poseidon_energy",
+      "name": "Poseidon Energy Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "PoseidonEnergyLocation",
+        "form": "Fallout4.esm:0x04B2C2",
+        "name": "Poseidon Energy"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.poseidon_reservoir",
+      "name": "Poseidon Reservoir Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "PoseidonReservoirLocation",
+        "form": "Fallout4.esm:0x053D99",
+        "name": "Poseidon Reservoir"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.quincy_ruins",
+      "name": "Quincy Ruins Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "QuincyRuinsLocation",
+        "form": "Fallout4.esm:0x05A5DD",
+        "name": "Quincy Ruins"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.ranger_cabin",
+      "name": "Ranger Cabin Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RangerCabinLocation",
+        "form": "Fallout4.esm:0x024FAA",
+        "name": "Ranger Cabin"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.recon_bunker_theta",
+      "name": "Recon Bunker Theta Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ReconBunkerThetaLocation",
+        "form": "Fallout4.esm:0x0B882D",
+        "name": "Recon Bunker Theta"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.red_rocket_truck_stop",
+      "name": "Red Rocket Truck Stop Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RedRocketCaveLocation",
+        "form": "Fallout4.esm:0x05FAA8",
+        "name": "Mole Rat Den"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.reeb_marina",
+      "name": "Reeb Marina Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ReebMarinaLocation",
+        "form": "Fallout4.esm:0x0527C2",
+        "name": "Reeb Marina"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.relay_tower_1dl_109",
+      "name": "Relay Tower 1DL-109 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RelayTower05Location",
+        "form": "Fallout4.esm:0x1D2081",
+        "name": "Relay Tower 1DL-109"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.revere_beach_station",
+      "name": "Revere Beach Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RevereBeachStationLocation",
+        "form": "Fallout4.esm:0x062507",
+        "name": "Revere Beach Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.revere_satellite_array",
+      "name": "Revere Satellite Array Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RevereSatelliteArrayLocation",
+        "form": "Fallout4.esm:0x05DEDE",
+        "name": "Revere Satellite Array"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.roadside_pines_motel",
+      "name": "Roadside Pines Motel Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RoadsidePinesMotelLocation",
+        "form": "Fallout4.esm:0x0291CA",
+        "name": "Roadside Pines Motel"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.robotics_disposal_ground",
+      "name": "Robotics Disposal Ground Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RoboticsDisposalGroundLocation",
+        "form": "Fallout4.esm:0x024FAC",
+        "name": "Robotics Disposal Ground"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.robotics_pioneer_park",
+      "name": "Robotics Pioneer Park Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RoboticsPioneerParkLocation",
+        "form": "Fallout4.esm:0x0B1CE7",
+        "name": "Robotics Pioneer Park"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.rocky_cave",
+      "name": "Rocky Cave Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "VirgilsLabLocation",
+        "form": "Fallout4.esm:0x167EA4",
+        "name": "Rocky Cave"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.rocky_narrows_park",
+      "name": "Rocky Narrows Park Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RockyNarrowsLocation",
+        "form": "Fallout4.esm:0x0D9895",
+        "name": "Rocky Narrows Park"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.rook_family_house",
+      "name": "Rook Family House Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "BarneysBunkerLocation",
+        "form": "Fallout4.esm:0x03FA53",
+        "name": "Barney's Bunker"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.rotten_landfill",
+      "name": "Rotten Landfill Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "RottenLandfillLocation",
+        "form": "Fallout4.esm:0x072BAB",
+        "name": "Rotten Landfill"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.salem",
+      "name": "Salem Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SalemLocation",
+        "form": "Fallout4.esm:0x02C13F",
+        "name": "Salem"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.scrap_palace",
+      "name": "Scrap Palace Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ScrapPalaceLocation",
+        "form": "Fallout4.esm:0x04C8D1",
+        "name": "Scrap Palace"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.sentinel_site",
+      "name": "Sentinel Site Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SentinelSiteLocation",
+        "form": "Fallout4.esm:0x141982",
+        "name": "Sentinel Site"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.shaw_high_school",
+      "name": "Shaw High School Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ShawHighSchoolLocation",
+        "form": "Fallout4.esm:0x03C0FC",
+        "name": "Shaw High School"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.skylanes_flight_1981",
+      "name": "Skylanes Flight 1981 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SkylanesFlightLocation",
+        "form": "Fallout4.esm:0x051866",
+        "name": "Skylanes Flight 1981"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.slocums_joe_corporate_hq",
+      "name": "Slocum's Joe Corporate HQ Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SlocumsJoeHQLocation",
+        "form": "Fallout4.esm:0x0513A1",
+        "name": "Slocum's Joe Corporate HQ"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.south_boston_military_checkpoint",
+      "name": "South Boston Military Checkpoint Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SouthBostonCheckpointLocation",
+        "form": "Fallout4.esm:0x0849DF",
+        "name": "South Boston Military Checkpoint"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.spectacle_island",
+      "name": "Spectacle Island Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SpectacleIslandLocation",
+        "form": "Fallout4.esm:0x08281C",
+        "name": "Spectacle Island",
+        "also": [
+          {
+            "edid": "SpectacleIslandInteriorLocation",
+            "form": "Fallout4.esm:0x01FA54",
+            "name": "Spectacle Island"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.starlight_drive_in",
+      "name": "Starlight Drive In Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "StarlightDriveInLocation",
+        "form": "Fallout4.esm:0x024F96",
+        "name": "Starlight Drive-In"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.suffolk_county_charter_school",
+      "name": "Suffolk County Charter School Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SuffolkCountyCharterSchoolLocation",
+        "form": "Fallout4.esm:0x02A4B9",
+        "name": "Suffolk County Charter School"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.sunshine_tidings_co_op",
+      "name": "Sunshine Tidings Co-op Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SunshineTidingsCoopLocation",
+        "form": "Fallout4.esm:0x024FAD",
+        "name": "Sunshine Tidings Co-Op"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.super_duper_mart",
+      "name": "Super-Duper Mart Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SuperDuperMartLocation",
+        "form": "Fallout4.esm:0x032192",
+        "name": "Super-Duper Mart"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.swans_pond",
+      "name": "Swan's Pond Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "SwansPondLocation",
+        "form": "Fallout4.esm:0x03B16D",
+        "name": "Swan's Pond"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.taffington_boathouse",
+      "name": "Taffington Boathouse Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "TaffingtonBoatHouseLocation",
+        "form": "Fallout4.esm:0x056CBA",
+        "name": "Taffington Boathouse"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.the_castle",
+      "name": "The Castle Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "TheCastleLocation",
+        "form": "Fallout4.esm:0x066EBA",
+        "name": "The Castle"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.the_shamrock_taphouse",
+      "name": "The Shamrock Taphouse Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ShamrockTaphouseLocation",
+        "form": "Fallout4.esm:0x0453CF",
+        "name": "The Shamrock Taphouse"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.thicket_excavations",
+      "name": "Thicket Excavations Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "ThicketExcavationsLocation",
+        "form": "Fallout4.esm:0x024FAE",
+        "name": "Thicket Excavations"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.ticonderoga",
+      "name": "Ticonderoga Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "TiconderogaStationLocation",
+        "form": "Fallout4.esm:0x02BB00",
+        "name": "Ticonderoga"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.trinity_plaza",
+      "name": "Trinity Plaza Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "TrinityPlazaLocation",
+        "form": "Fallout4.esm:0x03F2BC",
+        "name": "Trinity Plaza"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.trinity_tower",
+      "name": "Trinity Tower Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "TrinityTowerLocation",
+        "form": "Fallout4.esm:0x01DAF7",
+        "name": "Trinity Tower"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.university_point",
+      "name": "University Point Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "UniversityPointLocation",
+        "form": "Fallout4.esm:0x02179F",
+        "name": "University Point"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.usaf_satellite_station_olivia",
+      "name": "USAF Satellite Station Olivia Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "USAFSatelliteLocation",
+        "form": "Fallout4.esm:0x05C523",
+        "name": "USAF Satellite Station Olivia"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.uss_constitution",
+      "name": "USS Constitution Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "USSConstitutionLocation",
+        "form": "Fallout4.esm:0x091386",
+        "name": "USS Constitution"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.vault_114",
+      "name": "Vault 114 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "Vault114Location",
+        "form": "Fallout4.esm:0x042904",
+        "name": "Vault 114"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.vault_95",
+      "name": "Vault 95 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "Vault95Location",
+        "form": "Fallout4.esm:0x05FF5E",
+        "name": "Vault 95"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.walden_pond",
+      "name": "Walden Pond Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WaldenPondLocation",
+        "form": "Fallout4.esm:0x024FAF",
+        "name": "Walden Pond"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wattz_consumer_electronics",
+      "name": "Wattz Consumer Electronics Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WattzLocation",
+        "form": "Fallout4.esm:0x06E89F",
+        "name": "Wattz Consumer Electronics"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.west_everett_estates",
+      "name": "West Everett Estates Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WestEverettEstatesLocation",
+        "form": "Fallout4.esm:0x04A4D5",
+        "name": "West Everett Estates"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.west_roxbury_station",
+      "name": "West Roxbury Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WestRoxburyStationLocation",
+        "form": "Fallout4.esm:0x05A118",
+        "name": "West Roxbury Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.westing_estate",
+      "name": "Westing Estate Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WestingEstateLocation",
+        "form": "Fallout4.esm:0x054508",
+        "name": "Westing Estate"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.weston_water_treatment_plant",
+      "name": "Weston Water Treatment Plant Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WestonWaterTreatmentLocation",
+        "form": "Fallout4.esm:0x0482CB",
+        "name": "Weston Water Treatment Plant"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wicked_shipping_fleet_lockup",
+      "name": "Wicked Shipping Fleet Lockup Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WickedShippingFleetLockupLocation",
+        "form": "Fallout4.esm:0x024FB0",
+        "name": "Wicked Shipping Fleet Lockup"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wildwood_cemetery",
+      "name": "Wildwood Cemetery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WildwoodCemeteryLocation",
+        "form": "Fallout4.esm:0x03757B",
+        "name": "Wildwood Cemetery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wilson_atomatoys_corporate_hq",
+      "name": "Wilson Atomatoys Corporate HQ Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "AtomatoysCorporateHQLocation",
+        "form": "Fallout4.esm:0x0252EC",
+        "name": "Wilson Atomatoys Corporate HQ"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wilson_atomatoys_factory",
+      "name": "Wilson Atomatoys Factory Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "AtomatoysFactoryLocation",
+        "form": "Fallout4.esm:0x0254B8",
+        "name": "Wilson Atomatoys Factory"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wreck_of_the_fms_northern_star",
+      "name": "Wreck of the FMS Northern Star Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WreckOfTheFMSNorthernStarLocation",
+        "form": "Fallout4.esm:0x0585B7",
+        "name": "Wreck of The FMS Northern Star"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wreck_of_the_uss_riptide",
+      "name": "Wreck of the USS Riptide Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "USSRiptideLocation",
+        "form": "Fallout4.esm:0x02FF7B",
+        "name": "Wreck of the USS Riptide"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "cleared.wrvr_broadcast_station",
+      "name": "WRVR Broadcast Station Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "WRVRLocation",
+        "form": "Fallout4.esm:0x03F2E4",
+        "name": "WRVR Broadcast Station"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}
