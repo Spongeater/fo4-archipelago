@@ -1,0 +1,120 @@
+{
+  "_comment": "Achievements that are a Pip-Boy stat reaching a count (stat_threshold). Stats from before the mod count.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.armed_and_dangerous",
+      "name": "Armed and Dangerous (Make 50 Weapon Mods)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 50,
+        "stats": [
+          "Weapons Improved"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "ach.fix_er_upper",
+      "name": "Fix-Er-Upper (Make 100 Armor Mods)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 100,
+        "stats": [
+          "Armor Improved"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "ach.robcos_worst_nightmare",
+      "name": "RobCo's Worst Nightmare (Hack 50 Terminals)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 50,
+        "stats": [
+          "Computers Hacked"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "ach.scavver",
+      "name": "Scavver (Collect 1000 Junk Items)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 1000,
+        "stats": [
+          "Junk Collected"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "ach.wasteland_diy",
+      "name": "Wasteland D.I.Y. (Build 100 Objects)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 100,
+        "stats": [
+          "Objects Built"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "ach.whats_yours_is_mine",
+      "name": "What's Yours Is Mine (Pick 50 Locks)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 50,
+        "stats": [
+          "Locks Picked"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

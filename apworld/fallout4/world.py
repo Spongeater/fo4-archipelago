@@ -33,7 +33,7 @@ class Fallout4World(World):
 
     def active_locations(self) -> list[dict]:
         categories = fo4_options.enabled_categories(self.options, locations.ALWAYS_ON)
-        return locations.locations_for(self.faction, categories)
+        return locations.locations_for(self.faction, categories, fo4_options.category_limits(self.options))
 
     def create_regions(self) -> None:
         # v0 logic is flat: one region, everything reachable (regions arrive in phase 6).

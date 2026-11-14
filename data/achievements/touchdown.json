@@ -1,0 +1,26 @@
+{
+  "_comment": "Touchdown! needs the player to die, so it has its own toggle. Pip-Boy stat Fatman Deaths; if that stat turns out not to match, the check moves to phase 10.",
+  "category": "touchdown",
+  "rows": [
+    {
+      "key": "ach.touchdown",
+      "name": "Touchdown!",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 1,
+        "stats": [
+          "Fatman Deaths"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Unverified: Fatman Deaths is assumed to count the deaths this achievement needs."
+    }
+  ]
+}

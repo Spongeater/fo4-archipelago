@@ -15,11 +15,13 @@ class Fallout4Location(Location):
 ALWAYS_ON = {"main_quest"}  # categories with no option; every other category has a Toggle
 
 
-def locations_for(faction: str, categories: set[str] = ALWAYS_ON) -> list[dict]:
+def locations_for(faction: str, categories: set[str] = ALWAYS_ON, limits: dict[str, int] | None = None) -> list[dict]:
     """Locations in the enabled categories: shared ones plus those exclusive to the chosen faction
-    (exclusive quests toggle: off)."""
+    (exclusive quests toggle: off). limits caps counted categories: category -> highest tier kept."""
+    limits = limits or {}
     return [loc for loc in LOCATIONS
-            if loc["category"] in categories and (not loc["exclusive_to"] or faction in loc["exclusive_to"])]
+            if loc["category"] in categories and (not loc["exclusive_to"] or faction in loc["exclusive_to"])
+            and loc["tier"] <= limits.get(loc["category"], loc["tier"])]
 
 
 def goal_locations(faction: str) -> list[dict]:

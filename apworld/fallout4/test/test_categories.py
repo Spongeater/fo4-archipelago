@@ -5,7 +5,10 @@ from .bases import Fallout4TestBase
 ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
                 "Unstoppable Wanderer (Level 25)", "Legend of the Wastes (Level 50)",
                 "Masshole (Kill 300 People)", "Animal Control (Kill 300 Creatures)",
-                "...The Harder They Fall (Kill 5 Giant Creatures)", "Future Retro"}
+                "...The Harder They Fall (Kill 5 Giant Creatures)", "Future Retro",
+                "Armed and Dangerous (Make 50 Weapon Mods)", "Fix-Er-Upper (Make 100 Armor Mods)",
+                "RobCo's Worst Nightmare (Hack 50 Terminals)", "Scavver (Collect 1000 Junk Items)",
+                "Wasteland D.I.Y. (Build 100 Objects)", "What's Yours Is Mine (Pick 50 Locks)"}
 
 
 def location_names(test: Fallout4TestBase) -> set[str]:
@@ -74,3 +77,45 @@ class TestCategoryTable(Fallout4TestBase):
     def test_every_category_is_main_or_toggled(self):
         for loc in LOCATIONS:
             self.assertIn(loc["category"], {"main_quest", *CATEGORY_TOGGLES}, loc["key"])
+
+
+class TestTouchdownOffByDefault(Fallout4TestBase):
+    def test_absent(self):
+        self.assertNotIn("Touchdown!", location_names(self))
+
+
+class TestTouchdownOn(Fallout4TestBase):
+    options = {"touchdown": True}
+
+    def test_present(self):
+        self.assertIn("Touchdown!", location_names(self))
+
+
+def legendary(test: Fallout4TestBase) -> set[str]:
+    return {n for n in location_names(test) if n.startswith("Legendary Kill ")}
+
+
+class TestLegendaryDefault(Fallout4TestBase):
+    def test_ten(self):
+        self.assertEqual(legendary(self), {f"Legendary Kill {k}" for k in range(1, 11)})
+
+
+class TestLegendaryCount(Fallout4TestBase):
+    options = {"legendary_kill_count": 50}
+
+    def test_fifty(self):
+        self.assertEqual(len(legendary(self)), 50)
+
+
+class TestLegendaryMin(Fallout4TestBase):
+    options = {"legendary_kill_count": 1}
+
+    def test_one(self):
+        self.assertEqual(legendary(self), {"Legendary Kill 1"})
+
+
+class TestLegendaryOff(Fallout4TestBase):
+    options = {"legendary_kills": False, "legendary_kill_count": 50}
+
+    def test_none(self):
+        self.assertFalse(legendary(self))

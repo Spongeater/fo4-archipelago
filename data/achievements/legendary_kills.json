@@ -1,0 +1,1006 @@
+{
+  "_comment": "One check per legendary kill, 1 to 50, from the Pip-Boy stat Legendary Enemies Killed. 'tier' is the row's place in the count; the apworld keeps the rows with tier <= the legendary_kill_count option.",
+  "category": "legendary_kill",
+  "rows": [
+    {
+      "key": "kill.legendary_01",
+      "name": "Legendary Kill 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 1,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 1
+    },
+    {
+      "key": "kill.legendary_02",
+      "name": "Legendary Kill 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 2,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 2
+    },
+    {
+      "key": "kill.legendary_03",
+      "name": "Legendary Kill 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 3,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 3
+    },
+    {
+      "key": "kill.legendary_04",
+      "name": "Legendary Kill 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 4,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 4
+    },
+    {
+      "key": "kill.legendary_05",
+      "name": "Legendary Kill 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 5,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 5
+    },
+    {
+      "key": "kill.legendary_06",
+      "name": "Legendary Kill 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 6,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 6
+    },
+    {
+      "key": "kill.legendary_07",
+      "name": "Legendary Kill 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 7,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 7
+    },
+    {
+      "key": "kill.legendary_08",
+      "name": "Legendary Kill 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 8,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 8
+    },
+    {
+      "key": "kill.legendary_09",
+      "name": "Legendary Kill 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 9,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 9
+    },
+    {
+      "key": "kill.legendary_10",
+      "name": "Legendary Kill 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 10,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 10
+    },
+    {
+      "key": "kill.legendary_11",
+      "name": "Legendary Kill 11",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 11,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 11
+    },
+    {
+      "key": "kill.legendary_12",
+      "name": "Legendary Kill 12",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 12,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 12
+    },
+    {
+      "key": "kill.legendary_13",
+      "name": "Legendary Kill 13",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 13,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 13
+    },
+    {
+      "key": "kill.legendary_14",
+      "name": "Legendary Kill 14",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 14,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 14
+    },
+    {
+      "key": "kill.legendary_15",
+      "name": "Legendary Kill 15",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 15,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 15
+    },
+    {
+      "key": "kill.legendary_16",
+      "name": "Legendary Kill 16",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 16,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 16
+    },
+    {
+      "key": "kill.legendary_17",
+      "name": "Legendary Kill 17",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 17,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 17
+    },
+    {
+      "key": "kill.legendary_18",
+      "name": "Legendary Kill 18",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 18,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 18
+    },
+    {
+      "key": "kill.legendary_19",
+      "name": "Legendary Kill 19",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 19,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 19
+    },
+    {
+      "key": "kill.legendary_20",
+      "name": "Legendary Kill 20",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 20,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 20
+    },
+    {
+      "key": "kill.legendary_21",
+      "name": "Legendary Kill 21",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 21,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 21
+    },
+    {
+      "key": "kill.legendary_22",
+      "name": "Legendary Kill 22",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 22,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 22
+    },
+    {
+      "key": "kill.legendary_23",
+      "name": "Legendary Kill 23",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 23,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 23
+    },
+    {
+      "key": "kill.legendary_24",
+      "name": "Legendary Kill 24",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 24,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 24
+    },
+    {
+      "key": "kill.legendary_25",
+      "name": "Legendary Kill 25",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 25,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 25
+    },
+    {
+      "key": "kill.legendary_26",
+      "name": "Legendary Kill 26",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 26,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 26
+    },
+    {
+      "key": "kill.legendary_27",
+      "name": "Legendary Kill 27",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 27,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 27
+    },
+    {
+      "key": "kill.legendary_28",
+      "name": "Legendary Kill 28",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 28,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 28
+    },
+    {
+      "key": "kill.legendary_29",
+      "name": "Legendary Kill 29",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 29,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 29
+    },
+    {
+      "key": "kill.legendary_30",
+      "name": "Legendary Kill 30",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 30,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 30
+    },
+    {
+      "key": "kill.legendary_31",
+      "name": "Legendary Kill 31",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 31,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 31
+    },
+    {
+      "key": "kill.legendary_32",
+      "name": "Legendary Kill 32",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 32,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 32
+    },
+    {
+      "key": "kill.legendary_33",
+      "name": "Legendary Kill 33",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 33,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 33
+    },
+    {
+      "key": "kill.legendary_34",
+      "name": "Legendary Kill 34",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 34,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 34
+    },
+    {
+      "key": "kill.legendary_35",
+      "name": "Legendary Kill 35",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 35,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 35
+    },
+    {
+      "key": "kill.legendary_36",
+      "name": "Legendary Kill 36",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 36,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 36
+    },
+    {
+      "key": "kill.legendary_37",
+      "name": "Legendary Kill 37",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 37,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 37
+    },
+    {
+      "key": "kill.legendary_38",
+      "name": "Legendary Kill 38",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 38,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 38
+    },
+    {
+      "key": "kill.legendary_39",
+      "name": "Legendary Kill 39",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 39,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 39
+    },
+    {
+      "key": "kill.legendary_40",
+      "name": "Legendary Kill 40",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 40,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 40
+    },
+    {
+      "key": "kill.legendary_41",
+      "name": "Legendary Kill 41",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 41,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 41
+    },
+    {
+      "key": "kill.legendary_42",
+      "name": "Legendary Kill 42",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 42,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 42
+    },
+    {
+      "key": "kill.legendary_43",
+      "name": "Legendary Kill 43",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 43,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 43
+    },
+    {
+      "key": "kill.legendary_44",
+      "name": "Legendary Kill 44",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 44,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 44
+    },
+    {
+      "key": "kill.legendary_45",
+      "name": "Legendary Kill 45",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 45,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 45
+    },
+    {
+      "key": "kill.legendary_46",
+      "name": "Legendary Kill 46",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 46,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 46
+    },
+    {
+      "key": "kill.legendary_47",
+      "name": "Legendary Kill 47",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 47,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 47
+    },
+    {
+      "key": "kill.legendary_48",
+      "name": "Legendary Kill 48",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 48,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 48
+    },
+    {
+      "key": "kill.legendary_49",
+      "name": "Legendary Kill 49",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 49,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 49
+    },
+    {
+      "key": "kill.legendary_50",
+      "name": "Legendary Kill 50",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 50,
+        "stats": [
+          "Legendary Enemies Killed"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 50
+    }
+  ]
+}
