@@ -64,3 +64,47 @@ class TestTables(Fallout4TestBase):
         ids = [l["id"] for l in LOCATIONS]
         self.assertEqual(len(names), len(set(names)))
         self.assertEqual(len(ids), len(set(ids)))
+
+
+def names(test: Fallout4TestBase) -> set[str]:
+    return {loc.name for loc in test.multiworld.get_locations(test.player) if loc.address is not None}
+
+
+class TestOtherFactionQuestsOff(Fallout4TestBase):
+    options = {"base_game_faction": "railroad"}
+
+    def test_only_own_and_shared(self):
+        n = names(self)
+        self.assertIn("When Freedom Calls", n)  # main story for everyone
+        self.assertNotIn("Reveille", n)
+        self.assertNotIn("The First Step", n)
+
+
+class TestOtherFactionQuestsOn(Fallout4TestBase):
+    options = {"base_game_faction": "railroad", "other_faction_quests": True}
+
+    def test_completable_ones_added(self):
+        n = names(self)
+        self.assertLessEqual({"Reveille", "Show No Mercy", "The First Step", "With Our Powers Combined"}, n)
+        self.assertNotIn("From Within", n)  # beyond Show No Mercy
+        self.assertNotIn("Form Ranks", n)
+        self.assertNotIn("Nuclear Family", n)
+
+
+class TestOtherFactionQuestsBrotherhood(Fallout4TestBase):
+    options = {"base_game_faction": "brotherhood", "other_faction_quests": True}
+
+    def test_limits(self):
+        n = names(self)
+        self.assertLessEqual({"Mankind - Redefined", "Tradecraft"}, n)
+        self.assertNotIn("Mass Fusion", n)
+        self.assertNotIn("With Our Powers Combined", n)
+
+
+class TestOtherFactionQuestsMinutemen(Fallout4TestBase):
+    options = {"base_game_faction": "minutemen", "other_faction_quests": True}
+
+    def test_institute_all_but_nuclear_family(self):
+        n = names(self)
+        self.assertLessEqual({"Airship Down", "End of the Line", "Powering Up"}, n)
+        self.assertNotIn("Nuclear Family", n)

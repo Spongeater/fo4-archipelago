@@ -236,9 +236,7 @@
         "region": "commonwealth",
         "requires": []
       },
-      "exclusive_to": [
-        "minutemen"
-      ],
+      "exclusive_to": [],
       "dlc": "base"
     },
     {
@@ -261,7 +259,12 @@
         "minutemen"
       ],
       "dlc": "base",
-      "notes": "Not run-once: flags reset to 0x0000 when it ends, so the completed flag is unusable. Ends at stage 500 (confirmed by Lucas)."
+      "notes": "Not run-once: flags reset to 0x0000 when it ends, so the completed flag is unusable. Ends at stage 500 (confirmed by Lucas).",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
     },
     {
       "key": "mq.taking_independence",
@@ -283,7 +286,12 @@
         "minutemen"
       ],
       "dlc": "base",
-      "notes": "Not run-once, same risk as The First Step. Completes at 650 or 1000; stage >= 650 covers both. Unverified in-game."
+      "notes": "Not run-once, same risk as The First Step. Completes at 650 or 1000; stage >= 650 covers both. Unverified in-game.",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
     },
     {
       "key": "mq.old_guns",
@@ -303,7 +311,12 @@
       "exclusive_to": [
         "minutemen"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
     },
     {
       "key": "mq.inside_job",
@@ -324,7 +337,12 @@
         "minutemen"
       ],
       "dlc": "base",
-      "notes": "Can be done after The First Step."
+      "notes": "Can be done after The First Step.",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
     },
     {
       "key": "mq.form_ranks",
@@ -365,7 +383,11 @@
         "minutemen"
       ],
       "dlc": "base",
-      "notes": "If hostile with the Brotherhood, can be done after The Nuclear Option."
+      "notes": "If hostile with the Brotherhood, can be done after The Nuclear Option.",
+      "other_factions": [
+        "institute",
+        "railroad"
+      ]
     },
     {
       "key": "mq.defend_the_castle",
@@ -432,7 +454,12 @@
         "brotherhood"
       ],
       "dlc": "base",
-      "notes": "Can be skipped."
+      "notes": "Can be skipped.",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.fire_support",
@@ -452,7 +479,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.call_to_arms",
@@ -472,7 +504,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.semper_invicta",
@@ -492,7 +529,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.shadow_of_steel",
@@ -512,7 +554,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.tour_of_duty",
@@ -532,7 +579,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.show_no_mercy",
@@ -552,7 +604,12 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.from_within",
@@ -758,7 +815,12 @@
       "exclusive_to": [
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.tradecraft",
@@ -778,7 +840,12 @@
       "exclusive_to": [
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.underground_undercover",
@@ -820,7 +887,11 @@
         "institute",
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.the_battle_of_bunker_hill",
@@ -842,7 +913,11 @@
         "railroad"
       ],
       "dlc": "base",
-      "notes": "Institute quest; the Railroad does it undercover. No Brotherhood version."
+      "notes": "Institute quest; the Railroad does it undercover. No Brotherhood version.",
+      "other_factions": [
+        "brotherhood",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.mankind_redefined",
@@ -863,7 +938,11 @@
         "institute",
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "minutemen"
+      ]
     },
     {
       "key": "mq.mass_fusion",
@@ -884,7 +963,10 @@
         "institute",
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.pinned",
@@ -905,7 +987,10 @@
         "institute",
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.powering_up",
@@ -926,7 +1011,10 @@
         "institute",
         "railroad"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.precipice_of_war",
@@ -1033,7 +1121,10 @@
       "exclusive_to": [
         "institute"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.airship_down",
@@ -1053,7 +1144,10 @@
       "exclusive_to": [
         "institute"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
     },
     {
       "key": "mq.nuclear_family",

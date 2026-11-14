@@ -36,7 +36,7 @@ class GenTablesTest(unittest.TestCase):
         exec(text, ns)  # the generated module must be valid Python
         self.assertEqual(ns["DATA_HASH"], "abc")
         self.assertEqual(ns["LOCATIONS"][0], {"key": "mq.a", "name": "Mq.A", "id": 1, "category": "main_quest", "dlc": "base",
-                                              "exclusive_to": ["railroad"], "goal_for": ["railroad"], "tier": 0})
+                                              "exclusive_to": ["railroad"], "other_factions": [], "goal_for": ["railroad"], "tier": 0})
         self.assertEqual(ns["ITEMS"][0]["id"], 1)
 
     def test_level_row_needs_no_form(self):

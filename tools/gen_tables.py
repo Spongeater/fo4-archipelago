@@ -233,6 +233,7 @@ namespace generated
 def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str) -> str:
     locs = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "locations", r["key"]),
              "category": r["category"], "dlc": r.get("dlc", "base"), "exclusive_to": r.get("exclusive_to", []),
+             "other_factions": r.get("other_factions", []),
              "goal_for": r.get("goal_for", []),
              "tier": r.get("tier", 0)} for r in locations]  # tier: place in a counted series, 0 if none
     its = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "items", r["key"]),

@@ -26,6 +26,14 @@ class BaseGameFaction(Choice):
     default = option_brotherhood
 
 
+class OtherFactionQuests(Toggle):
+    """Quests of the factions you did not pick that your playthrough can still complete (for example the
+    Brotherhood up to Show No Mercy, or the Railroad's Road to Freedom and Tradecraft) become checks.
+    Off: only your own faction's quests and the shared ones are checks. Quests your ending makes
+    impossible are never checks."""
+    display_name = "Other Faction Quests"
+
+
 class Bobbleheads(DefaultOnToggle):
     """Checks for picking up each of the 20 bobbleheads."""
     display_name = "Bobbleheads"
@@ -109,6 +117,7 @@ class UniqueKills(DefaultOnToggle):
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
     base_game_faction: BaseGameFaction
+    other_faction_quests: OtherFactionQuests
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     achievements: Achievements
