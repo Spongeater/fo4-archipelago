@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "e2a17b5dd6d8";
+	inline constexpr std::string_view kDataHash = "b40a7abe9651";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -544,5 +544,35 @@ namespace generated
 		{ "location.wreck_of_the_uss_riptide", "Wreck of the USS Riptide", 439, "marker_discovered", "Fallout4.esm", 0x249680, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.wrvr_broadcast_station", "WRVR Broadcast Station", 440, "marker_discovered", "Fallout4.esm", 0x02C777, "WRVRBroadcastCenterMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.yangtze", "Yangtze", 441, "marker_discovered", "Fallout4.esm", 0x08BCE7, "YangtzeMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.abernathy_farm", "Abernathy Farm Workshop", 508, "workshop_owned", "Fallout4.esm", 0x06F5C5, "AbernathyFarmWorkshop", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.boston_airport", "Boston Airport Workshop", 509, "workshop_owned", "Fallout4.esm", 0x0B3506, "BostonAirportWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.bunker_hill", "Bunker Hill Workshop", 510, "workshop_owned", "Fallout4.esm", 0x019956, "BunkerHillWorkshop", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.the_castle", "The Castle Workshop", 511, "workshop_owned", "Fallout4.esm", 0x066EB6, "CastleWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.coastal_cottage", "Coastal Cottage Workshop", 512, "workshop_owned", "Fallout4.esm", 0x168945, "POICoastalCottageWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.county_crossing", "County Crossing Workshop", 513, "workshop_owned", "Fallout4.esm", 0x09B1DB, "Farm04WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.covenant", "Covenant Workshop", 514, "workshop_owned", "Fallout4.esm", 0x0E0505, "CovenantWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.croup_manor", "Croup Manor Workshop", 515, "workshop_owned", "Fallout4.esm", 0x1654BD, "CroupManorWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.egret_tours_marina", "Egret Tours Marina Workshop", 516, "workshop_owned", "Fallout4.esm", 0x164321, "EgretToursMarinaWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.finch_farm", "Finch Farm Workshop", 517, "workshop_owned", "Fallout4.esm", 0x09B19D, "FinchFarmWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.graygarden", "Graygarden Workshop", 518, "workshop_owned", "Fallout4.esm", 0x09B18F, "GraygardenWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.greentop_nursery", "Greentop Nursery Workshop", 519, "workshop_owned", "Fallout4.esm", 0x09B1F1, "Farm06WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.hangmans_alley", "Hangman's Alley Workshop", 520, "workshop_owned", "Fallout4.esm", 0x1F0711, "FensRaiderCampWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.home_plate", "Home Plate Workshop", 521, "workshop_owned", "Fallout4.esm", 0x141DF5, "", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.jamaica_plain", "Jamaica Plain Workshop", 522, "workshop_owned", "Fallout4.esm", 0x1654CF, "JamaicaPlainWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.kingsport_lighthouse", "Kingsport Lighthouse Workshop", 523, "workshop_owned", "Fallout4.esm", 0x1654B8, "KingsportLighthouseWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.murkwater_construction_site", "Murkwater Construction Site Workshop", 524, "workshop_owned", "Fallout4.esm", 0x16D28E, "MurkwaterConstructionSiteWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.nordhagen_beach", "Nordhagen Beach Workshop", 525, "workshop_owned", "Fallout4.esm", 0x09B1BE, "Farm02WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.oberland_station", "Oberland Station Workshop", 526, "workshop_owned", "Fallout4.esm", 0x09B1D1, "Farm03WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.outpost_zimonja", "Outpost Zimonja Workshop", 527, "workshop_owned", "Fallout4.esm", 0x024A26, "RelayTowerZimonjaWorkshopREFDUPLICATE000", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.red_rocket_truck_stop", "Red Rocket Truck Stop Workshop", 528, "workshop_owned", "Fallout4.esm", 0x054BAE, "RedRocketWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.sanctuary_hills", "Sanctuary Hills Workshop", 529, "workshop_owned", "Fallout4.esm", 0x0250FE, "SanctuaryWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.the_slog", "The Slog Workshop", 530, "workshop_owned", "Fallout4.esm", 0x09B197, "SlogWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.somerville_place", "Somerville Place Workshop", 531, "workshop_owned", "Fallout4.esm", 0x1E81EA, "Farm05WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.spectacle_island", "Spectacle Island Workshop", 532, "workshop_owned", "Fallout4.esm", 0x161F4B, "SpectacleIslandWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.starlight_drive_in", "Starlight Drive In Workshop", 533, "workshop_owned", "Fallout4.esm", 0x01D0E2, "StarlightDriveinWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.sunshine_tidings_co_op", "Sunshine Tidings Co-op Workshop", 534, "workshop_owned", "Fallout4.esm", 0x1654D5, "SunshineTidingsWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.taffington_boathouse", "Taffington Boathouse Workshop", 535, "workshop_owned", "Fallout4.esm", 0x135A90, "TaffingtonBoatHouseWorkshopREF", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.tenpines_bluff", "Tenpines Bluff Workshop", 536, "workshop_owned", "Fallout4.esm", 0x09B1AC, "Farm01WorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.warwick_homestead", "Warwick Homestead Workshop", 537, "workshop_owned", "Fallout4.esm", 0x09B1A5, "WarwickHomesteadWorkshopRef", -1, "base", "", 0x000000, 0, "" },
 	});
 }

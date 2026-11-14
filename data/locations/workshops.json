@@ -1,0 +1,575 @@
+{
+  "_comment": "Workshops unlocked: the 30 base-game settlements on the wiki's Workshop page, each matched to its workbench reference (REFR with WorkshopScript). Fires when WorkshopScript.OwnedByPlayer is true. Farm01-05 were matched to settlements by the form ID of the nearest map marker. DLC settlements wait for phase 9.",
+  "category": "workshop",
+  "rows": [
+    {
+      "key": "workshop.abernathy_farm",
+      "name": "Abernathy Farm Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "AbernathyFarmWorkshop",
+        "form": "Fallout4.esm:0x06F5C5",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.boston_airport",
+      "name": "Boston Airport Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "BostonAirportWorkshopRef",
+        "form": "Fallout4.esm:0x0B3506",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.bunker_hill",
+      "name": "Bunker Hill Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "BunkerHillWorkshop",
+        "form": "Fallout4.esm:0x019956",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.the_castle",
+      "name": "The Castle Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "CastleWorkshopRef",
+        "form": "Fallout4.esm:0x066EB6",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.coastal_cottage",
+      "name": "Coastal Cottage Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "POICoastalCottageWorkshopRef",
+        "form": "Fallout4.esm:0x168945",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.county_crossing",
+      "name": "County Crossing Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm04WorkshopRef",
+        "form": "Fallout4.esm:0x09B1DB",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.covenant",
+      "name": "Covenant Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "CovenantWorkshopRef",
+        "form": "Fallout4.esm:0x0E0505",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.croup_manor",
+      "name": "Croup Manor Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "CroupManorWorkshopREF",
+        "form": "Fallout4.esm:0x1654BD",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.egret_tours_marina",
+      "name": "Egret Tours Marina Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "EgretToursMarinaWorkshopREF",
+        "form": "Fallout4.esm:0x164321",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.finch_farm",
+      "name": "Finch Farm Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "FinchFarmWorkshopRef",
+        "form": "Fallout4.esm:0x09B19D",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.graygarden",
+      "name": "Graygarden Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "GraygardenWorkshopRef",
+        "form": "Fallout4.esm:0x09B18F",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.greentop_nursery",
+      "name": "Greentop Nursery Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm06WorkshopRef",
+        "form": "Fallout4.esm:0x09B1F1",
+        "name": "Greentop Nursery"
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.hangmans_alley",
+      "name": "Hangman's Alley Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "FensRaiderCampWorkshopRef",
+        "form": "Fallout4.esm:0x1F0711",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.home_plate",
+      "name": "Home Plate Workshop",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x141DF5",
+        "name": "Home Plate"
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.jamaica_plain",
+      "name": "Jamaica Plain Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "JamaicaPlainWorkshopREF",
+        "form": "Fallout4.esm:0x1654CF",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.kingsport_lighthouse",
+      "name": "Kingsport Lighthouse Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "KingsportLighthouseWorkshopREF",
+        "form": "Fallout4.esm:0x1654B8",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.murkwater_construction_site",
+      "name": "Murkwater Construction Site Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "MurkwaterConstructionSiteWorkshopREF",
+        "form": "Fallout4.esm:0x16D28E",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.nordhagen_beach",
+      "name": "Nordhagen Beach Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm02WorkshopRef",
+        "form": "Fallout4.esm:0x09B1BE",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.oberland_station",
+      "name": "Oberland Station Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm03WorkshopRef",
+        "form": "Fallout4.esm:0x09B1D1",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.outpost_zimonja",
+      "name": "Outpost Zimonja Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "RelayTowerZimonjaWorkshopREFDUPLICATE000",
+        "form": "Fallout4.esm:0x024A26",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.red_rocket_truck_stop",
+      "name": "Red Rocket Truck Stop Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "RedRocketWorkshopREF",
+        "form": "Fallout4.esm:0x054BAE",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.sanctuary_hills",
+      "name": "Sanctuary Hills Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "SanctuaryWorkshopREF",
+        "form": "Fallout4.esm:0x0250FE",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.the_slog",
+      "name": "The Slog Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "SlogWorkshopRef",
+        "form": "Fallout4.esm:0x09B197",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.somerville_place",
+      "name": "Somerville Place Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm05WorkshopRef",
+        "form": "Fallout4.esm:0x1E81EA",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.spectacle_island",
+      "name": "Spectacle Island Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "SpectacleIslandWorkshopRef",
+        "form": "Fallout4.esm:0x161F4B",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.starlight_drive_in",
+      "name": "Starlight Drive In Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "StarlightDriveinWorkshopRef",
+        "form": "Fallout4.esm:0x01D0E2",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.sunshine_tidings_co_op",
+      "name": "Sunshine Tidings Co-op Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "SunshineTidingsWorkshopREF",
+        "form": "Fallout4.esm:0x1654D5",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.taffington_boathouse",
+      "name": "Taffington Boathouse Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "TaffingtonBoatHouseWorkshopREF",
+        "form": "Fallout4.esm:0x135A90",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.tenpines_bluff",
+      "name": "Tenpines Bluff Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "Farm01WorkshopRef",
+        "form": "Fallout4.esm:0x09B1AC",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "workshop.warwick_homestead",
+      "name": "Warwick Homestead Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "WarwickHomesteadWorkshopRef",
+        "form": "Fallout4.esm:0x09B1A5",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

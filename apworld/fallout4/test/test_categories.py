@@ -120,3 +120,22 @@ class TestLegendaryOff(Fallout4TestBase):
 
     def test_none(self):
         self.assertFalse(legendary(self))
+
+
+def workshops(test: Fallout4TestBase) -> set[str]:
+    return {loc["name"] for loc in test.world.active_locations() if loc["category"] == "workshop"}
+
+
+class TestWorkshopsOn(Fallout4TestBase):
+    def test_thirty(self):
+        names = workshops(self)
+        self.assertEqual(len(names), 30)
+        self.assertIn("Sanctuary Hills Workshop", names)
+
+
+class TestWorkshopsOff(Fallout4TestBase):
+    options = {"workshops": False}
+
+    def test_none(self):
+        self.assertFalse(workshops(self))
+        self.assertNotIn("Sanctuary Hills Workshop", location_names(self))
