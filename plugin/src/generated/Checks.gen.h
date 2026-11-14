@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "4909e3d3f35f";
+	inline constexpr std::string_view kDataHash = "e2a17b5dd6d8";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -295,6 +295,7 @@ namespace generated
 		{ "ach.scavver", "Scavver (Collect 1000 Junk Items)", 503, "stat_threshold", "", 0x000000, "", 1000, "base", "", 0x000000, 0, "Junk Collected" },
 		{ "ach.wasteland_diy", "Wasteland D.I.Y. (Build 100 Objects)", 504, "stat_threshold", "", 0x000000, "", 100, "base", "", 0x000000, 0, "Objects Built" },
 		{ "ach.whats_yours_is_mine", "What's Yours Is Mine (Pick 50 Locks)", 505, "stat_threshold", "", 0x000000, "", 50, "base", "", 0x000000, 0, "Locks Picked" },
+		{ "ach.pranksters_return", "Prankster's Return (Reverse-Pickpocket a Live Grenade)", 507, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Pants Exploded" },
 		{ "ach.touchdown", "Touchdown!", 506, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Fatman Deaths" },
 		{ "kill.swan", "Kill Swan", 202, "actor_killed", "Fallout4.esm", 0x056B7C, "DN131_LvlSMBehemothSwan", -1, "base", "", 0x000000, 0, "" },
 		{ "location.abernathy_farm", "Abernathy Farm", 209, "marker_discovered", "Fallout4.esm", 0x06F5D4, "", -1, "base", "", 0x000000, 0, "" },

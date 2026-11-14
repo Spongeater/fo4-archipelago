@@ -8,7 +8,8 @@ ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
                 "...The Harder They Fall (Kill 5 Giant Creatures)", "Future Retro",
                 "Armed and Dangerous (Make 50 Weapon Mods)", "Fix-Er-Upper (Make 100 Armor Mods)",
                 "RobCo's Worst Nightmare (Hack 50 Terminals)", "Scavver (Collect 1000 Junk Items)",
-                "Wasteland D.I.Y. (Build 100 Objects)", "What's Yours Is Mine (Pick 50 Locks)"}
+                "Wasteland D.I.Y. (Build 100 Objects)", "What's Yours Is Mine (Pick 50 Locks)",
+                "Prankster's Return (Reverse-Pickpocket a Live Grenade)"}
 
 
 def location_names(test: Fallout4TestBase) -> set[str]:

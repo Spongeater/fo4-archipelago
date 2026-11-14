@@ -115,6 +115,26 @@
       },
       "exclusive_to": [],
       "dlc": "base"
+    },
+    {
+      "key": "ach.pranksters_return",
+      "name": "Prankster's Return (Reverse-Pickpocket a Live Grenade)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "stat_threshold",
+        "count": 1,
+        "stats": [
+          "Pants Exploded"
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Pip-Boy stat Pants Exploded (found by the user in the Pip-Boy)."
     }
   ]
 }

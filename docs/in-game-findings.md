@@ -119,3 +119,9 @@ Fresh seed, unbound save at level 3.
 - Weatherby Savings & Loan (MS11 Last Voyage of the U.S.S. Constitution): stage 960 is the ending where the ship leaves and the marker appears; stage 1300 is the ending where the ship stays on the roof, and the marker never appears. The check is the marker gated on stage >= 960, or MS11 stage 1300 (row "alternatives").
 - The two unnamed "Cave" markers (0x0ADD90, 0x0ADD93) are both in the Glowing Sea. They are "North Cave" and "South Cave"; which is which is a guess until someone checks in-game.
 - Added from the unlisted-marker review: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge. Removed Cambridge Crater (only after an ending); its ID is retired.
+
+## Stat achievements and legendary kills (phase 5, 14 Nov 2026)
+
+- Legendary kills: a save at 0 logged each goal at 0/N on load; the first legendary kill sent Legendary Kill 1 within the 5 s poll.
+- Touchdown! (Pip-Boy stat Fatman Deaths, not shown in the Pip-Boy but readable with QueryStat): fired on a self-kill with a Fat Man mini nuke and on a death to a Super Mutant Suicider. MIRV self-kills do not count, which matches vanilla.
+- Prankster's Return uses the Pip-Boy stat "Pants Exploded" (found by the user), so it is a stat_threshold row (count 1) under Achievements, not a phase 10 check.
