@@ -14,6 +14,7 @@ Event OnTimer(int aiTimerID)
 	If aiTimerID == MarkerTimerID
 		PollMarkers()
 		PollStats()
+		PollWorkshops()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -27,6 +28,19 @@ Function PollMarkers()
 		ObjectReference marker = Game.GetForm(ids[i]) as ObjectReference
 		If marker && marker.CanFastTravelToMarker()
 			FO4AP.MarkerDiscovered(ids[i])
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+; Workshops unlocked: report every watched workshop the player now owns. The DLL ignores repeats.
+Function PollWorkshops()
+	int[] ids = FO4AP.GetWorkshopsToWatch()
+	int i = 0
+	While i < ids.Length
+		WorkshopScript workshop = Game.GetForm(ids[i]) as WorkshopScript ; "as" gives None if the script is not attached
+		If workshop && workshop.OwnedByPlayer
+			FO4AP.WorkshopOwned(ids[i])
 		EndIf
 		i += 1
 	EndWhile

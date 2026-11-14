@@ -2,6 +2,7 @@
 
 #include "detect/MarkerDiscoveredDetector.h"
 #include "detect/StatThresholdDetector.h"
+#include "detect/WorkshopOwnedDetector.h"
 
 namespace papyrus::Natives
 {
@@ -49,6 +50,22 @@ namespace papyrus::Natives
 			detect::StatThresholdDetector::ReportStat(a_name, a_value);
 		}
 
+		// FO4AP.GetWorkshopsToWatch(): form IDs of the listed workshops whose check has not fired yet.
+		std::vector<std::int32_t> GetWorkshopsToWatch(std::monostate)
+		{
+			std::vector<std::int32_t> out;
+			for (const auto id : detect::WorkshopOwnedDetector::PendingWorkshopIDs()) {
+				out.push_back(static_cast<std::int32_t>(id));
+			}
+			return out;
+		}
+
+		// FO4AP.WorkshopOwned(int aiFormID): the shim saw this workshop's OwnedByPlayer turn true.
+		void WorkshopOwned(std::monostate, std::int32_t a_formID)
+		{
+			detect::WorkshopOwnedDetector::ReportOwned(static_cast<std::uint32_t>(a_formID));
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -59,6 +76,8 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "MarkerDiscovered"sv, MarkerDiscovered, true);
 			a_vm->BindNativeMethod(kScript, "GetStatsToWatch"sv, GetStatsToWatch, true);
 			a_vm->BindNativeMethod(kScript, "ReportStat"sv, ReportStat, true);
+			a_vm->BindNativeMethod(kScript, "GetWorkshopsToWatch"sv, GetWorkshopsToWatch, true);
+			a_vm->BindNativeMethod(kScript, "WorkshopOwned"sv, WorkshopOwned, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

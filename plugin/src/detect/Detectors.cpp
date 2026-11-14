@@ -10,6 +10,7 @@
 #include "detect/QuestCompletedDetector.h"
 #include "detect/QuestStageDetector.h"
 #include "detect/Registry.h"
+#include "detect/WorkshopOwnedDetector.h"
 
 #include "core/Settings.h"
 
@@ -30,6 +31,7 @@ namespace detect
 		list.push_back(std::make_unique<ItemEquippedDetector>(a_emit));
 		list.push_back(std::make_unique<MarkerDiscoveredDetector>(a_emit));
 		list.push_back(std::make_unique<StatThresholdDetector>(a_emit));
+		list.push_back(std::make_unique<WorkshopOwnedDetector>(a_emit));
 		return list;
 	}
 }

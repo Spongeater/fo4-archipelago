@@ -1,6 +1,7 @@
 {
-  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_ and NOTE record, and every placed map marker
-  (REFR of the MapMarker static), to one TSV file (reference only).
+  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_ and NOTE record, every placed map marker
+  (REFR of the MapMarker static) and every placed workshop (REFR with WorkshopScript attached),
+  to one TSV file (reference only).
 
   FO4AP_objects.tsv  signature, plugin, local form ID, editor ID, name, winning plugin,
                      keywords, scripts, data
@@ -9,8 +10,9 @@
   and the BOOK DNAM fields help confirm which records are collectibles. RACE records are the
   kill-count filters; NPC_ records (data = race) name unique targets such as Swan. NOTE records are
   holotapes; data holds their type and program fields, which mark the holotape games. For map markers,
-  name is the marker's map name and data lists the Map Marker fields (type, flags).
-  The map-marker pass walks every record of every plugin, so the script takes a few minutes.
+  name is the marker's map name and data lists the Map Marker fields (type, flags). For workshops, name
+  is the name of the ref's location (XLRL, else its cell's location) and data names the base object and cell.
+  The placed-reference pass walks every record of every plugin, so the script takes a few minutes.
   Only the record's original (master) copy defines plugin + local ID. Everything else comes
   from the winning override, so UFO4P edits are visible.
   Output is reference data for tools/validate_forms.py. It never becomes locations directly.
@@ -107,8 +109,31 @@ begin
     Clean(data));
 end;
 
-// Placed map markers: REFR records whose base object is the MapMarker static (Fallout4.esm 0x10).
-procedure ExportMapMarkers(f: IInterface);
+// A placed workshop: the location it belongs to, for its name.
+procedure ExportWorkshop(rec: IInterface);
+var
+  win, cell, loc: IInterface;
+begin
+  win := WinningOverride(rec);
+  cell := LinksTo(ElementByPath(win, 'Cell'));
+  loc := LinksTo(ElementBySignature(win, 'XLRL'));
+  if not Assigned(loc) then
+    loc := LinksTo(ElementBySignature(cell, 'XLCN'));
+  slObjects.Add(
+    'REFR' + #9 +
+    GetFileName(GetFile(rec)) + #9 +
+    IntToHex(FixedFormID(rec) and $00FFFFFF, 6) + #9 +
+    EditorID(rec) + #9 +
+    Clean(GetElementEditValues(loc, 'FULL')) + #9 +
+    GetFileName(GetFile(win)) + #9 +
+    'Workshop' + #9 +
+    Scripts(win) + #9 +
+    Clean('Base=' + GetElementEditValues(win, 'NAME') + '; Location=' + EditorID(loc) + '; Cell=' + EditorID(cell)));
+end;
+
+// Placed references: map markers (REFR whose base object is the MapMarker static, Fallout4.esm 0x10)
+// and workshops (REFR with WorkshopScript attached; listed with the pseudo-keyword "Workshop").
+procedure ExportPlacedRefs(f: IInterface);
 var
   i: integer;
   rec, win, mm: IInterface;
@@ -117,6 +142,10 @@ begin
     rec := RecordByIndex(f, i);
     if Signature(rec) <> 'REFR' then Continue;
     if not IsMaster(rec) then Continue;
+    if Pos('WorkshopScript', Scripts(WinningOverride(rec))) > 0 then begin
+      ExportWorkshop(rec);
+      Continue;
+    end;
     if Pos('[STAT:00000010]', GetElementEditValues(rec, 'NAME')) = 0 then Continue;
     win := WinningOverride(rec);
     mm := ElementByName(win, 'Map Marker');
@@ -163,12 +192,12 @@ begin
     ExportGroup(f, 'RACE');
     ExportGroup(f, 'NPC_');
     ExportGroup(f, 'NOTE');
-    ExportMapMarkers(f);
+    ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE and map marker records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;

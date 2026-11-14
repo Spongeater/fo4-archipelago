@@ -16,3 +16,9 @@ string[] Function GetStatsToWatch() native global
 
 ; Hand the DLL the current value of one Pip-Boy stat (from Game.QueryStat).
 Function ReportStat(string asName, int aiValue) native global
+
+; Form IDs of the workshops the DLL wants watched (their unlock check has not fired yet). Empty while no game is loaded.
+int[] Function GetWorkshopsToWatch() native global
+
+; Tell the DLL that the workshop with this form ID now belongs to the player (WorkshopScript.OwnedByPlayer).
+Function WorkshopOwned(int aiFormID) native global

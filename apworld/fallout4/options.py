@@ -74,6 +74,12 @@ class LocationDiscovery(DefaultOnToggle):
     display_name = "Location Discovery"
 
 
+class Workshops(DefaultOnToggle):
+    """Checks for unlocking each base-game settlement workshop, sent when the workshop becomes yours.
+    Settlements unlocked before the mod count on the first load."""
+    display_name = "Workshops"
+
+
 class UniqueKills(DefaultOnToggle):
     """Checks for killing specific named creatures. Currently Swan."""
     display_name = "Unique Kills"
@@ -91,12 +97,13 @@ class Fallout4Options(PerGameCommonOptions):
     legendary_kill_count: LegendaryKillCount
     unique_kills: UniqueKills
     location_discovery: LocationDiscovery
+    workshops: Workshops
 
 
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
-                    "legendary_kill": "legendary_kills"}
+                    "legendary_kill": "legendary_kills", "workshop": "workshops"}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
 CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count"}
