@@ -115,8 +115,11 @@ def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) ->
 
 
 def unlisted(objects: list[DumpObject], listed: set[str]) -> list[DumpObject]:
+    """Collectibles (by keyword) and placed map markers (REFR) that no list names."""
     keywords = set(CATEGORY_KEYWORD.values())
-    return [o for o in objects if keywords & set(o.keywords) and o.edid.lower() not in listed]
+    def on_list(o: DumpObject) -> bool:
+        return (bool(o.edid) and o.edid.lower() in listed) or form_key(o.form) in listed
+    return [o for o in objects if (keywords & set(o.keywords) or o.signature == "REFR") and not on_list(o)]
 
 
 def render_report(results: list[Result], extra: list[DumpObject]) -> str:
@@ -125,12 +128,13 @@ def render_report(results: list[Result], extra: list[DumpObject]) -> str:
              f"{len(results)} rows: {counts['ok']} ok, {counts['warn']} warnings, {counts['error']} errors.", "",
              "## Rows that need a look", "", "| Key | Status | Note |", "| --- | --- | --- |"]
     lines += [f"| {r.key} | {r.status} | {r.message} |" for r in results if r.status != "ok"] or ["| (none) | | |"]
-    lines += ["", "## Collectible records on no list", "",
-              "Records with a bobblehead or perk-magazine keyword that no list names. DLC and Creation Club",
-              "records are expected here until their phase.", "", "| Plugin | Form | Editor ID | Name |",
-              "| --- | --- | --- | --- |"]
-    lines += [f"| {o.plugin} | 0x{o.local_id} | {o.edid} | {o.name} |"
-              for o in sorted(extra, key=lambda o: (o.plugin.lower(), o.edid))] or ["| (none) | | | |"]
+    lines += ["", "## Records on no list", "",
+              "Records with a bobblehead or perk-magazine keyword, and placed map markers, that no list names.",
+              "DLC and Creation Club records are expected here until their phase. Base-game markers here were",
+              "left out on purpose (not on the wiki's marked-locations list) or still need a decision.", "",
+              "| Type | Plugin | Form | Editor ID | Name |", "| --- | --- | --- | --- | --- |"]
+    lines += [f"| {o.signature} | {o.plugin} | 0x{o.local_id} | {o.edid} | {o.name} |"
+              for o in sorted(extra, key=lambda o: (o.plugin.lower(), o.edid))] or ["| (none) | | | | |"]
     return "\n".join(lines) + "\n"
 
 
@@ -160,7 +164,10 @@ def main() -> int:
                 continue  # e.g. level_reached: no game form
             # game.also: extra records (copies of the same collectible) that fire the same check.
             for entry in [row["game"], *row["game"].get("also", [])]:
-                listed.add(entry.get("edid", "").lower())
+                if entry.get("edid"):
+                    listed.add(entry["edid"].lower())
+                if entry.get("form"):
+                    listed.add(form_key(entry["form"]))
                 res = check_row({**row, "game": entry}, row.get("category") or doc.get("category", ""), by_edid)
                 if entry is not row["game"]:
                     res.key = f"{row['key']} (also {entry.get('edid')})"
@@ -184,7 +191,7 @@ def main() -> int:
     errors = sum(r.status == "error" for r in results)
     print(f"{len(results)} rows: {sum(r.status == 'ok' for r in results)} ok, "
           f"{sum(r.status == 'warn' for r in results)} warnings, {errors} errors; "
-          f"{len(extra)} unlisted collectible records. Report: {REPORT}")
+          f"{len(extra)} unlisted records. Report: {REPORT}")
     return 1 if errors else 0
 
 
