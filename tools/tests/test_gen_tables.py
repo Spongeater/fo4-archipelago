@@ -50,6 +50,15 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "" },', lines)
         self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x000ABC, "Copy", -1, "base", "", 0x000000, 0, "" },', lines)
 
+    def test_alternatives_add_rows_with_their_own_rule(self):
+        r = row("location.w", {"kind": "marker_discovered"})
+        r["alternatives"] = [{"rule": {"kind": "quest_stage", "stage": 1300},
+                              "game": {"edid": "MS11", "form": "Fallout4.esm:0x022A02"}}]
+        lines = gt.location_to_cpp(r, {"locations": {"location.w": 7}}).splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertIn('"quest_stage", "Fallout4.esm", 0x022A02, "MS11", 1300', lines[1])
+        self.assertTrue(all(", 7, " in line for line in lines))
+
     def test_after_gate(self):
         done = row("mq.a", {"kind": "quest_completed", "after": {"quest": "Fallout4.esm:0x01ED86", "completed": True}})
         staged = row("mq.b", {"kind": "quest_completed", "after": {"quest": "Fallout4.esm:0x01CC2A", "stage": 10}})

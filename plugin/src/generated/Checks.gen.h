@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "28d710223de6";
+	inline constexpr std::string_view kDataHash = "d47457a0b8ee";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -262,7 +262,6 @@ namespace generated
 		{ "location.c_i_t_ruins", "C.I.T. Ruins", 228, "marker_discovered", "Fallout4.esm", 0x16349B, "CITRuinsMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.cabot_house", "Cabot House", 229, "marker_discovered", "Fallout4.esm", 0x02BB46, "CabotHouseMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.cambridge_campus_diner", "Cambridge Campus Diner", 230, "marker_discovered", "Fallout4.esm", 0x0A96D4, "", -1, "base", "", 0x000000, 0, "" },
-		{ "location.cambridge_crater", "Cambridge Crater", 231, "marker_discovered", "Fallout4.esm", 0x1680C4, "CambridgeCraterMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.cambridge_police_station", "Cambridge Police Station", 232, "marker_discovered", "Fallout4.esm", 0x03DAB6, "CambridgePDMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.cambridge_polymer_labs", "Cambridge Polymer Labs", 233, "marker_discovered", "Fallout4.esm", 0x025561, "CambridgePolymerLabsMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.campus_law_offices", "Campus Law Offices", 234, "marker_discovered", "Fallout4.esm", 0x0A96DE, "", -1, "base", "", 0x000000, 0, "" },
@@ -273,6 +272,7 @@ namespace generated
 		{ "location.coastal_cottage", "Coastal Cottage", 239, "marker_discovered", "Fallout4.esm", 0x1ADA23, "CoastalCottageMapMarkerREF", -1, "base", "", 0x000000, 0, "" },
 		{ "location.college_square", "College Square", 240, "marker_discovered", "Fallout4.esm", 0x02B921, "CollegeSquareMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.collegiate_administration_building", "Collegiate Administration Building", 241, "marker_discovered", "Fallout4.esm", 0x0A96D2, "", -1, "base", "", 0x000000, 0, "" },
+		{ "location.combat_zone", "Combat Zone", 442, "marker_discovered", "Fallout4.esm", 0x03F035, "CombatZoneMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.concord", "Concord", 206, "marker_discovered", "Fallout4.esm", 0x082138, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.corvega_assembly_plant", "Corvega Assembly Plant", 242, "marker_discovered", "Fallout4.esm", 0x024F92, "CorvegaAssemblyPlantMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.county_crossing", "County Crossing", 243, "marker_discovered", "Fallout4.esm", 0x09B1DA, "", -1, "base", "", 0x000000, 0, "" },
@@ -332,6 +332,8 @@ namespace generated
 		{ "location.harbormaster_hotel", "Harbormaster Hotel", 296, "marker_discovered", "Fallout4.esm", 0x1493EF, "WaterfrontHotelMapMarkerREF", -1, "base", "", 0x000000, 0, "" },
 		{ "location.hardware_town", "Hardware Town", 297, "marker_discovered", "Fallout4.esm", 0x02C71E, "HardwareTownMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.haymarket_mall", "Haymarket Mall", 298, "marker_discovered", "Fallout4.esm", 0x066645, "HaymarketMallMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
+		{ "location.hesters_consumer_robotics", "Hester's Consumer Robotics", 443, "marker_discovered", "Fallout4.esm", 0x024F9B, "HestersConsumerRobotics", -1, "base", "", 0x000000, 0, "" },
+		{ "location.home_plate", "Home Plate", 444, "marker_discovered", "Fallout4.esm", 0x156897, "DiamondCityPlayerHouseMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.hopesmarch_pentecostal_church", "Hopesmarch Pentecostal Church", 299, "marker_discovered", "Fallout4.esm", 0x0ADD8E, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.hub_city_auto_wreckers", "Hub City Auto Wreckers", 300, "marker_discovered", "Fallout4.esm", 0x02C1DB, "HubCityAutoWreckersMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.hubris_comics", "Hubris Comics", 301, "marker_discovered", "Fallout4.esm", 0x066905, "HubrisComicsMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
@@ -362,6 +364,7 @@ namespace generated
 		{ "location.mass_fusion_disposal_site", "Mass Fusion Disposal Site", 326, "marker_discovered", "Fallout4.esm", 0x0479FA, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.mass_fusion_executive_suite", "Mass Fusion Executive Suite", 327, "marker_discovered", "Fallout4.esm", 0x15D33A, "MassFusionBuildingRoofMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.mass_gravel_and_sand", "Mass Gravel & Sand", 328, "marker_discovered", "Fallout4.esm", 0x02BA2E, "MassGravelAndSandMapMarker", -1, "base", "", 0x000000, 0, "" },
+		{ "location.mass_pike_interchange", "Mass Pike Interchange", 445, "marker_discovered", "Fallout4.esm", 0x02C802, "MassPikeInterchangeMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.massachusetts_state_house", "Massachusetts State House", 329, "marker_discovered", "Fallout4.esm", 0x1A5B64, "MassStHouseMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.med_tek_research", "Med-Tek Research", 330, "marker_discovered", "Fallout4.esm", 0x02BFE5, "MedTekResearchMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.medford_memorial_hospital", "Medford Memorial Hospital", 331, "marker_discovered", "Fallout4.esm", 0x02C16E, "MedfordMemorialMapMarker", -1, "base", "", 0x000000, 0, "" },
@@ -382,6 +385,7 @@ namespace generated
 		{ "location.neponset_park", "Neponset Park", 346, "marker_discovered", "Fallout4.esm", 0x02C837, "NeponsetParkMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.nhandm_freight_depot", "NH&M Freight Depot", 347, "marker_discovered", "Fallout4.esm", 0x02BCE7, "NHMFreightDepotMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.nordhagen_beach", "Nordhagen Beach", 348, "marker_discovered", "Fallout4.esm", 0x09B1BF, "", -1, "base", "", 0x000000, 0, "" },
+		{ "location.glowing_sea_cave_north", "North Cave", 446, "marker_discovered", "Fallout4.esm", 0x0ADD90, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.oneill_family_manufacturing", "O'Neill Family Manufacturing", 349, "marker_discovered", "Fallout4.esm", 0x0ADD94, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.oberland_station", "Oberland Station", 350, "marker_discovered", "Fallout4.esm", 0x09B1CF, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.old_corner_bookstore", "Old Corner Bookstore", 351, "marker_discovered", "Fallout4.esm", 0x1A5B66, "OldCornerBookstoreMapMarker", -1, "base", "", 0x000000, 0, "" },
@@ -436,6 +440,7 @@ namespace generated
 		{ "location.south_boston_high_school", "South Boston High School", 398, "marker_discovered", "Fallout4.esm", 0x0A16E8, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.south_boston_military_checkpoint", "South Boston Military Checkpoint", 399, "marker_discovered", "Fallout4.esm", 0x02BD1E, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.south_boston_police_department", "South Boston Police Department", 400, "marker_discovered", "Fallout4.esm", 0x176078, "", -1, "base", "", 0x000000, 0, "" },
+		{ "location.glowing_sea_cave_south", "South Cave", 447, "marker_discovered", "Fallout4.esm", 0x0ADD93, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.spectacle_island", "Spectacle Island", 401, "marker_discovered", "Fallout4.esm", 0x02CF9E, "SpectacleIslandMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.starlight_drive_in", "Starlight Drive In", 402, "marker_discovered", "Fallout4.esm", 0x024F95, "StarlightDriveInMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.suffolk_county_charter_school", "Suffolk County Charter School", 403, "marker_discovered", "Fallout4.esm", 0x02A4BB, "SuffolkCountyCharterSchoolMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
@@ -446,6 +451,7 @@ namespace generated
 		{ "location.tenpines_bluff", "Tenpines Bluff", 408, "marker_discovered", "Fallout4.esm", 0x09B1B1, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.the_castle", "The Castle", 409, "marker_discovered", "Fallout4.esm", 0x02BCA5, "CastleMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.the_gwinnett_restaurant", "The Gwinnett Restaurant", 410, "marker_discovered", "Fallout4.esm", 0x02BC8C, "GwinnettBreweryMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
+		{ "location.the_institute", "The Institute", 448, "marker_discovered", "Fallout4.esm", 0x02B7CC, "InstituteMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.the_prydwen", "The Prydwen", 411, "marker_discovered", "Fallout4.esm", 0x090E59, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.the_shamrock_taphouse", "The Shamrock Taphouse", 412, "marker_discovered", "Fallout4.esm", 0x02BC76, "ShamrockTaphouseMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.the_slog", "The Slog", 413, "marker_discovered", "Fallout4.esm", 0x02BA8F, "TheSlogMapMarker", -1, "base", "", 0x000000, 0, "" },
@@ -453,6 +459,7 @@ namespace generated
 		{ "location.ticonderoga", "Ticonderoga", 415, "marker_discovered", "Fallout4.esm", 0x02BB02, "TiconderogaMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.trinity_plaza", "Trinity Plaza", 416, "marker_discovered", "Fallout4.esm", 0x01D6E7, "TrinityPlazaMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.trinity_tower", "Trinity Tower", 417, "marker_discovered", "Fallout4.esm", 0x02112F, "TrinityTowerMapMarker", -1, "base", "", 0x000000, 0, "" },
+		{ "location.tucker_memorial_bridge", "Tucker Memorial Bridge", 449, "marker_discovered", "Fallout4.esm", 0x248478, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.university_point", "University Point", 418, "marker_discovered", "Fallout4.esm", 0x02C810, "MassStateCampusMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.usaf_satellite_station_olivia", "USAF Satellite Station Olivia", 419, "marker_discovered", "Fallout4.esm", 0x02BC66, "USAFSatelliteMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.uss_constitution", "USS Constitution", 420, "marker_discovered", "Fallout4.esm", 0x09B040, "", -1, "base", "", 0x000000, 0, "" },
@@ -465,7 +472,8 @@ namespace generated
 		{ "location.warwick_homestead", "Warwick Homestead", 426, "marker_discovered", "Fallout4.esm", 0x02C855, "WarwickHomesteadMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.wattz_consumer_electronics", "Wattz Consumer Electronics", 427, "marker_discovered", "Fallout4.esm", 0x02B9F6, "WattzStationMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.waypoint_echo", "Waypoint Echo", 428, "marker_discovered", "Fallout4.esm", 0x01ABC2, "BoS301WaypointMMRef", -1, "base", "", 0x000000, 0, "" },
-		{ "location.weatherby_savings_and_loan", "Weatherby Savings & Loan", 429, "marker_discovered", "Fallout4.esm", 0x1F2639, "", -1, "base", "Fallout4.esm", 0x022A02, 1300, "" },
+		{ "location.weatherby_savings_and_loan", "Weatherby Savings & Loan", 429, "marker_discovered", "Fallout4.esm", 0x1F2639, "", -1, "base", "Fallout4.esm", 0x022A02, 960, "" },
+		{ "location.weatherby_savings_and_loan", "Weatherby Savings & Loan", 429, "quest_stage", "Fallout4.esm", 0x022A02, "MS11", 1300, "base", "", 0x000000, 0, "" },
 		{ "location.west_everett_estates", "West Everett Estates", 430, "marker_discovered", "Fallout4.esm", 0x02BFCF, "WestEverettEstatesMapMarker", -1, "base", "", 0x000000, 0, "" },
 		{ "location.west_roxbury_station", "West Roxbury Station", 431, "marker_discovered", "Fallout4.esm", 0x02BBE6, "ForestHillsStationMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.westing_estate", "Westing Estate", 432, "marker_discovered", "Fallout4.esm", 0x02C6E3, "FloodedPlaygroundMapMarkerRef", -1, "base", "", 0x000000, 0, "" },

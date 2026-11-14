@@ -159,9 +159,12 @@ def main() -> int:
     results, listed = [], set()
     for path, doc in lists.items():
         changed = False
-        for row in doc["rows"]:
+        # Each alternative (another rule kind that fires the same check) is checked like a row of its own.
+        # The copies share their game dicts with the file, so --write still fills the right entry.
+        for row in [t for top in doc["rows"] for t in
+                    [top, *({**top, "rule": a["rule"], "game": a["game"]} for a in top.get("alternatives", []))]]:
             if row.get("rule", {}).get("kind") not in RULE_SIGNATURES:
-                continue  # e.g. level_reached: no game form
+                continue  # e.g. level_reached or quest_stage: no form this tool checks
             # game.also: extra records (copies of the same collectible) that fire the same check.
             for entry in [row["game"], *row["game"].get("also", [])]:
                 if entry.get("edid"):

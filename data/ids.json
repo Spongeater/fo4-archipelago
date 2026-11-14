@@ -239,7 +239,6 @@
     "location.c_i_t_ruins": 228,
     "location.cabot_house": 229,
     "location.cambridge_campus_diner": 230,
-    "location.cambridge_crater": 231,
     "location.cambridge_police_station": 232,
     "location.cambridge_polymer_labs": 233,
     "location.campus_law_offices": 234,
@@ -449,7 +448,15 @@
     "location.wreck_of_the_fms_northern_star": 438,
     "location.wreck_of_the_uss_riptide": 439,
     "location.wrvr_broadcast_station": 440,
-    "location.yangtze": 441
+    "location.yangtze": 441,
+    "location.combat_zone": 442,
+    "location.hesters_consumer_robotics": 443,
+    "location.home_plate": 444,
+    "location.mass_pike_interchange": 445,
+    "location.glowing_sea_cave_north": 446,
+    "location.glowing_sea_cave_south": 447,
+    "location.the_institute": 448,
+    "location.tucker_memorial_bridge": 449
   },
   "items": {
     "filler.caps": 1
@@ -457,7 +464,8 @@
   "retired": {
     "locations": {
       "magazine.grognak_the_barbarian_06": 97,
-      "magazine.grognak_the_barbarian_07": 98
+      "magazine.grognak_the_barbarian_07": 98,
+      "location.cambridge_crater": 231
     },
     "items": {}
   }

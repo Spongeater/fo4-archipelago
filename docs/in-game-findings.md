@@ -112,3 +112,10 @@ Fresh seed, unbound save at level 3.
 
 - Pip-Boy stats polled through the shim (`GetStatsToWatch` string[] / `ReportStat` string+int) worked without issue; string arrays cross the bridge fine.
 - Loading a save with 300+ creature kills sent Animal Control (Animals Killed + Creatures Killed) on the first poll; new kills raised the reported count.
+
+## Base-game location list (phase 5a, 14 Nov 2026)
+
+- 238 marked locations on a mid-game save: the number of checks sent on load matched what was expected (user-confirmed), a newly discovered location fired within the poll, and the 5 s poll over the list caused no lag.
+- Weatherby Savings & Loan (MS11 Last Voyage of the U.S.S. Constitution): stage 960 is the ending where the ship leaves and the marker appears; stage 1300 is the ending where the ship stays on the roof, and the marker never appears. The check is the marker gated on stage >= 960, or MS11 stage 1300 (row "alternatives").
+- The two unnamed "Cave" markers (0x0ADD90, 0x0ADD93) are both in the Glowing Sea. They are "North Cave" and "South Cave"; which is which is a guess until someone checks in-game.
+- Added from the unlisted-marker review: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge. Removed Cambridge Crater (only after an ending); its ID is retired.

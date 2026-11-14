@@ -1,5 +1,5 @@
 {
-  "_comment": "Location discovery: base-game marked locations from the Fallout wiki category pages (\"Fallout 4 marked locations\"), each matched to its map marker. Excluded on purpose: Vault 75, Mercer Safehouse and the generic Relay Tower (not marked locations); regions without a marker; DLC entries (phase 9). Markers confirmed by tools/validate_forms.py.",
+  "_comment": "Location discovery: base-game marked locations from the Fallout wiki category pages (\"Fallout 4 marked locations\"), each matched to its map marker. Added beyond the wiki list: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge, and the two Glowing Sea caves (North/South is a guess). Excluded on purpose: Cambridge Crater (shows only after an ending), Vault 75, Mercer Safehouse and the generic Relay Tower (not marked locations); regions without a marker; DLC entries (phase 9). Markers confirmed by tools/validate_forms.py.",
   "category": "location",
   "rows": [
     {
@@ -417,25 +417,6 @@
       "dlc": "base"
     },
     {
-      "key": "location.cambridge_crater",
-      "name": "Cambridge Crater",
-      "kind": "location",
-      "game": {
-        "edid": "CambridgeCraterMapMarker",
-        "form": "Fallout4.esm:0x1680C4",
-        "name": "Cambridge Crater"
-      },
-      "rule": {
-        "kind": "marker_discovered"
-      },
-      "logic": {
-        "region": "commonwealth",
-        "requires": []
-      },
-      "exclusive_to": [],
-      "dlc": "base"
-    },
-    {
       "key": "location.cambridge_police_station",
       "name": "Cambridge Police Station",
       "kind": "location",
@@ -611,6 +592,25 @@
       "game": {
         "form": "Fallout4.esm:0x0A96D2",
         "name": "Collegiate Administration Building"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.combat_zone",
+      "name": "Combat Zone",
+      "kind": "location",
+      "game": {
+        "edid": "CombatZoneMapMarker",
+        "form": "Fallout4.esm:0x03F035",
+        "name": "Combat Zone"
       },
       "rule": {
         "kind": "marker_discovered"
@@ -1729,6 +1729,44 @@
       "dlc": "base"
     },
     {
+      "key": "location.hesters_consumer_robotics",
+      "name": "Hester's Consumer Robotics",
+      "kind": "location",
+      "game": {
+        "edid": "HestersConsumerRobotics",
+        "form": "Fallout4.esm:0x024F9B",
+        "name": "Hester's Consumer Robotics"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.home_plate",
+      "name": "Home Plate",
+      "kind": "location",
+      "game": {
+        "edid": "DiamondCityPlayerHouseMapMarker",
+        "form": "Fallout4.esm:0x156897",
+        "name": "Home Plate"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
       "key": "location.hopesmarch_pentecostal_church",
       "name": "Hopesmarch Pentecostal Church",
       "kind": "location",
@@ -2290,6 +2328,25 @@
       "dlc": "base"
     },
     {
+      "key": "location.mass_pike_interchange",
+      "name": "Mass Pike Interchange",
+      "kind": "location",
+      "game": {
+        "edid": "MassPikeInterchangeMapMarkerRef",
+        "form": "Fallout4.esm:0x02C802",
+        "name": "Mass Pike Interchange"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
       "key": "location.massachusetts_state_house",
       "name": "Massachusetts State House",
       "kind": "location",
@@ -2652,6 +2709,24 @@
       "game": {
         "form": "Fallout4.esm:0x09B1BF",
         "name": "Nordhagen Beach"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.glowing_sea_cave_north",
+      "name": "North Cave",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x0ADD90",
+        "name": "Cave"
       },
       "rule": {
         "kind": "marker_discovered"
@@ -3666,6 +3741,24 @@
       "dlc": "base"
     },
     {
+      "key": "location.glowing_sea_cave_south",
+      "name": "South Cave",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x0ADD93",
+        "name": "Cave"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
       "key": "location.spectacle_island",
       "name": "Spectacle Island",
       "kind": "location",
@@ -3855,6 +3948,25 @@
       "dlc": "base"
     },
     {
+      "key": "location.the_institute",
+      "name": "The Institute",
+      "kind": "location",
+      "game": {
+        "edid": "InstituteMapMarker",
+        "form": "Fallout4.esm:0x02B7CC",
+        "name": "The Institute"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
       "key": "location.the_prydwen",
       "name": "The Prydwen",
       "kind": "location",
@@ -3975,6 +4087,24 @@
         "edid": "TrinityTowerMapMarker",
         "form": "Fallout4.esm:0x02112F",
         "name": "Trinity Tower"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "location.tucker_memorial_bridge",
+      "name": "Tucker Memorial Bridge",
+      "kind": "location",
+      "game": {
+        "form": "Fallout4.esm:0x248478",
+        "name": "Tucker Memorial Bridge"
       },
       "rule": {
         "kind": "marker_discovered"
@@ -4231,7 +4361,7 @@
         "after": {
           "quest": "Fallout4.esm:0x022A02",
           "edid": "MS11",
-          "stage": 1300
+          "stage": 960
         }
       },
       "logic": {
@@ -4240,7 +4370,19 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Marker starts visible and fast-travelable (map flags 11); waits for the ship-launch ending of Last Voyage of the U.S.S. Constitution (MS11 stage 1300). MS11 is not run-once, so a stage gate, not the completed flag."
+      "notes": "Marker starts visible and fast-travelable (map flags 11); waits for the ship-launch ending of Last Voyage of the U.S.S. Constitution (MS11 stage 1300). MS11 is not run-once, so a stage gate, not the completed flag.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage",
+            "stage": 1300
+          },
+          "game": {
+            "edid": "MS11",
+            "form": "Fallout4.esm:0x022A02"
+          }
+        }
+      ]
     },
     {
       "key": "location.west_everett_estates",

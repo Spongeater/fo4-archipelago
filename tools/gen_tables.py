@@ -66,11 +66,23 @@ def ap_id(registry: dict, section: str, key: str) -> int:
     return registry[section][key]
 
 
+def trigger_variants(row: dict) -> list[tuple[dict, dict]]:
+    """Every (row, game form) pair that fires this check. The row's own rule with game and each
+    game.also entry (copies of the same collectible), then each entry of "alternatives": another rule
+    kind with its own game form, for checks that more than one event can complete (Weatherby: its
+    marker on one quest ending, a quest stage on the other)."""
+    variants = []
+    for source in [row, *row.get("alternatives", [])]:
+        merged = {**row, "rule": source["rule"]}  # {**a, "k": v}: copy of a with k replaced, like dict.merge
+        game = source.get("game", {})
+        variants += [(merged, entry) for entry in [game, *game.get("also", [])]]
+    return variants
+
+
 def location_to_cpp(row: dict, registry: dict) -> str:
-    """One C++ row per game form: game itself plus each game.also entry (copies of the same
-    collectible). They share the key and AP ID, so any of them fires the same check."""
-    entries = [row.get("game", {}), *row.get("game", {}).get("also", [])]
-    return "\n".join(_cpp_row(row, entry, registry) for entry in entries)
+    """One C++ row per trigger (see trigger_variants). They share the key and AP ID, so any of them
+    fires the same check; the check queue ignores repeats."""
+    return "\n".join(_cpp_row(r, entry, registry) for r, entry in trigger_variants(row))
 
 
 def _cpp_row(row: dict, game: dict, registry: dict) -> str:
