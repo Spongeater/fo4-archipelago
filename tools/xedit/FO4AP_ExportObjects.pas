@@ -112,9 +112,10 @@ end;
 // A placed workshop: the location it belongs to, for its name.
 procedure ExportWorkshop(rec: IInterface);
 var
-  win, cell, loc: IInterface;
+  win, cell, loc, base: IInterface;
 begin
   win := WinningOverride(rec);
+  base := LinksTo(ElementBySignature(win, 'NAME'));
   cell := LinksTo(ElementByPath(win, 'Cell'));
   loc := LinksTo(ElementBySignature(win, 'XLRL'));
   if not Assigned(loc) then
@@ -128,11 +129,12 @@ begin
     GetFileName(GetFile(win)) + #9 +
     'Workshop' + #9 +
     Scripts(win) + #9 +
-    Clean('Base=' + GetElementEditValues(win, 'NAME') + '; Location=' + EditorID(loc) + '; Cell=' + EditorID(cell)));
+    Clean('Base=' + GetElementEditValues(win, 'NAME') + '; BaseScripts=' + Scripts(WinningOverride(base)) +
+      '; Location=' + EditorID(loc) + '; Cell=' + EditorID(cell)));
 end;
 
-// True if WorkshopScript is attached to the reference itself or to its base object (base-game
-// workbenches carry it on the base CONT; some DLC refs carry it on the ref).
+// True if WorkshopScript is attached to the reference or its base object, or the base is a
+// WorkshopWorkbench object (base-game settlement workbenches).
 function IsWorkshop(win: IInterface): boolean;
 var
   base: IInterface;
@@ -140,8 +142,10 @@ begin
   Result := Pos('WorkshopScript', Scripts(win)) > 0;
   if Result then Exit;
   base := LinksTo(ElementBySignature(win, 'NAME'));
-  if Assigned(base) then
-    Result := Pos('WorkshopScript', Scripts(WinningOverride(base))) > 0;
+  if not Assigned(base) then Exit;
+  // Base-game settlement workbenches use the WorkshopWorkbench base objects.
+  Result := (Pos('WorkshopScript', Scripts(WinningOverride(base))) > 0) or
+    (Pos('WORKSHOPWORKBENCH', UpperCase(EditorID(base))) > 0);
 end;
 
 // Placed references: map markers (REFR whose base object is the MapMarker static, Fallout4.esm 0x10)
