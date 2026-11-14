@@ -1,0 +1,1126 @@
+{
+  "_comment": "Hand-curated side quests: the wiki's secondary quests plus the faction side quests. Never generated from the dump; tools/validate_quests.py checks every row. Run-once quests use the completed flag; the others a completion stage.",
+  "category": "side_quest",
+  "rows": [
+    {
+      "key": "sq.cambridge_polymer_labs",
+      "name": "Cambridge Polymer Labs",
+      "kind": "location",
+      "game": {
+        "edid": "DN015",
+        "form": "Fallout4.esm:0x0284BC"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.confidence_man",
+      "name": "Confidence Man",
+      "kind": "location",
+      "game": {
+        "edid": "MS14",
+        "form": "Fallout4.esm:0x022A05"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          200
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.curtain_call",
+      "name": "Curtain Call",
+      "kind": "location",
+      "game": {
+        "edid": "MS10b",
+        "form": "Fallout4.esm:0x146C84"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.dependency",
+      "name": "Dependency",
+      "kind": "location",
+      "game": {
+        "edid": "V81_03",
+        "form": "Fallout4.esm:0x033527"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.diamond_city_blues",
+      "name": "Diamond City Blues",
+      "kind": "location",
+      "game": {
+        "edid": "MS13",
+        "form": "Fallout4.esm:0x022A04"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1000
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.emogene_takes_a_lover",
+      "name": "Emogene Takes a Lover",
+      "kind": "location",
+      "game": {
+        "edid": "MS09Mission02",
+        "form": "Fallout4.esm:0x0503B9"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.here_kitty_kitty",
+      "name": "Here Kitty, Kitty",
+      "kind": "location",
+      "game": {
+        "edid": "V81_01",
+        "form": "Fallout4.esm:0x033520"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.here_there_be_monsters",
+      "name": "Here There Be Monsters",
+      "kind": "location",
+      "game": {
+        "edid": "MS02",
+        "form": "Fallout4.esm:0x0229F7"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1000
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.hole_in_the_wall",
+      "name": "Hole in the Wall",
+      "kind": "location",
+      "game": {
+        "edid": "MS19",
+        "form": "Fallout4.esm:0x022A0A"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.human_error",
+      "name": "Human Error",
+      "kind": "location",
+      "game": {
+        "edid": "MS17",
+        "form": "Fallout4.esm:0x022A08"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.in_sheeps_clothing",
+      "name": "In Sheep's Clothing",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity10",
+        "form": "Fallout4.esm:0x1764DF"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ],
+      "dlc": "base",
+      "notes": "Only when not siding with the Institute (user)."
+    },
+    {
+      "key": "sq.kid_in_a_fridge",
+      "name": "Kid in a Fridge",
+      "kind": "location",
+      "game": {
+        "edid": "MS01",
+        "form": "Fallout4.esm:0x0229F6"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          1100,
+          1300
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.last_voyage_of_the_u_s_s_constitution",
+      "name": "Last Voyage of the U.S.S. Constitution",
+      "kind": "location",
+      "game": {
+        "edid": "MS11",
+        "form": "Fallout4.esm:0x022A02"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          960,
+          1300
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.mystery_meat",
+      "name": "Mystery Meat",
+      "kind": "location",
+      "game": {
+        "edid": "DN079",
+        "form": "Fallout4.esm:0x02633E"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.order_up",
+      "name": "Order Up",
+      "kind": "location",
+      "game": {
+        "edid": "DialogueDrumlinDiner",
+        "form": "Fallout4.esm:0x1069A9"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.out_in_left_field",
+      "name": "Out in Left Field",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity06",
+        "form": "Fallout4.esm:0x035D03"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.painting_the_town",
+      "name": "Painting the Town",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity01",
+        "form": "Fallout4.esm:0x01D727"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.pickmans_gift",
+      "name": "Pickman's Gift",
+      "kind": "location",
+      "game": {
+        "edid": "DN101",
+        "form": "Fallout4.esm:0x04AD05"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.public_knowledge",
+      "name": "Public Knowledge",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor02",
+        "form": "Fallout4.esm:0x10B654"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.pull_the_plug",
+      "name": "Pull the Plug",
+      "kind": "location",
+      "game": {
+        "edid": "DN138",
+        "form": "Fallout4.esm:0x1073CE"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.short_stories",
+      "name": "Short Stories",
+      "kind": "location",
+      "game": {
+        "edid": "V81_04",
+        "form": "Fallout4.esm:0x1338B9"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.special_delivery",
+      "name": "Special Delivery",
+      "kind": "location",
+      "game": {
+        "edid": "MS09Mission01",
+        "form": "Fallout4.esm:0x0503B8"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.story_of_the_century",
+      "name": "Story of the Century",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity07",
+        "form": "Fallout4.esm:0x0456E8"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_big_dig",
+      "name": "The Big Dig",
+      "kind": "location",
+      "game": {
+        "edid": "MS16",
+        "form": "Fallout4.esm:0x022A07"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          260,
+          270
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_devils_due",
+      "name": "The Devil's Due",
+      "kind": "location",
+      "game": {
+        "edid": "MS05B",
+        "form": "Fallout4.esm:0x14B717"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_disappearing_act",
+      "name": "The Disappearing Act",
+      "kind": "location",
+      "game": {
+        "edid": "MS07a",
+        "form": "Fallout4.esm:0x01CB51"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_gilded_grasshopper",
+      "name": "The Gilded Grasshopper",
+      "kind": "location",
+      "game": {
+        "edid": "MS07b",
+        "form": "Fallout4.esm:0x0229FD"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_marowski_heist",
+      "name": "The Marowski Heist",
+      "kind": "location",
+      "game": {
+        "edid": "MS13FindPhoto",
+        "form": "Fallout4.esm:0x0457C6"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_memory_den",
+      "name": "The Memory Den",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor01",
+        "form": "Fallout4.esm:0x108EC0"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Dies when Unlikely Valentine (MQ104) is completed first (user)."
+    },
+    {
+      "key": "sq.the_secret_of_cabot_house",
+      "name": "The Secret of Cabot House",
+      "kind": "location",
+      "game": {
+        "edid": "MS09",
+        "form": "Fallout4.esm:0x022A00"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.the_silver_shroud",
+      "name": "The Silver Shroud",
+      "kind": "location",
+      "game": {
+        "edid": "MS04",
+        "form": "Fallout4.esm:0x027556"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1400
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.trouble_brewin",
+      "name": "Trouble Brewin'",
+      "kind": "location",
+      "game": {
+        "edid": "DialogueGoodneighborRufus",
+        "form": "Fallout4.esm:0x17D18C"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.vault_75",
+      "name": "Vault 75",
+      "kind": "location",
+      "game": {
+        "edid": "DN143",
+        "form": "Fallout4.esm:0x0FCB15"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          800
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Unverified: no stage is flagged as completing the quest; 800 is the last stage."
+    },
+    {
+      "key": "sq.vault_81",
+      "name": "Vault 81",
+      "kind": "location",
+      "game": {
+        "edid": "V81_00_Intro",
+        "form": "Fallout4.esm:0x0B8464"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.out_of_the_fire",
+      "name": "Out of the Fire",
+      "kind": "location",
+      "game": {
+        "edid": "DN121",
+        "form": "Fallout4.esm:0x026340"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "sq.returning_the_favor",
+      "name": "Returning the Favor",
+      "kind": "location",
+      "game": {
+        "edid": "MinRecruit03",
+        "form": "Fallout4.esm:0x106F05"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ],
+      "notes": "Unverified: stages 450 and 500 carry both complete and fail log entries; 500 is the shutdown stage."
+    },
+    {
+      "key": "sq.sanctuary",
+      "name": "Sanctuary",
+      "kind": "location",
+      "game": {
+        "edid": "Min01",
+        "form": "Fallout4.esm:0x05DEE4"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "sq.troubled_waters",
+      "name": "Troubled Waters",
+      "kind": "location",
+      "game": {
+        "edid": "DN151",
+        "form": "Fallout4.esm:0x0482CD"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "sq.a_loose_end",
+      "name": "A Loose End",
+      "kind": "location",
+      "game": {
+        "edid": "BoSM04",
+        "form": "Fallout4.esm:0x0ADCE5"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.duty_or_dishonor",
+      "name": "Duty or Dishonor",
+      "kind": "location",
+      "game": {
+        "edid": "BoSM02",
+        "form": "Fallout4.esm:0x04402C"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.the_lost_patrol",
+      "name": "The Lost Patrol",
+      "kind": "location",
+      "game": {
+        "edid": "BoSM01",
+        "form": "Fallout4.esm:0x0B1D79"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.boston_after_dark",
+      "name": "Boston After Dark",
+      "kind": "location",
+      "game": {
+        "edid": "RRM01",
+        "form": "Fallout4.esm:0x05FD90"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.mercer_safehouse",
+      "name": "Mercer Safehouse",
+      "kind": "location",
+      "game": {
+        "edid": "RRR04",
+        "form": "Fallout4.esm:0x0B26C2"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          400
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.burning_cover",
+      "name": "Burning Cover",
+      "kind": "location",
+      "game": {
+        "edid": "RRAct3Lost",
+        "form": "Fallout4.esm:0x19E746"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base"
+    },
+    {
+      "key": "sq.butchers_bill",
+      "name": "Butcher's Bill",
+      "kind": "location",
+      "game": {
+        "edid": "RRR01a",
+        "form": "Fallout4.esm:0x0B1F1D"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.butchers_bill_2",
+      "name": "Butcher's Bill 2",
+      "kind": "location",
+      "game": {
+        "edid": "RRR01b",
+        "form": "Fallout4.esm:0x0B1F1C"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.memory_interrupted",
+      "name": "Memory Interrupted",
+      "kind": "location",
+      "game": {
+        "edid": "RRM02",
+        "form": "Fallout4.esm:0x0A8BAF"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.operation_ticonderoga",
+      "name": "Operation Ticonderoga",
+      "kind": "location",
+      "game": {
+        "edid": "RR301",
+        "form": "Fallout4.esm:0x07CC61"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.to_the_mattresses",
+      "name": "To the Mattresses",
+      "kind": "location",
+      "game": {
+        "edid": "RRR08",
+        "form": "Fallout4.esm:0x13A33D"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          300
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Repeats with a number; the first completed mission (stage 300) counts."
+    },
+    {
+      "key": "sq.randolph_safehouse",
+      "name": "Randolph Safehouse",
+      "kind": "location",
+      "game": {
+        "edid": "RRR06",
+        "form": "Fallout4.esm:0x1845F7"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ],
+      "notes": "Repeats with a number; the first completed run (stage 500) counts."
+    },
+    {
+      "key": "sq.a_house_divided",
+      "name": "A House Divided",
+      "kind": "location",
+      "game": {
+        "edid": "InstM03",
+        "form": "Fallout4.esm:0x0B2D47"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.building_a_better_crop",
+      "name": "Building a Better Crop",
+      "kind": "location",
+      "game": {
+        "edid": "InstM01",
+        "form": "Fallout4.esm:0x0986C7"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "sq.plugging_a_leak",
+      "name": "Plugging a Leak",
+      "kind": "location",
+      "game": {
+        "edid": "InstM02",
+        "form": "Fallout4.esm:0x0A8257"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "minutemen"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "9cd410de354d";
+	inline constexpr std::string_view kDataHash = "58ac0e20f626";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -27,7 +27,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter: stat_threshold stat labels, '|'-separated; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages; else empty
 	};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
@@ -85,6 +85,59 @@ namespace generated
 		{ "mq.end_of_the_line", "End of the Line", 51, "quest_completed", "Fallout4.esm", 0x0AC7B3, "Inst306", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.airship_down", "Airship Down", 52, "quest_completed", "Fallout4.esm", 0x0BACFF, "Inst307", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.nuclear_family", "Nuclear Family", 53, "quest_completed", "Fallout4.esm", 0x0BAD00, "Inst308", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.cambridge_polymer_labs", "Cambridge Polymer Labs", 799, "quest_completed", "Fallout4.esm", 0x0284BC, "DN015", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.confidence_man", "Confidence Man", 800, "quest_stage_done", "Fallout4.esm", 0x022A05, "MS14", -1, "base", "", 0x000000, 0, "200" },
+		{ "sq.curtain_call", "Curtain Call", 801, "quest_completed", "Fallout4.esm", 0x146C84, "MS10b", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.dependency", "Dependency", 802, "quest_completed", "Fallout4.esm", 0x033527, "V81_03", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.diamond_city_blues", "Diamond City Blues", 803, "quest_stage_done", "Fallout4.esm", 0x022A04, "MS13", -1, "base", "", 0x000000, 0, "1000" },
+		{ "sq.emogene_takes_a_lover", "Emogene Takes a Lover", 804, "quest_completed", "Fallout4.esm", 0x0503B9, "MS09Mission02", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.here_kitty_kitty", "Here Kitty, Kitty", 805, "quest_completed", "Fallout4.esm", 0x033520, "V81_01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.here_there_be_monsters", "Here There Be Monsters", 806, "quest_stage_done", "Fallout4.esm", 0x0229F7, "MS02", -1, "base", "", 0x000000, 0, "1000" },
+		{ "sq.hole_in_the_wall", "Hole in the Wall", 807, "quest_completed", "Fallout4.esm", 0x022A0A, "MS19", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.human_error", "Human Error", 808, "quest_completed", "Fallout4.esm", 0x022A08, "MS17", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.in_sheeps_clothing", "In Sheep's Clothing", 809, "quest_completed", "Fallout4.esm", 0x1764DF, "FFDiamondCity10", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.kid_in_a_fridge", "Kid in a Fridge", 810, "quest_stage_done", "Fallout4.esm", 0x0229F6, "MS01", -1, "base", "", 0x000000, 0, "500|1100|1300" },
+		{ "sq.last_voyage_of_the_u_s_s_constitution", "Last Voyage of the U.S.S. Constitution", 811, "quest_stage_done", "Fallout4.esm", 0x022A02, "MS11", -1, "base", "", 0x000000, 0, "960|1300" },
+		{ "sq.mystery_meat", "Mystery Meat", 812, "quest_completed", "Fallout4.esm", 0x02633E, "DN079", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.order_up", "Order Up", 813, "quest_completed", "Fallout4.esm", 0x1069A9, "DialogueDrumlinDiner", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.out_in_left_field", "Out in Left Field", 814, "quest_completed", "Fallout4.esm", 0x035D03, "FFDiamondCity06", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.painting_the_town", "Painting the Town", 815, "quest_completed", "Fallout4.esm", 0x01D727, "FFDiamondCity01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.pickmans_gift", "Pickman's Gift", 816, "quest_completed", "Fallout4.esm", 0x04AD05, "DN101", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.public_knowledge", "Public Knowledge", 817, "quest_completed", "Fallout4.esm", 0x10B654, "FFGoodneighbor02", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.pull_the_plug", "Pull the Plug", 818, "quest_completed", "Fallout4.esm", 0x1073CE, "DN138", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.short_stories", "Short Stories", 819, "quest_completed", "Fallout4.esm", 0x1338B9, "V81_04", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.special_delivery", "Special Delivery", 820, "quest_completed", "Fallout4.esm", 0x0503B8, "MS09Mission01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.story_of_the_century", "Story of the Century", 821, "quest_completed", "Fallout4.esm", 0x0456E8, "FFDiamondCity07", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_big_dig", "The Big Dig", 822, "quest_stage_done", "Fallout4.esm", 0x022A07, "MS16", -1, "base", "", 0x000000, 0, "260|270" },
+		{ "sq.the_devils_due", "The Devil's Due", 823, "quest_completed", "Fallout4.esm", 0x14B717, "MS05B", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_disappearing_act", "The Disappearing Act", 824, "quest_completed", "Fallout4.esm", 0x01CB51, "MS07a", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_gilded_grasshopper", "The Gilded Grasshopper", 825, "quest_completed", "Fallout4.esm", 0x0229FD, "MS07b", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_marowski_heist", "The Marowski Heist", 826, "quest_completed", "Fallout4.esm", 0x0457C6, "MS13FindPhoto", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_memory_den", "The Memory Den", 827, "quest_completed", "Fallout4.esm", 0x108EC0, "FFGoodneighbor01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_secret_of_cabot_house", "The Secret of Cabot House", 828, "quest_completed", "Fallout4.esm", 0x022A00, "MS09", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_silver_shroud", "The Silver Shroud", 829, "quest_stage_done", "Fallout4.esm", 0x027556, "MS04", -1, "base", "", 0x000000, 0, "1400" },
+		{ "sq.trouble_brewin", "Trouble Brewin'", 830, "quest_completed", "Fallout4.esm", 0x17D18C, "DialogueGoodneighborRufus", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.vault_75", "Vault 75", 831, "quest_stage_done", "Fallout4.esm", 0x0FCB15, "DN143", -1, "base", "", 0x000000, 0, "800" },
+		{ "sq.vault_81", "Vault 81", 832, "quest_completed", "Fallout4.esm", 0x0B8464, "V81_00_Intro", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.out_of_the_fire", "Out of the Fire", 833, "quest_completed", "Fallout4.esm", 0x026340, "DN121", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.returning_the_favor", "Returning the Favor", 834, "quest_stage_done", "Fallout4.esm", 0x106F05, "MinRecruit03", -1, "base", "", 0x000000, 0, "500" },
+		{ "sq.sanctuary", "Sanctuary", 835, "quest_completed", "Fallout4.esm", 0x05DEE4, "Min01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.troubled_waters", "Troubled Waters", 836, "quest_completed", "Fallout4.esm", 0x0482CD, "DN151", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.a_loose_end", "A Loose End", 837, "quest_completed", "Fallout4.esm", 0x0ADCE5, "BoSM04", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.duty_or_dishonor", "Duty or Dishonor", 838, "quest_completed", "Fallout4.esm", 0x04402C, "BoSM02", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_lost_patrol", "The Lost Patrol", 839, "quest_completed", "Fallout4.esm", 0x0B1D79, "BoSM01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.boston_after_dark", "Boston After Dark", 840, "quest_completed", "Fallout4.esm", 0x05FD90, "RRM01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.mercer_safehouse", "Mercer Safehouse", 841, "quest_stage_done", "Fallout4.esm", 0x0B26C2, "RRR04", -1, "base", "", 0x000000, 0, "400" },
+		{ "sq.burning_cover", "Burning Cover", 842, "quest_completed", "Fallout4.esm", 0x19E746, "RRAct3Lost", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.butchers_bill", "Butcher's Bill", 843, "quest_completed", "Fallout4.esm", 0x0B1F1D, "RRR01a", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.butchers_bill_2", "Butcher's Bill 2", 844, "quest_completed", "Fallout4.esm", 0x0B1F1C, "RRR01b", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.memory_interrupted", "Memory Interrupted", 845, "quest_completed", "Fallout4.esm", 0x0A8BAF, "RRM02", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.operation_ticonderoga", "Operation Ticonderoga", 846, "quest_completed", "Fallout4.esm", 0x07CC61, "RR301", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.to_the_mattresses", "To the Mattresses", 847, "quest_stage_done", "Fallout4.esm", 0x13A33D, "RRR08", -1, "base", "", 0x000000, 0, "300" },
+		{ "sq.randolph_safehouse", "Randolph Safehouse", 848, "quest_stage_done", "Fallout4.esm", 0x1845F7, "RRR06", -1, "base", "", 0x000000, 0, "500" },
+		{ "sq.a_house_divided", "A House Divided", 849, "quest_completed", "Fallout4.esm", 0x0B2D47, "InstM03", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.building_a_better_crop", "Building a Better Crop", 850, "quest_completed", "Fallout4.esm", 0x0986C7, "InstM01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.plugging_a_leak", "Plugging a Leak", 851, "quest_completed", "Fallout4.esm", 0x0A8257, "InstM02", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.strength", "Strength Bobblehead", 58, "item_acquired", "Fallout4.esm", 0x178B63, "BobbleHead_Strength", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.perception", "Perception Bobblehead", 59, "item_acquired", "Fallout4.esm", 0x178B5D, "BobbleHead_Perception", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.endurance", "Endurance Bobblehead", 60, "item_acquired", "Fallout4.esm", 0x178B55, "BobbleHead_Endurance", -1, "base", "", 0x000000, 0, "" },

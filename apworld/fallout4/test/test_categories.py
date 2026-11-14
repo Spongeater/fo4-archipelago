@@ -167,3 +167,30 @@ class TestClearedDisabled(Fallout4TestBase):
 
     def test_none(self):
         self.assertEqual(cleared(self), (0, 0))
+
+
+
+class TestSideQuestsDefault(Fallout4TestBase):
+    options = {"base_game_faction": "brotherhood"}
+
+    def test_shared_and_own(self):
+        n = location_names(self)
+        self.assertLessEqual({"Kid in a Fridge", "The Silver Shroud", "A Loose End", "In Sheep's Clothing"}, n)
+        self.assertNotIn("Boston After Dark", n)  # Railroad, other_faction_quests off
+
+
+class TestSideQuestsInstitute(Fallout4TestBase):
+    options = {"base_game_faction": "institute", "other_faction_quests": True}
+
+    def test_exclusions(self):
+        n = location_names(self)
+        self.assertNotIn("In Sheep's Clothing", n)
+        self.assertIn("Boston After Dark", n)
+        self.assertNotIn("To the Mattresses", n)
+
+
+class TestSideQuestsOff(Fallout4TestBase):
+    options = {"side_quests": False}
+
+    def test_none(self):
+        self.assertNotIn("Kid in a Fridge", location_names(self))
