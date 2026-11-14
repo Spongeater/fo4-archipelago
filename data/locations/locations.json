@@ -68,7 +68,12 @@
         "name": "Vault 111"
       },
       "rule": {
-        "kind": "marker_discovered"
+        "kind": "marker_discovered",
+        "after": {
+          "quest": "Fallout4.esm:0x01ED86",
+          "edid": "MQ101",
+          "completed": true
+        }
       },
       "logic": {
         "region": "commonwealth",
@@ -76,7 +81,7 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Marker has no editor ID."
+      "notes": "Marker has no editor ID. Its record starts visible and fast-travelable (map flags 11), so the check waits until War Never Changes (MQ101) is completed."
     },
     {
       "key": "location.diamond_city",

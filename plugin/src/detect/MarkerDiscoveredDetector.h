@@ -11,6 +11,9 @@ namespace detect
 	// CommonLibF4 does not lay out map-marker data, so the Papyrus shim polls CanFastTravelToMarker
 	// (phase 4 spike B) on the markers this detector hands it, and reports the ones that turned true.
 	// Polling also covers catch-up: markers found before the mod report on the first poll.
+	// rule.after: some marker records start out fast-travelable (Vault 111, map flags 11). Such a row names
+	// a quest that must be completed (or reach a stage) first; until then the marker is neither handed to
+	// the shim nor accepted from it.
 	class MarkerDiscoveredDetector final : public Detector
 	{
 	public:
@@ -31,11 +34,19 @@ namespace detect
 		static void                       ReportDiscovered(std::uint32_t a_formID);
 
 	private:
+		struct Key
+		{
+			std::string_view key;
+			RE::TESQuest*    gate;       // rule.after quest, or nullptr
+			std::int32_t     gateStage;  // -1: the quest must be completed; otherwise the stage it must reach
+		};
 		struct Entry
 		{
-			RE::TESObjectREFR*            marker;
-			std::vector<std::string_view> keys;
+			RE::TESObjectREFR* marker;
+			std::vector<Key>   keys;
 		};
+
+		static bool GateOpen(const Key& a_key);
 		std::unordered_map<std::uint32_t, Entry> m_byFormID;  // filled at data ready, read-only afterwards
 		std::atomic<bool>                        m_inGame{ false };
 

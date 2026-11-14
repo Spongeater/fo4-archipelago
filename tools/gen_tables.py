@@ -85,9 +85,26 @@ def _cpp_row(row: dict, game: dict, registry: dict) -> str:
         plugin, _, local = form.rpartition(":")
     value_field = RULE_KINDS[rule["kind"]]
     value = int(rule[value_field]) if value_field else -1
+    after_plugin, after_local, after_stage = after_gate(row)
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'locations', row['key'])}, "
             f"{cpp_str(rule['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, "
-            f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))} }},")
+            f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))}, "
+            f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage} }},")
+
+
+def after_gate(row: dict) -> tuple[str, int, int]:
+    """rule.after: the check may only fire once a quest is completed ({"quest": form, "completed": true})
+    or has reached a stage ({"quest": form, "stage": N}). Returns (plugin, local ID, stage); stage -1 means
+    "completed", and an empty plugin means no gate. Only detectors that read it apply it (marker_discovered)."""
+    after = row["rule"].get("after")
+    if not after:
+        return "", 0, 0
+    plugin, _, local = after.get("quest", "").rpartition(":")
+    if not plugin:
+        raise ValueError(f"{row['key']}: rule.after.quest must be 'Plugin.esm:0xID'")
+    if bool(after.get("completed")) == ("stage" in after):
+        raise ValueError(f"{row['key']}: rule.after needs exactly one of completed: true or stage")
+    return plugin, int(local, 16), -1 if after.get("completed") else int(after["stage"])
 
 
 def render_cpp(locations: list[dict], registry: dict, digest: str) -> str:
@@ -116,6 +133,11 @@ namespace generated
 		std::string_view edid;     // editor ID, for logs only
 		std::int32_t     value;    // the rule's number: quest_stage stage, level_reached level, kill_count count; -1 otherwise
 		std::string_view dlc;      // content pack: "base", later one per DLC
+		// Optional gate (rule.after): fire only once this quest is completed (afterStage -1) or has
+		// reached afterStage. afterPlugin is empty when there is no gate.
+		std::string_view afterPlugin;
+		std::uint32_t    afterLocalId;
+		std::int32_t     afterStage;
 	}};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
