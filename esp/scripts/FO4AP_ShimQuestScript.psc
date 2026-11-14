@@ -20,11 +20,12 @@ EndEvent
 ; Location discovery: report every watched marker the player can now fast travel to (phase 4 spike B).
 ; The DLL decides which markers matter and ignores repeats.
 Function PollMarkers()
-	ObjectReference[] markers = FO4AP.GetMarkersToWatch()
+	int[] ids = FO4AP.GetMarkersToWatch()
 	int i = 0
-	While i < markers.Length
-		If markers[i] && markers[i].CanFastTravelToMarker()
-			FO4AP.MarkerDiscovered(markers[i])
+	While i < ids.Length
+		ObjectReference marker = Game.GetForm(ids[i]) as ObjectReference
+		If marker && marker.CanFastTravelToMarker()
+			FO4AP.MarkerDiscovered(ids[i])
 		EndIf
 		i += 1
 	EndWhile

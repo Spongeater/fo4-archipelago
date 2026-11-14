@@ -95,3 +95,8 @@ Fresh seed, unbound save at level 3.
 - `FindAllReferencesOfType(MapMarker 0x10, 30000)` from the player returned only 2 markers, so a full scan needs a marker list, not a radius search.
 - Spike C: `Game.QueryStat` returned 0 for all 16 names, but every call was made on a fresh character before any kill. Inconclusive; retest on a save with known Pip-Boy stats.
 - Spike C retest on a mid-game save: `Game.QueryStat` returned the same value as the Pip-Boy for every one of the 87 stats (user-confirmed, all correct). Labels come from beside the `sMiscStat*` settings in Fallout4.exe; they include per-faction quest counts and per-holotape-game counts ("Atomic Command Holotape Game").
+
+## Crash: object arrays from a native (13 Nov 2026)
+
+- Returning `std::vector<RE::TESObjectREFR*>` from a native (`FO4AP.GetMarkersToWatch`, as `ObjectReference[]`) crashed the game on the Papyrus VM thread at the first marker poll: CommonLibF4 `PackVariable<TESObjectREFR>` -> `VirtualMachine::CreateObject` -> null read (Addictol log, Fallout4.exe+211EDD0).
+- Fix: only plain values cross the bridge. The native returns form IDs (`int[]`); the script resolves them with `Game.GetForm` and reports back by ID. Rule for later natives: do not pass forms or references from C++ to Papyrus until object packing is understood.

@@ -15,17 +15,25 @@ namespace papyrus::Natives
 			REX::INFO("Papyrus: {}", a_message.c_str());
 		}
 
-		// FO4AP.GetMarkersToWatch(): the listed map markers whose check has not fired yet.
+		// Papyrus ints are signed 32-bit; form IDs pass through unchanged as bits.
+		// Only plain values cross this bridge: returning TESObjectREFR* (an ObjectReference array)
+		// crashed the script VM, see MarkerDiscoveredDetector.h.
+
+		// FO4AP.GetMarkersToWatch(): form IDs of the listed map markers whose check has not fired yet.
 		// A std::vector comes back to Papyrus as an array.
-		std::vector<RE::TESObjectREFR*> GetMarkersToWatch(std::monostate)
+		std::vector<std::int32_t> GetMarkersToWatch(std::monostate)
 		{
-			return detect::MarkerDiscoveredDetector::PendingMarkers();
+			std::vector<std::int32_t> out;
+			for (const auto id : detect::MarkerDiscoveredDetector::PendingMarkerIDs()) {
+				out.push_back(static_cast<std::int32_t>(id));
+			}
+			return out;
 		}
 
-		// FO4AP.MarkerDiscovered(ObjectReference akMarker): the shim saw this marker become discovered.
-		void MarkerDiscovered(std::monostate, RE::TESObjectREFR* a_marker)
+		// FO4AP.MarkerDiscovered(int aiFormID): the shim saw this marker become discovered.
+		void MarkerDiscovered(std::monostate, std::int32_t a_formID)
 		{
-			detect::MarkerDiscoveredDetector::ReportDiscovered(a_marker);
+			detect::MarkerDiscoveredDetector::ReportDiscovered(static_cast<std::uint32_t>(a_formID));
 		}
 
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)

@@ -25,8 +25,10 @@ namespace detect
 		void OnGameLoaded() override { m_inGame = true; }
 
 		// For the Papyrus natives (any thread). Empty until a game is loaded.
-		static std::vector<RE::TESObjectREFR*> PendingMarkers();  // listed markers whose check has not fired
-		static void                            ReportDiscovered(RE::TESObjectREFR* a_marker);
+		// Plain form IDs, not object pointers: packing a TESObjectREFR into a Papyrus ObjectReference
+		// from a native crashed the VM (CreateObject null read, crash log 2026-11-13 02:44).
+		static std::vector<std::uint32_t> PendingMarkerIDs();  // listed markers whose check has not fired
+		static void                       ReportDiscovered(std::uint32_t a_formID);
 
 	private:
 		struct Entry

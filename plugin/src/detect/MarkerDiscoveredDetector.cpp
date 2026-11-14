@@ -37,9 +37,9 @@ namespace detect
 		}
 	}
 
-	std::vector<RE::TESObjectREFR*> MarkerDiscoveredDetector::PendingMarkers()
+	std::vector<std::uint32_t> MarkerDiscoveredDetector::PendingMarkerIDs()
 	{
-		std::vector<RE::TESObjectREFR*> out;
+		std::vector<std::uint32_t> out;
 		const auto*                     self = s_instance.load();
 		if (!self || !self->m_inGame) {
 			return out;
@@ -47,7 +47,7 @@ namespace detect
 		for (const auto& [formID, entry] : self->m_byFormID) {
 			for (const auto key : entry.keys) {
 				if (!state::CheckQueue::Contains(key)) {
-					out.push_back(entry.marker);
+					out.push_back(formID);
 					break;
 				}
 			}
@@ -55,19 +55,19 @@ namespace detect
 		return out;
 	}
 
-	void MarkerDiscoveredDetector::ReportDiscovered(RE::TESObjectREFR* a_marker)
+	void MarkerDiscoveredDetector::ReportDiscovered(std::uint32_t a_formID)
 	{
 		auto* self = s_instance.load();
-		if (!self || !self->m_inGame || !a_marker) {
+		if (!self || !self->m_inGame) {
 			return;
 		}
-		const auto it = self->m_byFormID.find(a_marker->GetFormID());
+		const auto it = self->m_byFormID.find(a_formID);
 		if (it == self->m_byFormID.end()) {
-			REX::WARN("MarkerDiscovered: shim reported 0x{:08X}, which is not on the list", a_marker->GetFormID());
+			REX::WARN("MarkerDiscovered: shim reported 0x{:08X}, which is not on the list", a_formID);
 			return;
 		}
 		for (const auto key : it->second.keys) {
-			REX::INFO("MarkerDiscovered: 0x{:08X} discovered ({})", a_marker->GetFormID(), key);
+			REX::INFO("MarkerDiscovered: 0x{:08X} discovered ({})", a_formID, key);
 			self->emit(key);
 		}
 	}
