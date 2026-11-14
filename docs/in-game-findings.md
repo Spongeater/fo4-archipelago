@@ -125,3 +125,9 @@ Fresh seed, unbound save at level 3.
 - Legendary kills: a save at 0 logged each goal at 0/N on load; the first legendary kill sent Legendary Kill 1 within the 5 s poll.
 - Touchdown! (Pip-Boy stat Fatman Deaths, not shown in the Pip-Boy but readable with QueryStat): fired on a self-kill with a Fat Man mini nuke and on a death to a Super Mutant Suicider. MIRV self-kills do not count, which matches vanilla.
 - Prankster's Return uses the Pip-Boy stat "Pants Exploded" (found by the user), so it is a stat_threshold row (count 1) under Achievements, not a phase 10 check.
+
+## Workshops unlocked (phase 5, 14 Nov 2026)
+
+- `workshop_owned` (shim polls WorkshopScript.OwnedByPlayer): on a mid-game save the first poll sent all 11 owned settlements, including Farm01 (Tenpines Bluff), Farm02 (Nordhagen Beach) and Farm03 (Oberland Station); the user confirmed the list. Unlocking Coastal Cottage sent its check within the poll.
+- Home Plate sets OwnedByPlayer on purchase like any other settlement.
+- FO4Edit reports the attached script as `workshopscript` (lower case); the export matches it case-insensitively.
