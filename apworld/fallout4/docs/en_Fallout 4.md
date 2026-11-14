@@ -7,7 +7,8 @@ checks. Items from the multiworld arrive in your game. Version 0.1 covers the ma
 questlines, the 20 bobbleheads, the 119 perk magazines, the level achievements (5, 10, 25, 50), the kill
 achievements (Masshole, Animal Control, ...The Harder They Fall), Future Retro (play a holotape
 game), killing Swan and discovering five starter locations, with caps as the only item.
-Kill counts start when the mod is installed.
+Masshole and Animal Control use the Pip-Boy kill stats, so kills from before the mod count; ...The Harder
+They Fall counts from when the mod is installed.
 
 ## What is the goal?
 

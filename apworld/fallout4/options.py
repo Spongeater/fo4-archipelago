@@ -41,7 +41,8 @@ class Achievements(DefaultOnToggle):
     """Checks named after base-game achievements: the level achievements (5, 10, 25, 50), the kill
     achievements Masshole (300 people), Animal Control (300 creatures) and ...The Harder They Fall
     (5 behemoths or Mirelurk Queens), and Future Retro (play a holotape game).
-    Only kills made with the mod installed count."""
+    Masshole and Animal Control read the Pip-Boy stats, so earlier kills count; ...The Harder They Fall
+    counts kills made with the mod installed."""
     display_name = "Achievements"
 
 
