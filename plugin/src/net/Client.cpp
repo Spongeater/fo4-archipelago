@@ -5,6 +5,7 @@
 #include "deliver/Inbox.h"
 #include "generated/Checks.gen.h"
 #include "state/CheckQueue.h"
+#include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
 
 // apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
@@ -171,7 +172,7 @@ namespace net::Client
 				REX::INFO("AP: received {} item(s), {} in total", a_items.size(), deliver::Inbox::Size());
 			}
 
-			// A save belongs to one seed and slot. Bind an unbound save; refuse a mismatch.
+			// A save belongs to one seed and slot. Bind an unbound save; refuse a mismatch (debug mode: rebind).
 			bool VerifyBinding()
 			{
 				const state::SlotBinding::Binding now{ m_ap.get_seed(), m_ap.get_slot() };
@@ -182,6 +183,14 @@ namespace net::Client
 					return true;
 				}
 				if (saved->seed == now.seed && saved->slot == now.slot) {
+					return true;
+				}
+				if (core::Settings::Get().debugMode) {
+					// Item delivery is still closed here, so resetting the index cannot race a delivery.
+					REX::WARN("AP: debug mode: this save belonged to seed {} slot {}; rebinding it to seed {} slot {} and delivering items from #0 again",
+						saved->seed, saved->slot, now.seed, now.slot);
+					state::SlotBinding::Set(now);
+					state::ReceivedIndex::Set(0);
 					return true;
 				}
 				if (m_blockedSeed != now.seed + "/" + now.slot) {  // log once, not every tick

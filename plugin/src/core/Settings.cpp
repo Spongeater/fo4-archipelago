@@ -69,6 +69,12 @@ namespace core::Settings
 		g_values.password = ini.GetValue("Archipelago", "sPassword", "");
 		REX::INFO("Settings: [Archipelago] sServer={} sSlot={} sPassword={}",
 			g_values.server, g_values.slot, g_values.password.empty() ? "(empty)" : "(set)");
+
+		g_values.debugMode = ini.GetBoolValue("Debug", "bDebugMode", false);
+		REX::INFO("Settings: [Debug] bDebugMode={}", g_values.debugMode);
+		if (g_values.debugMode) {
+			REX::WARN("Settings: debug mode is on; a save bound to another seed will be rebound to the server's seed");
+		}
 	}
 
 	const Values& Get()
