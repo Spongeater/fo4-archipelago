@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "58ac0e20f626";
+	inline constexpr std::string_view kDataHash = "4f02766c3f5f";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -85,6 +85,34 @@ namespace generated
 		{ "mq.end_of_the_line", "End of the Line", 51, "quest_completed", "Fallout4.esm", 0x0AC7B3, "Inst306", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.airship_down", "Airship Down", 52, "quest_completed", "Fallout4.esm", 0x0BACFF, "Inst307", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.nuclear_family", "Nuclear Family", 53, "quest_completed", "Fallout4.esm", 0x0BAD00, "Inst308", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.art_appreciation", "Art Appreciation", 852, "quest_completed", "Fallout4.esm", 0x1120DE, "FFGoodneighbor05", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.atom_cats", "Atom Cats", 853, "quest_stage_done", "Fallout4.esm", 0x048516, "DN054", -1, "base", "", 0x000000, 0, "100" },
+		{ "misc.botany_class", "Botany Class", 854, "quest_completed", "Fallout4.esm", 0x02125F, "FFDiamondCity03", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.the_combat_zone", "The Combat Zone", 855, "quest_completed", "Fallout4.esm", 0x02074B, "CZ", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.detective_case_files", "Detective Case Files", 856, "quest_completed", "Fallout4.esm", 0x0229FC, "MS07", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.diamond_citys_most_wanted_raiders", "Diamond City's Most Wanted (Raiders)", 857, "quest_completed", "Fallout4.esm", 0x14182C, "FFDiamondCityWanted01", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.diamond_citys_most_wanted_super_mutants", "Diamond City's Most Wanted (Super Mutants)", 858, "quest_completed", "Fallout4.esm", 0x18127D, "FFDiamondCityWanted04", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.diamond_citys_most_wanted_ghouls", "Diamond City's Most Wanted (Ghouls)", 859, "quest_completed", "Fallout4.esm", 0x181280, "FFDiamondCityWanted07", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.fallen_hero", "Fallen Hero", 860, "quest_completed", "Fallout4.esm", 0x122220, "FFBunkerHill01", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.find_the_treasures_of_jamaica_plain", "Find the Treasures of Jamaica Plain", 861, "quest_completed", "Fallout4.esm", 0x0E9914, "DN070", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.fly_fishing", "Fly Fishing", 862, "quest_completed", "Fallout4.esm", 0x02C59B, "FFDiamondCity05", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.galleria", "Galleria", 863, "quest_completed", "Fallout4.esm", 0x04542B, "DN049", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.giddyup_n_go", "Giddyup 'n Go", 864, "quest_completed", "Fallout4.esm", 0x0254B7, "DN154", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.greet_the_dog", "Greet the Dog", 865, "quest_stage_done", "Fallout4.esm", 0x06DFAF, "DogmeatQuest", -1, "base", "", 0x000000, 0, "1" },
+		{ "misc.gun_run", "Gun Run", 866, "quest_completed", "Fallout4.esm", 0x1243D6, "DN083_Barney", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.hazardous_material", "Hazardous Material", 867, "quest_completed", "Fallout4.esm", 0x10CB94, "FFGoodneighbor03", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.home_plate", "Home Plate", 868, "quest_completed", "Fallout4.esm", 0x14191C, "FFDiamondCity02", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.maccready_for_action", "MacCready for Action", 869, "quest_completed", "Fallout4.esm", 0x1160B3, "FFGoodneighbor06", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.meet_ness_at_the_crash_site", "Meet Ness at the Crash Site", 870, "quest_completed", "Fallout4.esm", 0x0684D0, "DN123", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.nuka_cola_needs", "Nuka Cola Needs", 871, "quest_completed", "Fallout4.esm", 0x0502AC, "FFDiamondCity08", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.pool_cleaning", "Pool Cleaning", 872, "quest_completed", "Fallout4.esm", 0x142434, "FFDiamondCity04", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.prep_school", "Prep School", 873, "quest_completed", "Fallout4.esm", 0x12221F, "FFBunkerHill03", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.recruiting_hancock", "Recruiting Hancock", 874, "quest_completed", "Fallout4.esm", 0x1323AB, "FFGoodneighbor07", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.the_cleaner", "The Cleaner", 875, "quest_completed", "Fallout4.esm", 0x10D5A7, "FFGoodneighbor04", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.traffic_jam", "Traffic Jam", 876, "quest_completed", "Fallout4.esm", 0x122221, "FFBunkerHill02", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.vault_81_tour", "Vault 81 Tour", 877, "quest_completed", "Fallout4.esm", 0x099E5D, "Vault81Tour", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.virgils_cure", "Virgil's Cure", 878, "quest_stage_done", "Fallout4.esm", 0x0ADCE7, "DN053", -1, "base", "", 0x000000, 0, "100" },
+		{ "misc.the_sight", "The Sight", 879, "quest_completed", "Fallout4.esm", 0x0EBE71, "MQ00MamaMurphy", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.cambridge_polymer_labs", "Cambridge Polymer Labs", 799, "quest_completed", "Fallout4.esm", 0x0284BC, "DN015", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.confidence_man", "Confidence Man", 800, "quest_stage_done", "Fallout4.esm", 0x022A05, "MS14", -1, "base", "", 0x000000, 0, "200" },
 		{ "sq.curtain_call", "Curtain Call", 801, "quest_completed", "Fallout4.esm", 0x146C84, "MS10b", -1, "base", "", 0x000000, 0, "" },
@@ -279,6 +307,12 @@ namespace generated
 		{ "magazine.wasteland_survival_guide_08", "Wasteland Survival Guide: Self-Defense Secrets", 196, "item_acquired", "Fallout4.esm", 0x185CCA, "PerkMagWastelandSurvivalGuide08", -1, "base", "", 0x000000, 0, "" },
 		{ "magazine.wasteland_survival_guide_09", "Wasteland Survival Guide: Hunting in the Wastes", 197, "item_acquired", "Fallout4.esm", 0x185CD8, "PerkMagWastelandSurvivalGuide09", -1, "base", "", 0x000000, 0, "" },
 		{ "magazine.youre_special", "You're SPECIAL!", 198, "item_acquired", "Fallout4.esm", 0x1A62D4, "PlayerHouse_Ruin_BabyBook01", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_trapped_for_days", "Message in a Bottle - Trapped for Days", 880, "item_acquired", "Fallout4.esm", 0x1DA03B, "MessageInABottle01", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_predator_becomes_prey", "Message in a Bottle - Predator Becomes Prey", 881, "item_acquired", "Fallout4.esm", 0x1DA045, "MessageInABottle02", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_not_going_well", "Message in a Bottle - Not Going Well", 882, "item_acquired", "Fallout4.esm", 0x1DA050, "MessageInABottle03", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_need_a_hand", "Message in a Bottle - Need a Hand", 883, "item_acquired", "Fallout4.esm", 0x1DA058, "MessageInABottle04", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_difficult_to_kill", "Message in a Bottle - Difficult to Kill", 884, "item_acquired", "Fallout4.esm", 0x1DA060, "MessageInABottle05", -1, "base", "", 0x000000, 0, "" },
+		{ "misc.message_in_a_bottle_x_marks_the_spot", "Message in a Bottle - X Marks the Spot", 885, "item_acquired", "Fallout4.esm", 0x1DA063, "MessageInABottle06", -1, "base", "", 0x000000, 0, "" },
 		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x06167B, "AtomicCommand_HolotapeGame", -1, "base", "", 0x000000, 0, "" },
 		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x0727FA, "Grognak_HolotapeGame", -1, "base", "", 0x000000, 0, "" },
 		{ "achievement.future_retro", "Future Retro", 203, "item_equipped", "Fallout4.esm", 0x072802, "Pipfall_HolotapeGame", -1, "base", "", 0x000000, 0, "" },

@@ -194,3 +194,18 @@ class TestSideQuestsOff(Fallout4TestBase):
 
     def test_none(self):
         self.assertNotIn("Kid in a Fridge", location_names(self))
+
+
+
+class TestMiscQuestsOn(Fallout4TestBase):
+    def test_present(self):
+        cats = [loc["category"] for loc in self.world.active_locations()]
+        self.assertEqual(cats.count("misc_quest"), 33)  # 27 shared quests + 6 bottle messages; The Sight is Minutemen-only by default
+        self.assertIn("Message in a Bottle - X Marks the Spot", location_names(self))
+
+
+class TestMiscQuestsOff(Fallout4TestBase):
+    options = {"misc_quests": False}
+
+    def test_none(self):
+        self.assertNotIn("Gun Run", location_names(self))

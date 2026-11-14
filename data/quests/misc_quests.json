@@ -1,0 +1,535 @@
+{
+  "_comment": "Hand-curated misc quests (the wiki's Miscellaneous table plus The Sight). Left out: Help defend, the stash radiants (counted separately), unmarked quests, and Message in a Bottle (one quest record; its six messages are pickups in data/collectibles/message_in_a_bottle.json). tools/validate_quests.py checks every row.",
+  "category": "misc_quest",
+  "rows": [
+    {
+      "key": "misc.art_appreciation",
+      "name": "Art Appreciation",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor05",
+        "form": "Fallout4.esm:0x1120DE"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.atom_cats",
+      "name": "Atom Cats",
+      "kind": "location",
+      "game": {
+        "edid": "DN054",
+        "form": "Fallout4.esm:0x048516"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          100
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.botany_class",
+      "name": "Botany Class",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity03",
+        "form": "Fallout4.esm:0x02125F"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.the_combat_zone",
+      "name": "The Combat Zone",
+      "kind": "location",
+      "game": {
+        "edid": "CZ",
+        "form": "Fallout4.esm:0x02074B"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.detective_case_files",
+      "name": "Detective Case Files",
+      "kind": "location",
+      "game": {
+        "edid": "MS07",
+        "form": "Fallout4.esm:0x0229FC"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.diamond_citys_most_wanted_raiders",
+      "name": "Diamond City's Most Wanted (Raiders)",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCityWanted01",
+        "form": "Fallout4.esm:0x14182C"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.diamond_citys_most_wanted_super_mutants",
+      "name": "Diamond City's Most Wanted (Super Mutants)",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCityWanted04",
+        "form": "Fallout4.esm:0x18127D"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.diamond_citys_most_wanted_ghouls",
+      "name": "Diamond City's Most Wanted (Ghouls)",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCityWanted07",
+        "form": "Fallout4.esm:0x181280"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.fallen_hero",
+      "name": "Fallen Hero",
+      "kind": "location",
+      "game": {
+        "edid": "FFBunkerHill01",
+        "form": "Fallout4.esm:0x122220"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.find_the_treasures_of_jamaica_plain",
+      "name": "Find the Treasures of Jamaica Plain",
+      "kind": "location",
+      "game": {
+        "edid": "DN070",
+        "form": "Fallout4.esm:0x0E9914"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.fly_fishing",
+      "name": "Fly Fishing",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity05",
+        "form": "Fallout4.esm:0x02C59B"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.galleria",
+      "name": "Galleria",
+      "kind": "location",
+      "game": {
+        "edid": "DN049",
+        "form": "Fallout4.esm:0x04542B"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.giddyup_n_go",
+      "name": "Giddyup 'n Go",
+      "kind": "location",
+      "game": {
+        "edid": "DN154",
+        "form": "Fallout4.esm:0x0254B7"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.greet_the_dog",
+      "name": "Greet the Dog",
+      "kind": "location",
+      "game": {
+        "edid": "DogmeatQuest",
+        "form": "Fallout4.esm:0x06DFAF"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Unverified: not run-once; stage 1 is the only Complete Quest stage."
+    },
+    {
+      "key": "misc.gun_run",
+      "name": "Gun Run",
+      "kind": "location",
+      "game": {
+        "edid": "DN083_Barney",
+        "form": "Fallout4.esm:0x1243D6"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.hazardous_material",
+      "name": "Hazardous Material",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor03",
+        "form": "Fallout4.esm:0x10CB94"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.home_plate",
+      "name": "Home Plate",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity02",
+        "form": "Fallout4.esm:0x14191C"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.maccready_for_action",
+      "name": "MacCready for Action",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor06",
+        "form": "Fallout4.esm:0x1160B3"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.meet_ness_at_the_crash_site",
+      "name": "Meet Ness at the Crash Site",
+      "kind": "location",
+      "game": {
+        "edid": "DN123",
+        "form": "Fallout4.esm:0x0684D0"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+    },
+    {
+      "key": "misc.nuka_cola_needs",
+      "name": "Nuka Cola Needs",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity08",
+        "form": "Fallout4.esm:0x0502AC"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.pool_cleaning",
+      "name": "Pool Cleaning",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity04",
+        "form": "Fallout4.esm:0x142434"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.prep_school",
+      "name": "Prep School",
+      "kind": "location",
+      "game": {
+        "edid": "FFBunkerHill03",
+        "form": "Fallout4.esm:0x12221F"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.recruiting_hancock",
+      "name": "Recruiting Hancock",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor07",
+        "form": "Fallout4.esm:0x1323AB"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.the_cleaner",
+      "name": "The Cleaner",
+      "kind": "location",
+      "game": {
+        "edid": "FFGoodneighbor04",
+        "form": "Fallout4.esm:0x10D5A7"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.traffic_jam",
+      "name": "Traffic Jam",
+      "kind": "location",
+      "game": {
+        "edid": "FFBunkerHill02",
+        "form": "Fallout4.esm:0x122221"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.vault_81_tour",
+      "name": "Vault 81 Tour",
+      "kind": "location",
+      "game": {
+        "edid": "Vault81Tour",
+        "form": "Fallout4.esm:0x099E5D"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.virgils_cure",
+      "name": "Virgil's Cure",
+      "kind": "location",
+      "game": {
+        "edid": "DN053",
+        "form": "Fallout4.esm:0x0ADCE7"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          100
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Unverified: not run-once and no Complete Quest stage; 100 is the last stage before 255."
+    },
+    {
+      "key": "misc.the_sight",
+      "name": "The Sight",
+      "kind": "location",
+      "game": {
+        "edid": "MQ00MamaMurphy",
+        "form": "Fallout4.esm:0x0EBE71"
+      },
+      "rule": {
+        "kind": "quest_completed"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    }
+  ]
+}

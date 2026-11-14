@@ -1,0 +1,120 @@
+{
+  "_comment": "Message in a Bottle (misc quest): one check per bottle message picked up. The quest is a single record for all six, so the messages (BOOK records) are the checks. Forms confirmed by tools/validate_forms.py.",
+  "category": "misc_quest",
+  "rows": [
+    {
+      "key": "misc.message_in_a_bottle_trapped_for_days",
+      "name": "Message in a Bottle - Trapped for Days",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle01",
+        "form": "Fallout4.esm:0x1DA03B",
+        "name": "Bottle Message - Trapped For Days"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.message_in_a_bottle_predator_becomes_prey",
+      "name": "Message in a Bottle - Predator Becomes Prey",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle02",
+        "form": "Fallout4.esm:0x1DA045",
+        "name": "Bottle Message - Predator Becomes Prey"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.message_in_a_bottle_not_going_well",
+      "name": "Message in a Bottle - Not Going Well",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle03",
+        "form": "Fallout4.esm:0x1DA050",
+        "name": "Bottle Message - Not Going Well"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.message_in_a_bottle_need_a_hand",
+      "name": "Message in a Bottle - Need a Hand",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle04",
+        "form": "Fallout4.esm:0x1DA058",
+        "name": "Bottle Message - Need a Hand"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.message_in_a_bottle_difficult_to_kill",
+      "name": "Message in a Bottle - Difficult to Kill",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle05",
+        "form": "Fallout4.esm:0x1DA060",
+        "name": "Bottle Message - Difficult to Kill"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "misc.message_in_a_bottle_x_marks_the_spot",
+      "name": "Message in a Bottle - X Marks the Spot",
+      "kind": "location",
+      "game": {
+        "edid": "MessageInABottle06",
+        "form": "Fallout4.esm:0x1DA063",
+        "name": "Bottle Message - X Marks the Spot"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

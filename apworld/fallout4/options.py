@@ -40,6 +40,12 @@ class SideQuests(DefaultOnToggle):
     display_name = "Side Quests"
 
 
+class MiscQuests(DefaultOnToggle):
+    """Checks for completing misc quests (Botany Class, Gun Run, Diamond City's Most Wanted, ...) and for picking
+    up each of the six Message in a Bottle notes."""
+    display_name = "Misc Quests"
+
+
 class Bobbleheads(DefaultOnToggle):
     """Checks for picking up each of the 20 bobbleheads."""
     display_name = "Bobbleheads"
@@ -125,6 +131,7 @@ class Fallout4Options(PerGameCommonOptions):
     base_game_faction: BaseGameFaction
     other_faction_quests: OtherFactionQuests
     side_quests: SideQuests
+    misc_quests: MiscQuests
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     achievements: Achievements
@@ -141,7 +148,7 @@ class Fallout4Options(PerGameCommonOptions):
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
-                    "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests"}
+                    "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests"}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
 CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count"}
