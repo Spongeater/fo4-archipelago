@@ -4,8 +4,13 @@ build/
 vsxmake*/
 *.sln
 *.vcxproj*
+compile_commands.json
+.cache/
+*.pdb
+*.obj
+*.lib
 
-# Read-only reference clones (see CLAUDE.md)
+# Read-only reference clones
 refs/
 
 # Editors
@@ -16,17 +21,42 @@ refs/
 # Python
 __pycache__/
 *.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
 
 # Game-data dumps and reports derived from them (reference only)
 data/dump/
 data/reports/
 
 # Built apworld zips and other build output
-/build/
 apworld/*.apworld
+
+# Local AP test generation (seeds, spoilers)
+output/
+Players/
+*_Spoiler.txt
+
+# Personal settings and secrets
+*.local.ini
+.env
+*.log
+
+# xEdit and editor backups
+*.esp.backup.*
+*.bak
+
+# OS junk
+Thumbs.db
+desktop.ini
 
 # Local scratch
 /tmp.txt
 
 # Wiki pages saved for reference
 /Fallout 4 Magazines*
+
+# Claude files
+/docs/roadmap.md
+/CLAUDE.md
