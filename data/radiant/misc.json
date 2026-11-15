@@ -1,0 +1,186 @@
+{
+  "_comment": "Misc radiant quests completed: one check per completion, 1 to 10 (counter radiant.misc, see data/counter_sources/radiant.json). Completions before the mod do not count.",
+  "category": "radiant_misc",
+  "rows": [
+    {
+      "key": "radiant.misc_01",
+      "name": "Misc Radiant 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 1,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 1
+    },
+    {
+      "key": "radiant.misc_02",
+      "name": "Misc Radiant 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 2,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 2
+    },
+    {
+      "key": "radiant.misc_03",
+      "name": "Misc Radiant 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 3,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 3
+    },
+    {
+      "key": "radiant.misc_04",
+      "name": "Misc Radiant 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 4,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 4
+    },
+    {
+      "key": "radiant.misc_05",
+      "name": "Misc Radiant 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 5,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 5
+    },
+    {
+      "key": "radiant.misc_06",
+      "name": "Misc Radiant 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 6,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 6
+    },
+    {
+      "key": "radiant.misc_07",
+      "name": "Misc Radiant 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 7,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 7
+    },
+    {
+      "key": "radiant.misc_08",
+      "name": "Misc Radiant 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 8,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 8
+    },
+    {
+      "key": "radiant.misc_09",
+      "name": "Misc Radiant 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 9,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 9
+    },
+    {
+      "key": "radiant.misc_10",
+      "name": "Misc Radiant 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 10,
+        "counter": "radiant.misc"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "tier": 10
+    }
+  ]
+}

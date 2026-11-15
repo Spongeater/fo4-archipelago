@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "0a09e9d34c64";
+	inline constexpr std::string_view kDataHash = "4a786f951859";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -27,7 +27,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key; else empty
 	};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
@@ -938,5 +938,55 @@ namespace generated
 		{ "workshop.taffington_boathouse", "Taffington Boathouse Workshop", 535, "workshop_owned", "Fallout4.esm", 0x135A90, "TaffingtonBoatHouseWorkshopREF", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.tenpines_bluff", "Tenpines Bluff Workshop", 536, "workshop_owned", "Fallout4.esm", 0x09B1AC, "Farm01WorkshopRef", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.warwick_homestead", "Warwick Homestead Workshop", 537, "workshop_owned", "Fallout4.esm", 0x09B1A5, "WarwickHomesteadWorkshopRef", -1, "base", "", 0x000000, 0, "" },
+		{ "radiant.brotherhood_01", "Brotherhood Radiant 1", 886, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_02", "Brotherhood Radiant 2", 887, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_03", "Brotherhood Radiant 3", 888, "counter_reached", "", 0x000000, "", 3, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_04", "Brotherhood Radiant 4", 889, "counter_reached", "", 0x000000, "", 4, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_05", "Brotherhood Radiant 5", 890, "counter_reached", "", 0x000000, "", 5, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_06", "Brotherhood Radiant 6", 891, "counter_reached", "", 0x000000, "", 6, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_07", "Brotherhood Radiant 7", 892, "counter_reached", "", 0x000000, "", 7, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_08", "Brotherhood Radiant 8", 893, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_09", "Brotherhood Radiant 9", 894, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.brotherhood_10", "Brotherhood Radiant 10", 895, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.brotherhood" },
+		{ "radiant.institute_01", "Institute Radiant 1", 896, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_02", "Institute Radiant 2", 897, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_03", "Institute Radiant 3", 898, "counter_reached", "", 0x000000, "", 3, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_04", "Institute Radiant 4", 899, "counter_reached", "", 0x000000, "", 4, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_05", "Institute Radiant 5", 900, "counter_reached", "", 0x000000, "", 5, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_06", "Institute Radiant 6", 901, "counter_reached", "", 0x000000, "", 6, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_07", "Institute Radiant 7", 902, "counter_reached", "", 0x000000, "", 7, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_08", "Institute Radiant 8", 903, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_09", "Institute Radiant 9", 904, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.institute_10", "Institute Radiant 10", 905, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.institute" },
+		{ "radiant.minutemen_01", "Minutemen Radiant 1", 906, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_02", "Minutemen Radiant 2", 907, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_03", "Minutemen Radiant 3", 908, "counter_reached", "", 0x000000, "", 3, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_04", "Minutemen Radiant 4", 909, "counter_reached", "", 0x000000, "", 4, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_05", "Minutemen Radiant 5", 910, "counter_reached", "", 0x000000, "", 5, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_06", "Minutemen Radiant 6", 911, "counter_reached", "", 0x000000, "", 6, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_07", "Minutemen Radiant 7", 912, "counter_reached", "", 0x000000, "", 7, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_08", "Minutemen Radiant 8", 913, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_09", "Minutemen Radiant 9", 914, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.minutemen_10", "Minutemen Radiant 10", 915, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.minutemen" },
+		{ "radiant.misc_01", "Misc Radiant 1", 916, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_02", "Misc Radiant 2", 917, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_03", "Misc Radiant 3", 918, "counter_reached", "", 0x000000, "", 3, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_04", "Misc Radiant 4", 919, "counter_reached", "", 0x000000, "", 4, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_05", "Misc Radiant 5", 920, "counter_reached", "", 0x000000, "", 5, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_06", "Misc Radiant 6", 921, "counter_reached", "", 0x000000, "", 6, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_07", "Misc Radiant 7", 922, "counter_reached", "", 0x000000, "", 7, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_08", "Misc Radiant 8", 923, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_09", "Misc Radiant 9", 924, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.misc_10", "Misc Radiant 10", 925, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.misc" },
+		{ "radiant.railroad_01", "Railroad Radiant 1", 926, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_02", "Railroad Radiant 2", 927, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_03", "Railroad Radiant 3", 928, "counter_reached", "", 0x000000, "", 3, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_04", "Railroad Radiant 4", 929, "counter_reached", "", 0x000000, "", 4, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_05", "Railroad Radiant 5", 930, "counter_reached", "", 0x000000, "", 5, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_06", "Railroad Radiant 6", 931, "counter_reached", "", 0x000000, "", 6, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_07", "Railroad Radiant 7", 932, "counter_reached", "", 0x000000, "", 7, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_08", "Railroad Radiant 8", 933, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_09", "Railroad Radiant 9", 934, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "radiant.railroad_10", "Railroad Radiant 10", 935, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.railroad" },
 	});
 }

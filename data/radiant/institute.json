@@ -1,0 +1,256 @@
+{
+  "_comment": "Institute radiant quests completed: one check per completion, 1 to 10 (counter radiant.institute, see data/counter_sources/radiant.json). Completions before the mod do not count.",
+  "category": "radiant_institute",
+  "rows": [
+    {
+      "key": "radiant.institute_01",
+      "name": "Institute Radiant 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 1,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 1,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_02",
+      "name": "Institute Radiant 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 2,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 2,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_03",
+      "name": "Institute Radiant 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 3,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 3,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_04",
+      "name": "Institute Radiant 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 4,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 4,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_05",
+      "name": "Institute Radiant 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 5,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 5,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_06",
+      "name": "Institute Radiant 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 6,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 6,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_07",
+      "name": "Institute Radiant 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 7,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 7,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_08",
+      "name": "Institute Radiant 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 8,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 8,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_09",
+      "name": "Institute Radiant 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 9,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 9,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "radiant.institute_10",
+      "name": "Institute Radiant 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 10,
+        "counter": "radiant.institute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "tier": 10,
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "_comment": "Minutemen radiant quests completed: one check per completion, 1 to 10 (counter radiant.minutemen, see data/counter_sources/radiant.json). Completions before the mod do not count.",
+  "category": "radiant_minutemen",
+  "rows": [
+    {
+      "key": "radiant.minutemen_01",
+      "name": "Minutemen Radiant 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 1,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 1,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_02",
+      "name": "Minutemen Radiant 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 2,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 2,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_03",
+      "name": "Minutemen Radiant 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 3,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 3,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_04",
+      "name": "Minutemen Radiant 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 4,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 4,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_05",
+      "name": "Minutemen Radiant 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 5,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 5,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_06",
+      "name": "Minutemen Radiant 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 6,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 6,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_07",
+      "name": "Minutemen Radiant 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 7,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 7,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_08",
+      "name": "Minutemen Radiant 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 8,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 8,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_09",
+      "name": "Minutemen Radiant 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 9,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 9,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "radiant.minutemen_10",
+      "name": "Minutemen Radiant 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 10,
+        "counter": "radiant.minutemen"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "tier": 10,
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    }
+  ]
+}

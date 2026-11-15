@@ -209,3 +209,27 @@ class TestMiscQuestsOff(Fallout4TestBase):
 
     def test_none(self):
         self.assertNotIn("Gun Run", location_names(self))
+
+
+
+def radiant(test: Fallout4TestBase, kind: str) -> set[str]:
+    return {loc["name"] for loc in test.world.active_locations() if loc["category"] == f"radiant_{kind}"}
+
+
+class TestRadiantDefaults(Fallout4TestBase):
+    options = {"base_game_faction": "brotherhood"}
+
+    def test_own_faction_and_misc(self):
+        self.assertEqual(radiant(self, "brotherhood"), {f"Brotherhood Radiant {k}" for k in range(1, 6)})
+        self.assertEqual(len(radiant(self, "misc")), 5)
+        self.assertFalse(radiant(self, "railroad"))  # other_faction_quests off
+
+
+class TestRadiantCountsAndOtherFactions(Fallout4TestBase):
+    options = {"base_game_faction": "brotherhood", "other_faction_quests": True,
+               "minutemen_radiant_count": 10, "railroad_radiants": False}
+
+    def test_counts(self):
+        self.assertEqual(len(radiant(self, "minutemen")), 10)
+        self.assertEqual(len(radiant(self, "institute")), 5)
+        self.assertFalse(radiant(self, "railroad"))

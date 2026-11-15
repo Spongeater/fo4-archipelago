@@ -1,0 +1,363 @@
+{
+  "_comment": "Counter sources: each counter counts completions of its quests. A completion is a quest reaching one of its stages (reported by the shim from OnStageSet); a quest counts once per run. Hand-curated; tools/validate_quests.py checks every quest.",
+  "sources": [
+    {
+      "counter": "radiant.minutemen",
+      "notes": "Stages 450 and 500 carry both Complete and Fail log entries; 500 (shutdown) is counted, so a failed radiant counts too. The First Step (MinRecruit00) and Returning the Favor (MinRecruit03) are quests of their own.",
+      "quests": [
+        {
+          "edid": "MinRadiantOwned01",
+          "form": "Fallout4.esm:0x0A1412",
+          "name": "Defend <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned02",
+          "form": "Fallout4.esm:0x03DF95",
+          "name": "Stop the Raiding at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned03ChangeLocOnly",
+          "form": "Fallout4.esm:0x03E0C1",
+          "name": "Kidnapped Trader at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned04_BOS",
+          "form": "Fallout4.esm:0x0E477F",
+          "name": "Defend the artillery at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned05",
+          "form": "Fallout4.esm:0x160409",
+          "name": "Defend <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned06ChangeLocOnly",
+          "form": "Fallout4.esm:0x161D1D",
+          "name": "<Alias=TroubleName> for <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned07ChangeLocOnly",
+          "form": "Fallout4.esm:0x162F44",
+          "name": "Power for <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned08",
+          "form": "Fallout4.esm:0x186A08",
+          "name": "Defend <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned09ChangeLocOnly",
+          "form": "Fallout4.esm:0x05E51F",
+          "name": "Defend <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned10ChangeLocOnly",
+          "form": "Fallout4.esm:0x109D73",
+          "name": "Suspected Synth at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRadiantOwned11",
+          "form": "Fallout4.esm:0x1533A9",
+          "name": "Defend <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit01",
+          "form": "Fallout4.esm:0x098136",
+          "name": "Raider Troubles at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit02",
+          "form": "Fallout4.esm:0x099848",
+          "name": "Kidnapping at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit04",
+          "form": "Fallout4.esm:0x157CA5",
+          "name": "<Alias=ActualLocation>: Greenskins",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit05",
+          "form": "Fallout4.esm:0x15F03F",
+          "name": "Clearing the Way for <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit06",
+          "form": "Fallout4.esm:0x15F040",
+          "name": "Taking Point: <Alias=HostileWorkshopLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit07",
+          "form": "Fallout4.esm:0x186642",
+          "name": "Ghoul Problem at <Alias=ActualLocation>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit08",
+          "form": "Fallout4.esm:0x157577",
+          "name": "Rogue Courser at <Alias=Dungeon>",
+          "stages": [
+            500
+          ]
+        },
+        {
+          "edid": "MinRecruit09",
+          "form": "Fallout4.esm:0x164167",
+          "name": "Resettle Refugees at <Alias=HostileWorkshopLocation>",
+          "stages": [
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "counter": "radiant.brotherhood",
+      "quests": [
+        {
+          "edid": "BoSR01",
+          "form": "Fallout4.esm:0x064EC7",
+          "name": "Cleansing the Commonwealth",
+          "stages": [
+            255
+          ]
+        },
+        {
+          "edid": "BosR02",
+          "form": "Fallout4.esm:0x0C30DC",
+          "name": "Quartermastery",
+          "stages": [
+            255
+          ]
+        },
+        {
+          "edid": "BoSR03",
+          "form": "Fallout4.esm:0x0C8675",
+          "name": "Leading by Example",
+          "stages": [
+            255
+          ]
+        },
+        {
+          "edid": "BoSR04",
+          "form": "Fallout4.esm:0x0CF3E2",
+          "name": "Learning Curve",
+          "stages": [
+            70
+          ]
+        },
+        {
+          "edid": "BoSR05",
+          "form": "Fallout4.esm:0x0D1EB2",
+          "name": "Feeding the Troops",
+          "stages": [
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "counter": "radiant.railroad",
+      "notes": "Mercer Safehouse, Randolph Safehouse and To the Mattresses are side quests.",
+      "quests": [
+        {
+          "edid": "RRR02a",
+          "form": "Fallout4.esm:0x0B3E82",
+          "name": "Concierge",
+          "stages": [
+            400
+          ]
+        },
+        {
+          "edid": "RRR03",
+          "form": "Fallout4.esm:0x0B926B",
+          "name": "Jackpot: <Alias=QuestLocation>",
+          "stages": [
+            300
+          ]
+        },
+        {
+          "edid": "RRR05",
+          "form": "Fallout4.esm:0x0B926A",
+          "name": "Weathervane: <Alias=QuestLocation>",
+          "stages": [
+            300
+          ]
+        },
+        {
+          "edid": "RRR07",
+          "form": "Fallout4.esm:0x186C79",
+          "name": "Variable Removal: <Alias=CourserLocation>",
+          "stages": [
+            300
+          ]
+        },
+        {
+          "edid": "RRR09",
+          "form": "Fallout4.esm:0x145F1A",
+          "name": "Lost Soul: <Alias=AdventureLocation>",
+          "stages": [
+            300
+          ]
+        },
+        {
+          "edid": "RRR10",
+          "form": "Fallout4.esm:0x14A34A",
+          "name": "A Clean Equation",
+          "stages": [
+            300
+          ]
+        },
+        {
+          "edid": "RRR11",
+          "form": "Fallout4.esm:0x150577",
+          "name": "High Ground",
+          "stages": [
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "counter": "radiant.institute",
+      "quests": [
+        {
+          "edid": "InstR01",
+          "form": "Fallout4.esm:0x0F7933",
+          "name": "Pest Control: <Alias=Dungeon>",
+          "stages": [
+            1000
+          ]
+        },
+        {
+          "edid": "InstR02",
+          "form": "Fallout4.esm:0x0EB268",
+          "name": "Hypothesis",
+          "stages": [
+            1000
+          ]
+        },
+        {
+          "edid": "InstR03NEW",
+          "form": "Fallout4.esm:0x0EDCEF",
+          "name": "Appropriation",
+          "stages": [
+            900,
+            1000
+          ]
+        },
+        {
+          "edid": "InstR04",
+          "form": "Fallout4.esm:0x0EDE28",
+          "name": "Reclamation: <Alias=Dungeon>",
+          "stages": [
+            1000
+          ]
+        },
+        {
+          "edid": "InstR05",
+          "form": "Fallout4.esm:0x0F0D8C",
+          "name": "Political Leanings",
+          "stages": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "counter": "radiant.misc",
+      "notes": "Unverified: no stage is flagged Complete Quest; 50 is assumed to be finding the stash (1000 is the shutdown).",
+      "quests": [
+        {
+          "edid": "RETreasureHuntSC01",
+          "form": "Fallout4.esm:0x02BDE6",
+          "name": "Treasure Hunt: Raider hunting for Caps",
+          "stages": [
+            50
+          ]
+        },
+        {
+          "edid": "RETreasureHuntSC02",
+          "form": "Fallout4.esm:0x02BDE9",
+          "name": "Treasure Hunt: Junkie hunting for Chems",
+          "stages": [
+            50
+          ]
+        },
+        {
+          "edid": "RETreasureHuntSC03",
+          "form": "Fallout4.esm:0x02BEED",
+          "name": "Treasure Hunt: Gunner hunting for Gun",
+          "stages": [
+            50
+          ]
+        },
+        {
+          "edid": "RETreasureHuntSC04",
+          "form": "Fallout4.esm:0x02BEF6",
+          "name": "TEMPLATE - Duplicate for new Treasure Hunt events.",
+          "stages": [
+            50
+          ]
+        },
+        {
+          "edid": "RETreasureHuntSC05",
+          "form": "Fallout4.esm:0x02BEF9",
+          "name": "TEMPLATE - Duplicate for new Treasure Hunt events.",
+          "stages": [
+            50,
+            51
+          ]
+        }
+      ]
+    }
+  ]
+}

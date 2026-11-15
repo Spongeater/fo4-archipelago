@@ -46,6 +46,76 @@ class MiscQuests(DefaultOnToggle):
     display_name = "Misc Quests"
 
 
+class MinutemenRadiants(DefaultOnToggle):
+    """Checks for completing Minutemen radiant quests (Taking Point, Ghoul Problem, Defend <settlement>, ...): Minutemen Radiant 1 to minutemen_radiant_count.
+    Completions count from when the mod is installed."""
+    display_name = "Minutemen Radiant Quests"
+
+
+class MinutemenRadiantCount(Range):
+    """How many Minutemen radiant-quest checks there are."""
+    display_name = "Minutemen Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
+class BrotherhoodRadiants(DefaultOnToggle):
+    """Checks for completing Brotherhood radiant quests (Cleansing the Commonwealth, Feeding the Troops, ...): Brotherhood Radiant 1 to brotherhood_radiant_count.
+    Completions count from when the mod is installed."""
+    display_name = "Brotherhood Radiant Quests"
+
+
+class BrotherhoodRadiantCount(Range):
+    """How many Brotherhood radiant-quest checks there are."""
+    display_name = "Brotherhood Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
+class RailroadRadiants(DefaultOnToggle):
+    """Checks for completing Railroad radiant quests (Jackpot, Variable Removal, Weathervane, ...): Railroad Radiant 1 to railroad_radiant_count.
+    Completions count from when the mod is installed."""
+    display_name = "Railroad Radiant Quests"
+
+
+class RailroadRadiantCount(Range):
+    """How many Railroad radiant-quest checks there are."""
+    display_name = "Railroad Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
+class InstituteRadiants(DefaultOnToggle):
+    """Checks for completing Institute radiant quests (Pest Control, Hypothesis, Appropriation, ...): Institute Radiant 1 to institute_radiant_count.
+    Completions count from when the mod is installed."""
+    display_name = "Institute Radiant Quests"
+
+
+class InstituteRadiantCount(Range):
+    """How many Institute radiant-quest checks there are."""
+    display_name = "Institute Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
+class MiscRadiants(DefaultOnToggle):
+    """Checks for completing Misc radiant quests (the treasure hunts: Search for caps in <location>, Look for the stash of chems in <location>, ...): Misc Radiant 1 to misc_radiant_count.
+    Completions count from when the mod is installed."""
+    display_name = "Misc Radiant Quests"
+
+
+class MiscRadiantCount(Range):
+    """How many Misc radiant-quest checks there are."""
+    display_name = "Misc Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
 class Bobbleheads(DefaultOnToggle):
     """Checks for picking up each of the 20 bobbleheads."""
     display_name = "Bobbleheads"
@@ -132,6 +202,16 @@ class Fallout4Options(PerGameCommonOptions):
     other_faction_quests: OtherFactionQuests
     side_quests: SideQuests
     misc_quests: MiscQuests
+    minutemen_radiants: MinutemenRadiants
+    minutemen_radiant_count: MinutemenRadiantCount
+    brotherhood_radiants: BrotherhoodRadiants
+    brotherhood_radiant_count: BrotherhoodRadiantCount
+    railroad_radiants: RailroadRadiants
+    railroad_radiant_count: RailroadRadiantCount
+    institute_radiants: InstituteRadiants
+    institute_radiant_count: InstituteRadiantCount
+    misc_radiants: MiscRadiants
+    misc_radiant_count: MiscRadiantCount
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     achievements: Achievements
@@ -148,10 +228,20 @@ class Fallout4Options(PerGameCommonOptions):
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
-                    "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests"}
+                    "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
+                    "radiant_minutemen": "minutemen_radiants",
+                    "radiant_brotherhood": "brotherhood_radiants",
+                    "radiant_railroad": "railroad_radiants",
+                    "radiant_institute": "institute_radiants",
+                    "radiant_misc": "misc_radiants"}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
-CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count"}
+CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count",
+                   "radiant_minutemen": "minutemen_radiant_count",
+                   "radiant_brotherhood": "brotherhood_radiant_count",
+                   "radiant_railroad": "railroad_radiant_count",
+                   "radiant_institute": "institute_radiant_count",
+                   "radiant_misc": "misc_radiant_count"}
 # Categories picked by a Choice instead of a Toggle: category -> (option field, the option value that turns it on).
 CATEGORY_CHOICES = {"location_cleared": ("cleared_locations", ClearedLocations.option_per_location),
                     "location_cleared_count": ("cleared_locations", ClearedLocations.option_counted)}
