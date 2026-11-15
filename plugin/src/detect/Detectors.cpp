@@ -8,6 +8,7 @@
 #include "detect/LevelReachedDetector.h"
 #include "detect/LocationClearedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
+#include "detect/PerkOwnedDetector.h"
 #include "detect/StatThresholdDetector.h"
 #include "detect/QuestCompletedDetector.h"
 #include "detect/QuestStageDetector.h"
@@ -38,6 +39,7 @@ namespace detect
 		list.push_back(std::make_unique<LocationClearedDetector>(a_emit));
 		list.push_back(std::make_unique<QuestStageDoneDetector>(a_emit));
 		list.push_back(std::make_unique<CounterReachedDetector>(a_emit));
+		list.push_back(std::make_unique<PerkOwnedDetector>(a_emit));
 		return list;
 	}
 }

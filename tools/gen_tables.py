@@ -35,7 +35,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "kill_count": "count", "actor_killed": None, "item_equipped": None,
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
               "location_cleared": None, "quest_stage_done": None,
-              "counter_reached": "count"}
+              "counter_reached": "count", "perk_owned": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected

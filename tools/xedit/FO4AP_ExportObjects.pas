@@ -215,12 +215,13 @@ begin
     ExportGroup(f, 'NPC_');
     ExportGroup(f, 'NOTE');
     ExportGroup(f, 'LCTN');
+    ExportGroup(f, 'PERK');
     ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, LCTN, map marker and workshop records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, LCTN, PERK, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;

@@ -70,6 +70,12 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('{ "radiant.x", "Fallout4.esm", 0x064EC7, "BoSR01", "255" },', text)
         self.assertIn('{ "radiant.x", "Fallout4.esm", 0x0EDCEF, "InstR03NEW", "900|1000" },', text)
 
+    def test_perk_owned_needs_a_form(self):
+        text = gt.render_cpp([row("mq.a", {"kind": "perk_owned"}, form="Fallout4.esm:0x004A0A")], REGISTRY, "")
+        self.assertIn('"perk_owned", "Fallout4.esm", 0x004A0A, "MQ101", -1,', text)
+        with self.assertRaises(ValueError):
+            gt.render_cpp([row("mq.a", {"kind": "perk_owned"}, form=None)], REGISTRY, "")
+
     def test_alternatives_add_rows_with_their_own_rule(self):
         r = row("location.w", {"kind": "marker_discovered"})
         r["alternatives"] = [{"rule": {"kind": "quest_stage", "stage": 1300},
