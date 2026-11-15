@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "4a786f951859";
+	inline constexpr std::string_view kDataHash = "2dbc3f9d2701";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -82,6 +82,18 @@ namespace generated
 		{ "mq.rockets_red_glare", "Rockets' Red Glare", 48, "quest_completed", "Fallout4.esm", 0x043275, "RR303", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.the_nuclear_option_railroad", "The Nuclear Option (Railroad)", 49, "quest_completed", "Fallout4.esm", 0x10C64C, "MQ302RR", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_completed", "Fallout4.esm", 0x16D036, "InstKickOut", -1, "base", "", 0x000000, 0, "" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0E2058, "Inst301", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0A8258, "Inst302", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x02B4E9, "Inst303", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x15BD39, "InstMassFusion", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x055BE4, "MinVsInst", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0A274B, "Inst305", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0AC7B3, "Inst306", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0BACFF, "Inst307", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0BAD00, "Inst308", -1, "base", "", 0x000000, 0, "1500" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0B2D48, "RR201", -1, "base", "", 0x000000, 0, "1100" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0229EC, "MQ207", -1, "base", "", 0x000000, 0, "180" },
+		{ "mq.banished_from_the_institute", "Banished from the Institute", 50, "quest_stage_done", "Fallout4.esm", 0x0FDC8C, "BoS303", -1, "base", "", 0x000000, 0, "255" },
 		{ "mq.end_of_the_line", "End of the Line", 51, "quest_completed", "Fallout4.esm", 0x0AC7B3, "Inst306", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.airship_down", "Airship Down", 52, "quest_completed", "Fallout4.esm", 0x0BACFF, "Inst307", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.nuclear_family", "Nuclear Family", 53, "quest_completed", "Fallout4.esm", 0x0BAD00, "Inst308", -1, "base", "", 0x000000, 0, "" },

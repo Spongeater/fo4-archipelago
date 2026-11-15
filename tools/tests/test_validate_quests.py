@@ -92,6 +92,15 @@ class ValidateQuestsTest(unittest.TestCase):
         self.write_list([row("mq.a", "Out of Time"), row("mq.b", "Out of Time", "MQ102")])
         self.assertEqual(vq.run(self.root, write=False), 1)
 
+    def test_alternatives_are_validated_but_may_share_a_record(self):
+        alt = {"rule": {"kind": "quest_stage_done", "stages": [200]}, "game": {"edid": "MQ102", "form": "Fallout4.esm:0x01ED87"}}
+        a = {**row("mq.a", "War Never Changes", "MQ101"), "alternatives": [alt]}
+        self.write_list([a, row("mq.b", "Out of Time", "MQ102")])
+        self.assertEqual(vq.run(self.root, write=False), 0)  # MQ102 is a row and an alternative: fine
+        bad = {**alt, "rule": {"kind": "quest_stage_done", "stages": [999]}}
+        self.write_list([{**a, "alternatives": [bad]}, row("mq.b", "Out of Time", "MQ102")])
+        self.assertEqual(vq.run(self.root, write=False), 1)  # stage 999 is not on MQ102
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1101,7 +1101,153 @@
         "railroad"
       ],
       "dlc": "base",
-      "notes": "Happens on every non-Institute ending."
+      "notes": "Happens on every non-Institute ending. Also fires when an Institute main quest fails (stage 1500), Underground Undercover completes, Institutionalized reaches stage 180, or Spoils of War completes.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst301",
+            "form": "Fallout4.esm:0x0E2058"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst302",
+            "form": "Fallout4.esm:0x0A8258"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst303",
+            "form": "Fallout4.esm:0x02B4E9"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "InstMassFusion",
+            "form": "Fallout4.esm:0x15BD39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "MinVsInst",
+            "form": "Fallout4.esm:0x055BE4"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst305",
+            "form": "Fallout4.esm:0x0A274B"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst306",
+            "form": "Fallout4.esm:0x0AC7B3"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst307",
+            "form": "Fallout4.esm:0x0BACFF"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "Inst308",
+            "form": "Fallout4.esm:0x0BAD00"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1100
+            ]
+          },
+          "game": {
+            "edid": "RR201",
+            "form": "Fallout4.esm:0x0B2D48"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              180
+            ]
+          },
+          "game": {
+            "edid": "MQ207",
+            "form": "Fallout4.esm:0x0229EC"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              255
+            ]
+          },
+          "game": {
+            "edid": "BoS303",
+            "form": "Fallout4.esm:0x0FDC8C"
+          }
+        }
+      ]
     },
     {
       "key": "mq.end_of_the_line",

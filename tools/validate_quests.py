@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
+QUEST_RULES = {"quest_completed", "quest_stage", "quest_stage_done"}  # rule kinds whose form is a QUST
 
 
 # @dataclass generates __init__ etc. from the annotated fields, like a GDScript class with exported vars.
@@ -172,7 +173,7 @@ def validate_row(row: dict, dump: list[DumpQuest]) -> RowResult:
     if game.get("form") and parse_form(game["form"]) != (q.plugin, q.local_id):
         res.status = "error"
         res.messages.append(f"form mismatch: list {game['form']}, game {q.form}")
-    if q.name and normalize_name(q.name) != normalize_name(row["name"]):
+    if q.name and row["name"] and normalize_name(q.name) != normalize_name(row["name"]):  # alternatives have no name
         res.messages.append(f"name differs: list '{row['name']}', game '{q.name}'")
     if not q.name:
         res.messages.append("record has no display name (hidden quest)")
@@ -275,13 +276,23 @@ def run(root: Path, write: bool) -> int:
                          "game": {"edid": q["edid"], "form": q["form"]},
                          "rule": {"kind": "quest_stage_done", "stages": q["stages"]}})
 
+    # Alternatives (other triggers for the same check) usually point at quests that are also rows
+    # of their own, so they are validated but left out of the one-row-per-record check.
+    alt_keys: set[str] = set()
+    for row in list(rows):
+        for i, a in enumerate(row.get("alternatives", [])):
+            if a["rule"]["kind"] in QUEST_RULES:
+                key = f"{row['key']}:alt{i}"
+                alt_keys.add(key)
+                rows.append({"key": key, "name": "", "dlc": row.get("dlc", "base"), "game": a["game"], "rule": a["rule"]})
+
     results = [validate_row(r, dump) for r in rows]
     by_key = {r.key: r for r in results}
 
     # Two rows on one record is always a mistake.
     seen: dict[str, str] = {}
     for r in results:
-        if r.quest:
+        if r.quest and r.key not in alt_keys:
             if r.quest.form in seen:
                 r.status = "error"
                 r.messages.append(f"same record as {seen[r.quest.form]}")
