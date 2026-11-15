@@ -46,6 +46,12 @@ class MiscQuests(DefaultOnToggle):
     display_name = "Misc Quests"
 
 
+class CompanionQuests(DefaultOnToggle):
+    """Checks for completing the companion quests that start at high affinity: Benign Intervention (Cait),
+    Emergent Behavior (Curie), Long Road Ahead (MacCready) and Long Time Coming (Nick Valentine)."""
+    display_name = "Companion Quests"
+
+
 class MinutemenRadiants(DefaultOnToggle):
     """Checks for completing Minutemen radiant quests (Taking Point, Ghoul Problem, Defend <settlement>, ...): Minutemen Radiant 1 to minutemen_radiant_count.
     Completions count from when the mod is installed."""
@@ -202,6 +208,7 @@ class Fallout4Options(PerGameCommonOptions):
     other_faction_quests: OtherFactionQuests
     side_quests: SideQuests
     misc_quests: MiscQuests
+    companion_quests: CompanionQuests
     minutemen_radiants: MinutemenRadiants
     minutemen_radiant_count: MinutemenRadiantCount
     brotherhood_radiants: BrotherhoodRadiants
@@ -229,6 +236,7 @@ class Fallout4Options(PerGameCommonOptions):
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
                     "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
+                    "companion_quest": "companion_quests",
                     "radiant_minutemen": "minutemen_radiants",
                     "radiant_brotherhood": "brotherhood_radiants",
                     "radiant_railroad": "railroad_radiants",

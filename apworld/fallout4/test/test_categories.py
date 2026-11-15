@@ -212,6 +212,20 @@ class TestMiscQuestsOff(Fallout4TestBase):
 
 
 
+class TestCompanionQuestsOn(Fallout4TestBase):
+    def test_present(self):
+        cats = [loc["category"] for loc in self.world.active_locations()]
+        self.assertEqual(cats.count("companion_quest"), 4)
+        self.assertIn("Long Time Coming", location_names(self))
+
+
+class TestCompanionQuestsOff(Fallout4TestBase):
+    options = {"companion_quests": False}
+
+    def test_none(self):
+        self.assertNotIn("Benign Intervention", location_names(self))
+
+
 def radiant(test: Fallout4TestBase, kind: str) -> set[str]:
     return {loc["name"] for loc in test.world.active_locations() if loc["category"] == f"radiant_{kind}"}
 

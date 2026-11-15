@@ -1,0 +1,94 @@
+{
+  "_comment": "Hand-curated companion quests (the quests a companion starts at high affinity). Own toggle: companion_quests. Never generated from the dump; tools/validate_quests.py checks every row.",
+  "category": "companion_quest",
+  "rows": [
+    {
+      "key": "cq.benign_intervention",
+      "name": "Benign Intervention",
+      "kind": "location",
+      "game": {
+        "edid": "COMCaitQuest",
+        "form": "Fallout4.esm:0x1666C5"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          255
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Cait's companion quest. Fires on its completion stage (a fail stage does not count)."
+    },
+    {
+      "key": "cq.emergent_behavior",
+      "name": "Emergent Behavior",
+      "kind": "location",
+      "game": {
+        "edid": "COMCurieQuest",
+        "form": "Fallout4.esm:0x16454E"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Curie's companion quest. Fires on its completion stage (a fail stage does not count)."
+    },
+    {
+      "key": "cq.long_road_ahead",
+      "name": "Long Road Ahead",
+      "kind": "location",
+      "game": {
+        "edid": "COMMacCreadyQuest",
+        "form": "Fallout4.esm:0x027411"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          255
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "MacCready's companion quest. Fires on its completion stage (a fail stage does not count)."
+    },
+    {
+      "key": "cq.long_time_coming",
+      "name": "Long Time Coming",
+      "kind": "location",
+      "game": {
+        "edid": "MS07c",
+        "form": "Fallout4.esm:0x0229FE"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600
+        ]
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Nick Valentine's companion quest. Fires on its completion stage (a fail stage does not count)."
+    }
+  ]
+}

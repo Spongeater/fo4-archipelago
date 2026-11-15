@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "2dbc3f9d2701";
+	inline constexpr std::string_view kDataHash = "2c9c849dd8cd";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -32,6 +32,10 @@ namespace generated
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
 	inline constexpr auto kChecks = std::to_array<CheckRow>({
+		{ "cq.benign_intervention", "Benign Intervention", 936, "quest_stage_done", "Fallout4.esm", 0x1666C5, "COMCaitQuest", -1, "base", "", 0x000000, 0, "255" },
+		{ "cq.emergent_behavior", "Emergent Behavior", 937, "quest_stage_done", "Fallout4.esm", 0x16454E, "COMCurieQuest", -1, "base", "", 0x000000, 0, "600" },
+		{ "cq.long_road_ahead", "Long Road Ahead", 938, "quest_stage_done", "Fallout4.esm", 0x027411, "COMMacCreadyQuest", -1, "base", "", 0x000000, 0, "255" },
+		{ "cq.long_time_coming", "Long Time Coming", 939, "quest_stage_done", "Fallout4.esm", 0x0229FE, "MS07c", -1, "base", "", 0x000000, 0, "600" },
 		{ "mq.war_never_changes", "War Never Changes", 1, "quest_completed", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.out_of_time", "Out of Time", 2, "quest_completed", "Fallout4.esm", 0x01CC2A, "MQ102", -1, "base", "", 0x000000, 0, "" },
 		{ "mq.jewel_of_the_commonwealth", "Jewel of the Commonwealth", 3, "quest_completed", "Fallout4.esm", 0x0229E5, "MQ103", -1, "base", "", 0x000000, 0, "" },

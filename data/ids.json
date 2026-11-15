@@ -942,7 +942,11 @@
     "radiant.railroad_07": 932,
     "radiant.railroad_08": 933,
     "radiant.railroad_09": 934,
-    "radiant.railroad_10": 935
+    "radiant.railroad_10": 935,
+    "cq.benign_intervention": 936,
+    "cq.emergent_behavior": 937,
+    "cq.long_road_ahead": 938,
+    "cq.long_time_coming": 939
   },
   "items": {
     "filler.caps": 1
