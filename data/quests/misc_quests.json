@@ -68,7 +68,10 @@
         "form": "Fallout4.esm:0x02074B"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          550
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -76,7 +79,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Verified in-game: the quest stops at 550 without setting its completed flag.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "CZ",
+            "form": "Fallout4.esm:0x02074B"
+          }
+        }
+      ]
     },
     {
       "key": "misc.detective_case_files",
@@ -87,7 +101,10 @@
         "form": "Fallout4.esm:0x0229FC"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          1000
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -95,7 +112,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "MS07",
+            "form": "Fallout4.esm:0x0229FC"
+          }
+        }
+      ]
     },
     {
       "key": "misc.diamond_citys_most_wanted_raiders",
@@ -178,7 +206,10 @@
         "form": "Fallout4.esm:0x0E9914"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          110
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -186,7 +217,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN070",
+            "form": "Fallout4.esm:0x0E9914"
+          }
+        }
+      ]
     },
     {
       "key": "misc.fly_fishing",
@@ -215,7 +257,10 @@
         "form": "Fallout4.esm:0x04542B"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          899
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -223,7 +268,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN049",
+            "form": "Fallout4.esm:0x04542B"
+          }
+        }
+      ]
     },
     {
       "key": "misc.giddyup_n_go",
@@ -234,14 +290,29 @@
         "form": "Fallout4.esm:0x0254B7"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          250
+        ]
       },
       "logic": {
         "region": "commonwealth",
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN154",
+            "form": "Fallout4.esm:0x0254B7"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 254 sits next to 255, so 250. Stage unverified in-game."
     },
     {
       "key": "misc.greet_the_dog",
@@ -274,7 +345,10 @@
         "form": "Fallout4.esm:0x1243D6"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          100
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -282,7 +356,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN083_Barney",
+            "form": "Fallout4.esm:0x1243D6"
+          }
+        }
+      ]
     },
     {
       "key": "misc.hazardous_material",
@@ -329,7 +414,10 @@
         "form": "Fallout4.esm:0x1160B3"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          100
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -337,7 +425,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "FFGoodneighbor06",
+            "form": "Fallout4.esm:0x1160B3"
+          }
+        }
+      ]
     },
     {
       "key": "misc.meet_ness_at_the_crash_site",
@@ -348,7 +447,10 @@
         "form": "Fallout4.esm:0x0684D0"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          250
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -356,7 +458,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Run-once with no Complete Quest stage; relies on the completed flag (in-game check)."
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). 255 is likely the shutdown stage after either ending. Stage unverified in-game.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN123",
+            "form": "Fallout4.esm:0x0684D0"
+          }
+        }
+      ]
     },
     {
       "key": "misc.nuka_cola_needs",

@@ -268,14 +268,29 @@
         "form": "Fallout4.esm:0x02633E"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          950
+        ]
       },
       "logic": {
         "region": "commonwealth",
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN079",
+            "form": "Fallout4.esm:0x02633E"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 955 sits next to 1000, so 950. Stage unverified in-game."
     },
     {
       "key": "sq.order_up",
@@ -340,14 +355,29 @@
         "form": "Fallout4.esm:0x04AD05"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
       },
       "logic": {
         "region": "commonwealth",
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN101",
+            "form": "Fallout4.esm:0x04AD05"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game."
     },
     {
       "key": "sq.public_knowledge",
@@ -376,14 +406,29 @@
         "form": "Fallout4.esm:0x1073CE"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          1500
+        ]
       },
       "logic": {
         "region": "commonwealth",
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "DN138",
+            "form": "Fallout4.esm:0x1073CE"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Stage unverified in-game."
     },
     {
       "key": "sq.short_stories",
@@ -762,7 +807,10 @@
         "form": "Fallout4.esm:0x0ADCE5"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          105
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -771,7 +819,19 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "BoSM04",
+            "form": "Fallout4.esm:0x0ADCE5"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 254 sits next to 255, so 105. Stage unverified in-game."
     },
     {
       "key": "sq.duty_or_dishonor",
@@ -782,7 +842,10 @@
         "form": "Fallout4.esm:0x04402C"
       },
       "rule": {
-        "kind": "quest_completed"
+        "kind": "quest_stage_done",
+        "stages": [
+          430
+        ]
       },
       "logic": {
         "region": "commonwealth",
@@ -796,7 +859,19 @@
         "institute",
         "railroad",
         "minutemen"
-      ]
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "BoSM02",
+            "form": "Fallout4.esm:0x04402C"
+          }
+        }
+      ],
+      "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 499 sits next to 500, so 430. Stage unverified in-game."
     },
     {
       "key": "sq.the_lost_patrol",

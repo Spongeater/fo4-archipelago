@@ -136,3 +136,9 @@ Fresh seed, unbound save at level 3.
 
 - Per location (`location_cleared`): loading a mid-game save sent 16 checks on the first poll. Several had `cleared=false everCleared=true` (Corvega, The Castle, Starlight Drive In, Sunshine Tidings, USAF Satellite Station Olivia): enemies came back or the location became a settlement, so reading everCleared matters. Clearing Hardware Town sent its check within the poll.
 - Counted: with cleared_location_count 20, all 20 "Locations Cleared" checks fired on a save with 21 cleared, so the stat label "Dungeons Cleared" is the Pip-Boy's Locations Cleared.
+
+## Side and misc quests (phase 5, 14 Nov 2026)
+
+- The Combat Zone (CZ) is run-once but never sets its completed flag: at stage 550 the flags went 0xA111 -> 0x8110 (running bit off, completed bit 0x0002 never on). Quests without a Complete Quest stage therefore use quest_stage_done on their success stage, with the completed flag kept as an alternative.
+- Greet the Dog (DogmeatQuest, quest_stage_done stage 1) fired on load for a save that already had Dogmeat.
+- Message in a Bottle: picking up a bottle message (BOOK) sent its check.
