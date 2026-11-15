@@ -1,0 +1,83 @@
+{
+  "_comment": "Lovable: reach maximum affinity with any companion. A companion grants their perk at maximum affinity, so owning any companion perk fires the check (perk_owned; game.also lists the other perks). DLC companions (Ada, Old Longfellow, Gage) join game.also in phase 9.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.lovable",
+      "name": "Lovable (Max Affinity With a Companion)",
+      "kind": "location",
+      "game": {
+        "edid": "CompCaitPerk",
+        "also": [
+          {
+            "edid": "CompCodsworthPerk",
+            "form": "Fallout4.esm:0x1EB99B",
+            "name": "Robot Sympathy"
+          },
+          {
+            "edid": "CompCuriePerk",
+            "form": "Fallout4.esm:0x1E67BC",
+            "name": "Combat Medic"
+          },
+          {
+            "edid": "CompDansePerk",
+            "form": "Fallout4.esm:0x08428D",
+            "name": "Know Your Enemy"
+          },
+          {
+            "edid": "CompDeaconPerk",
+            "form": "Fallout4.esm:0x08530E",
+            "name": "Cloak & Dagger"
+          },
+          {
+            "edid": "CompHancockPerk",
+            "form": "Fallout4.esm:0x178D57",
+            "name": "Isodoped"
+          },
+          {
+            "edid": "CompMacCreadyPerk",
+            "form": "Fallout4.esm:0x178D50",
+            "name": "Killshot"
+          },
+          {
+            "edid": "CompNickPerk",
+            "form": "Fallout4.esm:0x1E67BD",
+            "name": "Close to Metal"
+          },
+          {
+            "edid": "CompPiperPerk",
+            "form": "Fallout4.esm:0x178D54",
+            "name": "Gift of Gab"
+          },
+          {
+            "edid": "CompPrestonPerk",
+            "form": "Fallout4.esm:0x084298",
+            "name": "United We Stand"
+          },
+          {
+            "edid": "CompStrongPerk",
+            "form": "Fallout4.esm:0x084290",
+            "name": "Berserk"
+          },
+          {
+            "edid": "CompX6-88Perk",
+            "form": "Fallout4.esm:0x0842A0",
+            "name": "Shield Harmonics"
+          }
+        ],
+        "form": "Fallout4.esm:0x1F4187",
+        "name": "Trigger Rush"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "notes": "Counts perks owned before the mod."
+    }
+  ]
+}

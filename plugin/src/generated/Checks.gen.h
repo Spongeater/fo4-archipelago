@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "2c9c849dd8cd";
+	inline constexpr std::string_view kDataHash = "aeee71f43297";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -405,6 +405,18 @@ namespace generated
 		{ "level.commonwealth_citizen", "Commonwealth Citizen (Level 10)", 55, "level_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "" },
 		{ "level.unstoppable_wanderer", "Unstoppable Wanderer (Level 25)", 56, "level_reached", "", 0x000000, "", 25, "base", "", 0x000000, 0, "" },
 		{ "level.legend_of_the_wastes", "Legend of the Wastes (Level 50)", 57, "level_reached", "", 0x000000, "", 50, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x1F4187, "CompCaitPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x1EB99B, "CompCodsworthPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x1E67BC, "CompCuriePerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x08428D, "CompDansePerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x08530E, "CompDeaconPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x178D57, "CompHancockPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x178D50, "CompMacCreadyPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x1E67BD, "CompNickPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x178D54, "CompPiperPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x084298, "CompPrestonPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x084290, "CompStrongPerk", -1, "base", "", 0x000000, 0, "" },
+		{ "ach.lovable", "Lovable (Max Affinity With a Companion)", 940, "perk_owned", "Fallout4.esm", 0x0842A0, "CompX6-88Perk", -1, "base", "", 0x000000, 0, "" },
 		{ "ach.armed_and_dangerous", "Armed and Dangerous (Make 50 Weapon Mods)", 500, "stat_threshold", "", 0x000000, "", 50, "base", "", 0x000000, 0, "Weapons Improved" },
 		{ "ach.fix_er_upper", "Fix-Er-Upper (Make 100 Armor Mods)", 501, "stat_threshold", "", 0x000000, "", 100, "base", "", 0x000000, 0, "Armor Improved" },
 		{ "ach.robcos_worst_nightmare", "RobCo's Worst Nightmare (Hack 50 Terminals)", 502, "stat_threshold", "", 0x000000, "", 50, "base", "", 0x000000, 0, "Computers Hacked" },

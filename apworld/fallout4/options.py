@@ -139,7 +139,8 @@ class Achievements(DefaultOnToggle):
     (5 behemoths or Mirelurk Queens), Future Retro (play a holotape game), and the stat achievements
     Armed and Dangerous (50 weapon mods), Fix-Er-Upper (100 armor mods), RobCo's Worst Nightmare
     (50 terminals hacked), Scavver (1000 junk items), Wasteland D.I.Y. (100 objects built) and
-    What's Yours Is Mine (50 locks picked), and Prankster's Return (reverse-pickpocket a live grenade).
+    What's Yours Is Mine (50 locks picked), Prankster's Return (reverse-pickpocket a live grenade)
+    and Lovable (maximum affinity with any companion, read from owning any companion perk).
     Achievements that read Pip-Boy stats count what you did before the mod; ...The Harder They Fall
     counts kills made with the mod installed."""
     display_name = "Achievements"
