@@ -28,3 +28,9 @@ int[] Function GetQuestStagesToWatch() native global
 
 ; Tell the DLL that Quest.IsStageDone is true for this quest and stage.
 Function QuestStageDone(int aiQuestFormID, int aiStage) native global
+
+; Form IDs of the quests whose completions the DLL counts (radiant quests). Empty while no game is loaded.
+int[] Function GetCountedQuests() native global
+
+; Tell the DLL that a stage was set on one of those quests (from a remote OnStageSet event).
+Function CountedQuestStageSet(int aiQuestFormID, int aiStage) native global

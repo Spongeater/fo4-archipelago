@@ -5,6 +5,8 @@ Attached to the start-game-enabled quest FO4AP_ShimQuest in FO4Archipelago.esp.}
 int Property MarkerTimerID = 1 AutoReadOnly
 float Property MarkerPollSeconds = 5.0 AutoReadOnly
 
+int CountedQuestsRegistered = 0 ; how many counted quests have a remote OnStageSet registration (saved with the game)
+
 Event OnQuestInit()
 	FO4AP.Log("Shim quest started")
 	StartTimer(MarkerPollSeconds, MarkerTimerID) ; timers are saved with the game, so polling survives reloads
@@ -16,6 +18,7 @@ Event OnTimer(int aiTimerID)
 		PollStats()
 		PollWorkshops()
 		PollQuestStages()
+		RegisterCountedQuests()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -59,6 +62,30 @@ Function PollQuestStages()
 		i += 2
 	EndWhile
 EndFunction
+
+; Radiant counters: listen for OnStageSet on every counted quest. Registrations are saved with the game, so
+; this only runs again when the DLL's list changes length (a new mod version) or on a new game.
+Function RegisterCountedQuests()
+	int[] ids = FO4AP.GetCountedQuests()
+	If ids.Length == 0 || ids.Length == CountedQuestsRegistered
+		Return
+	EndIf
+	int i = 0
+	While i < ids.Length
+		Quest q = Game.GetForm(ids[i]) as Quest
+		If q
+			RegisterForRemoteEvent(q, "OnStageSet")
+		EndIf
+		i += 1
+	EndWhile
+	CountedQuestsRegistered = ids.Length
+	FO4AP.Log("Registered OnStageSet on " + ids.Length + " counted quests")
+EndFunction
+
+; Remote event: a stage was set on a counted quest. The DLL decides whether it is a completion.
+Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
+	FO4AP.CountedQuestStageSet(akSender.GetFormID(), auiStageID)
+EndEvent
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers
 ; Logs every map marker in the loaded area: is it visible on the map, can the player fast travel to it.

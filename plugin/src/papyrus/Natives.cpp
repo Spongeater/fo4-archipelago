@@ -1,5 +1,6 @@
 #include "papyrus/Natives.h"
 
+#include "detect/CounterReachedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
 #include "detect/QuestStageDoneDetector.h"
 #include "detect/StatThresholdDetector.h"
@@ -79,6 +80,18 @@ namespace papyrus::Natives
 			detect::QuestStageDoneDetector::ReportStageDone(static_cast<std::uint32_t>(a_questFormID), a_stage);
 		}
 
+		// FO4AP.GetCountedQuests(): form IDs of the quests whose completions feed counters (radiant quests).
+		std::vector<std::int32_t> GetCountedQuests(std::monostate)
+		{
+			return detect::CounterReachedDetector::CountedQuestIDs();
+		}
+
+		// FO4AP.CountedQuestStageSet(int aiQuestFormID, int aiStage): OnStageSet fired on a counted quest.
+		void CountedQuestStageSet(std::monostate, std::int32_t a_questFormID, std::int32_t a_stage)
+		{
+			detect::CounterReachedDetector::ReportStageSet(static_cast<std::uint32_t>(a_questFormID), a_stage);
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -93,6 +106,8 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "WorkshopOwned"sv, WorkshopOwned, true);
 			a_vm->BindNativeMethod(kScript, "GetQuestStagesToWatch"sv, GetQuestStagesToWatch, true);
 			a_vm->BindNativeMethod(kScript, "QuestStageDone"sv, QuestStageDone, true);
+			a_vm->BindNativeMethod(kScript, "GetCountedQuests"sv, GetCountedQuests, true);
+			a_vm->BindNativeMethod(kScript, "CountedQuestStageSet"sv, CountedQuestStageSet, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

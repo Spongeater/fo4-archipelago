@@ -56,6 +56,20 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "quest_stage_done"})], REGISTRY, "")
 
+    def test_counter_reached_names_a_known_counter(self):
+        text = gt.render_cpp([row("mq.a", {"kind": "counter_reached", "count": 3, "counter": "radiant.minutemen"}, form=None)],
+                             REGISTRY, "")
+        self.assertIn('"counter_reached", "", 0x000000, "MQ101", 3, "base", "", 0x000000, 0, "radiant.minutemen" }', text)
+        with self.assertRaises(ValueError):
+            gt.render_cpp([row("mq.a", {"kind": "counter_reached", "count": 3, "counter": "nope"}, form=None)], REGISTRY, "")
+
+    def test_counter_sources_render(self):
+        text = gt.render_counters_cpp([{"counter": "radiant.x", "quests": [
+            {"edid": "BoSR01", "form": "Fallout4.esm:0x064EC7", "stages": [255]},
+            {"edid": "InstR03NEW", "form": "Fallout4.esm:0x0EDCEF", "stages": [900, 1000]}]}])
+        self.assertIn('{ "radiant.x", "Fallout4.esm", 0x064EC7, "BoSR01", "255" },', text)
+        self.assertIn('{ "radiant.x", "Fallout4.esm", 0x0EDCEF, "InstR03NEW", "900|1000" },', text)
+
     def test_alternatives_add_rows_with_their_own_rule(self):
         r = row("location.w", {"kind": "marker_discovered"})
         r["alternatives"] = [{"rule": {"kind": "quest_stage", "stage": 1300},

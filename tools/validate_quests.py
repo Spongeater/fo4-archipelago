@@ -6,6 +6,7 @@ Usage (from the repo root):
 
 Inputs:
     data/quests/*.json      hand-written lists (the only source of locations)
+    data/counter_sources/*.json  quests that feed counters (radiant quests), checked the same way
     data/dump/FO4AP_quests.tsv    from tools/xedit/FO4AP_ExportQuests.pas (reference only, git-ignored)
     data/dump/FO4AP_stages.tsv
 Output:
@@ -264,6 +265,15 @@ def run(root: Path, write: bool) -> int:
     if dupes:
         print("duplicate keys: " + ", ".join(dupes), file=sys.stderr)
         return 1
+
+    # Counter sources (data/counter_sources/): each quest is checked like a quest_stage_done row.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import datafiles  # tools/datafiles.py
+    for source in datafiles.counter_sources(root):
+        for q in source["quests"]:
+            rows.append({"key": f"{source['counter']}:{q['edid']}", "name": q.get("name", ""), "dlc": "base",
+                         "game": {"edid": q["edid"], "form": q["form"]},
+                         "rule": {"kind": "quest_stage_done", "stages": q["stages"]}})
 
     results = [validate_row(r, dump) for r in rows]
     by_key = {r.key: r for r in results}

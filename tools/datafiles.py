@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 # Folders under data/ that hold location rows. Add a folder here when a new kind of list appears.
-LOCATION_FOLDERS = ("quests", "collectibles", "achievements", "locations")
+LOCATION_FOLDERS = ("quests", "collectibles", "achievements", "locations", "radiant")
 ITEM_FOLDERS = ("items",)
 
 
@@ -32,3 +32,12 @@ def location_rows(root: Path) -> list[dict]:
 
 def item_rows(root: Path) -> list[dict]:
     return _rows(root, ITEM_FOLDERS)
+
+
+def counter_sources(root: Path) -> list[dict]:
+    """data/counter_sources/*.json: {"sources": [{"counter": key, "quests": [{"edid", "form", "stages"}]}]}.
+    A counter counts completions of its quests; counter_reached rows fire when it reaches their count."""
+    out = []
+    for path in sorted((root / "data" / "counter_sources").glob("*.json")):
+        out += json.loads(path.read_text(encoding="utf-8"))["sources"]
+    return out
