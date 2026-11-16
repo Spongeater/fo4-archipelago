@@ -38,6 +38,7 @@ class GenTablesTest(unittest.TestCase):
         self.assertEqual(ns["LOCATIONS"][0], {"key": "mq.a", "name": "Mq.A", "id": 1, "category": "main_quest", "dlc": "base",
                                               "exclusive_to": ["railroad"], "other_factions": [], "goal_for": ["railroad"], "tier": 0})
         self.assertEqual(ns["ITEMS"][0]["id"], 1)
+        self.assertEqual((ns["ITEMS"][0]["category"], ns["ITEMS"][0]["weight"]), ("", 0))
 
     def test_level_row_needs_no_form(self):
         text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")
@@ -129,7 +130,7 @@ class GenTablesTest(unittest.TestCase):
             gt.check_unique([row("mq.a", {}, name="X"), row("mq.b", {}, name="X")], "location")
 
     def test_item_rows(self):
-        item = {"key": "filler.caps", "name": "Caps", "kind": "item", "classification": "filler", "dlc": "base",
+        item = {"key": "filler.caps", "name": "Caps", "kind": "item", "classification": "filler", "dlc": "base", "weight": 5,
                 "handler": {"kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25}}
         text = gt.render_items_cpp([item], REGISTRY)
         self.assertIn('{ "filler.caps", "Caps", 1, "add_form", "Fallout4.esm", 0x00000F, 25, "base" },', text)
@@ -141,6 +142,11 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('"Caps"', gt.render_items_cpp([{**item, "classification": "trap"}], REGISTRY))
         with self.assertRaises(ValueError):
             gt.render_items_cpp([{**item, "classification": "junk"}], REGISTRY)
+        for bad_weight in (0, -1, 1.5):  # filler needs a positive whole weight
+            with self.assertRaises(ValueError):
+                gt.render_items_cpp([{**item, "weight": bad_weight}], REGISTRY)
+        self.assertIn('"spawn_actor"', gt.render_items_cpp(
+            [{**item, "classification": "trap", "handler": {"kind": "spawn_actor", "form": "Fallout4.esm:0x07533D"}}], REGISTRY))
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")

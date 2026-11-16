@@ -202,6 +202,16 @@ class UniqueKills(DefaultOnToggle):
     display_name = "Unique Kills"
 
 
+class TrapPercentage(Range):
+    """Percentage of filler items replaced by traps: enemies that spawn behind you (Deathclaw, Raiders,
+    Synths, Super Mutants, ...; they scale with your level). Traps wait while you are in dialogue or
+    inside Vault 111, but can hit you in settlements."""
+    display_name = "Trap Percentage"
+    range_start = 0
+    range_end = 100
+    default = 15
+
+
 @dataclass
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
@@ -231,6 +241,7 @@ class Fallout4Options(PerGameCommonOptions):
     workshops: Workshops
     cleared_locations: ClearedLocations
     cleared_location_count: ClearedLocationCount
+    trap_percentage: TrapPercentage
 
 
 # Location category -> the option (field name above) that turns it on.

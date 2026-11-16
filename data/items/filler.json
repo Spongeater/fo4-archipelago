@@ -1,12 +1,14 @@
 {
-  "_comment": "Hand-written item rows. handler is used by item delivery from phase 3.",
+  "_comment": "Hand-written item rows. weight: how often the apworld picks this row when it fills the pool with filler (relative to the other filler rows). handler.edid is for tools/validate_forms.py only.",
+  "category": "caps",
   "rows": [
     {
       "key": "filler.caps",
       "name": "Caps",
       "kind": "item",
       "classification": "filler",
-      "handler": { "kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25 },
+      "weight": 20,
+      "handler": { "kind": "add_form", "form": "Fallout4.esm:0x00000F", "edid": "Caps001", "count": 25 },
       "dlc": "base"
     }
   ]

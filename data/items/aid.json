@@ -1,0 +1,32 @@
+{
+  "_comment": "Filler: healing items and chems (ALCH records), small stacks. The HUD message shows the count.",
+  "category": "aid",
+  "rows": [
+    { "key": "filler.stimpak", "name": "Stimpak", "kind": "item", "classification": "filler", "weight": 4, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x023736", "edid": "Stimpak", "count": 3 }, "dlc": "base" },
+    { "key": "filler.radaway", "name": "RadAway", "kind": "item", "classification": "filler", "weight": 3, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x023742", "edid": "RadAway", "count": 2 }, "dlc": "base" },
+    { "key": "filler.rad_x", "name": "Rad-X", "kind": "item", "classification": "filler", "weight": 2, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x024057", "edid": "RadX", "count": 2 }, "dlc": "base" },
+    { "key": "filler.purified_water", "name": "Purified Water", "kind": "item", "classification": "filler", "weight": 2, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0366C0", "edid": "WaterPurified", "count": 3 }, "dlc": "base" },
+    { "key": "filler.nuka_cola", "name": "Nuka-Cola", "kind": "item", "classification": "filler", "weight": 2, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x04835D", "edid": "NukaCola", "count": 2 }, "dlc": "base" },
+    { "key": "filler.nuka_cola_quantum", "name": "Nuka-Cola Quantum", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x04835F", "edid": "NukaColaQuantum", "count": 1 }, "dlc": "base" },
+    { "key": "filler.addictol", "name": "Addictol", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0459C5", "edid": "Addictol", "count": 1 }, "dlc": "base" },
+    { "key": "filler.buffout", "name": "Buffout", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x033778", "edid": "Buffout", "count": 1 }, "dlc": "base" },
+    { "key": "filler.med_x", "name": "Med-X", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x033779", "edid": "MedX", "count": 1 }, "dlc": "base" },
+    { "key": "filler.mentats", "name": "Mentats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x03377B", "edid": "Mentats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.psycho", "name": "Psycho", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x03377D", "edid": "Psycho", "count": 1 }, "dlc": "base" },
+    { "key": "filler.jet", "name": "Jet", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0366C5", "edid": "Jet", "count": 1 }, "dlc": "base" },
+    { "key": "filler.berry_mentats", "name": "Berry Mentats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0518BB", "edid": "BerryMentats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.grape_mentats", "name": "Grape Mentats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x10129A", "edid": "GrapeMentats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.orange_mentats", "name": "Orange Mentats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0518C5", "edid": "OrangeMentats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.jet_fuel", "name": "Jet Fuel", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0518D0", "edid": "JetFuel", "count": 1 }, "dlc": "base" },
+    { "key": "filler.ultra_jet", "name": "Ultra Jet", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x101299", "edid": "UltraJet", "count": 1 }, "dlc": "base" },
+    { "key": "filler.bufftats", "name": "Bufftats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AA5", "edid": "Bufftats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.calmex", "name": "Calmex", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AA7", "edid": "Calmex", "count": 1 }, "dlc": "base" },
+    { "key": "filler.psycho_jet", "name": "Psycho Jet", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AA8", "edid": "PsychoJet", "count": 1 }, "dlc": "base" },
+    { "key": "filler.psychotats", "name": "Psychotats", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AAA", "edid": "Psychotats", "count": 1 }, "dlc": "base" },
+    { "key": "filler.psychobuff", "name": "Psychobuff", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AAC", "edid": "Psychobuff", "count": 1 }, "dlc": "base" },
+    { "key": "filler.overdrive", "name": "Overdrive", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x058AAD", "edid": "Overdrive", "count": 1 }, "dlc": "base" },
+    { "key": "filler.fury", "name": "Fury", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x0628CA", "edid": "Fury", "count": 1 }, "dlc": "base" },
+    { "key": "filler.daddy_o", "name": "Daddy-O", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x156D0B", "edid": "DaddyO", "count": 1 }, "dlc": "base" },
+    { "key": "filler.daytripper", "name": "Daytripper", "kind": "item", "classification": "filler", "weight": 1, "handler": { "kind": "add_form", "form": "Fallout4.esm:0x150729", "edid": "DayTripper", "count": 1 }, "dlc": "base" }
+  ]
+}

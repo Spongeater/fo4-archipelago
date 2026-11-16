@@ -6,6 +6,7 @@ Usage (from the repo root):
 
 Inputs:
     data/collectibles/*.json, data/achievements/*.json   hand-written lists (the only source of these locations)
+    data/items/*.json               item rows: handler.form must be the record handler.edid names (checked only)
     data/dump/FO4AP_objects.tsv     from tools/xedit/FO4AP_ExportObjects.pas (reference only, git-ignored)
 Output:
     data/reports/form_review.md
@@ -40,6 +41,9 @@ DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
                    "item_equipped": {"NOTE"}, "marker_discovered": {"REFR"},
                    "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}, "perk_owned": {"PERK"}}
+# Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
+HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
+                      "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
@@ -115,6 +119,24 @@ def check_row(row: dict, category: str, by_edid: dict[str, list[DumpObject]]) ->
     return Result(key, "warn" if notes else "ok", "; ".join(notes), rec)
 
 
+def check_item(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """An item row's handler.form must be the record handler.edid names, of a type its handler can use."""
+    key, handler = row["key"], row.get("handler", {})
+    edid, form = handler.get("edid", ""), handler.get("form", "")
+    if not edid:
+        return Result(key, "warn", "handler.edid missing; form not checked")
+    matches = by_edid.get(edid.lower(), [])
+    if len(matches) != 1:
+        return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
+    rec = matches[0]
+    if form_key(form) != form_key(rec.form):
+        return Result(key, "error", f"{edid} is {rec.form}, row says {form}", rec)
+    wanted = HANDLER_SIGNATURES.get(handler.get("kind"), set())
+    if rec.signature not in wanted:
+        return Result(key, "error", f"{edid} is a {rec.signature}, {handler.get('kind')} needs {' or '.join(sorted(wanted))}", rec)
+    return Result(key, "ok", "", rec)
+
+
 def unlisted(objects: list[DumpObject], listed: set[str]) -> list[DumpObject]:
     """Collectibles (by keyword) and placed map markers (REFR) that no list names."""
     keywords = set(CATEGORY_KEYWORD.values())
@@ -183,6 +205,11 @@ def main() -> int:
                             changed = True
         if changed:
             path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+    # Item rows (data/items): forms are written by hand, so they are only checked, never filled.
+    for path in sorted((args.root / "data" / "items").glob("*.json")):
+        for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+            results.append(check_item(row, by_edid))
 
     extra = unlisted(objects, listed)
     report = args.root / REPORT

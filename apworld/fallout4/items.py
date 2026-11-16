@@ -1,3 +1,5 @@
+from random import Random
+
 from BaseClasses import Item, ItemClassification
 
 from .data.generated import ITEMS
@@ -5,7 +7,10 @@ from .locations import GAME
 
 ITEM_NAME_TO_ID = {it["name"]: it["id"] for it in ITEMS}
 CLASSIFICATION = {it["name"]: ItemClassification[it["classification"]] for it in ITEMS}
-FILLER_NAME = "Caps"
+
+# Random picks are weighted by each row's "weight" (data/items/*.json). Rows with weight 0 are never picked.
+FILLER = {it["name"]: it["weight"] for it in ITEMS if it["classification"] == "filler" and it["weight"] > 0}
+TRAPS = {it["name"]: it["weight"] for it in ITEMS if it["classification"] == "trap" and it["weight"] > 0}
 
 
 class Fallout4Item(Item):
@@ -14,3 +19,8 @@ class Fallout4Item(Item):
 
 def create(player: int, name: str) -> Fallout4Item:
     return Fallout4Item(name, CLASSIFICATION[name], ITEM_NAME_TO_ID[name], player)
+
+
+def pick(random: Random, weighted: dict[str, int]) -> str:
+    # random.choices draws with the given weights, like GDScript's RandomNumberGenerator.rand_weighted.
+    return random.choices(list(weighted), weights=list(weighted.values()))[0]
