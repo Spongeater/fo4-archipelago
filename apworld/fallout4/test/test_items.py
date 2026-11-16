@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, FILLER, TRAPS
+from ..items import CLASSIFICATION, FILLER, LINKED, TRAPS
 from .bases import Fallout4TestBase
 
 
@@ -11,9 +11,22 @@ class TestItemPoolDefault(Fallout4TestBase):
         self.assertEqual(len(pool(self)), len(self.world.active_locations()))
 
     def test_about_fifteen_percent_traps(self):
+        # 15% of the slots left after the linked collectibles.
         names = pool(self)
         traps = sum(name in TRAPS for name in names)
-        self.assertEqual(traps, round(len(names) * 15 / 100))
+        linked = sum(name in LINKED.values() for name in names)
+        self.assertEqual(traps, round((len(names) - linked) * 15 / 100))
+
+    def test_collectibles_are_in_the_pool(self):
+        names = pool(self)
+        self.assertIn("Luck Bobblehead", names)
+        self.assertIn("Guns & Bullets: The Future of Hunting?", names)
+        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98)
+        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98)  # each exactly once
+
+    def test_stage_magazines_and_youre_special_are_not_items(self):
+        self.assertNotIn("magazine.youre_special", LINKED)
+        self.assertNotIn("magazine.hot_rodder_01", LINKED)
 
     def test_filler_is_varied(self):
         # Weighted picks over 80 filler rows: hundreds of slots should use many different rows.
@@ -31,7 +44,8 @@ class TestAllTraps(Fallout4TestBase):
     options = {"trap_percentage": 100}
 
     def test_only_traps(self):
-        self.assertTrue(all(name in TRAPS for name in pool(self)))
+        # Every slot not taken by a linked collectible.
+        self.assertTrue(all(name in TRAPS or name in LINKED.values() for name in pool(self)))
 
 
 class TestItemTables(Fallout4TestBase):
@@ -39,3 +53,22 @@ class TestItemTables(Fallout4TestBase):
         self.assertIn("Deathclaw Trap", TRAPS)
         self.assertIn("Shipment of Steel - 100", FILLER)
         self.assertEqual(CLASSIFICATION["Deathclaw Trap"].name, "trap")
+        self.assertEqual(CLASSIFICATION["Luck Bobblehead"].name, "useful")
+
+
+class TestNoCollectibles(Fallout4TestBase):
+    options = {"bobbleheads": False, "perk_magazines": False}
+
+    def test_none_in_pool(self):
+        names = pool(self)
+        self.assertFalse([name for name in names if name in LINKED.values()])
+        self.assertEqual(len(names), len(self.world.active_locations()))
+
+
+class TestBobbleheadsOnly(Fallout4TestBase):
+    options = {"perk_magazines": False}
+
+    def test_only_bobbleheads(self):
+        linked = [name for name in pool(self) if name in LINKED.values()]
+        self.assertEqual(len(linked), 20)
+        self.assertTrue(all(name.endswith("Bobblehead") for name in linked))

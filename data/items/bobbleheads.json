@@ -1,0 +1,319 @@
+{
+  "_comment": "The 20 bobbleheads as items. Picking one up sends its check (link) and the game's bonus is taken back; receiving the item gives the bonus (perk, or +1 to the SPECIAL stat) and the bobblehead itself. Forms checked by tools/validate_forms.py.",
+  "category": "bobblehead",
+  "rows": [
+    {
+      "key": "bobblehead.strength",
+      "name": "Strength Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.strength",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B63",
+        "edid": "BobbleHead_Strength",
+        "count": 1,
+        "actor_value": "Strength"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.perception",
+      "name": "Perception Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.perception",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5D",
+        "edid": "BobbleHead_Perception",
+        "count": 1,
+        "actor_value": "Perception"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.endurance",
+      "name": "Endurance Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.endurance",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B55",
+        "edid": "BobbleHead_Endurance",
+        "count": 1,
+        "actor_value": "Endurance"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.charisma",
+      "name": "Charisma Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.charisma",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B54",
+        "edid": "BobbleHead_Charisma",
+        "count": 1,
+        "actor_value": "Charisma"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.intelligence",
+      "name": "Intelligence Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.intelligence",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B58",
+        "edid": "BobbleHead_Intelligence",
+        "count": 1,
+        "actor_value": "Intelligence"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.agility",
+      "name": "Agility Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.agility",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B51",
+        "edid": "BobbleHead_Agility",
+        "count": 1,
+        "actor_value": "Agility"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.luck",
+      "name": "Luck Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.luck",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5A",
+        "edid": "BobbleHead_Luck",
+        "count": 1,
+        "actor_value": "Luck"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.barter",
+      "name": "Barter Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.barter",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B52",
+        "edid": "BobbleHead_Barter",
+        "count": 1,
+        "perk": "Fallout4.esm:0x06167C",
+        "perk_edid": "PerkBobbleheadBarter"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.big_guns",
+      "name": "Big Guns Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.big_guns",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B53",
+        "edid": "BobbleHead_BigGuns",
+        "count": 1,
+        "perk": "Fallout4.esm:0x06167D",
+        "perk_edid": "PerkBobbleheadBigGuns"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.energy_weapons",
+      "name": "Energy Weapons Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.energy_weapons",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B56",
+        "edid": "BobbleHead_EnergyWeapons",
+        "count": 1,
+        "perk": "Fallout4.esm:0x06167E",
+        "perk_edid": "PerkBobbleheadEnergyWeapons"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.explosives",
+      "name": "Explosive Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.explosives",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B57",
+        "edid": "BobbleHead_Explosives",
+        "count": 1,
+        "perk": "Fallout4.esm:0x06167F",
+        "perk_edid": "PerkBobbleheadExplosives"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.lock_picking",
+      "name": "Lockpicking Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.lock_picking",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B59",
+        "edid": "BobbleHead_LockPicking",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061680",
+        "perk_edid": "PerkBobbleheadLockpicking"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.medicine",
+      "name": "Medicine Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.medicine",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5B",
+        "edid": "BobbleHead_Medicine",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061681",
+        "perk_edid": "PerkBobbleheadMedicine"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.melee",
+      "name": "Melee Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.melee",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5C",
+        "edid": "BobbleHead_Melee",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061682",
+        "perk_edid": "PerkBobbleheadMeleeWeapons"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.repair",
+      "name": "Repair Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.repair",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5E",
+        "edid": "BobbleHead_Repair",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061683",
+        "perk_edid": "PerkBobbleheadRepair"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.science",
+      "name": "Science Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.science",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B5F",
+        "edid": "BobbleHead_Science",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061684",
+        "perk_edid": "PerkBobbleheadScience"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.small_guns",
+      "name": "Small Guns Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.small_guns",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B60",
+        "edid": "BobbleHead_SmallGuns",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061685",
+        "perk_edid": "PerkBobbleheadSmallGuns"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.sneak",
+      "name": "Sneak Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.sneak",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B61",
+        "edid": "BobbleHead_Sneak",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061686",
+        "perk_edid": "PerkBobbleheadSneak"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.speech",
+      "name": "Speech Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.speech",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B62",
+        "edid": "BobbleHead_Speech",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061687",
+        "perk_edid": "PerkBobbleheadSpeech"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "bobblehead.unarmed",
+      "name": "Unarmed Bobblehead",
+      "kind": "item",
+      "classification": "useful",
+      "link": "bobblehead.unarmed",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x178B64",
+        "edid": "BobbleHead_Unarmed",
+        "count": 1,
+        "perk": "Fallout4.esm:0x061688",
+        "perk_edid": "PerkBobbleheadUnarmed"
+      },
+      "dlc": "base"
+    }
+  ]
+}

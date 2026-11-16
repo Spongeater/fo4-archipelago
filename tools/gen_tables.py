@@ -38,8 +38,9 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "counter_reached": "count", "perk_owned": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
-HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather"}  # kinds the DLL has a delivery handler for
+HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
+SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value
 
 
 def cpp_str(s: str) -> str:
@@ -205,6 +206,25 @@ namespace generated
 """
 
 
+def split_form(key: str, form: str, field: str) -> tuple[str, int]:
+    plugin, _, local = form.rpartition(":")
+    if not plugin:
+        raise ValueError(f"{key}: {field} must be 'Plugin.esm:0xID'")
+    return plugin, int(local, 16)
+
+
+def check_link(row: dict, locations: dict[str, dict]) -> None:
+    """link: the location whose pickup gives this item's bonus in the game (collectibles). Same form."""
+    link = row.get("link")
+    if link is None:
+        return
+    loc = locations.get(link)
+    if loc is None:
+        raise ValueError(f"{row['key']}: link {link!r} is not a location key")
+    if loc.get("game", {}).get("form", "").lower() != row["handler"].get("form", "").lower():
+        raise ValueError(f"{row['key']}: handler.form differs from the form of its link {link}")
+
+
 def item_to_cpp(row: dict, registry: dict) -> str:
     handler = row["handler"]
     if row.get("classification") not in CLASSIFICATIONS:
@@ -212,19 +232,30 @@ def item_to_cpp(row: dict, registry: dict) -> str:
     weight = row.get("weight", 0)
     if not isinstance(weight, int) or weight < 0:
         raise ValueError(f"{row['key']}: weight must be a whole number, 0 or more")
-    if row["classification"] in ("filler", "trap") and weight == 0:
+    # Linked items (collectibles) are placed once each for their location, never picked at random.
+    if row["classification"] in ("filler", "trap") and weight == 0 and not row.get("link"):
         raise ValueError(f"{row['key']}: a {row['classification']} item needs a weight above 0, or it is never placed")
     if handler["kind"] not in HANDLER_KINDS:
         raise ValueError(f"{row['key']}: unknown handler kind {handler['kind']!r}")
-    plugin, _, local = handler.get("form", "").rpartition(":")
-    if not plugin:
-        raise ValueError(f"{row['key']}: handler.form must be 'Plugin.esm:0xID'")
+    plugin, local = split_form(row["key"], handler.get("form", ""), "handler.form")
     count = int(handler.get("count", 1))
-    if count < 1:
+    perk_plugin, perk_local, actor_value = "", 0, handler.get("actor_value", "")
+    if handler["kind"] == "collectible":
+        # count 0 is allowed here: a magazine gives only its perk, not the magazine.
+        if count < 0 or not row.get("link"):
+            raise ValueError(f"{row['key']}: a collectible needs a link and a count of 0 or more")
+        if bool(handler.get("perk")) == bool(actor_value):
+            raise ValueError(f"{row['key']}: a collectible needs exactly one of handler.perk and handler.actor_value")
+        if actor_value and actor_value not in SPECIAL:
+            raise ValueError(f"{row['key']}: actor_value must be one of {sorted(SPECIAL)}")
+        if handler.get("perk"):
+            perk_plugin, perk_local = split_form(row["key"], handler["perk"], "handler.perk")
+    elif count < 1:
         raise ValueError(f"{row['key']}: handler.count must be at least 1")
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'items', row['key'])}, "
-            f"{cpp_str(handler['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, {count}, "
-            f"{cpp_str(row.get('dlc', 'base'))} }},")
+            f"{cpp_str(handler['kind'])}, {cpp_str(plugin)}, 0x{local:06X}, {count}, "
+            f"{cpp_str(row.get('dlc', 'base'))}, {cpp_str(row.get('link', ''))}, "
+            f"{cpp_str(perk_plugin)}, 0x{perk_local:06X}, {cpp_str(actor_value)} }},")
 
 
 def render_items_cpp(items: list[dict], registry: dict) -> str:
@@ -249,6 +280,11 @@ namespace generated
 		std::uint32_t    localId;  // local form ID inside that plugin
 		std::int32_t     count;    // how many to give
 		std::string_view dlc;      // content pack: "base", later one per DLC
+		// "collectible" rows only (empty / 0 otherwise):
+		std::string_view link;         // check key whose pickup gives this bonus in the game
+		std::string_view perkPlugin;   // the bonus perk (skill bobbleheads, magazines) ...
+		std::uint32_t    perkLocalId;  // ... and its local form ID
+		std::string_view actorValue;   // or the SPECIAL stat raised by 1 (SPECIAL bobbleheads)
 	}};
 
 	inline constexpr auto kItems = std::to_array<ItemRow>({{
@@ -307,7 +343,8 @@ def render_py(locations: list[dict], items: list[dict], registry: dict, digest: 
     # weight: relative chance when the apworld fills the pool with filler or traps; 0 = never picked at random.
     its = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "items", r["key"]),
             "dlc": r.get("dlc", "base"), "classification": r["classification"],
-            "category": r.get("category", ""), "weight": r.get("weight", 0)} for r in items]
+            "category": r.get("category", ""), "weight": r.get("weight", 0),
+            "link": r.get("link", "")} for r in items]  # link: the location this item stands for (collectibles)
     lines = ["# GENERATED by tools/gen_tables.py from data/. Do not edit by hand.", "",
              f"DATA_HASH = {digest!r}", "", "LOCATIONS = ["]
     lines += [f"    {loc!r}," for loc in locs]
@@ -321,6 +358,9 @@ def render_all(root: Path) -> dict[Path, str]:
     locations, items, registry = load(root)
     check_unique(locations, "location")
     check_unique(items, "item")
+    by_key = {r["key"]: r for r in locations}
+    for r in items:
+        check_link(r, by_key)
     digest = data_hash(locations, items, registry)
     return {OUT_CPP: render_cpp(locations, registry, digest),
             OUT_ITEMS_CPP: render_items_cpp(items, registry),

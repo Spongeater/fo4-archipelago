@@ -9,7 +9,10 @@ import validate_forms as vc  # noqa: E402
 
 DUMP = [
     vc.DumpObject("MISC", "Fallout4.esm", "178B5A", "BobbleHead_Luck", "Luck Bobblehead", ["BobbleheadKeyword"]),
-    vc.DumpObject("BOOK", "Fallout4.esm", "092A83", "PerkMagGunsAndBullets01", "Guns and Bullets", ["PerkMagKeyword"]),
+    vc.DumpObject("BOOK", "Fallout4.esm", "092A83", "PerkMagGunsAndBullets01", "Guns and Bullets", ["PerkMagKeyword"],
+                  'Flags=00001; Teaches=PerkMagGunsAndBullets "Guns and Bullets" [PERK:00092A82]; Text Offset='),
+    vc.DumpObject("PERK", "Fallout4.esm", "092A82", "PerkMagGunsAndBullets", "Guns and Bullets", []),
+    vc.DumpObject("PERK", "Fallout4.esm", "061686", "PerkBobbleheadSneak", "Sneak Bobblehead", []),
     vc.DumpObject("BOOK", "DLCCoast.esm", "04EF8B", "DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac", ["PerkMagKeyword"]),
     vc.DumpObject("RACE", "Fallout4.esm", "013746", "HumanRace", "Human", []),
     vc.DumpObject("MISC", "Fallout4.esm", "000001", "Dupe", "A", []),
@@ -61,6 +64,29 @@ class ValidateCollectiblesTest(unittest.TestCase):
     def test_unlisted(self):
         extra = vc.unlisted(DUMP, {"bobblehead_luck", "perkmaggunsandbullets01"})
         self.assertEqual([o.edid for o in extra], ["DLC03_PerkMagIslandersAlmanac01"])
+
+
+
+class ValidateCollectibleItemsTest(unittest.TestCase):
+    def item(self, edid, form, **handler):
+        return {"key": "k", "handler": {"kind": "collectible", "edid": edid, "form": form, **handler}}
+
+    def test_magazine_perk_must_be_the_taught_one(self):
+        ok = self.item("PerkMagGunsAndBullets01", "Fallout4.esm:0x092A83",
+                       perk="Fallout4.esm:0x092A82", perk_edid="PerkMagGunsAndBullets")
+        self.assertEqual(vc.check_item(ok, BY_EDID).status, "ok")
+        wrong = self.item("PerkMagGunsAndBullets01", "Fallout4.esm:0x092A83",
+                          perk="Fallout4.esm:0x061686", perk_edid="PerkBobbleheadSneak")
+        self.assertEqual(vc.check_item(wrong, BY_EDID).status, "error")
+
+    def test_perk_form_must_match_its_edid(self):
+        bad = self.item("BobbleHead_Luck", "Fallout4.esm:0x178B5A", perk="Fallout4.esm:0x092A82", perk_edid="PerkBobbleheadSneak")
+        self.assertEqual(vc.check_item(bad, BY_EDID).status, "error")
+        missing = self.item("BobbleHead_Luck", "Fallout4.esm:0x178B5A", perk="Fallout4.esm:0x061686", perk_edid="NoSuchPerk")
+        self.assertEqual(vc.check_item(missing, BY_EDID).status, "error")
+
+    def test_stat_bobblehead(self):
+        self.assertEqual(vc.check_item(self.item("BobbleHead_Luck", "Fallout4.esm:0x178B5A", actor_value="Luck"), BY_EDID).status, "ok")
 
 
 if __name__ == "__main__":

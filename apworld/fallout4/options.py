@@ -123,13 +123,16 @@ class MiscRadiantCount(Range):
 
 
 class Bobbleheads(DefaultOnToggle):
-    """Checks for picking up each of the 20 bobbleheads."""
+    """Checks for picking up each of the 20 bobbleheads. Each bobblehead is also an item: picking one up no
+    longer gives its bonus; receiving its item gives the bonus and the bobblehead itself."""
     display_name = "Bobbleheads"
 
 
 class PerkMagazines(DefaultOnToggle):
     """Checks for picking up each of the 119 perk magazines (including You're SPECIAL!). Where the game has
-    two copies of one issue, either copy counts."""
+    two copies of one issue, either copy counts. The 98 magazines that teach a perk are also items: picking one
+    up no longer gives its perk; receiving its item does. You're SPECIAL! and the magazines that unlock paints,
+    tattoos, workshop items, holotape games or Total Hack keep their effect on pickup."""
     display_name = "Perk Magazines"
 
 

@@ -43,7 +43,7 @@ RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "a
                    "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}, "perk_owned": {"PERK"}}
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
-                      "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}}
+                      "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
@@ -56,6 +56,7 @@ class DumpObject:
     edid: str
     name: str
     keywords: list[str]
+    data: str = ""  # the export's free-form data column, e.g. a BOOK's "Teaches=EDID "Name" [PERK:00092A82]"
 
     @property
     def form(self) -> str:
@@ -79,7 +80,7 @@ def load_dump(path: Path) -> list[DumpObject]:
     # QUOTE_NONE: names contain quotes that are not CSV quoting.
     reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
     return [DumpObject(r["signature"], r["plugin"], r["local_id"].upper(), r["edid"], r["name"],
-                       [k for k in (r["keywords"] or "").split(",") if k]) for r in reader]
+                       [k for k in (r["keywords"] or "").split(",") if k], r.get("data") or "") for r in reader]
 
 
 def load_lists(root: Path) -> dict[Path, dict]:
@@ -134,6 +135,21 @@ def check_item(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
     wanted = HANDLER_SIGNATURES.get(handler.get("kind"), set())
     if rec.signature not in wanted:
         return Result(key, "error", f"{edid} is a {rec.signature}, {handler.get('kind')} needs {' or '.join(sorted(wanted))}", rec)
+    if handler.get("perk"):
+        return check_perk(key, handler, rec, by_edid)
+    return Result(key, "ok", "", rec)
+
+
+def check_perk(key: str, handler: dict, rec: DumpObject, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """A collectible's handler.perk must be the PERK handler.perk_edid names; a magazine's must be the perk it teaches."""
+    perk_edid = handler.get("perk_edid", "")
+    perks = [o for o in by_edid.get(perk_edid.lower(), []) if o.signature == "PERK"]
+    if len(perks) != 1:
+        return Result(key, "error", f"{len(perks)} PERK records with editor ID {perk_edid!r}", rec)
+    if form_key(handler["perk"]) != form_key(perks[0].form):
+        return Result(key, "error", f"{perk_edid} is {perks[0].form}, row says {handler['perk']}", rec)
+    if rec.signature == "BOOK" and f"Teaches={perks[0].edid} " not in rec.data:
+        return Result(key, "error", f"{rec.edid} does not teach {perk_edid}", rec)
     return Result(key, "ok", "", rec)
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_tables as gt  # noqa: E402
 
-REGISTRY = {"locations": {"mq.a": 1, "mq.b": 2, 'mq."q"': 3}, "items": {"filler.caps": 1}}
+REGISTRY = {"locations": {"mq.a": 1, "mq.b": 2, 'mq."q"': 3}, "items": {"filler.caps": 1, "bobblehead.luck": 2}}
 
 
 def row(key, rule, form="Fallout4.esm:0x01ED86", name=None, **extra):
@@ -133,7 +133,7 @@ class GenTablesTest(unittest.TestCase):
         item = {"key": "filler.caps", "name": "Caps", "kind": "item", "classification": "filler", "dlc": "base", "weight": 5,
                 "handler": {"kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25}}
         text = gt.render_items_cpp([item], REGISTRY)
-        self.assertIn('{ "filler.caps", "Caps", 1, "add_form", "Fallout4.esm", 0x00000F, 25, "base" },', text)
+        self.assertIn('{ "filler.caps", "Caps", 1, "add_form", "Fallout4.esm", 0x00000F, 25, "base", "", "", 0x000000, "" },', text)
         for bad in ({"kind": "no_such_handler", "form": "Fallout4.esm:0x0F"},
                     {"kind": "add_form", "form": "0x0F"},
                     {"kind": "add_form", "form": "Fallout4.esm:0x0F", "count": 0}):
@@ -147,6 +147,32 @@ class GenTablesTest(unittest.TestCase):
                 gt.render_items_cpp([{**item, "weight": bad_weight}], REGISTRY)
         self.assertIn('"spawn_actor"', gt.render_items_cpp(
             [{**item, "classification": "trap", "handler": {"kind": "spawn_actor", "form": "Fallout4.esm:0x07533D"}}], REGISTRY))
+
+    def test_collectible_rows(self):
+        luck = {"key": "bobblehead.luck", "name": "Luck Bobblehead", "kind": "item", "classification": "useful",
+                "link": "bobblehead.luck", "dlc": "base",
+                "handler": {"kind": "collectible", "form": "Fallout4.esm:0x178B5A", "count": 1, "actor_value": "Luck"}}
+        text = gt.render_items_cpp([luck], REGISTRY)
+        self.assertIn('"collectible", "Fallout4.esm", 0x178B5A, 1, "base", "bobblehead.luck", "", 0x000000, "Luck" },', text)
+        mag = {**luck, "handler": {"kind": "collectible", "form": "Fallout4.esm:0x178B5A", "count": 0,
+                                   "perk": "Fallout4.esm:0x092A82"}}
+        self.assertIn('0, "base", "bobblehead.luck", "Fallout4.esm", 0x092A82, "" },', gt.render_items_cpp([mag], REGISTRY))
+        # A linked filler item needs no weight: it is placed once for its location.
+        self.assertIn('"collectible"', gt.render_items_cpp([{**mag, "classification": "filler"}], REGISTRY))
+        for bad in ({**luck, "link": ""},                                                       # no link
+                    {**luck, "handler": {**luck["handler"], "perk": "Fallout4.esm:0x092A82"}},  # perk and stat
+                    {**luck, "handler": {**luck["handler"], "actor_value": "Luk"}},             # not a SPECIAL
+                    {**luck, "handler": {**luck["handler"], "count": -1}}):
+            with self.assertRaises(ValueError):
+                gt.render_items_cpp([bad], REGISTRY)
+
+    def test_link_must_match_location_form(self):
+        locs = {"bobblehead.luck": row("bobblehead.luck", {"kind": "item_acquired"}, form="Fallout4.esm:0x178B5A")}
+        item = {"key": "bobblehead.luck", "link": "bobblehead.luck", "handler": {"form": "Fallout4.esm:0x178B5A"}}
+        gt.check_link(item, locs)
+        for bad in ({**item, "link": "bobblehead.none"}, {**item, "handler": {"form": "Fallout4.esm:0x000001"}}):
+            with self.assertRaises(ValueError):
+                gt.check_link(bad, locs)
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")

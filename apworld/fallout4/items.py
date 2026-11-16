@@ -11,6 +11,9 @@ CLASSIFICATION = {it["name"]: ItemClassification[it["classification"]] for it in
 # Random picks are weighted by each row's "weight" (data/items/*.json). Rows with weight 0 are never picked.
 FILLER = {it["name"]: it["weight"] for it in ITEMS if it["classification"] == "filler" and it["weight"] > 0}
 TRAPS = {it["name"]: it["weight"] for it in ITEMS if it["classification"] == "trap" and it["weight"] > 0}
+# Linked items (bobbleheads, perk magazines): location key -> item name. One copy goes in the pool for each
+# active linked location, because picking that collectible up no longer gives its bonus in the game.
+LINKED = {it["link"]: it["name"] for it in ITEMS if it["link"]}
 
 
 class Fallout4Item(Item):

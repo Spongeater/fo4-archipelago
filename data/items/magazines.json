@@ -1,0 +1,1574 @@
+{
+  "_comment": "The perk magazines as items that teach a perk. You're SPECIAL! and the magazines whose script sets a quest stage instead (Hot Rodder, Picket Fences, Tattoo, RobCo Fun, Total Hack) stay plain checks: a quest stage cannot be undone. Picking one up sends its check (link) and the perk rank it taught is taken back; receiving the item gives that perk, or the next rank of a perk several issues share. The magazine itself is not given (count 0). Perks match the record's Teaches field (tools/validate_forms.py).",
+  "category": "perk_magazine",
+  "rows": [
+    {
+      "key": "magazine.astoundingly_awesome_tales_01",
+      "name": "Astoundingly Awesome Tales: Attack Of The Fishmen",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969F",
+        "edid": "PerkMagAstoundinglyAwesomeTales01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169688",
+        "perk_edid": "PerkMagAwesomeTales01"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_02",
+      "name": "Astoundingly Awesome Tales: Rise of the Mutants!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A7",
+        "edid": "PerkMagAstoundinglyAwesomeTales02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169689",
+        "perk_edid": "PerkMagAwesomeTales02"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_03",
+      "name": "Astoundingly Awesome Tales: Deep Sea Terror!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A0",
+        "edid": "PerkMagAstoundinglyAwesomeTales03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x16968A",
+        "perk_edid": "PerkMagAwesomeTales03"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_04",
+      "name": "Astoundingly Awesome Tales: Invasion of the Zetans",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969D",
+        "edid": "PerkMagAstoundinglyAwesomeTales04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x16968C",
+        "perk_edid": "PerkMagAwesomeTales04"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_05",
+      "name": "Astoundingly Awesome Tales: When Apes Go Bananas!!!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A2",
+        "edid": "PerkMagAstoundinglyAwesomeTales05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x16968E",
+        "perk_edid": "PerkMagAwesomeTales05"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_06",
+      "name": "Astoundingly Awesome Tales: My Brain and I...",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969A",
+        "edid": "PerkMagAstoundinglyAwesomeTales06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C501E",
+        "perk_edid": "PerkMagAwesomeTales06"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_07",
+      "name": "Astoundingly Awesome Tales: The Man Who Could Stop Time",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A1",
+        "edid": "PerkMagAstoundinglyAwesomeTales07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169690",
+        "perk_edid": "PerkMagAwesomeTales07"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_08",
+      "name": "Astoundingly Awesome Tales: Attack of the Metal Men",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969C",
+        "edid": "PerkMagAstoundinglyAwesomeTales08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169691",
+        "perk_edid": "PerkMagAwesomeTales08"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_09",
+      "name": "Astoundingly Awesome Tales: Have Dog, Will Travel!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A5",
+        "edid": "PerkMagAstoundinglyAwesomeTales09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169692",
+        "perk_edid": "PerkMagAwesomeTales09"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_10",
+      "name": "Astoundingly Awesome Tales: The Mad Russian's Revenge",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_10",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969E",
+        "edid": "PerkMagAstoundinglyAwesomeTales10",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169695",
+        "perk_edid": "PerkMagAwesomeTales10"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_11",
+      "name": "Astoundingly Awesome Tales: The Starlet Sniper",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_11",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x16969B",
+        "edid": "PerkMagAstoundinglyAwesomeTales11",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1E3CE6",
+        "perk_edid": "PerkMagAwesomeTales11"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_12",
+      "name": "Astoundingly Awesome Tales: Curse of the Burned!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_12",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A6",
+        "edid": "PerkMagAstoundinglyAwesomeTales12",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169696",
+        "perk_edid": "PerkMagAwesomeTales12"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_13",
+      "name": "Astoundingly Awesome Tales: Giant Insects Invade",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_13",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A3",
+        "edid": "PerkMagAstoundinglyAwesomeTales13",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169698",
+        "perk_edid": "PerkMagAwesomeTales13"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.astoundingly_awesome_tales_14",
+      "name": "Astoundingly Awesome Tales: Rise of the Radiated",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.astoundingly_awesome_tales_14",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1696A4",
+        "edid": "PerkMagAstoundinglyAwesomeTales14",
+        "count": 0,
+        "perk": "Fallout4.esm:0x169699",
+        "perk_edid": "PerkMagAwesomeTales14"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_01",
+      "name": "Grognak the Barbarian: Blood on the Harp",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E741",
+        "edid": "PerkMagGrognakTheBarbarian01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_02",
+      "name": "Grognak the Barbarian: Fatherless Cur!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E742",
+        "edid": "PerkMagGrognakTheBarbarian02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_03",
+      "name": "Grognak the Barbarian: Jungle of the Bat-Babies",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E743",
+        "edid": "PerkMagGrognakTheBarbarian03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_04",
+      "name": "Grognak the Barbarian: In the Bosom of the Corsair Queen",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E744",
+        "edid": "PerkMagGrognakTheBarbarian04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_05",
+      "name": "Grognak the Barbarian: Demon Slaves, Demon Sands",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E745",
+        "edid": "PerkMagGrognakTheBarbarian05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_08",
+      "name": "Grognak the Barbarian: Lost in the Snows of Lust!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E748",
+        "edid": "PerkMagGrognakTheBarbarian08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_09",
+      "name": "Grognak the Barbarian: In the Lair of the Virgin Eater",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E749",
+        "edid": "PerkMagGrognakTheBarbarian09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.grognak_the_barbarian_10",
+      "name": "Grognak the Barbarian: What Sorcery This?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.grognak_the_barbarian_10",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74A",
+        "edid": "PerkMagGrognakTheBarbarian10",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A6",
+        "perk_edid": "PerkMagGrognakTheBarbarian"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_01",
+      "name": "Guns & Bullets: The Future of Hunting?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A83",
+        "edid": "PerkMagGunsAndBullets01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_02",
+      "name": "Guns & Bullets: Lasers & Hunting",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A87",
+        "edid": "PerkMagGunsAndBullets02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_03",
+      "name": "Guns & Bullets: Little Guns For Little Ladies",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A88",
+        "edid": "PerkMagGunsAndBullets03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_04",
+      "name": "Guns & Bullets: Street Guns of Detroit",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A89",
+        "edid": "PerkMagGunsAndBullets04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_05",
+      "name": "Guns & Bullets: Avoid those Pesky Gun Laws!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8A",
+        "edid": "PerkMagGunsAndBullets05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_06",
+      "name": "Guns & Bullets: The Moon: A Communist Doomsday Device?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8B",
+        "edid": "PerkMagGunsAndBullets06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_07",
+      "name": "Guns & Bullets: Take Aim, Army Style",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8C",
+        "edid": "PerkMagGunsAndBullets07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_08",
+      "name": "Guns & Bullets: Bear Proofing Your Campsite",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8D",
+        "edid": "PerkMagGunsAndBullets08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_09",
+      "name": "Guns & Bullets: Plasma - The Weapon of Tomorrow",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8E",
+        "edid": "PerkMagGunsAndBullets09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.guns_and_bullets_10",
+      "name": "Guns & Bullets: Guide to Hunting Commies!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.guns_and_bullets_10",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A8F",
+        "edid": "PerkMagGunsAndBullets10",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A82",
+        "perk_edid": "PerkMagGunsAndBullets"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_01",
+      "name": "Tales of a Junktown Jerky Vendor: How to Run a Successful Vendor Stand",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A63",
+        "edid": "PerkMagJunktownJerkyVendor01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_02",
+      "name": "Tales of a Junktown Jerky Vendor: Capitalism & You",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A64",
+        "edid": "PerkMagJunktownJerkyVendor02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_03",
+      "name": "Tales of a Junktown Jerky Vendor: The Art of Haggling",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A65",
+        "edid": "PerkMagJunktownJerkyVendor03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_04",
+      "name": "Tales of a Junktown Jerky Vendor: Benefits of Child Labor",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A66",
+        "edid": "PerkMagJunktownJerkyVendor04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_05",
+      "name": "Tales of a Junktown Jerky Vendor: Take Your Business on the Road",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A67",
+        "edid": "PerkMagJunktownJerkyVendor05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_06",
+      "name": "Tales of a Junktown Jerky Vendor: The Joy of Wealth",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A68",
+        "edid": "PerkMagJunktownJerkyVendor06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_07",
+      "name": "Tales of a Junktown Jerky Vendor: Why I Sold My Mother",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A69",
+        "edid": "PerkMagJunktownJerkyVendor07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.junktown_jerky_vendor_08",
+      "name": "Tales of a Junktown Jerky Vendor: Suit Up & Succeed",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.junktown_jerky_vendor_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A6A",
+        "edid": "PerkMagJunktownJerkyVendor08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C1",
+        "perk_edid": "PerkMagJunktownJerkyVendor"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.la_coiffe_01",
+      "name": "La Coiffe: Megaton Hair",
+      "kind": "item",
+      "classification": "filler",
+      "link": "magazine.la_coiffe_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x09473E",
+        "edid": "PerkMagLaCoiffe01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0B6F63",
+        "perk_edid": "PerkMagLaCoiffe"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.la_coiffe_05",
+      "name": "La Coiffe: The Hornet's Nest",
+      "kind": "item",
+      "classification": "filler",
+      "link": "magazine.la_coiffe_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1C63ED",
+        "edid": "PerkMagLaCoiffe05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0B6F63",
+        "perk_edid": "PerkMagLaCoiffe"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_01",
+      "name": "Live & Love: Life Long Best Friends!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x184DA7",
+        "edid": "PerkMagLiveAndLove01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696A8",
+        "perk_edid": "PerkMagLiveNLove01"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_02",
+      "name": "Live & Love: Nuke-The-Man!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x184DB9",
+        "edid": "PerkMagLiveAndLove02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696A9",
+        "perk_edid": "PerkMagLiveNLove02"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_03",
+      "name": "Live & Love: Trim the Fat",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x184DC6",
+        "edid": "PerkMagLiveAndLove03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AA",
+        "perk_edid": "PerkMagLiveNLove03"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_04",
+      "name": "Live & Love: The Secretary Charmer",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CC2",
+        "edid": "PerkMagLiveAndLove04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AB",
+        "perk_edid": "PerkMagLiveNLove04"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_05",
+      "name": "Live & Love: Talk Yourself Sober",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CCD",
+        "edid": "PerkMagLiveAndLove05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AC",
+        "perk_edid": "PerkMagLiveNLove05"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_06",
+      "name": "Live & Love: Advice From Married Men",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1C2E24",
+        "edid": "PerkMagLiveAndLove06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AD",
+        "perk_edid": "PerkMagLiveNLove06"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_07",
+      "name": "Live & Love: Beware The Man Handler",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1C2E26",
+        "edid": "PerkMagLiveAndLove07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AE",
+        "perk_edid": "PerkMagLiveNLove07"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_08",
+      "name": "Live & Love: An Experience to Remember",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1C2E28",
+        "edid": "PerkMagLiveAndLove08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1696AF",
+        "perk_edid": "PerkMagLiveNLove08"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.live_and_love_09",
+      "name": "Live & Love: I Married a Robot!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.live_and_love_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1D1CD6",
+        "edid": "PerkMagLiveAndLove09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1E3CFB",
+        "perk_edid": "PerkMagLiveNLove09"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_01",
+      "name": "Massachusetts Surgical Journal: Pay Now, Get Better Later!!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74B",
+        "edid": "PerkMagMassSurgicalJournal01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_02",
+      "name": "Massachusetts Surgical Journal: Finding Your Funny Bone",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74C",
+        "edid": "PerkMagMassSurgicalJournal02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_03",
+      "name": "Massachusetts Surgical Journal: Scars Are Cool!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74D",
+        "edid": "PerkMagMassSurgicalJournal03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_04",
+      "name": "Massachusetts Surgical Journal: Let's Play Doctor!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74E",
+        "edid": "PerkMagMassSurgicalJournal04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_05",
+      "name": "Massachusetts Surgical Journal: Better Living Through Chems",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E74F",
+        "edid": "PerkMagMassSurgicalJournal05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_06",
+      "name": "Massachusetts Surgical Journal: Cryo-Technology: Haven or Tomb?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E750",
+        "edid": "PerkMagMassSurgicalJournal06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_07",
+      "name": "Massachusetts Surgical Journal: Raised by Robots",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E751",
+        "edid": "PerkMagMassSurgicalJournal07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_08",
+      "name": "Massachusetts Surgical Journal: ER Nurses Confess All",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1D1F53",
+        "edid": "PerkMagMassSurgicalJournal08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.massachusetts_surgical_journal_09",
+      "name": "Massachusetts Surgical Journal: Happy Sedation Special",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.massachusetts_surgical_journal_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x1D1F55",
+        "edid": "PerkMagMassSurgicalJournal09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A5",
+        "perk_edid": "PerkMagMassSurgicalJournal"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_01",
+      "name": "Tesla Science: Will Robots Rule the World?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A78",
+        "edid": "PerkMagNikolaTeslaAndYou01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_02",
+      "name": "Tesla Science: What is Plasma, Anyway?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A79",
+        "edid": "PerkMagNikolaTeslaAndYou02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_03",
+      "name": "Tesla Science: Rocket Science for Toddlers",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7A",
+        "edid": "PerkMagNikolaTeslaAndYou03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_04",
+      "name": "Tesla Science: Tomorrow's Technology for Today's Super Soldiers",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7B",
+        "edid": "PerkMagNikolaTeslaAndYou04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_05",
+      "name": "Tesla Science: Giant Super Weapons!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7C",
+        "edid": "PerkMagNikolaTeslaAndYou05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_06",
+      "name": "Tesla Science: Geckos and Gamma Radiation - The Key to Prolonged Life?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7D",
+        "edid": "PerkMagNikolaTeslaAndYou06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_07",
+      "name": "Tesla Science: US Army Goes To Space",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7E",
+        "edid": "PerkMagNikolaTeslaAndYou07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_08",
+      "name": "Tesla Science: Rock-o-Bot Takes the Nation by Storm!!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A7F",
+        "edid": "PerkMagNikolaTeslaAndYou08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tesla_science_09",
+      "name": "Tesla Science: Future of Warfare?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tesla_science_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A80",
+        "edid": "PerkMagNikolaTeslaAndYou09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x092A6E",
+        "perk_edid": "PerkMagTeslaAndYou"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_01",
+      "name": "Tumblers Today: Bobby Pins - More Effective Than Lockpicks?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tumblers_today_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A6D",
+        "edid": "PerkMagTumblersToday01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C2",
+        "perk_edid": "PerkMagTumblersToday"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_02",
+      "name": "Tumblers Today: Confessions of a Housebreaker",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tumblers_today_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A6F",
+        "edid": "PerkMagTumblersToday02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C2",
+        "perk_edid": "PerkMagTumblersToday"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_03",
+      "name": "Tumblers Today: Open Any Lock in 5 Seconds Flat",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tumblers_today_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A70",
+        "edid": "PerkMagTumblersToday03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C2",
+        "perk_edid": "PerkMagTumblersToday"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_04",
+      "name": "Tumblers Today: Locksmith Certification Special - Pass With Flying Colors",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tumblers_today_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A71",
+        "edid": "PerkMagTumblersToday04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C2",
+        "perk_edid": "PerkMagTumblersToday"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.tumblers_today_05",
+      "name": "Tumblers Today: Mysteries of the Master Key Exposed!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.tumblers_today_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x092A72",
+        "edid": "PerkMagTumblersToday05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x0913C2",
+        "perk_edid": "PerkMagTumblersToday"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_01",
+      "name": "U.S. Covert Operations Manual: Whistling in the Dark",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E737",
+        "edid": "PerkMagUSCovertOperationsManual01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_02",
+      "name": "U.S. Covert Operations Manual: Urban Camouflage",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E738",
+        "edid": "PerkMagUSCovertOperationsManual02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_03",
+      "name": "U.S. Covert Operations Manual: Facepaint Fundamentals",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E739",
+        "edid": "PerkMagUSCovertOperationsManual03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_04",
+      "name": "U.S. Covert Operations Manual: Not the Soldiers You're Looking For",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73A",
+        "edid": "PerkMagUSCovertOperationsManual04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_05",
+      "name": "U.S. Covert Operations Manual: Who Goes There?",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73B",
+        "edid": "PerkMagUSCovertOperationsManual05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_06",
+      "name": "U.S. Covert Operations Manual: Squeaky Floorboard, Sudden Death",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73C",
+        "edid": "PerkMagUSCovertOperationsManual06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_07",
+      "name": "U.S. Covert Operations Manual: Bushes, Boxes, and Beehives Camouflage Special",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73D",
+        "edid": "PerkMagUSCovertOperationsManual07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_08",
+      "name": "U.S. Covert Operations Manual: Getting the Drop on Communists",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73E",
+        "edid": "PerkMagUSCovertOperationsManual08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_09",
+      "name": "U.S. Covert Operations Manual: Look Better in Black",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E73F",
+        "edid": "PerkMagUSCovertOperationsManual09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.us_covert_operations_manual_10",
+      "name": "U.S. Covert Operations Manual: Tiptoe Through the Tulips",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.us_covert_operations_manual_10",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E740",
+        "edid": "PerkMagUSCovertOperationsManual10",
+        "count": 0,
+        "perk": "Fallout4.esm:0x08E3A4",
+        "perk_edid": "PerkMagUSCovertOperations"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_01",
+      "name": "The Unstoppables: Dr. Brainwash and His Army of De-Capitalists!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.the_unstoppables_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F03",
+        "edid": "PerkMagUnstoppables01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F02",
+        "perk_edid": "PerkMagUnstoppables"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_02",
+      "name": "The Unstoppables: Who Can Stop The Unstoppable Grog-Na-Rok?!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.the_unstoppables_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F04",
+        "edid": "PerkMagUnstoppables02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F02",
+        "perk_edid": "PerkMagUnstoppables"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_03",
+      "name": "The Unstoppables: Commie-Kazi vs. Manta Man",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.the_unstoppables_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F05",
+        "edid": "PerkMagUnstoppables03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F02",
+        "perk_edid": "PerkMagUnstoppables"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_04",
+      "name": "The Unstoppables: Trapped In The Dimension Of The Pterror-Dactyls!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.the_unstoppables_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F06",
+        "edid": "PerkMagUnstoppables04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F02",
+        "perk_edid": "PerkMagUnstoppables"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.the_unstoppables_05",
+      "name": "The Unstoppables: Visit the Ux-Ron Galaxy!!",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.the_unstoppables_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F07",
+        "edid": "PerkMagUnstoppables05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F02",
+        "perk_edid": "PerkMagUnstoppables"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_01",
+      "name": "Wasteland Survival Guide: Farming The Wastes",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x08E75E",
+        "edid": "PerkMagWastelandSurvivalGuide01",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E6",
+        "perk_edid": "PerkMagWastelandSurvival01"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_02",
+      "name": "Wasteland Survival Guide: Insect Repellent Special",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F0A",
+        "edid": "PerkMagWastelandSurvivalGuide02",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E3",
+        "perk_edid": "PerkMagWastelandSurvival02"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_03",
+      "name": "Wasteland Survival Guide: The Bright Side of Radiation Poisoning",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F0D",
+        "edid": "PerkMagWastelandSurvivalGuide03",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E7",
+        "perk_edid": "PerkMagWastelandSurvival03"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_04",
+      "name": "Wasteland Survival Guide: The Scrapyard Home Decoration Guide",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x135F0E",
+        "edid": "PerkMagWastelandSurvivalGuide04",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63EC",
+        "perk_edid": "PerkMagWastelandSurvival04"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_05",
+      "name": "Wasteland Survival Guide: Guide To Diamond City",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CBA",
+        "edid": "PerkMagWastelandSurvivalGuide05",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E8",
+        "perk_edid": "PerkMagWastelandSurvival05"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_06",
+      "name": "Wasteland Survival Guide: Commonwealth Coupon Spectacular",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_06",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CBD",
+        "edid": "PerkMagWastelandSurvivalGuide06",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E4",
+        "perk_edid": "PerkMagWastelandSurvival06"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_07",
+      "name": "Wasteland Survival Guide: Water Aerobics for Ghouls",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_07",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CC4",
+        "edid": "PerkMagWastelandSurvivalGuide07",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63E9",
+        "perk_edid": "PerkMagWastelandSurvival07"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_08",
+      "name": "Wasteland Survival Guide: Self-Defense Secrets",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_08",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CCA",
+        "edid": "PerkMagWastelandSurvivalGuide08",
+        "count": 0,
+        "perk": "Fallout4.esm:0x1C63EB",
+        "perk_edid": "PerkMagWastelandSurvival08"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "magazine.wasteland_survival_guide_09",
+      "name": "Wasteland Survival Guide: Hunting in the Wastes",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.wasteland_survival_guide_09",
+      "handler": {
+        "kind": "collectible",
+        "form": "Fallout4.esm:0x185CD8",
+        "edid": "PerkMagWastelandSurvivalGuide09",
+        "count": 0,
+        "perk": "Fallout4.esm:0x135F08",
+        "perk_edid": "PerkMagWastelandSurvival09"
+      },
+      "dlc": "base"
+    }
+  ]
+}

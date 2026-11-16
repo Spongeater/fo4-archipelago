@@ -48,12 +48,14 @@ class Fallout4World(World):
                              location_type=locations.Fallout4Location, item_type=items.Fallout4Item)
 
     def create_items(self) -> None:
-        # Every location gets one item. trap_percentage of them are traps, the rest filler (phase 6 adds
-        # progression and useful items first, so this share shrinks to what is left).
-        count = len(self.active_locations())
-        traps = round(count * self.options.trap_percentage.value / 100) if items.TRAPS else 0
-        names = [items.pick(self.random, items.TRAPS) for _ in range(traps)]
-        names += [self.get_filler_item_name() for _ in range(count - traps)]
+        # Every location gets one item. First the items linked to active locations (collectibles), then
+        # trap_percentage of the slots that are left are traps and the rest filler.
+        active = self.active_locations()
+        names = [items.LINKED[loc["key"]] for loc in active if loc["key"] in items.LINKED]
+        free = len(active) - len(names)
+        traps = round(free * self.options.trap_percentage.value / 100) if items.TRAPS else 0
+        names += [items.pick(self.random, items.TRAPS) for _ in range(traps)]
+        names += [self.get_filler_item_name() for _ in range(free - traps)]
         self.multiworld.itempool += [self.create_item(name) for name in names]
 
     def create_item(self, name: str) -> items.Fallout4Item:
