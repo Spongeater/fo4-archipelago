@@ -1039,7 +1039,8 @@
     "trap.radscorpions": 87,
     "trap.gunners": 88,
     "trap.assaultron": 89,
-    "trap.bloatflies": 90
+    "trap.bloatflies": 90,
+    "trap.radstorm": 91
   },
   "retired": {
     "locations": {

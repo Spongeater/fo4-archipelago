@@ -111,5 +111,6 @@ namespace generated
 		{ "trap.gunners", "Gunner Trap", 88, "spawn_actor", "Fallout4.esm", 0x0FD39A, 3, "base" },
 		{ "trap.assaultron", "Assaultron Trap", 89, "spawn_actor", "Fallout4.esm", 0x121D51, 1, "base" },
 		{ "trap.bloatflies", "Bloatfly Swarm Trap", 90, "spawn_actor", "Fallout4.esm", 0x033208, 6, "base" },
+		{ "trap.radstorm", "Radiation Storm Trap", 91, "force_weather", "Fallout4.esm", 0x1C3D5E, 1, "base" },
 	});
 }

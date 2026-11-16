@@ -11,6 +11,7 @@
     { "key": "trap.radscorpions", "name": "Radscorpion Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x020B87", "edid": "LCharRadScorpion", "count": 2 }, "dlc": "base" },
     { "key": "trap.gunners", "name": "Gunner Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0FD39A", "edid": "LCharGunner", "count": 3 }, "dlc": "base" },
     { "key": "trap.assaultron", "name": "Assaultron Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x121D51", "edid": "LCharAssaultron", "count": 1 }, "dlc": "base" },
-    { "key": "trap.bloatflies", "name": "Bloatfly Swarm Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x033208", "edid": "LCharBloatfly", "count": 6 }, "dlc": "base" }
+    { "key": "trap.bloatflies", "name": "Bloatfly Swarm Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x033208", "edid": "LCharBloatfly", "count": 6 }, "dlc": "base" },
+    { "key": "trap.radstorm", "name": "Radiation Storm Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "force_weather", "form": "Fallout4.esm:0x1C3D5E", "edid": "CommonwealthGSRadstorm", "count": 1 }, "dlc": "base" }
   ]
 }
