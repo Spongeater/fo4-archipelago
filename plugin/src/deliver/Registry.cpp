@@ -1,5 +1,7 @@
 #include "deliver/Registry.h"
 
+#include "deliver/TrapGuard.h"
+
 #include <unordered_map>
 
 namespace deliver::Registry
@@ -42,6 +44,7 @@ namespace deliver::Registry
 			return;  // kGameDataReady can repeat; rows are resolved once
 		}
 		g_ready = true;
+		TrapGuard::OnDataReady();
 
 		std::size_t skipped = 0;
 		for (const auto& row : generated::kItems) {
@@ -62,6 +65,26 @@ namespace deliver::Registry
 	{
 		const auto it = g_entries.find(a_apId);
 		return it != g_entries.end() ? it->second.row : nullptr;
+	}
+
+	std::string WaitReason(const generated::ItemRow& a_row)
+	{
+		const auto it = g_entries.find(a_row.apId);
+		return it != g_entries.end() ? it->second.handler->WaitReason(a_row) : std::string{};
+	}
+
+	void Update()
+	{
+		for (auto& h : g_handlers) {
+			h->Update();
+		}
+	}
+
+	void OnPreLoad()
+	{
+		for (auto& h : g_handlers) {
+			h->OnPreLoad();
+		}
 	}
 
 	void Deliver(const generated::ItemRow& a_row)

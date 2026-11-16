@@ -34,3 +34,6 @@ int[] Function GetCountedQuests() native global
 
 ; Tell the DLL that a stage was set on one of those quests (from a remote OnStageSet event).
 Function CountedQuestStageSet(int aiQuestFormID, int aiStage) native global
+
+; Trap spawns the DLL has delivered: flat pairs form ID (LVLN or NPC_), count, ... Taking them empties the queue.
+int[] Function TakePendingSpawns() native global

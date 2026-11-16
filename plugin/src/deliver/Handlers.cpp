@@ -1,7 +1,9 @@
 // The one list of item handlers. A new handler kind = a new Handler subclass + one line here.
 
 #include "deliver/AddFormHandler.h"
+#include "deliver/ForceWeatherHandler.h"
 #include "deliver/Registry.h"
+#include "deliver/SpawnActorHandler.h"
 
 namespace deliver
 {
@@ -9,6 +11,8 @@ namespace deliver
 	{
 		std::vector<std::unique_ptr<Handler>> list;
 		list.push_back(std::make_unique<AddFormHandler>());
+		list.push_back(std::make_unique<SpawnActorHandler>());
+		list.push_back(std::make_unique<ForceWeatherHandler>());
 		return list;
 	}
 }

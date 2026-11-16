@@ -1,5 +1,6 @@
 ScriptName FO4AP_ShimQuestScript extends Quest
-{Thin Papyrus shim for FO4Archipelago. Only reports what scripts can see to the DLL; holds no Archipelago logic.
+{Thin Papyrus shim for FO4Archipelago. Reports what scripts can see to the DLL and carries out what only
+Papyrus can do (trap spawns); holds no Archipelago logic.
 Attached to the start-game-enabled quest FO4AP_ShimQuest in FO4Archipelago.esp.}
 
 int Property MarkerTimerID = 1 AutoReadOnly
@@ -19,6 +20,7 @@ Event OnTimer(int aiTimerID)
 		PollWorkshops()
 		PollQuestStages()
 		RegisterCountedQuests()
+		SpawnPending()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -86,6 +88,37 @@ EndFunction
 Event Quest.OnStageSet(Quest akSender, int auiStageID, int auiItemID)
 	FO4AP.CountedQuestStageSet(akSender.GetFormID(), auiStageID)
 EndEvent
+
+; Traps: place the spawns the DLL delivered. The DLL already decided when (not in dialogue, not in Vault 111);
+; this only does what needs Papyrus. Each actor appears disabled, moves 15-20 m behind the player
+; (about 70 units per metre), snaps onto the navmesh so it can walk, then appears and attacks.
+Function SpawnPending()
+	int[] spawns = FO4AP.TakePendingSpawns()
+	If spawns.Length == 0
+		Return
+	EndIf
+	Actor player = Game.GetPlayer()
+	int i = 0
+	While i + 1 < spawns.Length
+		Form f = Game.GetForm(spawns[i])
+		int n = 0
+		While f && n < spawns[i + 1]
+			ObjectReference ref = player.PlaceAtMe(f, 1, false, true) ; initially disabled: nothing pops in at the player
+			float angle = player.GetAngleZ() + 180.0 + Utility.RandomFloat(-40.0, 40.0) ; behind the player
+			float dist = Utility.RandomFloat(1050.0, 1400.0)
+			ref.MoveTo(player, dist * Math.Sin(angle), dist * Math.Cos(angle), 0.0) ; angle 0 = north (+Y), clockwise
+			ref.MoveToNearestNavmeshLocation()
+			ref.Enable()
+			Actor a = ref as Actor
+			If a
+				a.StartCombat(player)
+			EndIf
+			n += 1
+		EndWhile
+		FO4AP.Log("Trap: spawned " + n + " x " + f)
+		i += 2
+	EndWhile
+EndFunction
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers
 ; Logs every map marker in the loaded area: is it visible on the map, can the player fast travel to it.

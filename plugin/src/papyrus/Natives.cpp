@@ -1,5 +1,6 @@
 #include "papyrus/Natives.h"
 
+#include "deliver/SpawnActorHandler.h"
 #include "detect/CounterReachedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
 #include "detect/QuestStageDoneDetector.h"
@@ -92,6 +93,12 @@ namespace papyrus::Natives
 			detect::CounterReachedDetector::ReportStageSet(static_cast<std::uint32_t>(a_questFormID), a_stage);
 		}
 
+		// FO4AP.TakePendingSpawns(): flat pairs (form ID, count, ...) of trap spawns to place now; empties the queue.
+		std::vector<std::int32_t> TakePendingSpawns(std::monostate)
+		{
+			return deliver::SpawnActorHandler::TakePending();
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -108,6 +115,7 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "QuestStageDone"sv, QuestStageDone, true);
 			a_vm->BindNativeMethod(kScript, "GetCountedQuests"sv, GetCountedQuests, true);
 			a_vm->BindNativeMethod(kScript, "CountedQuestStageSet"sv, CountedQuestStageSet, true);
+			a_vm->BindNativeMethod(kScript, "TakePendingSpawns"sv, TakePendingSpawns, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

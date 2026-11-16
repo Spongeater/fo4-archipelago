@@ -33,7 +33,8 @@ namespace deliver::Deliverer
 		std::jthread      g_thread;
 		std::atomic<bool> g_inGame{ false };
 		std::atomic<bool> g_taskPending{ false };
-		std::string       g_lastWait;  // game task only: last logged wait reason, to log changes once
+		std::string       g_lastWait;      // game task only: last logged general wait reason, to log changes once
+		std::string       g_lastItemWait;  // game task only: same for the next item's handler (traps)
 
 		// Why delivery must wait right now, or empty if it is safe.
 		std::string WaitReason()
@@ -75,6 +76,7 @@ namespace deliver::Deliverer
 			if (!g_inGame) {
 				return;  // a load started after this task was posted
 			}
+			Registry::Update();  // handlers finish accepted work (a storm waiting for the outdoors)
 			auto next = state::ReceivedIndex::Get();
 			if (!Inbox::Get(next)) {
 				return;  // nothing new, or the save is not verified yet
@@ -98,6 +100,15 @@ namespace deliver::Deliverer
 				}
 				const auto* row = Registry::Find(item->apId);
 				if (row) {
+					// Items arrive in order, so a waiting item (a trap in dialogue) holds the ones after it too.
+					if (const auto handlerWait = Registry::WaitReason(*row); !handlerWait.empty()) {
+						if (handlerWait != g_lastItemWait) {
+							g_lastItemWait = handlerWait;
+							REX::INFO("Deliver: #{} {} waiting ({})", item->index, row->name, handlerWait);
+						}
+						break;
+					}
+					g_lastItemWait.clear();
 					Registry::Deliver(*row);
 					REX::INFO("Deliver: #{} {} x{} from {} ({})", item->index, row->name, row->count, item->sender, item->location);
 				} else {
@@ -154,6 +165,7 @@ namespace deliver::Deliverer
 	void Pause()
 	{
 		g_inGame = false;
+		Registry::OnPreLoad();  // pending spawns and storms of the old save must not appear in the next one
 	}
 
 	void Resume()
