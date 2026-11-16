@@ -1,10 +1,26 @@
 #include "detect/ItemAcquiredDetector.h"
 
+#include "deliver/OwnDelivery.h"
+#include "generated/Items.gen.h"
+
 namespace detect
 {
 	namespace
 	{
 		constexpr std::uint32_t kPlayerRefID = 0x00000014;  // the player's reference; fixed in every game
+
+		bool CreatedAtRunTime(std::uint32_t a_refID) { return (a_refID >> 24) == 0xFF; }
+
+		// True if an item row gives this check's form to the player (a received bobblehead).
+		bool GivenByAP(std::string_view a_checkKey)
+		{
+			for (const auto& item : generated::kItems) {
+				if (item.link == a_checkKey && item.count > 0) {
+					return true;
+				}
+			}
+			return false;
+		}
 	}
 
 	bool ItemAcquiredDetector::AddRow(const generated::CheckRow& a_row)
@@ -20,6 +36,7 @@ namespace detect
 		auto& entry = m_byFormID[form->GetFormID()];
 		entry.object = static_cast<RE::TESBoundObject*>(form);
 		entry.keys.push_back(a_row.key);
+		entry.givenByAP = entry.givenByAP || GivenByAP(a_row.key);
 		return true;
 	}
 
@@ -51,7 +68,8 @@ namespace detect
 			}
 			std::size_t held = 0;
 			for (const auto& [formID, entry] : m_byFormID) {
-				if (player->GetInventoryObjectCount(entry.object) > 0) {
+				// A held copy may be one the DLL delivered, so it proves nothing.
+				if (!entry.givenByAP && player->GetInventoryObjectCount(entry.object) > 0) {
 					++held;
 					for (const auto key : entry.keys) {
 						emit(key);
@@ -67,6 +85,12 @@ namespace detect
 		// Only reads the event's own fields, so no game task is needed here.
 		if (m_inGame && a_event.newContainerFormID == kPlayerRefID && a_event.itemCount > 0) {
 			if (const auto it = m_byFormID.find(a_event.baseObjectFormID); it != m_byFormID.end()) {
+				if (deliver::OwnDelivery::Consume(a_event.baseObjectFormID, a_event.itemCount)) {
+					return RE::BSEventNotifyControl::kContinue;  // the DLL delivered it: not a pickup
+				}
+				if (it->second.givenByAP && CreatedAtRunTime(a_event.referenceFormID)) {
+					return RE::BSEventNotifyControl::kContinue;  // a delivered copy, dropped and picked up again
+				}
 				for (const auto key : it->second.keys) {
 					emit(key);
 				}

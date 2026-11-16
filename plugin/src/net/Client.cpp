@@ -4,9 +4,11 @@
 #include "core/Settings.h"
 #include "deliver/Inbox.h"
 #include "generated/Checks.gen.h"
+#include "generated/Items.gen.h"
 #include "state/CheckQueue.h"
 #include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
+#include "state/StripSet.h"
 
 // apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
 #include <apclient.hpp>
@@ -114,6 +116,7 @@ namespace net::Client
 					if (!VerifyBinding()) {
 						return;
 					}
+					UpdateStripSet();
 					{
 						std::scoped_lock lock(g_lock);
 						if (g_gameChanged || !g_gameReady) {
@@ -199,6 +202,26 @@ namespace net::Client
 						saved->seed, saved->slot, now.seed, now.slot);
 				}
 				return false;
+			}
+
+			// A collectible is an item in this seed when its location is: then its in-game bonus gets stripped.
+			void UpdateStripSet()
+			{
+				const auto&              ids = LocationIds();
+				const auto               missing = m_ap.get_missing_locations();
+				const auto               checked = m_ap.get_checked_locations();
+				std::vector<std::string> keys;
+				for (const auto& row : generated::kItems) {
+					if (row.link.empty()) {
+						continue;
+					}
+					const auto it = ids.find(row.link);
+					if (it != ids.end() && (missing.contains(it->second) || checked.contains(it->second))) {
+						keys.emplace_back(row.link);
+					}
+				}
+				REX::INFO("AP: {} collectible(s) are items in this seed; their pickup bonus is taken back", keys.size());
+				state::StripSet::Set(std::move(keys));
 			}
 
 			void SendAll()

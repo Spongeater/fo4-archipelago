@@ -10,8 +10,13 @@ namespace detect
 	// Rule kind "item_acquired": fires when the row's form enters the player's inventory
 	// (bobbleheads, perk magazines). Listens to the game's container-changed event.
 	// Catch-up on load: fires for every listed form the player is carrying. A collectible picked up
-	// before the mod and since put away (bobblehead stand, dropped) is not seen; phase 4 spike A decides
-	// whether perks can stand in for that.
+	// before the mod and since put away (bobblehead stand, dropped) is not seen.
+	//
+	// Forms the DLL also hands out as AP items (bobbleheads, deliver::CollectibleHandler) need care, since a
+	// delivered copy is the same form as the one in the world: the delivery itself is ignored
+	// (deliver::OwnDelivery), a copy dropped and picked up again is ignored (its reference was created at
+	// run time, form ID 0xFF......), and the catch-up scan skips them. Known gap: moving a delivered copy
+	// from a container into the inventory still fires the check.
 	//
 	// Inheriting BSTEventSink<T> makes this object an event listener; ProcessEvent is its callback.
 	class ItemAcquiredDetector final :
@@ -37,6 +42,7 @@ namespace detect
 		{
 			RE::TESBoundObject*           object;
 			std::vector<std::string_view> keys;
+			bool                          givenByAP{ false };  // an item row also delivers this form
 		};
 		std::unordered_map<std::uint32_t, Entry> m_byFormID;  // runtime form ID -> keys; filled at data ready
 		std::atomic<bool>                        m_inGame{ false };

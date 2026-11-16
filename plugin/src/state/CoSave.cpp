@@ -4,6 +4,7 @@
 #include "state/Counters.h"
 #include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
+#include "state/StripSet.h"
 
 namespace state::CoSave
 {
@@ -20,6 +21,7 @@ namespace state::CoSave
 			SlotBinding::Revert();
 			ReceivedIndex::Revert();
 			Counters::Revert();
+			StripSet::Revert();
 			if (g_revertHandler) {
 				g_revertHandler();
 			}
@@ -31,6 +33,7 @@ namespace state::CoSave
 			SlotBinding::Save(a_intfc);
 			ReceivedIndex::Save(a_intfc);
 			Counters::Save(a_intfc);
+			StripSet::Save(a_intfc);
 		}
 
 		void OnLoad(const F4SE::SerializationInterface* a_intfc)
@@ -40,13 +43,15 @@ namespace state::CoSave
 			SlotBinding::Revert();
 			ReceivedIndex::Revert();
 			Counters::Revert();
+			StripSet::Revert();
 
 			std::uint32_t type = 0, version = 0, length = 0;
 			while (a_intfc->GetNextRecordInfo(type, version, length)) {
 				bool known = CheckQueue::Load(a_intfc, type, version, length) ||
 				             SlotBinding::Load(a_intfc, type, version, length) ||
 			             ReceivedIndex::Load(a_intfc, type, version, length) ||
-			             Counters::Load(a_intfc, type, version, length);
+			             Counters::Load(a_intfc, type, version, length) ||
+			             StripSet::Load(a_intfc, type, version, length);
 				if (!known) {
 					// Unread data is skipped by F4SE when the next record is requested.
 					REX::WARN("Co-save: skipping unknown record {:08X} v{}", type, version);
