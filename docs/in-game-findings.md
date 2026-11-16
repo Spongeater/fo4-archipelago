@@ -61,6 +61,15 @@ Console test by the user (placeatme, pick up, removeitem, removeperk).
 
 Consequence: the bonus is granted by the pickup itself, so a later "give the bonus as an AP item" design must remove it on pickup and grant it on receipt (phase 6).
 
+## Spike 6c-0: undoing collectible bonuses (phase 6, 16 Nov 2026)
+
+Console test by the user.
+
+- Skill bobblehead: `player.removeperk` on its perk (`PerkBobbleheadSmallGuns`) removes it, and it stays removed after a save and load.
+- SPECIAL bobblehead: `player.setav luck <old value>` sets the base value back, and it holds after a save and load.
+- Magazine whose issues share one perk (Guns and Bullets): `player.removeperk` removes every rank, not one.
+- `player.additem` of a bobblehead does not give its bonus, but the Pip-Boy "Bobbleheads collected" stat still goes up.
+
 ## Phase 4a gate (13 Nov 2026)
 
 Fresh seed, unbound save at level 3.
