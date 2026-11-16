@@ -22,6 +22,14 @@ namespace deliver::Deliverer
 			"ContainerMenu"sv, "BarterMenu"sv, "ExamineMenu"sv, "LooksMenu"sv,
 		};
 
+		// Items wait until Out of Time (MQ102) reaches stage 10: the player's inventory is wiped before that
+		// point (Vault 111), so anything given earlier is lost. A completed MQ102 also passes.
+		constexpr auto          kGatePlugin = "Fallout4.esm"sv;
+		constexpr std::uint32_t kGateQuestId = 0x01CC2A;  // MQ102, local form ID
+		constexpr std::uint16_t kGateStage = 10;
+		constexpr std::uint16_t kCompletedFlag = 0x0002;  // same bit QuestCompletedDetector reads
+
+		RE::TESQuest*     g_gateQuest{ nullptr };  // resolved in Start(); null = no gate (logged)
 		std::jthread      g_thread;
 		std::atomic<bool> g_inGame{ false };
 		std::atomic<bool> g_taskPending{ false };
@@ -36,6 +44,9 @@ namespace deliver::Deliverer
 			}
 			if (player->IsDead(true)) {
 				return "player is dead";
+			}
+			if (g_gateQuest && !(g_gateQuest->data.flags & kCompletedFlag) && g_gateQuest->currentStage < kGateStage) {
+				return std::format("Out of Time has not reached stage {}", kGateStage);
 			}
 			auto* ui = RE::UI::GetSingleton();
 			if (!ui) {
@@ -103,6 +114,13 @@ namespace deliver::Deliverer
 	{
 		if (g_thread.joinable()) {
 			return;
+		}
+		auto* dataHandler = RE::TESDataHandler::GetSingleton();
+		g_gateQuest = dataHandler ? dataHandler->LookupForm<RE::TESQuest>(kGateQuestId, kGatePlugin) : nullptr;
+		if (g_gateQuest) {
+			REX::INFO("Deliver: items wait until MQ102 reaches stage {}", kGateStage);
+		} else {
+			REX::WARN("Deliver: MQ102 ({}:0x{:06X}) not found, delivery is not gated", kGatePlugin, kGateQuestId);
 		}
 		// Timer thread. It never touches game data: it only posts Tick() to the game.
 		g_thread = std::jthread([](std::stop_token a_stop) {
