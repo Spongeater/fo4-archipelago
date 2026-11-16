@@ -1,5 +1,5 @@
 {
-  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_, NOTE and LCTN record, every placed map marker
+  FO4AP_ExportObjects: export every BOOK, MISC, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP and LVLN record, every placed map marker
   (REFR of the MapMarker static) and every placed workshop (REFR with WorkshopScript attached),
   to one TSV file (reference only).
 
@@ -14,6 +14,8 @@
   name is the marker's map name and data lists the Map Marker fields (type, flags). For workshops, name
   is the name of the ref's location (XLRL, else its cell's location) and data names the base object and cell.
   The placed-reference pass walks every record of every plugin, so the script takes a few minutes.
+  PERK records feed perk_owned and perk gating; ALCH (chems, healing), WEAP (throwables) and LVLN
+  (leveled enemy lists for the spawn traps) feed the item tables.
   Only the record's original (master) copy defines plugin + local ID. Everything else comes
   from the winning override, so UFO4P edits are visible.
   Output is reference data for tools/validate_forms.py. It never becomes locations directly.
@@ -94,6 +96,9 @@ begin
   else if Signature(win) = 'LCTN' then
     // Parent location and world map marker (MNAM), both as "EDID [SIG:ID]" edit values.
     data := 'Parent=' + GetElementEditValues(win, 'PNAM') + '; Marker=' + GetElementEditValues(win, 'MNAM')
+  else if Signature(win) = 'LVLN' then
+    // Leveled actor list: entry count only; the spawn traps name the list itself.
+    data := 'Entries=' + IntToStr(ElementCount(ElementByName(win, 'Leveled List Entries')))
   else if Signature(win) = 'NOTE' then
     data := 'DNAM=' + GetElementEditValues(win, 'DNAM') + '; PNAM=' + GetElementEditValues(win, 'PNAM') +
       '; SNAM=' + GetElementEditValues(win, 'SNAM')
@@ -216,12 +221,15 @@ begin
     ExportGroup(f, 'NOTE');
     ExportGroup(f, 'LCTN');
     ExportGroup(f, 'PERK');
+    ExportGroup(f, 'ALCH');
+    ExportGroup(f, 'WEAP');
+    ExportGroup(f, 'LVLN');
     ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, LCTN, PERK, map marker and workshop records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;

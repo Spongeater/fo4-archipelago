@@ -39,6 +39,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form"}  # kinds the DLL has a delivery handler for; others are rejected
+CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 
 
 def cpp_str(s: str) -> str:
@@ -206,6 +207,8 @@ namespace generated
 
 def item_to_cpp(row: dict, registry: dict) -> str:
     handler = row["handler"]
+    if row.get("classification") not in CLASSIFICATIONS:
+        raise ValueError(f"{row['key']}: classification must be one of {sorted(CLASSIFICATIONS)}")
     if handler["kind"] not in HANDLER_KINDS:
         raise ValueError(f"{row['key']}: unknown handler kind {handler['kind']!r}")
     plugin, _, local = handler.get("form", "").rpartition(":")

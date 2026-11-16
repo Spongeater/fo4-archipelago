@@ -138,6 +138,9 @@ class GenTablesTest(unittest.TestCase):
                     {"kind": "add_form", "form": "Fallout4.esm:0x0F", "count": 0}):
             with self.assertRaises(ValueError):
                 gt.render_items_cpp([{**item, "handler": bad}], REGISTRY)
+        self.assertIn('"Caps"', gt.render_items_cpp([{**item, "classification": "trap"}], REGISTRY))
+        with self.assertRaises(ValueError):
+            gt.render_items_cpp([{**item, "classification": "junk"}], REGISTRY)
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")
