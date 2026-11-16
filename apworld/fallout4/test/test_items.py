@@ -36,6 +36,6 @@ class TestAllTraps(Fallout4TestBase):
 
 class TestItemTables(Fallout4TestBase):
     def test_filler_and_traps_classified(self):
-        self.assertIn("Spawn Deathclaw", TRAPS)
+        self.assertIn("Deathclaw Trap", TRAPS)
         self.assertIn("Shipment of Steel - 100", FILLER)
-        self.assertEqual(CLASSIFICATION["Spawn Deathclaw"].name, "trap")
+        self.assertEqual(CLASSIFICATION["Deathclaw Trap"].name, "trap")

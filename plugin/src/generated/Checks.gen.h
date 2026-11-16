@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "bcc10754d7c3";
+	inline constexpr std::string_view kDataHash = "64e6b81f69c9";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow

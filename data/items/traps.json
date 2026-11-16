@@ -2,15 +2,15 @@
   "_comment": "Traps. spawn_actor rows name a leveled actor list (LVLN), so the enemy scales with the player's level; count = how many. They spawn 15-20 m behind the player and attack. The Radiation Storm row (force_weather) is added once WTHR records are exported.",
   "category": "trap",
   "rows": [
-    { "key": "trap.deathclaw", "name": "Spawn Deathclaw", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x07533D", "edid": "LCharDeathclaw", "count": 1 }, "dlc": "base" },
-    { "key": "trap.raiders", "name": "Spawn Raiders", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x022E48", "edid": "LCharRaider", "count": 3 }, "dlc": "base" },
-    { "key": "trap.synths", "name": "Spawn Synths", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0E6B42", "edid": "LCharSynth", "count": 3 }, "dlc": "base" },
-    { "key": "trap.super_mutants", "name": "Spawn Super Mutants", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0EDCDC", "edid": "LCharSuperMutantRifle", "count": 2 }, "dlc": "base" },
-    { "key": "trap.feral_ghouls", "name": "Spawn Feral Ghouls", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0758AE", "edid": "LCharFeralGhoul", "count": 4 }, "dlc": "base" },
-    { "key": "trap.mirelurks", "name": "Spawn Mirelurks", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x19DDD8", "edid": "LCharMirelurkAll", "count": 2 }, "dlc": "base" },
-    { "key": "trap.radscorpions", "name": "Spawn Radscorpions", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x020B87", "edid": "LCharRadScorpion", "count": 2 }, "dlc": "base" },
-    { "key": "trap.gunners", "name": "Spawn Gunners", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0FD39A", "edid": "LCharGunner", "count": 3 }, "dlc": "base" },
-    { "key": "trap.assaultron", "name": "Spawn Assaultron", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x121D51", "edid": "LCharAssaultron", "count": 1 }, "dlc": "base" },
-    { "key": "trap.bloatflies", "name": "Spawn Bloatfly Swarm", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x033208", "edid": "LCharBloatfly", "count": 6 }, "dlc": "base" }
+    { "key": "trap.deathclaw", "name": "Deathclaw Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x07533D", "edid": "LCharDeathclaw", "count": 1 }, "dlc": "base" },
+    { "key": "trap.raiders", "name": "Raider Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x022E48", "edid": "LCharRaider", "count": 3 }, "dlc": "base" },
+    { "key": "trap.synths", "name": "Synth Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0E6B42", "edid": "LCharSynth", "count": 3 }, "dlc": "base" },
+    { "key": "trap.super_mutants", "name": "Super Mutant Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0EDCDC", "edid": "LCharSuperMutantRifle", "count": 2 }, "dlc": "base" },
+    { "key": "trap.feral_ghouls", "name": "Feral Ghoul Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0758AE", "edid": "LCharFeralGhoul", "count": 4 }, "dlc": "base" },
+    { "key": "trap.mirelurks", "name": "Mirelurk Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x19DDD8", "edid": "LCharMirelurkAll", "count": 2 }, "dlc": "base" },
+    { "key": "trap.radscorpions", "name": "Radscorpion Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x020B87", "edid": "LCharRadScorpion", "count": 2 }, "dlc": "base" },
+    { "key": "trap.gunners", "name": "Gunner Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x0FD39A", "edid": "LCharGunner", "count": 3 }, "dlc": "base" },
+    { "key": "trap.assaultron", "name": "Assaultron Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x121D51", "edid": "LCharAssaultron", "count": 1 }, "dlc": "base" },
+    { "key": "trap.bloatflies", "name": "Bloatfly Swarm Trap", "kind": "item", "classification": "trap", "weight": 1, "handler": { "kind": "spawn_actor", "form": "Fallout4.esm:0x033208", "edid": "LCharBloatfly", "count": 6 }, "dlc": "base" }
   ]
 }
