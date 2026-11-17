@@ -1,6 +1,8 @@
 #include "papyrus/Natives.h"
 
+#include "deliver/RecruitCompanionHandler.h"
 #include "deliver/SpawnActorHandler.h"
+#include "detect/CompanionActiveDetector.h"
 #include "detect/CounterReachedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
 #include "detect/QuestStageDoneDetector.h"
@@ -99,6 +101,38 @@ namespace papyrus::Natives
 			return deliver::SpawnActorHandler::TakePending();
 		}
 
+		// FO4AP.GetCompanionsToWatch(): base NPC form IDs of every listed companion record.
+		std::vector<std::int32_t> GetCompanionsToWatch(std::monostate)
+		{
+			std::vector<std::int32_t> out;
+			for (const auto id : detect::CompanionActiveDetector::WatchedBases()) {
+				out.push_back(static_cast<std::int32_t>(id));
+			}
+			return out;
+		}
+
+		// FO4AP.ReportCompanions(int aiCompanionBase, int aiDogmeatBase): base form IDs of the current companion and
+		// the current Dogmeat slot (0 when empty).
+		void ReportCompanions(std::monostate, std::int32_t a_companion, std::int32_t a_dogmeat)
+		{
+			for (const auto base : { a_companion, a_dogmeat }) {
+				detect::CompanionActiveDetector::ReportCurrent(static_cast<std::uint32_t>(base));
+				deliver::RecruitCompanionHandler::ReportCurrent(static_cast<std::uint32_t>(base));
+			}
+		}
+
+		// FO4AP.ReportHasBeenCompanion(int aiBase): this companion is in HasBeenCompanionFaction.
+		void ReportHasBeenCompanion(std::monostate, std::int32_t a_base)
+		{
+			deliver::RecruitCompanionHandler::ReportHasBeenCompanion(static_cast<std::uint32_t>(a_base));
+		}
+
+		// FO4AP.TakeCompanionActions(): flat list action, count, base form IDs..., action, ...; empties the queue.
+		std::vector<std::int32_t> TakeCompanionActions(std::monostate)
+		{
+			return deliver::RecruitCompanionHandler::TakeActions();
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -116,6 +150,10 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "GetCountedQuests"sv, GetCountedQuests, true);
 			a_vm->BindNativeMethod(kScript, "CountedQuestStageSet"sv, CountedQuestStageSet, true);
 			a_vm->BindNativeMethod(kScript, "TakePendingSpawns"sv, TakePendingSpawns, true);
+			a_vm->BindNativeMethod(kScript, "GetCompanionsToWatch"sv, GetCompanionsToWatch, true);
+			a_vm->BindNativeMethod(kScript, "ReportCompanions"sv, ReportCompanions, true);
+			a_vm->BindNativeMethod(kScript, "ReportHasBeenCompanion"sv, ReportHasBeenCompanion, true);
+			a_vm->BindNativeMethod(kScript, "TakeCompanionActions"sv, TakeCompanionActions, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

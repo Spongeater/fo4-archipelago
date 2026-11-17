@@ -21,6 +21,8 @@ Event OnTimer(int aiTimerID)
 		PollQuestStages()
 		RegisterCountedQuests()
 		SpawnPending()
+		PollCompanions()
+		CompanionActions()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -118,6 +120,88 @@ Function SpawnPending()
 		FO4AP.Log("Trap: spawned " + n + " x " + f)
 		i += 2
 	EndWhile
+EndFunction
+
+; Companions: report who follows the player and which companions have followed before. The DLL decides.
+Function PollCompanions()
+	FollowersScript followers = FollowersScript.GetScript()
+	If !followers
+		Return
+	EndIf
+	FO4AP.ReportCompanions(BaseID(followers.Companion.GetActorReference()), BaseID(followers.DogmeatCompanion.GetActorReference()))
+	int[] bases = FO4AP.GetCompanionsToWatch()
+	int i = 0
+	While i < bases.Length
+		Actor a = UniqueActor(bases[i])
+		If a && a.IsInFaction(followers.HasBeenCompanionFaction)
+			FO4AP.ReportHasBeenCompanion(bases[i])
+		EndIf
+		i += 1
+	EndWhile
+EndFunction
+
+; Carry out the companion actions the DLL queued: recruit (the first living record of the list, brought to
+; the player) or dismiss.
+Function CompanionActions()
+	int[] actions = FO4AP.TakeCompanionActions()
+	If actions.Length == 0
+		Return
+	EndIf
+	FollowersScript followers = FollowersScript.GetScript()
+	Actor player = Game.GetPlayer()
+	int i = 0
+	While i + 1 < actions.Length
+		int kind = actions[i] ; not "action": Action is a Papyrus type
+		int count = actions[i + 1]
+		Actor a = None
+		int n = 0
+		While n < count && !a
+			Actor candidate = UniqueActor(actions[i + 2 + n])
+			If candidate && !candidate.IsDead() && !candidate.IsDisabled()
+				a = candidate
+			EndIf
+			n += 1
+		EndWhile
+		If !a
+			FO4AP.Log("Companion: no living actor for action " + kind)
+		ElseIf kind == 1
+			If IsDogmeat(a)
+				followers.SetDogmeatCompanion(a)
+			Else
+				followers.SetCompanion(a)
+			EndIf
+			a.MoveTo(player)
+			FO4AP.Log("Companion: recruited " + a)
+		ElseIf kind == 2
+			If IsDogmeat(a)
+				followers.DismissDogmeatCompanion()
+			Else
+				followers.DismissCompanion(a)
+			EndIf
+			Debug.Notification(a.GetDisplayName() + " can't stay until their Archipelago item arrives.")
+			FO4AP.Log("Companion: dismissed " + a)
+		EndIf
+		i += 2 + count
+	EndWhile
+EndFunction
+
+int Function BaseID(Actor a)
+	If !a
+		Return 0
+	EndIf
+	Return a.GetActorBase().GetFormID()
+EndFunction
+
+Actor Function UniqueActor(int aiBase)
+	ActorBase base = Game.GetForm(aiBase) as ActorBase
+	If !base
+		Return None
+	EndIf
+	Return base.GetUniqueActor()
+EndFunction
+
+bool Function IsDogmeat(Actor a)
+	Return a.GetRace() == Game.GetCommonProperties().DogmeatRace
 EndFunction
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers

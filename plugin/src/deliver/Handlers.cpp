@@ -4,6 +4,7 @@
 #include "deliver/CollectibleHandler.h"
 #include "deliver/ForceWeatherHandler.h"
 #include "deliver/ProgressivePerkHandler.h"
+#include "deliver/RecruitCompanionHandler.h"
 #include "deliver/Registry.h"
 #include "deliver/SpawnActorHandler.h"
 #include "deliver/StoryItemHandler.h"
@@ -19,6 +20,7 @@ namespace deliver
 		list.push_back(std::make_unique<CollectibleHandler>());
 		list.push_back(std::make_unique<StoryItemHandler>());
 		list.push_back(std::make_unique<ProgressivePerkHandler>());
+		list.push_back(std::make_unique<RecruitCompanionHandler>());
 		return list;
 	}
 }

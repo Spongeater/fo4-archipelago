@@ -11,6 +11,7 @@
 #include "state/SlotBinding.h"
 #include "state/SlotItems.h"
 #include "state/StripSet.h"
+#include "state/Unlocks.h"
 
 // apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
 #include <apclient.hpp>
@@ -171,6 +172,7 @@ namespace net::Client
 						return;
 					}
 					UpdateStripSet();
+					state::Unlocks::SetOption("companion_mode", m_companionMode);
 					ScoutSlots();
 					{
 						std::scoped_lock lock(g_lock);
@@ -195,6 +197,7 @@ namespace net::Client
 				m_verified = false;  // verify the save against this seed on the next tick
 				m_goalSent = false;
 				m_disguiseTraps = a_slotData.value("disguise_trap_names", true);
+				m_companionMode = a_slotData.value("companion_mode", std::string{ "soft" });
 				m_blockedSeed.clear();
 				deliver::Inbox::Reset();  // the server now resends every item from index 0
 
@@ -397,6 +400,7 @@ namespace net::Client
 			ItemNameStore                 m_itemNames;  // declared before m_ap: m_ap uses it from construction on
 			APClient                      m_ap;
 			bool                          m_disguiseTraps{ true };  // slot data "disguise_trap_names"
+			std::string                   m_companionMode{ "soft" };  // slot data "companion_mode", saved at verification
 			std::vector<std::string>      m_goalKeys;
 			std::string                   m_blockedSeed;
 			bool                          m_verified{ false };

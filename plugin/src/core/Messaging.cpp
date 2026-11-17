@@ -7,6 +7,7 @@
 #include "detect/Registry.h"
 #include "net/Client.h"
 #include "state/SlotItems.h"
+#include "state/Unlocks.h"
 #include "state/CheckQueue.h"
 #include "state/CoSave.h"
 #include "state/Counters.h"
@@ -83,6 +84,7 @@ namespace core::Messaging
 				state::ReceivedIndex::Revert();
 				state::Counters::Revert();
 				state::SlotItems::Revert();
+				state::Unlocks::Revert();
 				REX::INFO("New game: checks, seed binding, received items and counters cleared");
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();

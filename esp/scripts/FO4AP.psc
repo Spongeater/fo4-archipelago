@@ -37,3 +37,16 @@ Function CountedQuestStageSet(int aiQuestFormID, int aiStage) native global
 
 ; Trap spawns the DLL has delivered: flat pairs form ID (LVLN or NPC_), count, ... Taking them empties the queue.
 int[] Function TakePendingSpawns() native global
+
+; Base NPC form IDs of every companion record the DLL watches.
+int[] Function GetCompanionsToWatch() native global
+
+; Base NPC form IDs of the current companion and of the current Dogmeat slot (0 when empty).
+Function ReportCompanions(int aiCompanionBase, int aiDogmeatBase) native global
+
+; This companion record is in FollowersScript's HasBeenCompanionFaction (has been the player's companion).
+Function ReportHasBeenCompanion(int aiBase) native global
+
+; Companion actions the DLL decided on: flat list action (1 recruit the first alive record of the list,
+; 2 dismiss), count, base form IDs..., action, ... Taking them empties the queue.
+int[] Function TakeCompanionActions() native global
