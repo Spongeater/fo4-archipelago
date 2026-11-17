@@ -7,6 +7,7 @@
   Each gate names a Fallout4.esm record, the part of it to gate, and the item:
     TERM  a menu entry, chosen by its Item ID (ITID)
     SCEN  a phase, chosen by its name (NAM0); the phase's start conditions are gated
+    INFO  a dialogue line; its own conditions are gated
   The winning copy of the record (for example UFO4P's) is copied into FO4Archipelago.esp as an override, and
   the condition GetItemCount(item) >= 1 on PlayerRef is added with AND to the existing ones. Bethesda
   conditions bind OR tighter than AND, so "A OR B OR C AND new" means "(A OR B OR C) AND new". The OR flag
@@ -170,6 +171,19 @@ begin
   AddMessage(Format('FO4AP: %s has no phase named "%s"', [EditorID(scen), phaseName]));
 end;
 
+// Gate a dialogue line's own conditions.
+procedure GateInfo(localID, gateItem: integer);
+var
+  info, conds: IInterface;
+begin
+  info := OverrideInEsp(localID);
+  if not Assigned(info) then Exit;
+  conds := ElementByName(info, 'Conditions');
+  if not Assigned(conds) then
+    conds := Add(info, 'Conditions', True);
+  AddGate(conds, gateItem, Format('dialogue line %.6x', [localID]));
+end;
+
 function Initialize: integer;
 begin
   Result := 0;
@@ -186,6 +200,8 @@ begin
   GateTerminalItem($0C9B16, 2, ChipID);
   // Meeting Desdemona with MQ206 running: the phase that starts the chip scene (which sets MQ206 stage 40).
   GateScenePhase($06E450, 'Jump to Courser Chip if we''re on that quest', ChipID);
+  // Already a Railroad member: Desdemona's line that opens the hand-over ("I have a report here...").
+  GateInfo($0B267A, ChipID);
 
   AddMessage(Format('FO4AP: %d gate(s) added, %d already there. Save %s and copy it to the repo''s esp/ folder.',
     [added, skipped, TargetPlugin]));
