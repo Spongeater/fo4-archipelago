@@ -1,0 +1,188 @@
+{
+  "_comment": "Companion items: recruit the companion at once and bring them to you, even if their own quest has not got there yet; 500 caps if they have been your companion before. With companion_mode hard, a companion who joins without their item is sent away again. link: their location (its records, Curie's two bodies).",
+  "category": "companion",
+  "rows": [
+    {
+      "key": "companion.dogmeat",
+      "name": "Companion: Dogmeat",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.dogmeat",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x01D15C",
+        "edid": "dogmeat",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.codsworth",
+      "name": "Companion: Codsworth",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.codsworth",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x0179FF",
+        "edid": "Codsworth",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.preston_garvey",
+      "name": "Companion: Preston Garvey",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.preston_garvey",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x019FD9",
+        "edid": "PrestonGarvey",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.piper",
+      "name": "Companion: Piper",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.piper",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x002F1E",
+        "edid": "CompanionPiper",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.nick_valentine",
+      "name": "Companion: Nick Valentine",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.nick_valentine",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x002F24",
+        "edid": "CompanionNickValentine",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.cait",
+      "name": "Companion: Cait",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.cait",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x079249",
+        "edid": "CompanionCait",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.curie",
+      "name": "Companion: Curie",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.curie",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x027686",
+        "edid": "CompanionCurie",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.paladin_danse",
+      "name": "Companion: Paladin Danse",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.paladin_danse",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x027683",
+        "edid": "BoSPaladinDanse",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.deacon",
+      "name": "Companion: Deacon",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.deacon",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x045AC9",
+        "edid": "CompanionDeacon",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.hancock",
+      "name": "Companion: Hancock",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.hancock",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x022613",
+        "edid": "Hancock",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.maccready",
+      "name": "Companion: MacCready",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.maccready",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x02740E",
+        "edid": "CompanionMacCready",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.strong",
+      "name": "Companion: Strong",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.strong",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x027682",
+        "edid": "CompanionStrong",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "companion.x6_88",
+      "name": "Companion: X6-88",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.x6_88",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "Fallout4.esm:0x0BBEE6",
+        "edid": "CompanionX6-88",
+        "count": 1
+      },
+      "dlc": "base"
+    }
+  ]
+}

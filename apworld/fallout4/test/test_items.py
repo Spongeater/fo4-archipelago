@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS
+from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS
 from .bases import Fallout4TestBase
 
 
@@ -21,8 +21,8 @@ class TestItemPoolDefault(Fallout4TestBase):
         names = pool(self)
         self.assertIn("Luck Bobblehead", names)
         self.assertIn("Guns & Bullets: The Future of Hunting?", names)
-        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98 + 2)  # + 2 story items
-        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98 + 2)  # each exactly once
+        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98 + 2 + 13)  # + 2 story items + 13 companions
+        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98 + 2 + 13)  # each exactly once
 
     def test_stage_magazines_and_youre_special_are_not_items(self):
         self.assertNotIn("magazine.youre_special", LINKED)
@@ -57,7 +57,8 @@ class TestItemTables(Fallout4TestBase):
 
 
 class TestNoCollectibles(Fallout4TestBase):
-    options = {"bobbleheads": False, "perk_magazines": False, "story_items": False, "progressive_perks": False}
+    options = {"bobbleheads": False, "perk_magazines": False, "story_items": False, "progressive_perks": False,
+               "companions": False}
 
     def test_none_in_pool(self):
         names = pool(self)
@@ -66,7 +67,7 @@ class TestNoCollectibles(Fallout4TestBase):
 
 
 class TestBobbleheadsOnly(Fallout4TestBase):
-    options = {"perk_magazines": False, "story_items": False}
+    options = {"perk_magazines": False, "story_items": False, "companions": False}
 
     def test_only_bobbleheads(self):
         linked = [name for name in pool(self) if name in LINKED.values()]
@@ -126,3 +127,31 @@ class TestDisguiseTrapNamesOff(Fallout4TestBase):
 
     def test_off_in_slot_data(self):
         self.assertFalse(self.world.fill_slot_data()["disguise_trap_names"])
+
+
+class TestCompanionsSoft(Fallout4TestBase):
+    def test_locations_items_and_classification(self):
+        names = {loc["name"] for loc in self.world.active_locations()}
+        self.assertIn("Companion: Piper", names)
+        self.assertEqual(len(COMPANIONS), 13)
+        piper = [item for item in self.multiworld.itempool if item.player == self.player and item.name == "Companion: Piper"]
+        self.assertEqual(len(piper), 1)
+        self.assertFalse(piper[0].advancement)
+        self.assertEqual(self.world.fill_slot_data()["companion_mode"], "soft")
+
+
+class TestCompanionsHard(Fallout4TestBase):
+    options = {"companion_mode": "hard"}
+
+    def test_companions_are_progression(self):
+        piper = [item for item in self.multiworld.itempool if item.player == self.player and item.name == "Companion: Piper"]
+        self.assertTrue(piper[0].advancement)
+        self.assertEqual(self.world.fill_slot_data()["companion_mode"], "hard")
+
+
+class TestNoCompanions(Fallout4TestBase):
+    options = {"companions": False}
+
+    def test_none(self):
+        self.assertFalse([name for name in pool(self) if name in COMPANIONS])
+        self.assertNotIn("Companion: Piper", {loc["name"] for loc in self.world.active_locations()})

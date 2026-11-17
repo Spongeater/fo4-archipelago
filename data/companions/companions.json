@@ -1,0 +1,260 @@
+{
+  "_comment": "Companions as checks: fires the first time the companion is your current companion (companion_active, read through the Papyrus shim). game is the NPC record; game.also lists other records of the same companion (Curie's robot body). Hand-curated; forms checked by tools/validate_forms.py.",
+  "category": "companion",
+  "rows": [
+    {
+      "key": "companion.dogmeat",
+      "name": "Companion: Dogmeat",
+      "kind": "location",
+      "game": {
+        "edid": "dogmeat",
+        "form": "Fallout4.esm:0x01D15C",
+        "name": "Dog"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.codsworth",
+      "name": "Companion: Codsworth",
+      "kind": "location",
+      "game": {
+        "edid": "Codsworth",
+        "form": "Fallout4.esm:0x0179FF",
+        "name": "Codsworth"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.preston_garvey",
+      "name": "Companion: Preston Garvey",
+      "kind": "location",
+      "game": {
+        "edid": "PrestonGarvey",
+        "form": "Fallout4.esm:0x019FD9",
+        "name": "Preston Garvey"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.piper",
+      "name": "Companion: Piper",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionPiper",
+        "form": "Fallout4.esm:0x002F1E",
+        "name": "Piper"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.nick_valentine",
+      "name": "Companion: Nick Valentine",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionNickValentine",
+        "form": "Fallout4.esm:0x002F24",
+        "name": "Nick Valentine"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.cait",
+      "name": "Companion: Cait",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionCait",
+        "form": "Fallout4.esm:0x079249",
+        "name": "Cait"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.curie",
+      "name": "Companion: Curie",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionCurie",
+        "form": "Fallout4.esm:0x027686",
+        "name": "",
+        "also": [
+          {
+            "edid": "EncCurieRobot",
+            "form": "Fallout4.esm:0x1846CB",
+            "name": "Curie"
+          }
+        ]
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.paladin_danse",
+      "name": "Companion: Paladin Danse",
+      "kind": "location",
+      "game": {
+        "edid": "BoSPaladinDanse",
+        "form": "Fallout4.esm:0x027683",
+        "name": "Paladin Danse"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.deacon",
+      "name": "Companion: Deacon",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionDeacon",
+        "form": "Fallout4.esm:0x045AC9",
+        "name": "Deacon"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.hancock",
+      "name": "Companion: Hancock",
+      "kind": "location",
+      "game": {
+        "edid": "Hancock",
+        "form": "Fallout4.esm:0x022613",
+        "name": "Hancock"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.maccready",
+      "name": "Companion: MacCready",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionMacCready",
+        "form": "Fallout4.esm:0x02740E",
+        "name": "MacCready"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.strong",
+      "name": "Companion: Strong",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionStrong",
+        "form": "Fallout4.esm:0x027682",
+        "name": "Strong"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "companion.x6_88",
+      "name": "Companion: X6-88",
+      "kind": "location",
+      "game": {
+        "edid": "CompanionX6-88",
+        "form": "Fallout4.esm:0x0BBEE6",
+        "name": "X6-88"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

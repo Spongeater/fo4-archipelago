@@ -1178,7 +1178,20 @@
     "perk.four_leaf_clover.4": 1168,
     "perk.ricochet.1": 1169,
     "perk.ricochet.2": 1170,
-    "perk.ricochet.3": 1171
+    "perk.ricochet.3": 1171,
+    "companion.dogmeat": 1172,
+    "companion.codsworth": 1173,
+    "companion.preston_garvey": 1174,
+    "companion.piper": 1175,
+    "companion.nick_valentine": 1176,
+    "companion.cait": 1177,
+    "companion.curie": 1178,
+    "companion.paladin_danse": 1179,
+    "companion.deacon": 1180,
+    "companion.hancock": 1181,
+    "companion.maccready": 1182,
+    "companion.strong": 1183,
+    "companion.x6_88": 1184
   },
   "items": {
     "filler.caps": 1,
@@ -1461,7 +1474,20 @@
     "perk.critical_banker": 278,
     "perk.grim_reapers_sprint": 279,
     "perk.four_leaf_clover": 280,
-    "perk.ricochet": 281
+    "perk.ricochet": 281,
+    "companion.dogmeat": 282,
+    "companion.codsworth": 283,
+    "companion.preston_garvey": 284,
+    "companion.piper": 285,
+    "companion.nick_valentine": 286,
+    "companion.cait": 287,
+    "companion.curie": 288,
+    "companion.paladin_danse": 289,
+    "companion.deacon": 290,
+    "companion.hancock": 291,
+    "companion.maccready": 292,
+    "companion.strong": 293,
+    "companion.x6_88": 294
   },
   "retired": {
     "locations": {

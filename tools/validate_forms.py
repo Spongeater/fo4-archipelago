@@ -35,16 +35,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = Path("data/dump/FO4AP_objects.tsv")
 REPORT = Path("data/reports/form_review.md")
-LIST_FOLDERS = ("collectibles", "achievements", "locations")
+LIST_FOLDERS = ("collectibles", "achievements", "locations", "companions")
 DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 # Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
 RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC", "KEYM"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
                    "item_equipped": {"NOTE"}, "marker_discovered": {"REFR"},
-                   "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}, "perk_owned": {"PERK"}}
+                   "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}, "perk_owned": {"PERK"},
+                   "companion_active": {"NPC_"}}
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
                       "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"},
-                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"PERK"}}
+                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"PERK"}, "recruit_companion": {"NPC_"}}
 # Records this project creates itself (perk globals, by FO4AP_ApplyPerkGates.pas): missing from an older
 # export is a warning, not an error.
 OWN_PLUGIN = "fo4archipelago.esp"

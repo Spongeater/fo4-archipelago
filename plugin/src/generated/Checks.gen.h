@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "dbc31a18dfec";
+	inline constexpr std::string_view kDataHash = "a2b9c4a302ab";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1257,5 +1257,19 @@ namespace generated
 		{ "perk.ricochet.1", "Ricochet Rank 1", 1169, "perk_owned", "FO4Archipelago.esp", 0x00B0ED, "FO4AP_Slot_Ricochet1", -1, "base", "", 0x000000, 0, "" },
 		{ "perk.ricochet.2", "Ricochet Rank 2", 1170, "perk_owned", "FO4Archipelago.esp", 0x00B0EE, "FO4AP_Slot_Ricochet2", -1, "base", "", 0x000000, 0, "" },
 		{ "perk.ricochet.3", "Ricochet Rank 3", 1171, "perk_owned", "FO4Archipelago.esp", 0x00B0EF, "FO4AP_Slot_Ricochet3", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.dogmeat", "Companion: Dogmeat", 1172, "companion_active", "Fallout4.esm", 0x01D15C, "dogmeat", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.codsworth", "Companion: Codsworth", 1173, "companion_active", "Fallout4.esm", 0x0179FF, "Codsworth", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.preston_garvey", "Companion: Preston Garvey", 1174, "companion_active", "Fallout4.esm", 0x019FD9, "PrestonGarvey", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.piper", "Companion: Piper", 1175, "companion_active", "Fallout4.esm", 0x002F1E, "CompanionPiper", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.nick_valentine", "Companion: Nick Valentine", 1176, "companion_active", "Fallout4.esm", 0x002F24, "CompanionNickValentine", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.cait", "Companion: Cait", 1177, "companion_active", "Fallout4.esm", 0x079249, "CompanionCait", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.curie", "Companion: Curie", 1178, "companion_active", "Fallout4.esm", 0x027686, "CompanionCurie", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.curie", "Companion: Curie", 1178, "companion_active", "Fallout4.esm", 0x1846CB, "EncCurieRobot", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.paladin_danse", "Companion: Paladin Danse", 1179, "companion_active", "Fallout4.esm", 0x027683, "BoSPaladinDanse", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.deacon", "Companion: Deacon", 1180, "companion_active", "Fallout4.esm", 0x045AC9, "CompanionDeacon", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.hancock", "Companion: Hancock", 1181, "companion_active", "Fallout4.esm", 0x022613, "Hancock", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.maccready", "Companion: MacCready", 1182, "companion_active", "Fallout4.esm", 0x02740E, "CompanionMacCready", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.strong", "Companion: Strong", 1183, "companion_active", "Fallout4.esm", 0x027682, "CompanionStrong", -1, "base", "", 0x000000, 0, "" },
+		{ "companion.x6_88", "Companion: X6-88", 1184, "companion_active", "Fallout4.esm", 0x0BBEE6, "CompanionX6-88", -1, "base", "", 0x000000, 0, "" },
 	});
 }

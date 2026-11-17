@@ -38,10 +38,11 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "kill_count": "count", "actor_killed": None, "item_equipped": None,
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
               "location_cleared": None, "quest_stage_done": None,
-              "counter_reached": "count", "perk_owned": None}
+              "counter_reached": "count", "perk_owned": None, "companion_active": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
-HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "progressive_perk"}  # kinds the DLL has a delivery handler for
+HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "progressive_perk",
+                 "recruit_companion"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value
 
@@ -256,8 +257,8 @@ def item_to_cpp(row: dict, registry: dict) -> str:
             perk_plugin, perk_local = split_form(row["key"], handler["perk"], "handler.perk")
     elif count < 1:
         raise ValueError(f"{row['key']}: handler.count must be at least 1")
-    if handler["kind"] == "story_item" and not row.get("link"):
-        raise ValueError(f"{row['key']}: a story_item needs a link (the location of the same item)")
+    if handler["kind"] in ("story_item", "recruit_companion") and not row.get("link"):
+        raise ValueError(f"{row['key']}: a {handler['kind']} needs a link (the location of the same item)")
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'items', row['key'])}, "
             f"{cpp_str(handler['kind'])}, {cpp_str(plugin)}, 0x{local:06X}, {count}, "
             f"{cpp_str(row.get('dlc', 'base'))}, {cpp_str(row.get('link', ''))}, "

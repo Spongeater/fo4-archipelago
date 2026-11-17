@@ -67,7 +67,11 @@ class Fallout4World(World):
         self.multiworld.itempool += [self.create_item(name) for name in names]
 
     def create_item(self, name: str) -> items.Fallout4Item:
-        return items.create(self.player, name)
+        item = items.create(self.player, name)
+        # Hard companion mode: a companion only stays once their item arrives, so their checks depend on it.
+        if name in items.COMPANIONS and self.options.companion_mode.value == fo4_options.CompanionMode.option_hard:
+            item.classification = ItemClassification.progression
+        return item
 
     def get_filler_item_name(self) -> str:
         return items.pick(self.random, items.FILLER)
@@ -85,4 +89,5 @@ class Fallout4World(World):
             "base_game_faction": self.faction,
             "goal_keys": goal_keys,
             "disguise_trap_names": bool(self.options.disguise_trap_names.value),
+            "companion_mode": self.options.companion_mode.current_key,  # "soft" or "hard"
         }

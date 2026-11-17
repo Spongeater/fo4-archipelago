@@ -220,6 +220,22 @@ class UniqueKills(DefaultOnToggle):
     display_name = "Unique Kills"
 
 
+class Companions(DefaultOnToggle):
+    """Each of the 13 companions is a check (the first time they are your companion) and an item: receiving
+    "Companion: Piper" makes her your companion and brings her to you, even before her own quest gets there, or
+    gives 500 caps if she has been your companion before."""
+    display_name = "Companions"
+
+
+class CompanionMode(Choice):
+    """soft: companions can still be recruited the normal way; their items just recruit them early.
+    hard: a companion only stays with you once their item has arrived; anyone who joins without it leaves again."""
+    display_name = "Companion Mode"
+    option_soft = 0
+    option_hard = 1
+    default = 0
+
+
 class TrapPercentage(Range):
     """Percentage of filler items replaced by traps: enemies that spawn behind you (Deathclaw, Raiders,
     Synths, Super Mutants, ...; they scale with your level). Traps wait while you are in dialogue or
@@ -269,12 +285,14 @@ class Fallout4Options(PerGameCommonOptions):
     cleared_locations: ClearedLocations
     cleared_location_count: ClearedLocationCount
     trap_percentage: TrapPercentage
+    companions: Companions
+    companion_mode: CompanionMode
     disguise_trap_names: DisguiseTrapNames
 
 
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "story_item": "story_items",
-                    "perk_rank": "progressive_perks", "achievement": "achievements",
+                    "perk_rank": "progressive_perks", "companion": "companions", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
                     "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
                     "companion_quest": "companion_quests",
