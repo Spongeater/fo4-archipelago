@@ -227,6 +227,20 @@ class Companions(DefaultOnToggle):
     display_name = "Companions"
 
 
+class UniqueWeapons(DefaultOnToggle):
+    """All 44 base-game unique weapons are items: receiving one builds it in your inventory with its name and
+    legendary effect. Picking up a unique weapon in the game is also a check, except for the ones that depend on
+    a choice (Ashmaker, Lorenzo's Artifact Gun, Zeta Gun, Reba, Reba II, Survivor's Special, Zao's Sword).
+    Faction-only ones follow Base Game Faction and Other Faction Quests."""
+    display_name = "Unique Weapons"
+
+
+class AlienBlaster(Toggle):
+    """Picking up the Alien Blaster Pistol is a check. It comes from a random encounter, so it is off by default.
+    (The Alien Blaster is an item either way when Unique Weapons is on.)"""
+    display_name = "Alien Blaster Check"
+
+
 class CompanionMode(Choice):
     """soft: companions can still be recruited the normal way; their items just recruit them early.
     hard: a companion only stays with you once their item has arrived; anyone who joins without it leaves again."""
@@ -287,12 +301,15 @@ class Fallout4Options(PerGameCommonOptions):
     trap_percentage: TrapPercentage
     companions: Companions
     companion_mode: CompanionMode
+    unique_weapons: UniqueWeapons
+    alien_blaster: AlienBlaster
     disguise_trap_names: DisguiseTrapNames
 
 
 # Location category -> the option (field name above) that turns it on.
 CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "story_item": "story_items",
-                    "perk_rank": "progressive_perks", "companion": "companions", "achievement": "achievements",
+                    "perk_rank": "progressive_perks", "companion": "companions",
+                    "unique_weapon": "unique_weapons", "unique_weapon_random": "alien_blaster", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
                     "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
                     "companion_quest": "companion_quests",

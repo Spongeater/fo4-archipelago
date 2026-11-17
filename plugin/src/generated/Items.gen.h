@@ -568,4 +568,16 @@ namespace generated
 		{ "perk.wasteland_whisperer.2", "perk.wasteland_whisperer", 2, "Fallout4.esm", 0x1D248B, "WastelandWhisperer02", "", 0x000000, "base" },
 		{ "perk.wasteland_whisperer.3", "perk.wasteland_whisperer", 3, "Fallout4.esm", 0x1D248C, "WastelandWhisperer03", "", 0x000000, "base" },
 	});
+
+	// spawn_unique items (unique weapons): what to attach when the item is built, in order. "list" is a
+	// FormList of mods (CustomItemQuest's ModsFormlist), "mod" a single ObjectMod.
+	struct ItemModRow
+	{
+		std::string_view item;     // item key
+		std::string_view kind;     // "list" or "mod"
+		std::string_view plugin;
+		std::uint32_t    localId;
+	};
+
+	inline constexpr std::array<ItemModRow, 0> kItemMods{};
 }

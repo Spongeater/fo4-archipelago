@@ -53,6 +53,8 @@ class Fallout4World(World):
         # trap_percentage of the slots that are left are traps and the rest filler.
         active = self.active_locations()
         names = [items.LINKED[loc["key"]] for loc in active if loc["key"] in items.LINKED]
+        if self.options.unique_weapons.value:
+            names += items.UNIQUE_WEAPONS
         if self.options.progressive_perks.value:
             packs = {"base"}  # DLC packs join when their content arrives (phase 9)
             for name, copies in items.PROGRESSIVE_PERKS.items():

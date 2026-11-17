@@ -23,6 +23,7 @@ Event OnTimer(int aiTimerID)
 		SpawnPending()
 		PollCompanions()
 		CompanionActions()
+		SpawnUniques()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -183,6 +184,52 @@ Function CompanionActions()
 			FO4AP.Log("Companion: dismissed " + a)
 		EndIf
 		i += 2 + count
+	EndWhile
+EndFunction
+
+; Unique weapons: build each the way CustomItemQuestScript.SpawnCustomItem does (place it disabled, attach its
+; mod lists and mods, enable it), then move it into the player's inventory.
+Function SpawnUniques()
+	int[] u = FO4AP.TakePendingUniques()
+	If u.Length == 0
+		Return
+	EndIf
+	Actor player = Game.GetPlayer()
+	int i = 0
+	While i < u.Length
+		Form f = Game.GetForm(u[i])
+		ObjectReference item = None
+		If f
+			item = player.PlaceAtMe(f, 1, false, true) ; initially disabled
+		EndIf
+		int lists = u[i + 1]
+		int n = 0
+		While n < lists
+			FormList mods = Game.GetForm(u[i + 2 + n]) as FormList
+			int m = 0
+			While item && mods && m < mods.GetSize()
+				item.AttachMod(mods.GetAt(m) as ObjectMod)
+				m += 1
+			EndWhile
+			n += 1
+		EndWhile
+		int k = i + 2 + lists
+		int singles = u[k]
+		n = 0
+		While n < singles
+			If item
+				item.AttachMod(Game.GetForm(u[k + 1 + n]) as ObjectMod)
+			EndIf
+			n += 1
+		EndWhile
+		If item
+			item.Enable()
+			player.AddItem(item, 1, true) ; silent: the DLL shows its own "Received" message
+			FO4AP.Log("Unique: built " + item.GetDisplayName())
+		Else
+			FO4AP.Log("Unique: could not place form " + u[i])
+		EndIf
+		i = k + 1 + singles
 	EndWhile
 EndFunction
 

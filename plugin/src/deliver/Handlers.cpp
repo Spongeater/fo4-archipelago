@@ -7,6 +7,7 @@
 #include "deliver/RecruitCompanionHandler.h"
 #include "deliver/Registry.h"
 #include "deliver/SpawnActorHandler.h"
+#include "deliver/SpawnUniqueHandler.h"
 #include "deliver/StoryItemHandler.h"
 
 namespace deliver
@@ -21,6 +22,7 @@ namespace deliver
 		list.push_back(std::make_unique<StoryItemHandler>());
 		list.push_back(std::make_unique<ProgressivePerkHandler>());
 		list.push_back(std::make_unique<RecruitCompanionHandler>());
+		list.push_back(std::make_unique<SpawnUniqueHandler>());
 		return list;
 	}
 }

@@ -17,6 +17,8 @@ LINKED = {it["link"]: it["name"] for it in ITEMS if it["link"]}
 # Progressive perk items: name -> {content pack: copies}. One copy per perk rank of the packs in the seed.
 PROGRESSIVE_PERKS = {it["name"]: it["copies"] for it in ITEMS if it["category"] == "progressive_perk"}
 COMPANIONS = {it["name"] for it in ITEMS if it["category"] == "companion"}
+# Unique weapons: one of each in the pool when Unique Weapons is on, whether or not they are also checks.
+UNIQUE_WEAPONS = [it["name"] for it in ITEMS if it["category"] == "unique_weapon"]
 
 
 class Fallout4Item(Item):

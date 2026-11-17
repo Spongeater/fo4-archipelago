@@ -50,3 +50,7 @@ Function ReportHasBeenCompanion(int aiBase) native global
 ; Companion actions the DLL decided on: flat list action (1 recruit the first alive record of the list,
 ; 2 dismiss), count, base form IDs..., action, ... Taking them empties the queue.
 int[] Function TakeCompanionActions() native global
+
+; Unique weapons the DLL has delivered, to build now: flat list form (leveled list or weapon), mod list count,
+; FormList IDs..., mod count, ObjectMod IDs..., then the next weapon. Taking them empties the queue.
+int[] Function TakePendingUniques() native global

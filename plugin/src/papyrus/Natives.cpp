@@ -2,6 +2,7 @@
 
 #include "deliver/RecruitCompanionHandler.h"
 #include "deliver/SpawnActorHandler.h"
+#include "deliver/SpawnUniqueHandler.h"
 #include "detect/CompanionActiveDetector.h"
 #include "detect/CounterReachedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
@@ -133,6 +134,12 @@ namespace papyrus::Natives
 			return deliver::RecruitCompanionHandler::TakeActions();
 		}
 
+		// FO4AP.TakePendingUniques(): unique weapons to build: form, list count, FLST IDs..., mod count, OMOD IDs...
+		std::vector<std::int32_t> TakePendingUniques(std::monostate)
+		{
+			return deliver::SpawnUniqueHandler::TakePending();
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -154,6 +161,7 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "ReportCompanions"sv, ReportCompanions, true);
 			a_vm->BindNativeMethod(kScript, "ReportHasBeenCompanion"sv, ReportHasBeenCompanion, true);
 			a_vm->BindNativeMethod(kScript, "TakeCompanionActions"sv, TakeCompanionActions, true);
+			a_vm->BindNativeMethod(kScript, "TakePendingUniques"sv, TakePendingUniques, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}
