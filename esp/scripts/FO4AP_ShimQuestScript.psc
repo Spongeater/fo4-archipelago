@@ -128,7 +128,7 @@ Function PollCompanions()
 	If !followers
 		Return
 	EndIf
-	FO4AP.ReportCompanions(BaseID(followers.Companion.GetActorReference()), BaseID(followers.DogmeatCompanion.GetActorReference()))
+	; Former companions first: the DLL treats ReportCompanions as "the report is complete".
 	int[] bases = FO4AP.GetCompanionsToWatch()
 	int i = 0
 	While i < bases.Length
@@ -138,6 +138,7 @@ Function PollCompanions()
 		EndIf
 		i += 1
 	EndWhile
+	FO4AP.ReportCompanions(BaseID(followers.Companion.GetActorReference()), BaseID(followers.DogmeatCompanion.GetActorReference()))
 EndFunction
 
 ; Carry out the companion actions the DLL queued: recruit (the first living record of the list, brought to

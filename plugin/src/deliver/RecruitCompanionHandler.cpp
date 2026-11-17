@@ -48,6 +48,13 @@ namespace deliver
 		return true;
 	}
 
+	// "Has been your companion" comes from the shim's poll (every 5 s). Right after a load that list is empty,
+	// so a companion item waits for the first report rather than recruiting someone who should give caps.
+	std::string RecruitCompanionHandler::WaitReason(const generated::ItemRow&) const
+	{
+		return m_reported ? std::string{} : std::string{ "companions not reported by the shim yet" };
+	}
+
 	void RecruitCompanionHandler::Queue(std::int32_t a_action, const std::vector<std::uint32_t>& a_bases)
 	{
 		std::scoped_lock lock(m_lock);
@@ -66,11 +73,14 @@ namespace deliver
 		}
 		const auto& companion = it->second;
 		state::Unlocks::Add(companion.link);
-		bool hasBeen = false;
+		bool        hasBeen = false;
+		std::size_t known = 0;
 		{
 			std::scoped_lock lock(m_lock);
 			hasBeen = std::ranges::any_of(companion.bases, [&](std::uint32_t a_base) { return m_hasBeen.contains(a_base); });
+			known = m_hasBeen.size();
 		}
+		REX::INFO("Companion: {}: has been a companion {} ({} former companion record(s) known)", companion.name, hasBeen, known);
 		if (hasBeen) {
 			if (auto* player = RE::PlayerCharacter::GetSingleton(); player && m_caps) {
 				player->AddObjectToContainer(m_caps, nullptr, kCapsInstead, nullptr, RE::ITEM_REMOVE_REASON::kNone);
@@ -85,7 +95,13 @@ namespace deliver
 	void RecruitCompanionHandler::ReportCurrent(std::uint32_t a_baseFormID)
 	{
 		auto* self = s_instance.load();
-		if (!self || a_baseFormID == 0) {
+		if (!self) {
+			return;
+		}
+		if (!self->m_reported.exchange(true)) {
+			REX::INFO("Companion: first report from the shim since the load");
+		}
+		if (a_baseFormID == 0) {
 			return;
 		}
 		const auto it = self->m_byBase.find(a_baseFormID);
@@ -129,6 +145,7 @@ namespace deliver
 
 	void RecruitCompanionHandler::OnPreLoad()
 	{
+		m_reported = false;
 		std::scoped_lock lock(m_lock);
 		m_actions.clear();
 		m_hasBeen.clear();

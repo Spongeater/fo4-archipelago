@@ -27,8 +27,9 @@ namespace deliver
 
 		[[nodiscard]] std::string_view Kind() const override { return "recruit_companion"sv; }
 
-		bool AddRow(const generated::ItemRow& a_row) override;
-		void Deliver(const generated::ItemRow& a_row) override;
+		bool                      AddRow(const generated::ItemRow& a_row) override;
+		[[nodiscard]] std::string WaitReason(const generated::ItemRow& a_row) const override;
+		void                      Deliver(const generated::ItemRow& a_row) override;
 		void OnPreLoad() override;
 
 		static constexpr std::int32_t kRecruit = 1;  // recruit the first of the listed records that is alive
@@ -57,6 +58,7 @@ namespace deliver
 		std::vector<std::int32_t>  m_actions;
 		std::set<std::uint32_t>    m_hasBeen;           // records the shim reported as former companions
 		std::set<std::uint32_t>    m_dismissRequested;  // hard mode: asked once until they leave
+		std::atomic<bool>          m_reported{ false };  // the shim has reported since the last load
 
 		static inline std::atomic<RecruitCompanionHandler*> s_instance{ nullptr };
 	};
