@@ -70,6 +70,11 @@ Console test by the user.
 - Magazine whose issues share one perk (Guns and Bullets): `player.removeperk` removes every rank, not one.
 - `player.additem` of a bobblehead does not give its bonus, but the Pip-Boy "Bobbleheads collected" stat still goes up.
 
+## 6c first run (16 Nov 2026)
+
+- `Actor::RemovePerk` from the DLL works on the player, but `GetPerkRank` still reports the old rank right after the call; the removal shows a little later (`player.hasperk` was 0 afterwards). Perk changes must be verified on a later tick.
+- SPECIAL strip and grant through `SetBaseActorValue` work at once (Luck 5 -> 4 on pickup, 4 -> 5 on receipt).
+
 ## Phase 4a gate (13 Nov 2026)
 
 Fresh seed, unbound save at level 3.
