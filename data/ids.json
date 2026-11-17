@@ -949,7 +949,12 @@
     "cq.long_time_coming": 939,
     "ach.lovable": 940,
     "story.kelloggs_house_key": 941,
-    "story.courser_chip": 942
+    "story.courser_chip": 942,
+    "perk.gunslinger.1": 943,
+    "perk.gunslinger.2": 944,
+    "perk.gunslinger.3": 945,
+    "perk.gunslinger.4": 946,
+    "perk.gunslinger.5": 947
   },
   "items": {
     "filler.caps": 1,

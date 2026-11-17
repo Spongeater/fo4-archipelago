@@ -93,6 +93,11 @@ class TestNoStoryItems(Fallout4TestBase):
 
 
 class TestProgressivePerks(Fallout4TestBase):
+    def test_every_slot_is_a_location(self):
+        names = {loc["name"] for loc in self.world.active_locations()}
+        for rank in range(1, 6):
+            self.assertIn(f"Gunslinger Rank {rank}", names)
+
     def test_one_copy_per_rank(self):
         names = pool(self)
         self.assertEqual(names.count("Progressive Gunslinger"), 5)
@@ -105,3 +110,7 @@ class TestNoProgressivePerks(Fallout4TestBase):
 
     def test_not_in_pool(self):
         self.assertNotIn("Progressive Gunslinger", pool(self))
+
+    def test_no_slot_locations(self):
+        names = {loc["name"] for loc in self.world.active_locations()}
+        self.assertNotIn("Gunslinger Rank 1", names)

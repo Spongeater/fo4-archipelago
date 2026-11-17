@@ -171,7 +171,7 @@ namespace generated
 		{ "magazine.wasteland_survival_guide_07", "Wasteland Survival Guide: Water Aerobics for Ghouls", 207, "collectible", "Fallout4.esm", 0x185CC4, 0, "base", "magazine.wasteland_survival_guide_07", "Fallout4.esm", 0x1C63E9, "" },
 		{ "magazine.wasteland_survival_guide_08", "Wasteland Survival Guide: Self-Defense Secrets", 208, "collectible", "Fallout4.esm", 0x185CCA, 0, "base", "magazine.wasteland_survival_guide_08", "Fallout4.esm", 0x1C63EB, "" },
 		{ "magazine.wasteland_survival_guide_09", "Wasteland Survival Guide: Hunting in the Wastes", 209, "collectible", "Fallout4.esm", 0x185CD8, 0, "base", "magazine.wasteland_survival_guide_09", "Fallout4.esm", 0x135F08, "" },
-		{ "perk.gunslinger", "Progressive Gunslinger", 212, "progressive_perk", "FO4Archipelago.esp", 0x00A001, 1, "base", "", "", 0x000000, "" },
+		{ "perk.gunslinger", "Progressive Gunslinger", 212, "progressive_perk", "Fallout4.esm", 0x04A09F, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_acid_25", "Shipment of Acid - 25", 28, "add_form", "Fallout4.esm", 0x1EC133, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_adhesive_25", "Shipment of Adhesive - 25", 29, "add_form", "Fallout4.esm", 0x1EC135, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_adhesive_50", "Shipment of Adhesive - 50", 30, "add_form", "Fallout4.esm", 0x1EC134, 1, "base", "", "", 0x000000, "" },
@@ -238,5 +238,26 @@ namespace generated
 		{ "trap.assaultron", "Assaultron Trap", 89, "spawn_actor", "Fallout4.esm", 0x121D51, 1, "base", "", "", 0x000000, "" },
 		{ "trap.bloatflies", "Bloatfly Swarm Trap", 90, "spawn_actor", "Fallout4.esm", 0x033208, 6, "base", "", "", 0x000000, "" },
 		{ "trap.radstorm", "Radiation Storm Trap", 91, "force_weather", "Fallout4.esm", 0x1C3D5E, 1, "base", "", "", 0x000000, "" },
+	});
+
+	// One row per perk-chart rank. The chart shows a placeholder (the check key's perk_owned form); the real
+	// rank is hidden and granted by its Progressive item: each copy gives the lowest rank the player lacks.
+	struct PerkRankRow
+	{
+		std::string_view key;      // check key of the slot, e.g. "perk.gunslinger.2"
+		std::string_view perk;     // key of the Progressive item that grants it
+		std::int32_t     rank;     // 1..N
+		std::string_view plugin;   // the real rank's plugin ...
+		std::uint32_t    localId;  // ... and local form ID
+		std::string_view edid;     // for logs only
+		std::string_view dlc;      // content pack
+	};
+
+	inline constexpr auto kPerkRanks = std::to_array<PerkRankRow>({
+		{ "perk.gunslinger.1", "perk.gunslinger", 1, "Fallout4.esm", 0x04A09F, "Gunslinger01", "base" },
+		{ "perk.gunslinger.2", "perk.gunslinger", 2, "Fallout4.esm", 0x04A0A9, "Gunslinger02", "base" },
+		{ "perk.gunslinger.3", "perk.gunslinger", 3, "Fallout4.esm", 0x04A0AA, "Gunslinger03", "base" },
+		{ "perk.gunslinger.4", "perk.gunslinger", 4, "Fallout4.esm", 0x06FA1E, "Gunslinger04", "base" },
+		{ "perk.gunslinger.5", "perk.gunslinger", 5, "Fallout4.esm", 0x065E24, "Gunslinger05", "base" },
 	});
 }

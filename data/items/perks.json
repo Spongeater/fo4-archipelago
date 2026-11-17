@@ -1,5 +1,5 @@
 {
-  "_comment": "Progressive perk items: one item per perk, one copy in the pool per rank row in data/perks for the content packs in the seed. Each copy raises the perk's global (a GLOB in FO4Archipelago.esp at the form ID given here, created by tools/xedit/FO4AP_ApplyPerkGates.pas) by 1. Global form IDs come from the block FO4Archipelago.esp:0x00A000-0x00A0FF and, like AP IDs, are never reused.",
+  "_comment": "Progressive perk items: one item per perk, one copy in the pool per rank row of that perk in data/perks for the content packs in the seed. Each copy gives the player the lowest real rank they do not have yet (AddPerk), even without meeting its requirements. handler.form is the perk's rank 1.",
   "category": "progressive_perk",
   "rows": [
     {
@@ -9,8 +9,8 @@
       "classification": "useful",
       "handler": {
         "kind": "progressive_perk",
-        "form": "FO4Archipelago.esp:0x00A001",
-        "edid": "FO4AP_PerkGunslinger",
+        "form": "Fallout4.esm:0x04A09F",
+        "edid": "Gunslinger01",
         "count": 1
       },
       "dlc": "base"

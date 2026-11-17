@@ -220,7 +220,16 @@ namespace net::Client
 						keys.emplace_back(row.link);
 					}
 				}
-				REX::INFO("AP: {} collectible(s) are items in this seed; their pickup bonus is taken back", keys.size());
+				const auto linked = keys.size();
+				// Perk-chart slots that are locations: their real rank comes from the multiworld, not the slot.
+				for (const auto& rank : generated::kPerkRanks) {
+					const auto it = ids.find(rank.key);
+					if (it != ids.end() && (missing.contains(it->second) || checked.contains(it->second))) {
+						keys.emplace_back(rank.key);
+					}
+				}
+				REX::INFO("AP: {} collectible(s) and story item(s) are items in this seed; {} perk slot(s) are locations",
+					linked, keys.size() - linked);
 				state::StripSet::Set(std::move(keys));
 			}
 

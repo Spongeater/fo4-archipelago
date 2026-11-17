@@ -2,15 +2,20 @@
 
 #include "deliver/Handler.h"
 
+#include <mutex>
 #include <unordered_map>
+#include <vector>
 
 namespace deliver
 {
-	// "progressive_perk": each copy of a Progressive <Perk> item raises that perk's global (a GLOB in
-	// FO4Archipelago.esp) by 1. The ESP gates rank N of the perk on GetGlobalValue >= N
-	// (tools/xedit/FO4AP_ApplyPerkGates.pas), so the Nth copy opens rank N; the player still spends perk
-	// points and meets the level and SPECIAL requirements. Global values are stored in the game's save,
-	// and the received-item index keeps a copy from counting twice.
+	// "progressive_perk": the perk chart shows placeholder slots (tools/xedit/FO4AP_ApplyPerkSlots.pas); taking
+	// one sends that slot's check. The real ranks are hidden from the chart and arrive as items: each copy of a
+	// Progressive <Perk> item gives the lowest real rank (generated::kPerkRanks) the player does not have yet,
+	// even without meeting its requirements. Perk changes show up a moment late (6c finding), so each grant is
+	// checked on later ticks and logged.
+	//
+	// Not in this seed (Progressive Perks off, or never connected): taking a slot gives its real rank at once,
+	// so the chart plays like the base game.
 	class ProgressivePerkHandler final : public Handler
 	{
 	public:
@@ -18,8 +23,33 @@ namespace deliver
 
 		bool AddRow(const generated::ItemRow& a_row) override;
 		void Deliver(const generated::ItemRow& a_row) override;
+		void Update() override;
+		void OnPreLoad() override;
 
 	private:
-		std::unordered_map<std::string_view, RE::TESGlobal*> m_globals;  // row key -> the perk's global
+		struct Rank
+		{
+			std::string_view slotKey;  // the slot's check key
+			std::int32_t     rank;
+			RE::BGSPerk*     perk;     // the real rank
+		};
+
+		struct Pending
+		{
+			const Rank*                           rank;
+			std::string_view                      why;  // for logs: item name or "slot taken"
+			std::chrono::steady_clock::time_point deadline;
+		};
+
+		void Grant(const Rank& a_rank, std::string_view a_why);
+		void OnCheck(std::string_view a_key);  // CheckQueue sink: slot taken while not in the seed
+
+		std::unordered_map<std::string_view, std::vector<Rank>> m_byPerk;  // item key -> ranks 1..N in order
+		std::unordered_map<std::string_view, const Rank*>       m_bySlot;  // slot check key -> its rank
+		bool                                                    m_sinkAdded{ false };
+
+		std::mutex           m_lock;  // m_queued: the check sink may run on another thread
+		std::vector<const Rank*> m_queued;   // slots taken outside the seed, granted on the next tick
+		std::vector<Pending> m_pending;  // game task only: grants waiting to show up
 	};
 }

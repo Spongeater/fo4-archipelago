@@ -144,9 +144,10 @@ class StoryItems(DefaultOnToggle):
 
 
 class ProgressivePerks(DefaultOnToggle):
-    """Every perk rank on the perk chart is locked until its item arrives: one Progressive <Perk> item per rank,
-    for example five Progressive Gunslinger. Each copy unlocks the next rank; you still spend perk points and
-    meet the level and SPECIAL requirements. Off: the perk chart works as in the base game."""
+    """Every slot on the perk chart (one per rank) is a check: spending a perk point there sends it, with the same
+    level and SPECIAL requirements as the real rank. The real ranks are items: one Progressive <Perk> per rank,
+    for example five Progressive Gunslinger. Each copy gives the next rank, even if you do not meet its
+    requirements yet. Off: the perk chart works as in the base game."""
     display_name = "Progressive Perks"
 
 
@@ -264,7 +265,8 @@ class Fallout4Options(PerGameCommonOptions):
 
 
 # Location category -> the option (field name above) that turns it on.
-CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "story_item": "story_items", "achievement": "achievements",
+CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "story_item": "story_items",
+                    "perk_rank": "progressive_perks", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
                     "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
                     "companion_quest": "companion_quests",

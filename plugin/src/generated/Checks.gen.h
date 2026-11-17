@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "0f485326fe45";
+	inline constexpr std::string_view kDataHash = "413dc4dc99d0";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1018,5 +1018,10 @@ namespace generated
 		{ "radiant.railroad_08", "Railroad Radiant 8", 933, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.railroad" },
 		{ "radiant.railroad_09", "Railroad Radiant 9", 934, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.railroad" },
 		{ "radiant.railroad_10", "Railroad Radiant 10", 935, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.railroad" },
+		{ "perk.gunslinger.1", "Gunslinger Rank 1", 943, "perk_owned", "FO4Archipelago.esp", 0x00B001, "FO4AP_Slot_Gunslinger1", -1, "base", "", 0x000000, 0, "" },
+		{ "perk.gunslinger.2", "Gunslinger Rank 2", 944, "perk_owned", "FO4Archipelago.esp", 0x00B002, "FO4AP_Slot_Gunslinger2", -1, "base", "", 0x000000, 0, "" },
+		{ "perk.gunslinger.3", "Gunslinger Rank 3", 945, "perk_owned", "FO4Archipelago.esp", 0x00B003, "FO4AP_Slot_Gunslinger3", -1, "base", "", 0x000000, 0, "" },
+		{ "perk.gunslinger.4", "Gunslinger Rank 4", 946, "perk_owned", "FO4Archipelago.esp", 0x00B004, "FO4AP_Slot_Gunslinger4", -1, "base", "", 0x000000, 0, "" },
+		{ "perk.gunslinger.5", "Gunslinger Rank 5", 947, "perk_owned", "FO4Archipelago.esp", 0x00B005, "FO4AP_Slot_Gunslinger5", -1, "base", "", 0x000000, 0, "" },
 	});
 }

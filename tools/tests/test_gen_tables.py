@@ -176,23 +176,30 @@ class GenTablesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gt.check_link(bad, locs)
 
-    def test_progressive_copies_and_gate_list(self):
+    def test_progressive_copies_slots_and_rank_table(self):
         item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",
-                "handler": {"kind": "progressive_perk", "form": "FO4Archipelago.esp:0x00A001", "edid": "FO4AP_PerkGunslinger"}}
+                "handler": {"kind": "progressive_perk", "form": "Fallout4.esm:0x04A09F"}}
+
         def rank(n, dlc="base"):
             return {"key": f"perk.gunslinger.{n}", "perk": "perk.gunslinger", "rank": n, "dlc": dlc,
-                    "game": {"edid": f"Gunslinger0{n}", "form": f"Fallout4.esm:0x04A0{n:02X}"}}
+                    "game": {"edid": f"FO4AP_Slot_Gunslinger{n}", "form": f"FO4Archipelago.esp:0x00B00{n}"},
+                    "real": {"edid": f"Gunslinger0{n}", "form": f"Fallout4.esm:0x04A0{n:02X}"}}
+
         out = gt.with_copies([item], [rank(1), rank(2), rank(3, "far_harbor")])
         self.assertEqual(out[0]["copies"], {"base": 2, "far_harbor": 1})
-        gates = gt.render_perk_gates(out, [rank(2), rank(1)])
-        self.assertIn(TAB.join(["00A001", "FO4AP_PerkGunslinger", "Fallout4.esm", "04A001", "1", "Gunslinger01"]) + NEWLINE, gates)
-        self.assertLess(gates.index(TAB + "1" + TAB + "Gunslinger01"), gates.index(TAB + "2" + TAB + "Gunslinger02"))  # sorted by rank
+        slots = gt.render_perk_slots([rank(2), rank(1), rank(3)])
+        # Sorted by rank; each slot names the next one, and the last wraps to rank 1 (the chart's ring).
+        self.assertIn(TAB.join(["00B001", "FO4AP_Slot_Gunslinger1", "Fallout4.esm", "04A001", "1", "Gunslinger01", "00B002"]), slots)
+        self.assertIn(TAB.join(["00B003", "FO4AP_Slot_Gunslinger3", "Fallout4.esm", "04A003", "3", "Gunslinger03", "00B001"]), slots)
+        self.assertLess(slots.index("FO4AP_Slot_Gunslinger1"), slots.index("FO4AP_Slot_Gunslinger2"))
+        table = gt.render_items_cpp([], REGISTRY, [rank(2), rank(1)])
+        self.assertIn('{ "perk.gunslinger.1", "perk.gunslinger", 1, "Fallout4.esm", 0x04A001, "Gunslinger01", "base" },', table)
         with self.assertRaises(ValueError):  # a gap in the ranks
             gt.with_copies([item], [rank(1), rank(3)])
         with self.assertRaises(ValueError):  # a rank of an unknown perk
             gt.with_copies([item], [{**rank(1), "perk": "perk.none"}])
-        with self.assertRaises(ValueError):  # globals live in our own ESP
-            gt.render_perk_gates([{**item, "handler": {**item["handler"], "form": "Fallout4.esm:0x00A001"}}], [rank(1)])
+        with self.assertRaises(ValueError):  # placeholders live in our own ESP
+            gt.render_perk_slots([{**rank(1), "game": {"edid": "X", "form": "Fallout4.esm:0x00B001"}}])
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 # Folders under data/ that hold location rows. Add a folder here when a new kind of list appears.
-LOCATION_FOLDERS = ("quests", "collectibles", "achievements", "locations", "radiant")
+LOCATION_FOLDERS = ("quests", "collectibles", "achievements", "locations", "radiant", "perks")
 ITEM_FOLDERS = ("items",)
 
 
@@ -35,8 +35,8 @@ def item_rows(root: Path) -> list[dict]:
 
 
 def perk_rank_rows(root: Path) -> list[dict]:
-    """data/perks/*.json: one row per perk-chart rank ({"key", "perk", "rank", "game": {"edid", "form"}, "dlc"}).
-    A rank's "perk" is the key of its Progressive item in data/items/perks.json."""
+    """data/perks/*.json: one location row per perk-chart slot (rank). game is the placeholder perk on the
+    chart, real the hidden real rank; "perk" is the key of the Progressive item in data/items/perks.json."""
     return _rows(root, ("perks",))
 
 

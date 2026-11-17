@@ -1,75 +1,140 @@
 {
-  "_comment": "Hand-curated perk-chart ranks, one row per rank (from the Fallout wiki's perk page, data/dump/wiki). Each rank is gated by its perk's global (Progressive <Perk> items, data/items/perks.json): rank N needs the global at N or more. DLC ranks get their own rows with their dlc tag. Phase 6f makes each rank a location as well. Forms checked by tools/validate_forms.py. Spike: Gunslinger only; the rest follows once the gate works in game.",
+  "_comment": "Perk-chart slots, one row per rank (hand-curated from the Fallout wiki's perk page, data/dump/wiki). Each slot is a location: the chart shows a placeholder perk (game: created in FO4Archipelago.esp at a reserved form ID, block 0x00B000-0x00B3FF, never reused) with the real rank's position, level and SPECIAL requirement; taking it sends the check. The real rank (real) is hidden from the chart and granted by the perk's Progressive item (data/items/perks.json): the Nth copy gives rank N. DLC ranks get their own rows with their dlc tag. Made by tools/xedit/FO4AP_ApplyPerkSlots.pas; forms checked by tools/validate_forms.py. Spike: Gunslinger only.",
   "category": "perk_rank",
   "rows": [
     {
       "key": "perk.gunslinger.1",
+      "name": "Gunslinger Rank 1",
+      "kind": "location",
       "perk": "perk.gunslinger",
       "rank": 1,
-      "name": "Gunslinger Rank 1",
       "slot": "AGI 1",
       "level": 0,
       "game": {
+        "edid": "FO4AP_Slot_Gunslinger1",
+        "form": "FO4Archipelago.esp:0x00B001"
+      },
+      "real": {
         "edid": "Gunslinger01",
         "form": "Fallout4.esm:0x04A09F",
         "name": "Gunslinger"
       },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
       "dlc": "base"
     },
     {
       "key": "perk.gunslinger.2",
+      "name": "Gunslinger Rank 2",
+      "kind": "location",
       "perk": "perk.gunslinger",
       "rank": 2,
-      "name": "Gunslinger Rank 2",
       "slot": "AGI 1",
       "level": 7,
       "game": {
+        "edid": "FO4AP_Slot_Gunslinger2",
+        "form": "FO4Archipelago.esp:0x00B002"
+      },
+      "real": {
         "edid": "Gunslinger02",
         "form": "Fallout4.esm:0x04A0A9",
         "name": "Gunslinger"
       },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
       "dlc": "base"
     },
     {
       "key": "perk.gunslinger.3",
+      "name": "Gunslinger Rank 3",
+      "kind": "location",
       "perk": "perk.gunslinger",
       "rank": 3,
-      "name": "Gunslinger Rank 3",
       "slot": "AGI 1",
       "level": 15,
       "game": {
+        "edid": "FO4AP_Slot_Gunslinger3",
+        "form": "FO4Archipelago.esp:0x00B003"
+      },
+      "real": {
         "edid": "Gunslinger03",
         "form": "Fallout4.esm:0x04A0AA",
         "name": "Gunslinger"
       },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
       "dlc": "base"
     },
     {
       "key": "perk.gunslinger.4",
+      "name": "Gunslinger Rank 4",
+      "kind": "location",
       "perk": "perk.gunslinger",
       "rank": 4,
-      "name": "Gunslinger Rank 4",
       "slot": "AGI 1",
       "level": 27,
       "game": {
+        "edid": "FO4AP_Slot_Gunslinger4",
+        "form": "FO4Archipelago.esp:0x00B004"
+      },
+      "real": {
         "edid": "Gunslinger04",
         "form": "Fallout4.esm:0x06FA1E",
         "name": "Gunslinger"
       },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
       "dlc": "base"
     },
     {
       "key": "perk.gunslinger.5",
+      "name": "Gunslinger Rank 5",
+      "kind": "location",
       "perk": "perk.gunslinger",
       "rank": 5,
-      "name": "Gunslinger Rank 5",
       "slot": "AGI 1",
       "level": 42,
       "game": {
+        "edid": "FO4AP_Slot_Gunslinger5",
+        "form": "FO4Archipelago.esp:0x00B005"
+      },
+      "real": {
         "edid": "Gunslinger05",
         "form": "Fallout4.esm:0x065E24",
         "name": "Gunslinger"
       },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
       "dlc": "base"
     }
   ]

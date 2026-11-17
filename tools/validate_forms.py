@@ -44,7 +44,7 @@ RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC", "KEYM"}, "kill_count": {"RA
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
                       "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"},
-                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"GLOB"}}
+                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"PERK"}}
 # Records this project creates itself (perk globals, by FO4AP_ApplyPerkGates.pas): missing from an older
 # export is a warning, not an error.
 OWN_PLUGIN = "fo4archipelago.esp"
@@ -61,6 +61,7 @@ class DumpObject:
     name: str
     keywords: list[str]
     data: str = ""  # the export's free-form data column, e.g. a BOOK's "Teaches=EDID "Name" [PERK:00092A82]"
+    winning: str = ""  # plugin whose copy won (the data column comes from it)
 
     @property
     def form(self) -> str:
@@ -84,7 +85,8 @@ def load_dump(path: Path) -> list[DumpObject]:
     # QUOTE_NONE: names contain quotes that are not CSV quoting.
     reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
     return [DumpObject(r["signature"], r["plugin"], r["local_id"].upper(), r["edid"], r["name"],
-                       [k for k in (r["keywords"] or "").split(",") if k], r.get("data") or "") for r in reader]
+                       [k for k in (r["keywords"] or "").split(",") if k], r.get("data") or "",
+                       r.get("winning_plugin") or "") for r in reader]
 
 
 def load_lists(root: Path) -> dict[Path, dict]:
@@ -159,20 +161,34 @@ def check_perk(key: str, handler: dict, rec: DumpObject, by_edid: dict[str, list
     return Result(key, "ok", "", rec)
 
 
-def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
-    """A perk-chart rank (data/perks): game.form must be the playable PERK that game.edid names."""
-    key, game = row["key"], row.get("game", {})
-    matches = [o for o in by_edid.get(game.get("edid", "").lower(), []) if o.signature == "PERK"]
+def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> list[Result]:
+    """A perk-chart slot (data/perks): real must be the PERK real.edid names, on the chart in the base game
+    (playable, unless our own ESP hid it); game is the placeholder in FO4Archipelago.esp, which only exists
+    once FO4AP_ApplyPerkSlots.pas has run (missing = warning)."""
+    key, real, slot = row["key"], row.get("real", {}), row.get("game", {})
+    results = []
+    matches = [o for o in by_edid.get(real.get("edid", "").lower(), []) if o.signature == "PERK"]
     if len(matches) != 1:
-        return Result(key, "error", f"{len(matches)} PERK records with editor ID {game.get('edid')!r}")
-    rec = matches[0]
-    if form_key(game.get("form", "")) != form_key(rec.form):
-        return Result(key, "error", f"{rec.edid} is {rec.form}, row says {game.get('form')}", rec)
-    if "Playable=True" not in rec.data:
-        return Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec)
-    if game.get("name") is not None and game["name"] != rec.name:
-        return Result(key, "warn", f"in-game name is now {rec.name!r}, list says {game['name']!r}", rec)
-    return Result(key, "ok", "", rec)
+        results.append(Result(key, "error", f"{len(matches)} PERK records with editor ID {real.get('edid')!r}"))
+    else:
+        rec = matches[0]
+        hidden_by_us = rec.winning.lower() == OWN_PLUGIN
+        if form_key(real.get("form", "")) != form_key(rec.form):
+            results.append(Result(key, "error", f"{rec.edid} is {rec.form}, row says {real.get('form')}", rec))
+        elif "Playable=True" not in rec.data and not hidden_by_us:
+            results.append(Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec))
+        elif real.get("name") is not None and real["name"] != rec.name:
+            results.append(Result(key, "warn", f"in-game name is now {rec.name!r}, list says {real['name']!r}", rec))
+        else:
+            results.append(Result(key, "ok", "", rec))
+    slots = [o for o in by_edid.get(slot.get("edid", "").lower(), []) if o.signature == "PERK"]
+    if not slots:
+        results.append(Result(f"{key} (slot)", "warn", f"{slot.get('edid')} not in the export yet (created by FO4AP_ApplyPerkSlots.pas)"))
+    elif len(slots) > 1 or form_key(slot.get("form", "")) != form_key(slots[0].form):
+        results.append(Result(f"{key} (slot)", "error", f"{slot.get('edid')} is not at {slot.get('form')}"))
+    else:
+        results.append(Result(f"{key} (slot)", "ok", "", slots[0]))
+    return results
 
 
 def unlisted(objects: list[DumpObject], listed: set[str]) -> list[DumpObject]:
@@ -249,10 +265,10 @@ def main() -> int:
         for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
             results.append(check_item(row, by_edid))
 
-    # Perk-chart ranks (data/perks): checked only.
+    # Perk-chart slots (data/perks): checked only.
     for path in sorted((args.root / "data" / "perks").glob("*.json")):
         for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
-            results.append(check_rank(row, by_edid))
+            results += check_rank(row, by_edid)
 
     extra = unlisted(objects, listed)
     report = args.root / REPORT

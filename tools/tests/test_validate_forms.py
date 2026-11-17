@@ -92,22 +92,31 @@ class ValidateCollectibleItemsTest(unittest.TestCase):
 
 
 
-class ValidatePerkRanksTest(unittest.TestCase):
-    def rank(self, edid, form):
-        return {"key": "k", "game": {"edid": edid, "form": form, "name": "Gunslinger"}}
+class ValidatePerkSlotsTest(unittest.TestCase):
+    def slot(self, edid, form, slot_edid="FO4AP_Slot_Gunslinger1", slot_form="FO4Archipelago.esp:0x00B001"):
+        return {"key": "k", "real": {"edid": edid, "form": form, "name": "Gunslinger"},
+                "game": {"edid": slot_edid, "form": slot_form}}
 
-    def test_playable_rank(self):
-        self.assertEqual(vc.check_rank(self.rank("Gunslinger01", "Fallout4.esm:0x04A09F"), BY_EDID).status, "ok")
+    def statuses(self, row, by_edid=None):
+        return [r.status for r in vc.check_rank(row, by_edid or BY_EDID)]
+
+    def test_playable_rank_and_missing_slot(self):
+        # The placeholder does not exist until the xEdit script ran: a warning, not an error.
+        self.assertEqual(self.statuses(self.slot("Gunslinger01", "Fallout4.esm:0x04A09F")), ["ok", "warn"])
 
     def test_errors(self):
-        self.assertEqual(vc.check_rank(self.rank("Gunslinger01", "Fallout4.esm:0x000001"), BY_EDID).status, "error")
-        self.assertEqual(vc.check_rank(self.rank("CourserGunslinger01", "Fallout4.esm:0x20AEE9"), BY_EDID).status, "error")
-        self.assertEqual(vc.check_rank(self.rank("NoSuchPerk", "Fallout4.esm:0x04A09F"), BY_EDID).status, "error")
+        self.assertEqual(self.statuses(self.slot("Gunslinger01", "Fallout4.esm:0x000001"))[0], "error")
+        self.assertEqual(self.statuses(self.slot("CourserGunslinger01", "Fallout4.esm:0x20AEE9"))[0], "error")
+        self.assertEqual(self.statuses(self.slot("NoSuchPerk", "Fallout4.esm:0x04A09F"))[0], "error")
 
-    def test_own_global_not_exported_yet_is_a_warning(self):
-        item = {"key": "k", "handler": {"kind": "progressive_perk", "edid": "FO4AP_PerkGunslinger",
-                                         "form": "FO4Archipelago.esp:0x00A001"}}
-        self.assertEqual(vc.check_item(item, BY_EDID).status, "warn")
+    def test_hidden_by_our_esp_and_slot_present(self):
+        hidden = vc.DumpObject("PERK", "Fallout4.esm", "04A09F", "Gunslinger01", "Gunslinger", [],
+                               "Trait=False; Level=0; Num Ranks=5; Playable=False; Hidden=False", "FO4Archipelago.esp")
+        slot = vc.DumpObject("PERK", "FO4Archipelago.esp", "00B001", "FO4AP_Slot_Gunslinger1", "Gunslinger", [])
+        by_edid = {"gunslinger01": [hidden], "fo4ap_slot_gunslinger1": [slot]}
+        self.assertEqual(self.statuses(self.slot("Gunslinger01", "Fallout4.esm:0x04A09F"), by_edid), ["ok", "ok"])
+        moved = self.slot("Gunslinger01", "Fallout4.esm:0x04A09F", slot_form="FO4Archipelago.esp:0x00B002")
+        self.assertEqual(self.statuses(moved, by_edid), ["ok", "error"])
 
 
 if __name__ == "__main__":
