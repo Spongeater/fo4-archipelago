@@ -1,6 +1,7 @@
 #include "core/GameInfo.h"
 #include "core/Messaging.h"
 #include "core/Settings.h"
+#include "deliver/SlotNames.h"
 #include "deliver/Registry.h"
 #include "detect/Registry.h"
 #include "net/Client.h"
@@ -29,7 +30,8 @@ namespace
 F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 {
 	// Opens Documents/My Games/Fallout4/F4SE/FO4Archipelago.log and sets up the interfaces.
-	F4SE::Init(a_f4se);
+	// The trampoline is a small block of executable memory near the game's code, for the description hook.
+	F4SE::Init(a_f4se, { .trampoline = true, .trampolineSize = 64 });
 
 	REX::INFO("FO4Archipelago {} loading", F4SE::GetPluginVersion().string());
 
@@ -45,6 +47,7 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 	// Detectors report into the queue; the queue drops repeats.
 	detect::Registry::Build([](std::string_view a_key) { state::CheckQueue::Add(a_key); });
 	deliver::Registry::Build();
+	deliver::SlotNames::InstallDescriptionHook();
 
 	if (!core::Messaging::Register()) {
 		return false;
