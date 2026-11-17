@@ -54,13 +54,64 @@ namespace net::Client
 			return ids;
 		}
 
+		// apclientpp keeps every game's item names but cannot list them. This store wraps its default cache
+		// (same files, same behaviour) and notes each game's item names as data packages are loaded or saved,
+		// so a trap in a perk slot can borrow the name of another item from the receiving player's game.
+		class ItemNameStore final : public APDataPackageStore
+		{
+		public:
+			bool load(const std::string& a_game, const std::string& a_checksum, json& a_data) override
+			{
+				const bool ok = m_inner.load(a_game, a_checksum, a_data);
+				if (ok) {
+					Note(a_game, a_data);
+				}
+				return ok;
+			}
+
+			bool save(const std::string& a_game, const json& a_data) override
+			{
+				Note(a_game, a_data);
+				return m_inner.save(a_game, a_data);
+			}
+
+			// Item names of a game that do not mention traps, sorted; empty if the game is unknown.
+			[[nodiscard]] const std::vector<std::string>& NonTrapNames(const std::string& a_game) const
+			{
+				static const std::vector<std::string> none;
+				const auto                            it = m_names.find(a_game);
+				return it != m_names.end() ? it->second : none;
+			}
+
+		private:
+			void Note(const std::string& a_game, const json& a_data)
+			{
+				if (!a_data.contains("item_name_to_id")) {
+					return;
+				}
+				std::vector<std::string> names;
+				for (const auto& [name, id] : a_data["item_name_to_id"].items()) {
+					std::string lower = name;
+					std::ranges::transform(lower, lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+					if (lower.find("trap") == std::string::npos) {
+						names.push_back(name);
+					}
+				}
+				std::ranges::sort(names);
+				m_names[a_game] = std::move(names);
+			}
+
+			DefaultDataPackageStore                         m_inner;
+			std::map<std::string, std::vector<std::string>> m_names;  // game -> item names without traps
+		};
+
 		// Everything below runs on the network thread only.
 		class Session
 		{
 		public:
 			Session(const core::Settings::Values& a_settings, std::string a_uuid, std::string a_certStore) :
 				m_settings(a_settings),
-				m_ap(a_uuid, kGame, a_settings.server, a_certStore)
+				m_ap(a_uuid, kGame, a_settings.server, a_certStore, &m_itemNames)
 			{
 				m_ap.set_socket_connected_handler([] { REX::INFO("AP: socket connected"); });
 				m_ap.set_socket_error_handler([](const std::string& a_err) { REX::WARN("AP: socket error: {}", a_err); });
@@ -143,6 +194,7 @@ namespace net::Client
 				REX::INFO("AP: connected as {} (player {}), seed {}", m_ap.get_slot(), m_ap.get_player_number(), m_ap.get_seed());
 				m_verified = false;  // verify the save against this seed on the next tick
 				m_goalSent = false;
+				m_disguiseTraps = a_slotData.value("disguise_trap_names", true);
 				m_blockedSeed.clear();
 				deliver::Inbox::Reset();  // the server now resends every item from index 0
 
@@ -240,12 +292,27 @@ namespace net::Client
 					if (it == keys.end()) {
 						continue;
 					}
-					entries.push_back({ std::string(it->second), m_ap.get_item_name(item.item, m_ap.get_player_game(item.player)),
-						m_ap.get_player_alias(item.player), item.flags });
+					const auto& game = m_ap.get_player_game(item.player);
+					auto        name = m_ap.get_item_name(item.item, game);
+					if (m_disguiseTraps && (item.flags & APClient::ItemFlags::FLAG_TRAP)) {
+						name = Disguise(game, it->second, name);
+					}
+					entries.push_back({ std::string(it->second), std::move(name), m_ap.get_player_alias(item.player), item.flags });
 				}
 				REX::INFO("AP: {} perk slot(s) scouted", entries.size());
 				state::SlotItems::Set(std::move(entries));
 				deliver::SlotNames::ApplyLater();
+			}
+
+			// Another item name of the same game, picked by the slot key so a slot keeps its disguise across reloads.
+			std::string Disguise(const std::string& a_game, std::string_view a_slotKey, const std::string& a_real) const
+			{
+				const auto& names = m_itemNames.NonTrapNames(a_game);
+				if (names.empty()) {
+					REX::WARN("AP: no item names known for {}; {} keeps its real name", a_game, a_real);
+					return a_real;
+				}
+				return names[std::hash<std::string_view>{}(a_slotKey) % names.size()];
 			}
 
 			// A collectible is an item in this seed when its location is: then its in-game bonus gets stripped.
@@ -327,7 +394,9 @@ namespace net::Client
 			}
 
 			const core::Settings::Values& m_settings;
+			ItemNameStore                 m_itemNames;  // declared before m_ap: m_ap uses it from construction on
 			APClient                      m_ap;
+			bool                          m_disguiseTraps{ true };  // slot data "disguise_trap_names"
 			std::vector<std::string>      m_goalKeys;
 			std::string                   m_blockedSeed;
 			bool                          m_verified{ false };

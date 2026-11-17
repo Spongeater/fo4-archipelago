@@ -230,6 +230,13 @@ class TrapPercentage(Range):
     default = 15
 
 
+class DisguiseTrapNames(DefaultOnToggle):
+    """A perk-chart slot that holds a trap shows the name of another real item from the receiving player's game
+    (for this game, for example, "Synth Trap" could show as "Plasma Grenade"), so you cannot tell traps apart
+    before spending the point. The slot's description always reads like filler."""
+    display_name = "Disguise Trap Names"
+
+
 @dataclass
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
@@ -262,6 +269,7 @@ class Fallout4Options(PerGameCommonOptions):
     cleared_locations: ClearedLocations
     cleared_location_count: ClearedLocationCount
     trap_percentage: TrapPercentage
+    disguise_trap_names: DisguiseTrapNames
 
 
 # Location category -> the option (field name above) that turns it on.

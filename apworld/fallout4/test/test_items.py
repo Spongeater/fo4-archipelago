@@ -114,3 +114,15 @@ class TestNoProgressivePerks(Fallout4TestBase):
     def test_no_slot_locations(self):
         names = {loc["name"] for loc in self.world.active_locations()}
         self.assertNotIn("Gunslinger Rank 1", names)
+
+
+class TestDisguiseTrapNames(Fallout4TestBase):
+    def test_on_by_default_in_slot_data(self):
+        self.assertTrue(self.world.fill_slot_data()["disguise_trap_names"])
+
+
+class TestDisguiseTrapNamesOff(Fallout4TestBase):
+    options = {"disguise_trap_names": False}
+
+    def test_off_in_slot_data(self):
+        self.assertFalse(self.world.fill_slot_data()["disguise_trap_names"])

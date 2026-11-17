@@ -84,4 +84,5 @@ class Fallout4World(World):
             "goals": sorted(self.options.goals.value),
             "base_game_faction": self.faction,
             "goal_keys": goal_keys,
+            "disguise_trap_names": bool(self.options.disguise_trap_names.value),
         }
