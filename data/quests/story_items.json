@@ -1,0 +1,44 @@
+{
+  "_comment": "Story items as checks: picking up the real item sends the check. When the matching item (data/items/story_items.json) is in the seed, the DLL takes the picked-up item back until AP sends it, so the quest waits for the multiworld. Hand-curated; forms checked by tools/validate_forms.py.",
+  "category": "story_item",
+  "rows": [
+    {
+      "key": "story.kelloggs_house_key",
+      "name": "Kellogg's House Key",
+      "kind": "location",
+      "game": {
+        "edid": "DmndKelloggKey",
+        "form": "Fallout4.esm:0x0F7EEC",
+        "name": "Kellogg's House Key"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.courser_chip",
+      "name": "Courser Chip",
+      "kind": "location",
+      "game": {
+        "edid": "MQ205_CourserChip",
+        "form": "Fallout4.esm:0x06D0E8",
+        "name": "Courser Chip"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    }
+  ]
+}

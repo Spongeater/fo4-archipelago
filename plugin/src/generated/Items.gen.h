@@ -211,6 +211,8 @@ namespace generated
 		{ "filler.shipment_wood_50", "Shipment of Wood - 50", 65, "add_form", "Fallout4.esm", 0x1EC152, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_wood_100", "Shipment of Wood - 100", 66, "add_form", "Fallout4.esm", 0x1EC153, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_wood_250", "Shipment of Wood - 250", 67, "add_form", "Fallout4.esm", 0x24A068, 1, "base", "", "", 0x000000, "" },
+		{ "story.kelloggs_house_key", "Kellogg's House Key", 210, "story_item", "Fallout4.esm", 0x0F7EEC, 1, "base", "story.kelloggs_house_key", "", 0x000000, "" },
+		{ "story.courser_chip", "Courser Chip", 211, "story_item", "Fallout4.esm", 0x06D0E8, 1, "base", "story.courser_chip", "", 0x000000, "" },
 		{ "filler.frag_grenade", "Fragmentation Grenade", 68, "add_form", "Fallout4.esm", 0x0EEBED, 2, "base", "", "", 0x000000, "" },
 		{ "filler.molotov", "Molotov Cocktail", 69, "add_form", "Fallout4.esm", 0x10C3C6, 2, "base", "", "", 0x000000, "" },
 		{ "filler.baseball_grenade", "Baseball Grenade", 70, "add_form", "Fallout4.esm", 0x107BD6, 2, "base", "", "", 0x000000, "" },

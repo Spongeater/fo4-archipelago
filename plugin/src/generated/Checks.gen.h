@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "7744b81d71b9";
+	inline constexpr std::string_view kDataHash = "6c01e034ff95";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -195,6 +195,8 @@ namespace generated
 		{ "sq.a_house_divided", "A House Divided", 849, "quest_completed", "Fallout4.esm", 0x0B2D47, "InstM03", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.building_a_better_crop", "Building a Better Crop", 850, "quest_completed", "Fallout4.esm", 0x0986C7, "InstM01", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.plugging_a_leak", "Plugging a Leak", 851, "quest_completed", "Fallout4.esm", 0x0A8257, "InstM02", -1, "base", "", 0x000000, 0, "" },
+		{ "story.kelloggs_house_key", "Kellogg's House Key", 941, "item_acquired", "Fallout4.esm", 0x0F7EEC, "DmndKelloggKey", -1, "base", "", 0x000000, 0, "" },
+		{ "story.courser_chip", "Courser Chip", 942, "item_acquired", "Fallout4.esm", 0x06D0E8, "MQ205_CourserChip", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.strength", "Strength Bobblehead", 58, "item_acquired", "Fallout4.esm", 0x178B63, "BobbleHead_Strength", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.perception", "Perception Bobblehead", 59, "item_acquired", "Fallout4.esm", 0x178B5D, "BobbleHead_Perception", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.endurance", "Endurance Bobblehead", 60, "item_acquired", "Fallout4.esm", 0x178B55, "BobbleHead_Endurance", -1, "base", "", 0x000000, 0, "" },

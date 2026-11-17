@@ -1,0 +1,8 @@
+{
+  "_comment": "Story items: the real item, sent by AP. Linked to the location of the same key: picking the item up in the game sends that check and the DLL takes it back until this item arrives (story_item handler). Kellogg's House Key opens Kellogg's door (Master lock otherwise); the Courser Chip is needed to decode it (ESP conditions, phase 6d).",
+  "category": "story_item",
+  "rows": [
+    { "key": "story.kelloggs_house_key", "name": "Kellogg's House Key", "kind": "item", "classification": "progression", "link": "story.kelloggs_house_key", "handler": { "kind": "story_item", "form": "Fallout4.esm:0x0F7EEC", "edid": "DmndKelloggKey", "count": 1 }, "dlc": "base" },
+    { "key": "story.courser_chip", "name": "Courser Chip", "kind": "item", "classification": "progression", "link": "story.courser_chip", "handler": { "kind": "story_item", "form": "Fallout4.esm:0x06D0E8", "edid": "MQ205_CourserChip", "count": 1 }, "dlc": "base" }
+  ]
+}

@@ -947,7 +947,9 @@
     "cq.emergent_behavior": 937,
     "cq.long_road_ahead": 938,
     "cq.long_time_coming": 939,
-    "ach.lovable": 940
+    "ach.lovable": 940,
+    "story.kelloggs_house_key": 941,
+    "story.courser_chip": 942
   },
   "items": {
     "filler.caps": 1,
@@ -1158,7 +1160,9 @@
     "magazine.wasteland_survival_guide_06": 206,
     "magazine.wasteland_survival_guide_07": 207,
     "magazine.wasteland_survival_guide_08": 208,
-    "magazine.wasteland_survival_guide_09": 209
+    "magazine.wasteland_survival_guide_09": 209,
+    "story.kelloggs_house_key": 210,
+    "story.courser_chip": 211
   },
   "retired": {
     "locations": {

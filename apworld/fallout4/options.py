@@ -136,6 +136,13 @@ class PerkMagazines(DefaultOnToggle):
     display_name = "Perk Magazines"
 
 
+class StoryItems(DefaultOnToggle):
+    """Story items that unlock main-quest progress become items: Kellogg's House Key and the Courser Chip.
+    Picking one up in the game sends a check, and the game only lets you keep it once the multiworld has sent
+    it to you. Kellogg's door can still be picked at Master level. Off: the items work as in the base game."""
+    display_name = "Story Items"
+
+
 class Achievements(DefaultOnToggle):
     """Checks named after base-game achievements: the level achievements (5, 10, 25, 50), the kill
     achievements Masshole (300 people), Animal Control (300 creatures) and ...The Harder They Fall
@@ -235,6 +242,7 @@ class Fallout4Options(PerGameCommonOptions):
     misc_radiant_count: MiscRadiantCount
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
+    story_items: StoryItems
     achievements: Achievements
     touchdown: Touchdown
     legendary_kills: LegendaryKills
@@ -248,7 +256,7 @@ class Fallout4Options(PerGameCommonOptions):
 
 
 # Location category -> the option (field name above) that turns it on.
-CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "achievement": "achievements",
+CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazines", "story_item": "story_items", "achievement": "achievements",
                     "unique_kill": "unique_kills", "location": "location_discovery", "touchdown": "touchdown",
                     "legendary_kill": "legendary_kills", "workshop": "workshops", "side_quest": "side_quests", "misc_quest": "misc_quests",
                     "companion_quest": "companion_quests",

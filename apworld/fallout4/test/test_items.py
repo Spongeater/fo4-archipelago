@@ -21,8 +21,8 @@ class TestItemPoolDefault(Fallout4TestBase):
         names = pool(self)
         self.assertIn("Luck Bobblehead", names)
         self.assertIn("Guns & Bullets: The Future of Hunting?", names)
-        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98)
-        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98)  # each exactly once
+        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98 + 2)  # + 2 story items
+        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98 + 2)  # each exactly once
 
     def test_stage_magazines_and_youre_special_are_not_items(self):
         self.assertNotIn("magazine.youre_special", LINKED)
@@ -57,7 +57,7 @@ class TestItemTables(Fallout4TestBase):
 
 
 class TestNoCollectibles(Fallout4TestBase):
-    options = {"bobbleheads": False, "perk_magazines": False}
+    options = {"bobbleheads": False, "perk_magazines": False, "story_items": False}
 
     def test_none_in_pool(self):
         names = pool(self)
@@ -66,9 +66,27 @@ class TestNoCollectibles(Fallout4TestBase):
 
 
 class TestBobbleheadsOnly(Fallout4TestBase):
-    options = {"perk_magazines": False}
+    options = {"perk_magazines": False, "story_items": False}
 
     def test_only_bobbleheads(self):
         linked = [name for name in pool(self) if name in LINKED.values()]
         self.assertEqual(len(linked), 20)
         self.assertTrue(all(name.endswith("Bobblehead") for name in linked))
+
+
+class TestStoryItems(Fallout4TestBase):
+    def test_in_pool_and_progression(self):
+        names = pool(self)
+        for name in ("Kellogg's House Key", "Courser Chip"):
+            self.assertEqual(names.count(name), 1)
+            self.assertEqual(CLASSIFICATION[name].name, "progression")
+
+
+class TestNoStoryItems(Fallout4TestBase):
+    options = {"story_items": False}
+
+    def test_not_in_pool(self):
+        names = pool(self)
+        self.assertNotIn("Kellogg's House Key", names)
+        self.assertNotIn("Courser Chip", names)
+        self.assertEqual(len(names), len(self.world.active_locations()))

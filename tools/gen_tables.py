@@ -38,7 +38,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "counter_reached": "count", "perk_owned": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
-HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible"}  # kinds the DLL has a delivery handler for
+HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value
 
@@ -214,7 +214,8 @@ def split_form(key: str, form: str, field: str) -> tuple[str, int]:
 
 
 def check_link(row: dict, locations: dict[str, dict]) -> None:
-    """link: the location whose pickup gives this item's bonus in the game (collectibles). Same form."""
+    """link: the location this item stands for (collectibles, story items): picking that form up in the game
+    sends the check, and the DLL takes the bonus or the item back. Same form as the location."""
     link = row.get("link")
     if link is None:
         return
@@ -252,6 +253,8 @@ def item_to_cpp(row: dict, registry: dict) -> str:
             perk_plugin, perk_local = split_form(row["key"], handler["perk"], "handler.perk")
     elif count < 1:
         raise ValueError(f"{row['key']}: handler.count must be at least 1")
+    if handler["kind"] == "story_item" and not row.get("link"):
+        raise ValueError(f"{row['key']}: a story_item needs a link (the location of the same item)")
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'items', row['key'])}, "
             f"{cpp_str(handler['kind'])}, {cpp_str(plugin)}, 0x{local:06X}, {count}, "
             f"{cpp_str(row.get('dlc', 'base'))}, {cpp_str(row.get('link', ''))}, "

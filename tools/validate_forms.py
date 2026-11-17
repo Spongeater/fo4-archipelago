@@ -12,7 +12,7 @@ Output:
     data/reports/form_review.md
 
 Rows whose rule points at game forms are checked; the rule kind decides the record type
-(item_acquired: BOOK or MISC, kill_count: RACE, actor_killed: NPC_, item_equipped: NOTE,
+(item_acquired: BOOK, MISC or KEYM, kill_count: RACE, actor_killed: NPC_, item_equipped: NOTE,
 marker_discovered: REFR, a placed map marker).
 Each row is matched by game.edid, and each entry in game.also by its own edid. game.also means
 "any of these": copies of one collectible, or every race a kill count accepts.
@@ -38,12 +38,13 @@ REPORT = Path("data/reports/form_review.md")
 LIST_FOLDERS = ("collectibles", "achievements", "locations")
 DLC_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
 # Rule kind -> record types its forms must be. Rows with other rule kinds have no forms to check.
-RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
+RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC", "KEYM"}, "kill_count": {"RACE"}, "actor_killed": {"NPC_"},
                    "item_equipped": {"NOTE"}, "marker_discovered": {"REFR"},
                    "workshop_owned": {"REFR"}, "location_cleared": {"LCTN"}, "perk_owned": {"PERK"}}
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
-                      "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"}}
+                      "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"},
+                      "story_item": {"MISC", "KEYM"}}
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
