@@ -13,10 +13,10 @@ namespace detect
 	// before the mod and since put away (bobblehead stand, dropped) is not seen.
 	//
 	// Forms the DLL also hands out as AP items (bobbleheads, deliver::CollectibleHandler) need care, since a
-	// delivered copy is the same form as the one in the world: the delivery itself is ignored
-	// (deliver::OwnDelivery), a copy dropped and picked up again is ignored (its reference was created at
-	// run time, form ID 0xFF......), and the catch-up scan skips them. Known gap: moving a delivered copy
-	// from a container into the inventory still fires the check.
+	// delivered copy is the same form as the one in the world. The delivery itself is not a pickup
+	// (deliver::OwnDelivery); its inventory unique ID is recorded (state::DeliveredCopies) and later pickups
+	// with that ID (dropped, stored in a container) send no check. The catch-up scan skips these forms.
+	// Every pickup that is not a delivery is also reported to state::Pickups (bonus stripping).
 	//
 	// Inheriting BSTEventSink<T> makes this object an event listener; ProcessEvent is its callback.
 	class ItemAcquiredDetector final :

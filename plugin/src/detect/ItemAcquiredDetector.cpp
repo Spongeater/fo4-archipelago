@@ -2,14 +2,14 @@
 
 #include "deliver/OwnDelivery.h"
 #include "generated/Items.gen.h"
+#include "state/DeliveredCopies.h"
+#include "state/Pickups.h"
 
 namespace detect
 {
 	namespace
 	{
 		constexpr std::uint32_t kPlayerRefID = 0x00000014;  // the player's reference; fixed in every game
-
-		bool CreatedAtRunTime(std::uint32_t a_refID) { return (a_refID >> 24) == 0xFF; }
 
 		// True if an item row gives this check's form to the player (a received bobblehead).
 		bool GivenByAP(std::string_view a_checkKey)
@@ -85,14 +85,27 @@ namespace detect
 		// Only reads the event's own fields, so no game task is needed here.
 		if (m_inGame && a_event.newContainerFormID == kPlayerRefID && a_event.itemCount > 0) {
 			if (const auto it = m_byFormID.find(a_event.baseObjectFormID); it != m_byFormID.end()) {
+				const auto& entry = it->second;
 				if (deliver::OwnDelivery::Consume(a_event.baseObjectFormID, a_event.itemCount)) {
-					return RE::BSEventNotifyControl::kContinue;  // the DLL delivered it: not a pickup
+					// The DLL delivered it: not a pickup. Remember the copy by its unique ID.
+					for (const auto key : entry.keys) {
+						state::DeliveredCopies::Add(key, a_event.uniqueID);
+					}
+					REX::INFO("ItemAcquired: delivered copy of 0x{:08X} has unique ID {}", a_event.baseObjectFormID, a_event.uniqueID);
+					return RE::BSEventNotifyControl::kContinue;
 				}
-				if (it->second.givenByAP && CreatedAtRunTime(a_event.referenceFormID)) {
-					return RE::BSEventNotifyControl::kContinue;  // a delivered copy, dropped and picked up again
+				bool copy = false;
+				for (const auto key : entry.keys) {
+					copy = copy || (entry.givenByAP && state::DeliveredCopies::Contains(key, a_event.uniqueID));
 				}
-				for (const auto key : it->second.keys) {
-					emit(key);
+				for (const auto key : entry.keys) {
+					state::Pickups::Notify(key);  // every pickup, copy or not: the game's script may add a bonus
+					if (!copy) {
+						emit(key);
+					}
+				}
+				if (copy) {
+					REX::INFO("ItemAcquired: 0x{:08X} is a delivered copy (unique ID {}); no check", a_event.baseObjectFormID, a_event.uniqueID);
 				}
 			}
 		}

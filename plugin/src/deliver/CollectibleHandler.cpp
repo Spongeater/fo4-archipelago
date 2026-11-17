@@ -1,7 +1,7 @@
 #include "deliver/CollectibleHandler.h"
 
 #include "deliver/OwnDelivery.h"
-#include "state/CheckQueue.h"
+#include "state/Pickups.h"
 #include "state/StripSet.h"
 
 namespace deliver
@@ -62,14 +62,15 @@ namespace deliver
 
 		if (!m_sinkAdded) {
 			m_sinkAdded = true;
-			state::CheckQueue::AddSink([this](std::string_view a_key) { OnCheck(a_key); });
+			state::Pickups::AddSink([this](std::string_view a_key) { OnPickup(a_key); });
 		}
 		return true;
 	}
 
-	// Runs on the thread that fired the check. For collectibles that is the game thread (the item detector's
-	// container-changed event, or its catch-up task), so reading the player here is safe.
-	void CollectibleHandler::OnCheck(std::string_view a_key)
+	// Runs on the thread of the item detector's container-changed event (the game's), so reading the player
+	// here is safe. Called for every pickup, not only the first: a dropped delivered copy picked up again
+	// also runs the game's bonus script (6c test).
+	void CollectibleHandler::OnPickup(std::string_view a_key)
 	{
 		const auto it = m_byLink.find(a_key);
 		if (it == m_byLink.end()) {
@@ -164,12 +165,8 @@ namespace deliver
 				}
 			}
 			if (now > a_watch.deadline) {
-				// Normal for a single-rank perk already received as an item: the game's script cannot add it twice.
-				if (b.perk && a_watch.baseline > 0) {
-					REX::INFO("Strip: {}: perk already owned (received as an item); nothing to take back", b.name);
-				} else {
-					REX::WARN("Strip: {}: no bonus appeared within {} s; nothing taken back", b.name, kWatchTime.count());
-				}
+				// Normal when the game's script gave nothing: a perk already owned, or a collectible picked up again.
+				REX::INFO("Strip: {}: no bonus appeared within {} s; nothing taken back", b.name, kWatchTime.count());
 				return true;
 			}
 			return false;
