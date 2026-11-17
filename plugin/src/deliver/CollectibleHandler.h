@@ -18,6 +18,9 @@ namespace deliver
 	// check is an item in this seed (state::StripSet), the game's script hands out the bonus a moment later.
 	// The handler notes the perk rank or base stat at the moment the check fires, watches for up to 30 s,
 	// and takes back exactly one step once it sees the bonus. A save loaded in between drops the watch.
+	//
+	// Perk changes are not seen at once: right after RemovePerk, GetPerkRank still reports the old rank
+	// (6c test). So a perk is moved to its target rank over several ticks (PerkFix): act, wait, look again.
 	class CollectibleHandler final : public Handler
 	{
 	public:
@@ -45,7 +48,23 @@ namespace deliver
 			std::chrono::steady_clock::time_point deadline;
 		};
 
+		// A perk on its way to an exact rank. Update() acts at most once a second and checks in between.
+		struct PerkFix
+		{
+			RE::BGSPerk*                          perk;
+			std::string_view                      name;    // for logs
+			std::string_view                      why;     // "Strip" or "Collectible"
+			std::uint8_t                          from;    // rank when the fix was made, for logs
+			std::uint8_t                          target;
+			bool                                  removed{ false };  // RemovePerk already called (going down)
+			int                                   adds{ 0 };         // AddPerk calls so far
+			std::chrono::steady_clock::time_point nextAction;
+			std::chrono::steady_clock::time_point deadline;
+		};
+
 		void OnCheck(std::string_view a_key);  // CheckQueue sink
+		void SetPerkRank(RE::BGSPerk* a_perk, std::string_view a_name, std::string_view a_why, std::uint8_t a_from, std::uint8_t a_target);
+		bool StepPerkFix(RE::PlayerCharacter* a_player, PerkFix& a_fix);  // true when finished (done or failed)
 
 		std::unordered_map<std::string_view, Bonus> m_byKey;   // row key -> bonus
 		std::unordered_map<std::string_view, Bonus*> m_byLink;  // linked check key -> bonus
@@ -53,5 +72,6 @@ namespace deliver
 
 		std::mutex         m_lock;  // m_watches: the sink runs on the thread that fired the check
 		std::vector<Watch> m_watches;
+		std::vector<PerkFix> m_fixes;  // game task only
 	};
 }

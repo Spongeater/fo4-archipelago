@@ -9,6 +9,8 @@ namespace deliver
 	namespace
 	{
 		constexpr auto kWatchTime = std::chrono::seconds(30);  // long enough for a Pip-Boy glance after a pickup
+		constexpr auto kFixStep = std::chrono::seconds(1);     // wait this long after a perk call before the next
+		constexpr auto kFixTime = std::chrono::seconds(15);    // give up on a perk change after this
 
 		RE::ActorValueInfo* StatByName(std::string_view a_name)
 		{
@@ -33,40 +35,6 @@ namespace deliver
 		std::uint8_t Rank(RE::PlayerCharacter* a_player, RE::BGSPerk* a_perk)
 		{
 			return a_player->GetPerkRank(a_perk);
-		}
-
-		// Set a perk to an exact number of ranks. RemovePerk takes every rank (spike 6c-0), so going down
-		// means removing and adding back. Which rank AddPerk's argument means is not confirmed yet, so this
-		// tries "0-based index of the rank to reach" first, then adds one rank at a time, and logs what worked.
-		bool SetPerkRank(RE::PlayerCharacter* a_player, RE::BGSPerk* a_perk, std::uint8_t a_target)
-		{
-			auto current = Rank(a_player, a_perk);
-			if (current == a_target) {
-				return true;
-			}
-			if (a_target < current) {
-				a_player->RemovePerk(a_perk);
-				current = Rank(a_player, a_perk);
-				if (a_target == 0) {
-					return current == 0;
-				}
-			}
-			a_player->AddPerk(a_perk, static_cast<std::uint8_t>(a_target - 1));
-			if (Rank(a_player, a_perk) == a_target) {
-				return true;
-			}
-			// Fallback: one rank per call, passing the current rank. Stops if a call changes nothing.
-			for (int guard = 0; guard < 16 && Rank(a_player, a_perk) < a_target; ++guard) {
-				const auto before = Rank(a_player, a_perk);
-				a_player->AddPerk(a_perk, before);
-				if (Rank(a_player, a_perk) == before) {
-					break;
-				}
-			}
-			const auto now = Rank(a_player, a_perk);
-			REX::INFO("Collectible: perk 0x{:08X} needed the rank-by-rank fallback, now rank {} (wanted {})",
-				a_perk->GetFormID(), now, a_target);
-			return now == a_target;
 		}
 	}
 
@@ -122,12 +90,60 @@ namespace deliver
 		m_watches.push_back({ bonus, baseline, std::chrono::steady_clock::now() + kWatchTime });
 	}
 
+	void CollectibleHandler::SetPerkRank(RE::BGSPerk* a_perk, std::string_view a_name, std::string_view a_why, std::uint8_t a_from, std::uint8_t a_target)
+	{
+		const auto now = std::chrono::steady_clock::now();
+		// A fix already under way for this perk: move its target instead of starting a second one.
+		for (auto& fix : m_fixes) {
+			if (fix.perk == a_perk) {
+				fix.target = static_cast<std::uint8_t>(fix.target + (a_target > a_from ? 1 : -1));
+				fix.deadline = now + kFixTime;
+				return;
+			}
+		}
+		m_fixes.push_back({ a_perk, a_name, a_why, a_from, a_target, false, 0, now, now + kFixTime });
+	}
+
+	// One step towards the target rank. Going down: RemovePerk takes every rank (spike 6c-0), so remove,
+	// wait until the rank reads 0, then add back. Going up: AddPerk with "0-based index of the rank to reach"
+	// first; if that leaves it short, one rank per call passing the current rank. Logs which way worked.
+	bool CollectibleHandler::StepPerkFix(RE::PlayerCharacter* a_player, PerkFix& a_fix)
+	{
+		const auto now = std::chrono::steady_clock::now();
+		const auto rank = Rank(a_player, a_fix.perk);
+		if (rank == a_fix.target) {
+			REX::INFO("{}: {}: perk rank {} -> {} ({} add call(s))", a_fix.why, a_fix.name, a_fix.from, rank, a_fix.adds);
+			return true;
+		}
+		if (now > a_fix.deadline) {
+			REX::ERROR("{}: {}: perk 0x{:08X} stuck at rank {} (wanted {}, removed {}, {} add call(s))",
+				a_fix.why, a_fix.name, a_fix.perk->GetFormID(), rank, a_fix.target, a_fix.removed, a_fix.adds);
+			return true;
+		}
+		if (now < a_fix.nextAction) {
+			return false;  // give the last call time to show
+		}
+		a_fix.nextAction = now + kFixStep;
+		if (rank > a_fix.target) {
+			if (!a_fix.removed) {
+				a_player->RemovePerk(a_fix.perk);
+				a_fix.removed = true;
+			}
+			return false;  // wait for the removal to show
+		}
+		// rank < target
+		a_player->AddPerk(a_fix.perk, static_cast<std::uint8_t>(a_fix.adds == 0 ? a_fix.target - 1 : rank));
+		++a_fix.adds;
+		return false;
+	}
+
 	void CollectibleHandler::Update()
 	{
 		auto* player = RE::PlayerCharacter::GetSingleton();
 		if (!player) {
 			return;
 		}
+		std::erase_if(m_fixes, [&](PerkFix& a_fix) { return StepPerkFix(player, a_fix); });
 		std::scoped_lock lock(m_lock);
 		const auto now = std::chrono::steady_clock::now();
 		// std::erase_if removes every element for which the lambda returns true.
@@ -136,8 +152,7 @@ namespace deliver
 			if (b.perk) {
 				const auto rank = Rank(player, b.perk);
 				if (rank > a_watch.baseline) {
-					const bool ok = SetPerkRank(player, b.perk, static_cast<std::uint8_t>(rank - 1));
-					REX::INFO("Strip: {}: perk rank {} -> {}{}", b.name, rank, Rank(player, b.perk), ok ? "" : " (FAILED)");
+					SetPerkRank(b.perk, b.name, "Strip"sv, rank, static_cast<std::uint8_t>(rank - 1));
 					return true;
 				}
 			} else {
@@ -170,8 +185,7 @@ namespace deliver
 		}
 		if (b.perk) {
 			const auto before = Rank(player, b.perk);
-			const bool ok = SetPerkRank(player, b.perk, static_cast<std::uint8_t>(before + 1));
-			REX::INFO("Collectible: {}: perk rank {} -> {}{}", b.name, before, Rank(player, b.perk), ok ? "" : " (FAILED)");
+			SetPerkRank(b.perk, b.name, "Collectible"sv, before, static_cast<std::uint8_t>(before + 1));
 		} else {
 			const float before = player->GetBaseActorValue(*b.stat);
 			player->SetBaseActorValue(*b.stat, before + 1.0F);
@@ -189,6 +203,10 @@ namespace deliver
 	void CollectibleHandler::OnPreLoad()
 	{
 		OwnDelivery::Clear();
+		if (!m_fixes.empty()) {
+			REX::WARN("Collectible: {} unfinished perk change(s) dropped by a load", m_fixes.size());
+			m_fixes.clear();
+		}
 		std::scoped_lock lock(m_lock);
 		if (!m_watches.empty()) {
 			REX::WARN("Strip: {} watch(es) dropped by a load", m_watches.size());
