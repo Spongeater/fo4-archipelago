@@ -77,6 +77,13 @@ Console test by the user.
 - `TESContainerChangedEvent` for a pickup: the reference is 0 for a dropped item picked up again, and the reference of the placed world object for an original (Perception Bobblehead: 0x00180A2F). The `uniqueID` stays with an inventory copy through drops, containers and a save and load (a delivered copy kept 21); an original picked up gets a new one. Delivered copies are told apart by it.
 - Picking up a dropped bobblehead runs the game's bonus script again (+1 SPECIAL), so bonuses are stripped on every pickup, not only the first.
 
+## Perk slots spike (phase 6e/6f, 17 Nov 2026, Gunslinger)
+
+- The perk chart places a perk by its own condition `GetBaseValue(<SPECIAL>) >= <row>` (Gunslinger: Agility 1); nothing else refers to it. Ranks are chained by Next Perk (NNAM) in a ring (rank 5 -> rank 1); each rank's level is in DATA.
+- A new PERK copied from the real rank (FO4AP_ApplyPerkSlots.pas) sits in the original's spot with its name, description and requirements. Setting the original to Playable = False removes it from the chart cleanly.
+- The copy shows the generic Vault Boy (thumbs up) instead of the perk's animation.
+- Taking the slot sends the check; the real rank granted by AddPerk works as normal and survives a save and load.
+
 ## Phase 4a gate (13 Nov 2026)
 
 Fresh seed, unbound save at level 3.
