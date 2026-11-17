@@ -74,6 +74,8 @@ Console test by the user.
 
 - `Actor::RemovePerk` from the DLL works on the player, but `GetPerkRank` still reports the old rank right after the call; the removal shows a little later (`player.hasperk` was 0 afterwards). Perk changes must be verified on a later tick.
 - SPECIAL strip and grant through `SetBaseActorValue` work at once (Luck 5 -> 4 on pickup, 4 -> 5 on receipt).
+- `TESContainerChangedEvent` for a pickup: the reference is 0 for a dropped item picked up again, and the reference of the placed world object for an original (Perception Bobblehead: 0x00180A2F). The `uniqueID` stays with an inventory copy through drops, containers and a save and load (a delivered copy kept 21); an original picked up gets a new one. Delivered copies are told apart by it.
+- Picking up a dropped bobblehead runs the game's bonus script again (+1 SPECIAL), so bonuses are stripped on every pickup, not only the first.
 
 ## Phase 4a gate (13 Nov 2026)
 
