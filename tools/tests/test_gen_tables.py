@@ -189,17 +189,31 @@ class GenTablesTest(unittest.TestCase):
         self.assertEqual(out[0]["copies"], {"base": 2, "far_harbor": 1})
         slots = gt.render_perk_slots([rank(2), rank(1), rank(3)])
         # Sorted by rank; each slot names the next one, and the last wraps to rank 1 (the chart's ring).
-        self.assertIn(TAB.join(["00B001", "FO4AP_Slot_Gunslinger1", "Fallout4.esm", "04A001", "1", "Gunslinger01", "00B002"]), slots)
-        self.assertIn(TAB.join(["00B003", "FO4AP_Slot_Gunslinger3", "Fallout4.esm", "04A003", "3", "Gunslinger03", "00B001"]), slots)
+        self.assertIn(TAB.join(["00B001", "FO4AP_Slot_Gunslinger1", "Fallout4.esm", "04A001", "1", "Gunslinger01", "00B002", "3", "04A001"]), slots)
+        self.assertIn(TAB.join(["00B003", "FO4AP_Slot_Gunslinger3", "Fallout4.esm", "04A003", "3", "Gunslinger03", "00B001", "3", "04A001"]), slots)
         self.assertLess(slots.index("FO4AP_Slot_Gunslinger1"), slots.index("FO4AP_Slot_Gunslinger2"))
         table = gt.render_items_cpp([], REGISTRY, [rank(2), rank(1)])
-        self.assertIn('{ "perk.gunslinger.1", "perk.gunslinger", 1, "Fallout4.esm", 0x04A001, "Gunslinger01", "base" },', table)
+        self.assertIn('{ "perk.gunslinger.1", "perk.gunslinger", 1, "Fallout4.esm", 0x04A001, "Gunslinger01", "", 0x000000, "base" },', table)
         with self.assertRaises(ValueError):  # a gap in the ranks
             gt.with_copies([item], [rank(1), rank(3)])
         with self.assertRaises(ValueError):  # a rank of an unknown perk
             gt.with_copies([item], [{**rank(1), "perk": "perk.none"}])
         with self.assertRaises(ValueError):  # placeholders live in our own ESP
             gt.render_perk_slots([{**rank(1), "game": {"edid": "X", "form": "Fallout4.esm:0x00B001"}}])
+
+    def test_gendered_perk_has_two_chains(self):
+        def rank(n):
+            return {"key": f"perk.lady_killer.{n}", "perk": "perk.lady_killer", "rank": n, "dlc": "base",
+                    "game": {"edid": f"FO4AP_Slot_LadyKiller{n}", "form": f"FO4Archipelago.esp:0x00B07{n * 2 - 2}",
+                             "also": [{"edid": f"FO4AP_Slot_BlackWidow{n}", "form": f"FO4Archipelago.esp:0x00B07{n * 2 - 1}"}]},
+                    "real": {"edid": f"LadyKiller0{n}", "form": f"Fallout4.esm:0x019AA{n}",
+                             "female": {"edid": f"BlackWidow0{n}", "form": f"Fallout4.esm:0x04A0D{n}"}}}
+
+        slots = gt.render_perk_slots([rank(1), rank(2)])
+        self.assertIn(TAB.join(["00B070", "FO4AP_Slot_LadyKiller1", "Fallout4.esm", "019AA1", "1", "LadyKiller01", "00B072", "2", "019AA1"]), slots)
+        self.assertIn(TAB.join(["00B073", "FO4AP_Slot_BlackWidow2", "Fallout4.esm", "04A0D2", "2", "BlackWidow02", "00B071", "2", "04A0D1"]), slots)
+        table = gt.render_items_cpp([], REGISTRY, [rank(1)])
+        self.assertIn('"LadyKiller01", "Fallout4.esm", 0x04A0D1, "base" },', table)
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")

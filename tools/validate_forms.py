@@ -161,33 +161,41 @@ def check_perk(key: str, handler: dict, rec: DumpObject, by_edid: dict[str, list
     return Result(key, "ok", "", rec)
 
 
-def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> list[Result]:
-    """A perk-chart slot (data/perks): real must be the PERK real.edid names, on the chart in the base game
-    (playable, unless our own ESP hid it); game is the placeholder in FO4Archipelago.esp, which only exists
-    once FO4AP_ApplyPerkSlots.pas has run (missing = warning)."""
-    key, real, slot = row["key"], row.get("real", {}), row.get("game", {})
-    results = []
+def check_real_rank(key: str, real: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """real must be the PERK real.edid names, on the chart in the base game (playable, unless our ESP hid it)."""
     matches = [o for o in by_edid.get(real.get("edid", "").lower(), []) if o.signature == "PERK"]
     if len(matches) != 1:
-        results.append(Result(key, "error", f"{len(matches)} PERK records with editor ID {real.get('edid')!r}"))
-    else:
-        rec = matches[0]
-        hidden_by_us = rec.winning.lower() == OWN_PLUGIN
-        if form_key(real.get("form", "")) != form_key(rec.form):
-            results.append(Result(key, "error", f"{rec.edid} is {rec.form}, row says {real.get('form')}", rec))
-        elif "Playable=True" not in rec.data and not hidden_by_us:
-            results.append(Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec))
-        elif real.get("name") is not None and real["name"] != rec.name:
-            results.append(Result(key, "warn", f"in-game name is now {rec.name!r}, list says {real['name']!r}", rec))
-        else:
-            results.append(Result(key, "ok", "", rec))
+        return Result(key, "error", f"{len(matches)} PERK records with editor ID {real.get('edid')!r}")
+    rec = matches[0]
+    if form_key(real.get("form", "")) != form_key(rec.form):
+        return Result(key, "error", f"{rec.edid} is {rec.form}, row says {real.get('form')}", rec)
+    if "Playable=True" not in rec.data and rec.winning.lower() != OWN_PLUGIN:
+        return Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec)
+    if real.get("name") is not None and real["name"] != rec.name:
+        return Result(key, "warn", f"in-game name is now {rec.name!r}, list says {real['name']!r}", rec)
+    return Result(key, "ok", "", rec)
+
+
+def check_slot(key: str, slot: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """A placeholder in FO4Archipelago.esp; it only exists once FO4AP_ApplyPerkSlots.pas has run (missing = warning)."""
     slots = [o for o in by_edid.get(slot.get("edid", "").lower(), []) if o.signature == "PERK"]
     if not slots:
-        results.append(Result(f"{key} (slot)", "warn", f"{slot.get('edid')} not in the export yet (created by FO4AP_ApplyPerkSlots.pas)"))
-    elif len(slots) > 1 or form_key(slot.get("form", "")) != form_key(slots[0].form):
-        results.append(Result(f"{key} (slot)", "error", f"{slot.get('edid')} is not at {slot.get('form')}"))
-    else:
-        results.append(Result(f"{key} (slot)", "ok", "", slots[0]))
+        return Result(key, "warn", f"{slot.get('edid')} not in the export yet (created by FO4AP_ApplyPerkSlots.pas)")
+    if len(slots) > 1 or form_key(slot.get("form", "")) != form_key(slots[0].form):
+        return Result(key, "error", f"{slot.get('edid')} is not at {slot.get('form')}")
+    return Result(key, "ok", "", slots[0])
+
+
+def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> list[Result]:
+    """A perk-chart slot (data/perks): its real rank(s) and its placeholder(s). Gendered perks have a second
+    chain: real.female and game.also."""
+    key, real, game = row["key"], row.get("real", {}), row.get("game", {})
+    results = [check_real_rank(key, real, by_edid)]
+    if real.get("female"):
+        results.append(check_real_rank(f"{key} (female)", real["female"], by_edid))
+    results.append(check_slot(f"{key} (slot)", game, by_edid))
+    for extra in game.get("also", []):
+        results.append(check_slot(f"{key} (slot {extra.get('edid')})", extra, by_edid))
     return results
 
 

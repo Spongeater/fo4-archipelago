@@ -1,7 +1,4469 @@
 {
-  "_comment": "Perk-chart slots, one row per rank (hand-curated from the Fallout wiki's perk page, data/dump/wiki). Each slot is a location: the chart shows a placeholder perk (game: created in FO4Archipelago.esp at a reserved form ID, block 0x00B000-0x00B3FF, never reused) with the real rank's position, level and SPECIAL requirement; taking it sends the check. The real rank (real) is hidden from the chart and granted by the perk's Progressive item (data/items/perks.json): the Nth copy gives rank N. DLC ranks get their own rows with their dlc tag. Made by tools/xedit/FO4AP_ApplyPerkSlots.pas; forms checked by tools/validate_forms.py. Spike: Gunslinger only.",
+  "_comment": "Perk-chart slots, one row per rank (hand-curated from the Fallout wiki's perk page, data/dump/wiki). Each slot is a location: the chart shows a placeholder perk (game: created in FO4Archipelago.esp at a reserved form ID, block 0x00B000-0x00B3FF, never reused) with the real rank's position, level and SPECIAL requirement; taking it sends the check. The real rank (real) is hidden from the chart and granted by the perk's Progressive item (data/items/perks.json): the Nth copy gives rank N. DLC ranks get their own rows with their dlc tag. Made by tools/xedit/FO4AP_ApplyPerkSlots.pas; forms checked by tools/validate_forms.py. Gendered perks (Aquaboy/Aquagirl, Lady Killer/Black Widow, Party Boy/Party Girl, Action Boy/Action Girl) are one location per rank with two placeholders (game and game.also) and two real records (real and real.female); the DLL grants the one for the player's sex. DLC ranks are not listed yet.",
   "category": "perk_rank",
   "rows": [
+    {
+      "key": "perk.iron_fist.1",
+      "name": "Iron Fist Rank 1",
+      "kind": "location",
+      "perk": "perk.iron_fist",
+      "rank": 1,
+      "slot": "STR 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_IronFist1",
+        "form": "FO4Archipelago.esp:0x00B006"
+      },
+      "real": {
+        "edid": "IronFist01",
+        "form": "Fallout4.esm:0x01DAFE",
+        "name": "Iron Fist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.iron_fist.2",
+      "name": "Iron Fist Rank 2",
+      "kind": "location",
+      "perk": "perk.iron_fist",
+      "rank": 2,
+      "slot": "STR 1",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_IronFist2",
+        "form": "FO4Archipelago.esp:0x00B007"
+      },
+      "real": {
+        "edid": "IronFist02",
+        "form": "Fallout4.esm:0x01DAFF",
+        "name": "Iron Fist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.iron_fist.3",
+      "name": "Iron Fist Rank 3",
+      "kind": "location",
+      "perk": "perk.iron_fist",
+      "rank": 3,
+      "slot": "STR 1",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_IronFist3",
+        "form": "FO4Archipelago.esp:0x00B008"
+      },
+      "real": {
+        "edid": "IronFist03",
+        "form": "Fallout4.esm:0x01DB00",
+        "name": "Iron Fist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.iron_fist.4",
+      "name": "Iron Fist Rank 4",
+      "kind": "location",
+      "perk": "perk.iron_fist",
+      "rank": 4,
+      "slot": "STR 1",
+      "level": 31,
+      "game": {
+        "edid": "FO4AP_Slot_IronFist4",
+        "form": "FO4Archipelago.esp:0x00B009"
+      },
+      "real": {
+        "edid": "IronFist04",
+        "form": "Fallout4.esm:0x065E42",
+        "name": "Iron Fist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.iron_fist.5",
+      "name": "Iron Fist Rank 5",
+      "kind": "location",
+      "perk": "perk.iron_fist",
+      "rank": 5,
+      "slot": "STR 1",
+      "level": 46,
+      "game": {
+        "edid": "FO4AP_Slot_IronFist5",
+        "form": "FO4Archipelago.esp:0x00B00A"
+      },
+      "real": {
+        "edid": "IronFist05",
+        "form": "Fallout4.esm:0x065E43",
+        "name": "Iron Fist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues.1",
+      "name": "Big Leagues Rank 1",
+      "kind": "location",
+      "perk": "perk.big_leagues",
+      "rank": 1,
+      "slot": "STR 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_BigLeagues1",
+        "form": "FO4Archipelago.esp:0x00B00B"
+      },
+      "real": {
+        "edid": "BigLeagues01",
+        "form": "Fallout4.esm:0x04A0B5",
+        "name": "Big Leagues"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues.2",
+      "name": "Big Leagues Rank 2",
+      "kind": "location",
+      "perk": "perk.big_leagues",
+      "rank": 2,
+      "slot": "STR 2",
+      "level": 7,
+      "game": {
+        "edid": "FO4AP_Slot_BigLeagues2",
+        "form": "FO4Archipelago.esp:0x00B00C"
+      },
+      "real": {
+        "edid": "BigLeagues02",
+        "form": "Fallout4.esm:0x0E36FC",
+        "name": "Big Leagues"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues.3",
+      "name": "Big Leagues Rank 3",
+      "kind": "location",
+      "perk": "perk.big_leagues",
+      "rank": 3,
+      "slot": "STR 2",
+      "level": 15,
+      "game": {
+        "edid": "FO4AP_Slot_BigLeagues3",
+        "form": "FO4Archipelago.esp:0x00B00D"
+      },
+      "real": {
+        "edid": "BigLeagues03",
+        "form": "Fallout4.esm:0x0E36FD",
+        "name": "Big Leagues"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues.4",
+      "name": "Big Leagues Rank 4",
+      "kind": "location",
+      "perk": "perk.big_leagues",
+      "rank": 4,
+      "slot": "STR 2",
+      "level": 27,
+      "game": {
+        "edid": "FO4AP_Slot_BigLeagues4",
+        "form": "FO4Archipelago.esp:0x00B00E"
+      },
+      "real": {
+        "edid": "BigLeagues04",
+        "form": "Fallout4.esm:0x0E36FE",
+        "name": "Big Leagues"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues.5",
+      "name": "Big Leagues Rank 5",
+      "kind": "location",
+      "perk": "perk.big_leagues",
+      "rank": 5,
+      "slot": "STR 2",
+      "level": 42,
+      "game": {
+        "edid": "FO4AP_Slot_BigLeagues5",
+        "form": "FO4Archipelago.esp:0x00B00F"
+      },
+      "real": {
+        "edid": "BigLeagues05",
+        "form": "Fallout4.esm:0x065E05",
+        "name": "Big Leagues"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.armorer.1",
+      "name": "Armorer Rank 1",
+      "kind": "location",
+      "perk": "perk.armorer",
+      "rank": 1,
+      "slot": "STR 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Armorer1",
+        "form": "FO4Archipelago.esp:0x00B010"
+      },
+      "real": {
+        "edid": "Armorer01",
+        "form": "Fallout4.esm:0x04B254",
+        "name": "Armorer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.armorer.2",
+      "name": "Armorer Rank 2",
+      "kind": "location",
+      "perk": "perk.armorer",
+      "rank": 2,
+      "slot": "STR 3",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_Armorer2",
+        "form": "FO4Archipelago.esp:0x00B011"
+      },
+      "real": {
+        "edid": "Armorer02",
+        "form": "Fallout4.esm:0x04B255",
+        "name": "Armorer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.armorer.3",
+      "name": "Armorer Rank 3",
+      "kind": "location",
+      "perk": "perk.armorer",
+      "rank": 3,
+      "slot": "STR 3",
+      "level": 25,
+      "game": {
+        "edid": "FO4AP_Slot_Armorer3",
+        "form": "FO4Archipelago.esp:0x00B012"
+      },
+      "real": {
+        "edid": "Armorer03",
+        "form": "Fallout4.esm:0x04B256",
+        "name": "Armorer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.armorer.4",
+      "name": "Armorer Rank 4",
+      "kind": "location",
+      "perk": "perk.armorer",
+      "rank": 4,
+      "slot": "STR 3",
+      "level": 39,
+      "game": {
+        "edid": "FO4AP_Slot_Armorer4",
+        "form": "FO4Archipelago.esp:0x00B013"
+      },
+      "real": {
+        "edid": "Armorer04",
+        "form": "Fallout4.esm:0x1797EA",
+        "name": "Armorer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blacksmith.1",
+      "name": "Blacksmith Rank 1",
+      "kind": "location",
+      "perk": "perk.blacksmith",
+      "rank": 1,
+      "slot": "STR 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Blacksmith1",
+        "form": "FO4Archipelago.esp:0x00B014"
+      },
+      "real": {
+        "edid": "Blacksmith01",
+        "form": "Fallout4.esm:0x04B253",
+        "name": "Blacksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blacksmith.2",
+      "name": "Blacksmith Rank 2",
+      "kind": "location",
+      "perk": "perk.blacksmith",
+      "rank": 2,
+      "slot": "STR 4",
+      "level": 16,
+      "game": {
+        "edid": "FO4AP_Slot_Blacksmith2",
+        "form": "FO4Archipelago.esp:0x00B015"
+      },
+      "real": {
+        "edid": "Blacksmith02",
+        "form": "Fallout4.esm:0x04B26A",
+        "name": "Blacksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blacksmith.3",
+      "name": "Blacksmith Rank 3",
+      "kind": "location",
+      "perk": "perk.blacksmith",
+      "rank": 3,
+      "slot": "STR 4",
+      "level": 29,
+      "game": {
+        "edid": "FO4AP_Slot_Blacksmith3",
+        "form": "FO4Archipelago.esp:0x00B016"
+      },
+      "real": {
+        "edid": "Blacksmith03",
+        "form": "Fallout4.esm:0x0264D8",
+        "name": "Blacksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner.1",
+      "name": "Heavy Gunner Rank 1",
+      "kind": "location",
+      "perk": "perk.heavy_gunner",
+      "rank": 1,
+      "slot": "STR 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_HeavyGunner1",
+        "form": "FO4Archipelago.esp:0x00B017"
+      },
+      "real": {
+        "edid": "HeavyGunner01",
+        "form": "Fallout4.esm:0x04A0D6",
+        "name": "Heavy Gunner"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner.2",
+      "name": "Heavy Gunner Rank 2",
+      "kind": "location",
+      "perk": "perk.heavy_gunner",
+      "rank": 2,
+      "slot": "STR 5",
+      "level": 11,
+      "game": {
+        "edid": "FO4AP_Slot_HeavyGunner2",
+        "form": "FO4Archipelago.esp:0x00B018"
+      },
+      "real": {
+        "edid": "HeavyGunner02",
+        "form": "Fallout4.esm:0x04A0D7",
+        "name": "Heavy Gunner"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner.3",
+      "name": "Heavy Gunner Rank 3",
+      "kind": "location",
+      "perk": "perk.heavy_gunner",
+      "rank": 3,
+      "slot": "STR 5",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_HeavyGunner3",
+        "form": "FO4Archipelago.esp:0x00B019"
+      },
+      "real": {
+        "edid": "HeavyGunner03",
+        "form": "Fallout4.esm:0x04A0D8",
+        "name": "Heavy Gunner"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner.4",
+      "name": "Heavy Gunner Rank 4",
+      "kind": "location",
+      "perk": "perk.heavy_gunner",
+      "rank": 4,
+      "slot": "STR 5",
+      "level": 35,
+      "game": {
+        "edid": "FO4AP_Slot_HeavyGunner4",
+        "form": "FO4Archipelago.esp:0x00B01A"
+      },
+      "real": {
+        "edid": "HeavyGunner04",
+        "form": "Fallout4.esm:0x065E2A",
+        "name": "Heavy Gunner"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner.5",
+      "name": "Heavy Gunner Rank 5",
+      "kind": "location",
+      "perk": "perk.heavy_gunner",
+      "rank": 5,
+      "slot": "STR 5",
+      "level": 47,
+      "game": {
+        "edid": "FO4AP_Slot_HeavyGunner5",
+        "form": "FO4Archipelago.esp:0x00B01B"
+      },
+      "real": {
+        "edid": "HeavyGunner05",
+        "form": "Fallout4.esm:0x065E2B",
+        "name": "Heavy Gunner"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.strong_back.1",
+      "name": "Strong Back Rank 1",
+      "kind": "location",
+      "perk": "perk.strong_back",
+      "rank": 1,
+      "slot": "STR 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_StrongBack1",
+        "form": "FO4Archipelago.esp:0x00B01C"
+      },
+      "real": {
+        "edid": "StrongBack01",
+        "form": "Fallout4.esm:0x04B24E",
+        "name": "Strong Back"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.strong_back.2",
+      "name": "Strong Back Rank 2",
+      "kind": "location",
+      "perk": "perk.strong_back",
+      "rank": 2,
+      "slot": "STR 6",
+      "level": 10,
+      "game": {
+        "edid": "FO4AP_Slot_StrongBack2",
+        "form": "FO4Archipelago.esp:0x00B01D"
+      },
+      "real": {
+        "edid": "StrongBack02",
+        "form": "Fallout4.esm:0x065E5B",
+        "name": "Strong Back"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.strong_back.3",
+      "name": "Strong Back Rank 3",
+      "kind": "location",
+      "perk": "perk.strong_back",
+      "rank": 3,
+      "slot": "STR 6",
+      "level": 20,
+      "game": {
+        "edid": "FO4AP_Slot_StrongBack3",
+        "form": "FO4Archipelago.esp:0x00B01E"
+      },
+      "real": {
+        "edid": "StrongBack03",
+        "form": "Fallout4.esm:0x065E5C",
+        "name": "Strong Back"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.strong_back.4",
+      "name": "Strong Back Rank 4",
+      "kind": "location",
+      "perk": "perk.strong_back",
+      "rank": 4,
+      "slot": "STR 6",
+      "level": 30,
+      "game": {
+        "edid": "FO4AP_Slot_StrongBack4",
+        "form": "FO4Archipelago.esp:0x00B01F"
+      },
+      "real": {
+        "edid": "StrongBack04",
+        "form": "Fallout4.esm:0x1D2489",
+        "name": "Strong Back"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.steady_aim.1",
+      "name": "Steady Aim Rank 1",
+      "kind": "location",
+      "perk": "perk.steady_aim",
+      "rank": 1,
+      "slot": "STR 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_SteadyAim1",
+        "form": "FO4Archipelago.esp:0x00B020"
+      },
+      "real": {
+        "edid": "SteadyAim01",
+        "form": "Fallout4.esm:0x1D2487",
+        "name": "Steady Aim"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.steady_aim.2",
+      "name": "Steady Aim Rank 2",
+      "kind": "location",
+      "perk": "perk.steady_aim",
+      "rank": 2,
+      "slot": "STR 7",
+      "level": 28,
+      "game": {
+        "edid": "FO4AP_Slot_SteadyAim2",
+        "form": "FO4Archipelago.esp:0x00B021"
+      },
+      "real": {
+        "edid": "SteadyAim02",
+        "form": "Fallout4.esm:0x1D2488",
+        "name": "Steady Aim"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.basher.1",
+      "name": "Basher Rank 1",
+      "kind": "location",
+      "perk": "perk.basher",
+      "rank": 1,
+      "slot": "STR 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Basher1",
+        "form": "FO4Archipelago.esp:0x00B022"
+      },
+      "real": {
+        "edid": "Basher01",
+        "form": "Fallout4.esm:0x065DF9",
+        "name": "Basher"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.basher.2",
+      "name": "Basher Rank 2",
+      "kind": "location",
+      "perk": "perk.basher",
+      "rank": 2,
+      "slot": "STR 8",
+      "level": 5,
+      "game": {
+        "edid": "FO4AP_Slot_Basher2",
+        "form": "FO4Archipelago.esp:0x00B023"
+      },
+      "real": {
+        "edid": "Basher02",
+        "form": "Fallout4.esm:0x065DFA",
+        "name": "Basher"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.basher.3",
+      "name": "Basher Rank 3",
+      "kind": "location",
+      "perk": "perk.basher",
+      "rank": 3,
+      "slot": "STR 8",
+      "level": 14,
+      "game": {
+        "edid": "FO4AP_Slot_Basher3",
+        "form": "FO4Archipelago.esp:0x00B024"
+      },
+      "real": {
+        "edid": "Basher03",
+        "form": "Fallout4.esm:0x065DFB",
+        "name": "Basher"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.basher.4",
+      "name": "Basher Rank 4",
+      "kind": "location",
+      "perk": "perk.basher",
+      "rank": 4,
+      "slot": "STR 8",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_Basher4",
+        "form": "FO4Archipelago.esp:0x00B025"
+      },
+      "real": {
+        "edid": "Basher04",
+        "form": "Fallout4.esm:0x065DFC",
+        "name": "Basher"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rooted.1",
+      "name": "Rooted Rank 1",
+      "kind": "location",
+      "perk": "perk.rooted",
+      "rank": 1,
+      "slot": "STR 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Rooted1",
+        "form": "FO4Archipelago.esp:0x00B026"
+      },
+      "real": {
+        "edid": "Rooted01",
+        "form": "Fallout4.esm:0x1D247F",
+        "name": "Rooted"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rooted.2",
+      "name": "Rooted Rank 2",
+      "kind": "location",
+      "perk": "perk.rooted",
+      "rank": 2,
+      "slot": "STR 9",
+      "level": 22,
+      "game": {
+        "edid": "FO4AP_Slot_Rooted2",
+        "form": "FO4Archipelago.esp:0x00B027"
+      },
+      "real": {
+        "edid": "Rooted02",
+        "form": "Fallout4.esm:0x1D2480",
+        "name": "Rooted"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rooted.3",
+      "name": "Rooted Rank 3",
+      "kind": "location",
+      "perk": "perk.rooted",
+      "rank": 3,
+      "slot": "STR 9",
+      "level": 43,
+      "game": {
+        "edid": "FO4AP_Slot_Rooted3",
+        "form": "FO4Archipelago.esp:0x00B028"
+      },
+      "real": {
+        "edid": "Rooted03",
+        "form": "Fallout4.esm:0x1D2482",
+        "name": "Rooted"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pain_train.1",
+      "name": "Pain Train Rank 1",
+      "kind": "location",
+      "perk": "perk.pain_train",
+      "rank": 1,
+      "slot": "STR 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_PainTrain1",
+        "form": "FO4Archipelago.esp:0x00B029"
+      },
+      "real": {
+        "edid": "PainTrain01",
+        "form": "Fallout4.esm:0x04D89B",
+        "name": "Pain Train"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pain_train.2",
+      "name": "Pain Train Rank 2",
+      "kind": "location",
+      "perk": "perk.pain_train",
+      "rank": 2,
+      "slot": "STR 10",
+      "level": 24,
+      "game": {
+        "edid": "FO4AP_Slot_PainTrain2",
+        "form": "FO4Archipelago.esp:0x00B02A"
+      },
+      "real": {
+        "edid": "PainTrain02",
+        "form": "Fallout4.esm:0x065E3C",
+        "name": "Pain Train"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pain_train.3",
+      "name": "Pain Train Rank 3",
+      "kind": "location",
+      "perk": "perk.pain_train",
+      "rank": 3,
+      "slot": "STR 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_PainTrain3",
+        "form": "FO4Archipelago.esp:0x00B02B"
+      },
+      "real": {
+        "edid": "PainTrain03",
+        "form": "Fallout4.esm:0x065E3D",
+        "name": "Pain Train"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pickpocket.1",
+      "name": "Pickpocket Rank 1",
+      "kind": "location",
+      "perk": "perk.pickpocket",
+      "rank": 1,
+      "slot": "PER 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Pickpocket1",
+        "form": "FO4Archipelago.esp:0x00B02C"
+      },
+      "real": {
+        "edid": "Pickpocket01",
+        "form": "Fallout4.esm:0x04D88A",
+        "name": "Pickpocket"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pickpocket.2",
+      "name": "Pickpocket Rank 2",
+      "kind": "location",
+      "perk": "perk.pickpocket",
+      "rank": 2,
+      "slot": "PER 1",
+      "level": 6,
+      "game": {
+        "edid": "FO4AP_Slot_Pickpocket2",
+        "form": "FO4Archipelago.esp:0x00B02D"
+      },
+      "real": {
+        "edid": "Pickpocket02",
+        "form": "Fallout4.esm:0x0E3702",
+        "name": "Pickpocket"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pickpocket.3",
+      "name": "Pickpocket Rank 3",
+      "kind": "location",
+      "perk": "perk.pickpocket",
+      "rank": 3,
+      "slot": "PER 1",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_Pickpocket3",
+        "form": "FO4Archipelago.esp:0x00B02E"
+      },
+      "real": {
+        "edid": "Pickpocket03",
+        "form": "Fallout4.esm:0x0E3703",
+        "name": "Pickpocket"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pickpocket.4",
+      "name": "Pickpocket Rank 4",
+      "kind": "location",
+      "perk": "perk.pickpocket",
+      "rank": 4,
+      "slot": "PER 1",
+      "level": 30,
+      "game": {
+        "edid": "FO4AP_Slot_Pickpocket4",
+        "form": "FO4Archipelago.esp:0x00B02F"
+      },
+      "real": {
+        "edid": "Pickpocket04",
+        "form": "Fallout4.esm:0x1D248F",
+        "name": "Pickpocket"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman.1",
+      "name": "Rifleman Rank 1",
+      "kind": "location",
+      "perk": "perk.rifleman",
+      "rank": 1,
+      "slot": "PER 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Rifleman1",
+        "form": "FO4Archipelago.esp:0x00B030"
+      },
+      "real": {
+        "edid": "Rifleman01",
+        "form": "Fallout4.esm:0x04A0B6",
+        "name": "Rifleman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman.2",
+      "name": "Rifleman Rank 2",
+      "kind": "location",
+      "perk": "perk.rifleman",
+      "rank": 2,
+      "slot": "PER 2",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_Rifleman2",
+        "form": "FO4Archipelago.esp:0x00B031"
+      },
+      "real": {
+        "edid": "Rifleman02",
+        "form": "Fallout4.esm:0x04A0B7",
+        "name": "Rifleman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman.3",
+      "name": "Rifleman Rank 3",
+      "kind": "location",
+      "perk": "perk.rifleman",
+      "rank": 3,
+      "slot": "PER 2",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_Rifleman3",
+        "form": "FO4Archipelago.esp:0x00B032"
+      },
+      "real": {
+        "edid": "Rifleman03",
+        "form": "Fallout4.esm:0x04A0B8",
+        "name": "Rifleman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman.4",
+      "name": "Rifleman Rank 4",
+      "kind": "location",
+      "perk": "perk.rifleman",
+      "rank": 4,
+      "slot": "PER 2",
+      "level": 31,
+      "game": {
+        "edid": "FO4AP_Slot_Rifleman4",
+        "form": "FO4Archipelago.esp:0x00B033"
+      },
+      "real": {
+        "edid": "Rifleman04",
+        "form": "Fallout4.esm:0x06FA20",
+        "name": "Rifleman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman.5",
+      "name": "Rifleman Rank 5",
+      "kind": "location",
+      "perk": "perk.rifleman",
+      "rank": 5,
+      "slot": "PER 2",
+      "level": 46,
+      "game": {
+        "edid": "FO4AP_Slot_Rifleman5",
+        "form": "FO4Archipelago.esp:0x00B034"
+      },
+      "real": {
+        "edid": "Rifleman05",
+        "form": "Fallout4.esm:0x065E52",
+        "name": "Rifleman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.awareness.1",
+      "name": "Awareness Rank 1",
+      "kind": "location",
+      "perk": "perk.awareness",
+      "rank": 1,
+      "slot": "PER 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Awareness1",
+        "form": "FO4Archipelago.esp:0x00B035"
+      },
+      "real": {
+        "edid": "Awareness",
+        "form": "Fallout4.esm:0x0D2287",
+        "name": "Awareness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.locksmith.1",
+      "name": "Locksmith Rank 1",
+      "kind": "location",
+      "perk": "perk.locksmith",
+      "rank": 1,
+      "slot": "PER 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Locksmith1",
+        "form": "FO4Archipelago.esp:0x00B036"
+      },
+      "real": {
+        "edid": "Locksmith01",
+        "form": "Fallout4.esm:0x0523FF",
+        "name": "Locksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.locksmith.2",
+      "name": "Locksmith Rank 2",
+      "kind": "location",
+      "perk": "perk.locksmith",
+      "rank": 2,
+      "slot": "PER 4",
+      "level": 7,
+      "game": {
+        "edid": "FO4AP_Slot_Locksmith2",
+        "form": "FO4Archipelago.esp:0x00B037"
+      },
+      "real": {
+        "edid": "Locksmith02",
+        "form": "Fallout4.esm:0x052400",
+        "name": "Locksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.locksmith.3",
+      "name": "Locksmith Rank 3",
+      "kind": "location",
+      "perk": "perk.locksmith",
+      "rank": 3,
+      "slot": "PER 4",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_Locksmith3",
+        "form": "FO4Archipelago.esp:0x00B038"
+      },
+      "real": {
+        "edid": "Locksmith03",
+        "form": "Fallout4.esm:0x052401",
+        "name": "Locksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.locksmith.4",
+      "name": "Locksmith Rank 4",
+      "kind": "location",
+      "perk": "perk.locksmith",
+      "rank": 4,
+      "slot": "PER 4",
+      "level": 41,
+      "game": {
+        "edid": "FO4AP_Slot_Locksmith4",
+        "form": "FO4Archipelago.esp:0x00B039"
+      },
+      "real": {
+        "edid": "Locksmith04",
+        "form": "Fallout4.esm:0x1D246A",
+        "name": "Locksmith"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.demolition_expert.1",
+      "name": "Demolition Expert Rank 1",
+      "kind": "location",
+      "perk": "perk.demolition_expert",
+      "rank": 1,
+      "slot": "PER 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_DemolitionExpert1",
+        "form": "FO4Archipelago.esp:0x00B03A"
+      },
+      "real": {
+        "edid": "DemolitionExpert01",
+        "form": "Fallout4.esm:0x04C923",
+        "name": "Demolition Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.demolition_expert.2",
+      "name": "Demolition Expert Rank 2",
+      "kind": "location",
+      "perk": "perk.demolition_expert",
+      "rank": 2,
+      "slot": "PER 5",
+      "level": 10,
+      "game": {
+        "edid": "FO4AP_Slot_DemolitionExpert2",
+        "form": "FO4Archipelago.esp:0x00B03B"
+      },
+      "real": {
+        "edid": "DemolitionExpert02",
+        "form": "Fallout4.esm:0x04C924",
+        "name": "Demolition Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.demolition_expert.3",
+      "name": "Demolition Expert Rank 3",
+      "kind": "location",
+      "perk": "perk.demolition_expert",
+      "rank": 3,
+      "slot": "PER 5",
+      "level": 22,
+      "game": {
+        "edid": "FO4AP_Slot_DemolitionExpert3",
+        "form": "FO4Archipelago.esp:0x00B03C"
+      },
+      "real": {
+        "edid": "DemolitionExpert03",
+        "form": "Fallout4.esm:0x04C925",
+        "name": "Demolition Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.demolition_expert.4",
+      "name": "Demolition Expert Rank 4",
+      "kind": "location",
+      "perk": "perk.demolition_expert",
+      "rank": 4,
+      "slot": "PER 5",
+      "level": 34,
+      "game": {
+        "edid": "FO4AP_Slot_DemolitionExpert4",
+        "form": "FO4Archipelago.esp:0x00B03D"
+      },
+      "real": {
+        "edid": "DemolitionExpert04",
+        "form": "Fallout4.esm:0x065E13",
+        "name": "Demolition Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.night_person.1",
+      "name": "Night Person Rank 1",
+      "kind": "location",
+      "perk": "perk.night_person",
+      "rank": 1,
+      "slot": "PER 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_NightPerson1",
+        "form": "FO4Archipelago.esp:0x00B03E"
+      },
+      "real": {
+        "edid": "NightPerson01",
+        "form": "Fallout4.esm:0x04C93B",
+        "name": "Night Person"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.night_person.2",
+      "name": "Night Person Rank 2",
+      "kind": "location",
+      "perk": "perk.night_person",
+      "rank": 2,
+      "slot": "PER 6",
+      "level": 25,
+      "game": {
+        "edid": "FO4AP_Slot_NightPerson2",
+        "form": "FO4Archipelago.esp:0x00B03F"
+      },
+      "real": {
+        "edid": "NightPerson02",
+        "form": "Fallout4.esm:0x1D2495",
+        "name": "Night Person"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor.1",
+      "name": "Refractor Rank 1",
+      "kind": "location",
+      "perk": "perk.refractor",
+      "rank": 1,
+      "slot": "PER 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Refractor1",
+        "form": "FO4Archipelago.esp:0x00B040"
+      },
+      "real": {
+        "edid": "Refractor01",
+        "form": "Fallout4.esm:0x0CA99D",
+        "name": "Refractor"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor.2",
+      "name": "Refractor Rank 2",
+      "kind": "location",
+      "perk": "perk.refractor",
+      "rank": 2,
+      "slot": "PER 7",
+      "level": 11,
+      "game": {
+        "edid": "FO4AP_Slot_Refractor2",
+        "form": "FO4Archipelago.esp:0x00B041"
+      },
+      "real": {
+        "edid": "Refractor02",
+        "form": "Fallout4.esm:0x0CA99E",
+        "name": "Refractor"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor.3",
+      "name": "Refractor Rank 3",
+      "kind": "location",
+      "perk": "perk.refractor",
+      "rank": 3,
+      "slot": "PER 7",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_Refractor3",
+        "form": "FO4Archipelago.esp:0x00B042"
+      },
+      "real": {
+        "edid": "Refractor03",
+        "form": "Fallout4.esm:0x0CA99F",
+        "name": "Refractor"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor.4",
+      "name": "Refractor Rank 4",
+      "kind": "location",
+      "perk": "perk.refractor",
+      "rank": 4,
+      "slot": "PER 7",
+      "level": 35,
+      "game": {
+        "edid": "FO4AP_Slot_Refractor4",
+        "form": "FO4Archipelago.esp:0x00B043"
+      },
+      "real": {
+        "edid": "Refractor04",
+        "form": "Fallout4.esm:0x065E4B",
+        "name": "Refractor"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor.5",
+      "name": "Refractor Rank 5",
+      "kind": "location",
+      "perk": "perk.refractor",
+      "rank": 5,
+      "slot": "PER 7",
+      "level": 42,
+      "game": {
+        "edid": "FO4AP_Slot_Refractor5",
+        "form": "FO4Archipelago.esp:0x00B044"
+      },
+      "real": {
+        "edid": "Refractor05",
+        "form": "Fallout4.esm:0x065E4C",
+        "name": "Refractor"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sniper.1",
+      "name": "Sniper Rank 1",
+      "kind": "location",
+      "perk": "perk.sniper",
+      "rank": 1,
+      "slot": "PER 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Sniper1",
+        "form": "FO4Archipelago.esp:0x00B045"
+      },
+      "real": {
+        "edid": "Sniper01",
+        "form": "Fallout4.esm:0x04C92A",
+        "name": "Sniper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sniper.2",
+      "name": "Sniper Rank 2",
+      "kind": "location",
+      "perk": "perk.sniper",
+      "rank": 2,
+      "slot": "PER 8",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_Sniper2",
+        "form": "FO4Archipelago.esp:0x00B046"
+      },
+      "real": {
+        "edid": "Sniper02",
+        "form": "Fallout4.esm:0x04C92B",
+        "name": "Sniper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sniper.3",
+      "name": "Sniper Rank 3",
+      "kind": "location",
+      "perk": "perk.sniper",
+      "rank": 3,
+      "slot": "PER 8",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_Sniper3",
+        "form": "FO4Archipelago.esp:0x00B047"
+      },
+      "real": {
+        "edid": "Sniper03",
+        "form": "Fallout4.esm:0x04C92C",
+        "name": "Sniper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.penetrator.1",
+      "name": "Penetrator Rank 1",
+      "kind": "location",
+      "perk": "perk.penetrator",
+      "rank": 1,
+      "slot": "PER 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Penetrator1",
+        "form": "FO4Archipelago.esp:0x00B048"
+      },
+      "real": {
+        "edid": "Penetrator01",
+        "form": "Fallout4.esm:0x024AFF",
+        "name": "Penetrator"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.penetrator.2",
+      "name": "Penetrator Rank 2",
+      "kind": "location",
+      "perk": "perk.penetrator",
+      "rank": 2,
+      "slot": "PER 9",
+      "level": 28,
+      "game": {
+        "edid": "FO4AP_Slot_Penetrator2",
+        "form": "FO4Archipelago.esp:0x00B049"
+      },
+      "real": {
+        "edid": "Penetrator02",
+        "form": "Fallout4.esm:0x1D2477",
+        "name": "Penetrator"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.concentrated_fire.1",
+      "name": "Concentrated Fire Rank 1",
+      "kind": "location",
+      "perk": "perk.concentrated_fire",
+      "rank": 1,
+      "slot": "PER 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_ConcentratedFire1",
+        "form": "FO4Archipelago.esp:0x00B04A"
+      },
+      "real": {
+        "edid": "ConcentratedFire01",
+        "form": "Fallout4.esm:0x04D890",
+        "name": "Concentrated Fire"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.concentrated_fire.2",
+      "name": "Concentrated Fire Rank 2",
+      "kind": "location",
+      "perk": "perk.concentrated_fire",
+      "rank": 2,
+      "slot": "PER 10",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_ConcentratedFire2",
+        "form": "FO4Archipelago.esp:0x00B04B"
+      },
+      "real": {
+        "edid": "ConcentratedFire02",
+        "form": "Fallout4.esm:0x1D2459",
+        "name": "Concentrated Fire"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.concentrated_fire.3",
+      "name": "Concentrated Fire Rank 3",
+      "kind": "location",
+      "perk": "perk.concentrated_fire",
+      "rank": 3,
+      "slot": "PER 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_ConcentratedFire3",
+        "form": "FO4Archipelago.esp:0x00B04C"
+      },
+      "real": {
+        "edid": "ConcentratedFire03",
+        "form": "Fallout4.esm:0x1D245A",
+        "name": "Concentrated Fire"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness.1",
+      "name": "Toughness Rank 1",
+      "kind": "location",
+      "perk": "perk.toughness",
+      "rank": 1,
+      "slot": "END 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Toughness1",
+        "form": "FO4Archipelago.esp:0x00B04D"
+      },
+      "real": {
+        "edid": "Toughness01",
+        "form": "Fallout4.esm:0x04A0AB",
+        "name": "Toughness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness.2",
+      "name": "Toughness Rank 2",
+      "kind": "location",
+      "perk": "perk.toughness",
+      "rank": 2,
+      "slot": "END 1",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_Toughness2",
+        "form": "FO4Archipelago.esp:0x00B04E"
+      },
+      "real": {
+        "edid": "Toughness02",
+        "form": "Fallout4.esm:0x04A0AE",
+        "name": "Toughness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness.3",
+      "name": "Toughness Rank 3",
+      "kind": "location",
+      "perk": "perk.toughness",
+      "rank": 3,
+      "slot": "END 1",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_Toughness3",
+        "form": "FO4Archipelago.esp:0x00B04F"
+      },
+      "real": {
+        "edid": "Toughness03",
+        "form": "Fallout4.esm:0x04A0AF",
+        "name": "Toughness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness.4",
+      "name": "Toughness Rank 4",
+      "kind": "location",
+      "perk": "perk.toughness",
+      "rank": 4,
+      "slot": "END 1",
+      "level": 31,
+      "game": {
+        "edid": "FO4AP_Slot_Toughness4",
+        "form": "FO4Archipelago.esp:0x00B050"
+      },
+      "real": {
+        "edid": "Toughness04",
+        "form": "Fallout4.esm:0x065E5D",
+        "name": "Toughness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness.5",
+      "name": "Toughness Rank 5",
+      "kind": "location",
+      "perk": "perk.toughness",
+      "rank": 5,
+      "slot": "END 1",
+      "level": 46,
+      "game": {
+        "edid": "FO4AP_Slot_Toughness5",
+        "form": "FO4Archipelago.esp:0x00B051"
+      },
+      "real": {
+        "edid": "Toughness05",
+        "form": "Fallout4.esm:0x065E5E",
+        "name": "Toughness"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lead_belly.1",
+      "name": "Lead Belly Rank 1",
+      "kind": "location",
+      "perk": "perk.lead_belly",
+      "rank": 1,
+      "slot": "END 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_LeadBelly1",
+        "form": "FO4Archipelago.esp:0x00B052"
+      },
+      "real": {
+        "edid": "LeadBelly01",
+        "form": "Fallout4.esm:0x04A0B9",
+        "name": "Lead Belly"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lead_belly.2",
+      "name": "Lead Belly Rank 2",
+      "kind": "location",
+      "perk": "perk.lead_belly",
+      "rank": 2,
+      "slot": "END 2",
+      "level": 6,
+      "game": {
+        "edid": "FO4AP_Slot_LeadBelly2",
+        "form": "FO4Archipelago.esp:0x00B053"
+      },
+      "real": {
+        "edid": "LeadBelly02",
+        "form": "Fallout4.esm:0x024B00",
+        "name": "Lead Belly"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lead_belly.3",
+      "name": "Lead Belly Rank 3",
+      "kind": "location",
+      "perk": "perk.lead_belly",
+      "rank": 3,
+      "slot": "END 2",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_LeadBelly3",
+        "form": "FO4Archipelago.esp:0x00B054"
+      },
+      "real": {
+        "edid": "LeadBelly03",
+        "form": "Fallout4.esm:0x024B01",
+        "name": "Lead Belly"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lifegiver.1",
+      "name": "Lifegiver Rank 1",
+      "kind": "location",
+      "perk": "perk.lifegiver",
+      "rank": 1,
+      "slot": "END 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Lifegiver1",
+        "form": "FO4Archipelago.esp:0x00B055"
+      },
+      "real": {
+        "edid": "LifeGiver01",
+        "form": "Fallout4.esm:0x04A0CF",
+        "name": "Life Giver"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lifegiver.2",
+      "name": "Lifegiver Rank 2",
+      "kind": "location",
+      "perk": "perk.lifegiver",
+      "rank": 2,
+      "slot": "END 3",
+      "level": 8,
+      "game": {
+        "edid": "FO4AP_Slot_Lifegiver2",
+        "form": "FO4Archipelago.esp:0x00B056"
+      },
+      "real": {
+        "edid": "LifeGiver02",
+        "form": "Fallout4.esm:0x1D2465",
+        "name": "Life Giver"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lifegiver.3",
+      "name": "Lifegiver Rank 3",
+      "kind": "location",
+      "perk": "perk.lifegiver",
+      "rank": 3,
+      "slot": "END 3",
+      "level": 20,
+      "game": {
+        "edid": "FO4AP_Slot_Lifegiver3",
+        "form": "FO4Archipelago.esp:0x00B057"
+      },
+      "real": {
+        "edid": "LifeGiver03",
+        "form": "Fallout4.esm:0x1D2467",
+        "name": "Life Giver"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chem_resistant.1",
+      "name": "Chem Resistant Rank 1",
+      "kind": "location",
+      "perk": "perk.chem_resistant",
+      "rank": 1,
+      "slot": "END 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_ChemResistant1",
+        "form": "FO4Archipelago.esp:0x00B058"
+      },
+      "real": {
+        "edid": "ChemResistant01",
+        "form": "Fallout4.esm:0x04A0D5",
+        "name": "Chem Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chem_resistant.2",
+      "name": "Chem Resistant Rank 2",
+      "kind": "location",
+      "perk": "perk.chem_resistant",
+      "rank": 2,
+      "slot": "END 4",
+      "level": 22,
+      "game": {
+        "edid": "FO4AP_Slot_ChemResistant2",
+        "form": "FO4Archipelago.esp:0x00B059"
+      },
+      "real": {
+        "edid": "ChemResistant02",
+        "form": "Fallout4.esm:0x065E0C",
+        "name": "Chem Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.aquaboy.1",
+      "name": "Aquaboy/Aquagirl Rank 1",
+      "kind": "location",
+      "perk": "perk.aquaboy",
+      "rank": 1,
+      "slot": "END 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Aquaboy1",
+        "form": "FO4Archipelago.esp:0x00B05A",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_Aquagirl1",
+            "form": "FO4Archipelago.esp:0x00B05B"
+          }
+        ]
+      },
+      "real": {
+        "edid": "Aquaboy01",
+        "form": "Fallout4.esm:0x0E36F9",
+        "name": "Aquaboy",
+        "female": {
+          "edid": "Aquagirl01",
+          "form": "Fallout4.esm:0x0E9453",
+          "name": "Aquagirl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.aquaboy.2",
+      "name": "Aquaboy/Aquagirl Rank 2",
+      "kind": "location",
+      "perk": "perk.aquaboy",
+      "rank": 2,
+      "slot": "END 5",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_Aquaboy2",
+        "form": "FO4Archipelago.esp:0x00B05C",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_Aquagirl2",
+            "form": "FO4Archipelago.esp:0x00B05D"
+          }
+        ]
+      },
+      "real": {
+        "edid": "Aquaboy02",
+        "form": "Fallout4.esm:0x1D248D",
+        "name": "Aquaboy",
+        "female": {
+          "edid": "Aquagirl02",
+          "form": "Fallout4.esm:0x1D248E",
+          "name": "Aquagirl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rad_resistant.1",
+      "name": "Rad Resistant Rank 1",
+      "kind": "location",
+      "perk": "perk.rad_resistant",
+      "rank": 1,
+      "slot": "END 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_RadResistant1",
+        "form": "FO4Archipelago.esp:0x00B05E"
+      },
+      "real": {
+        "edid": "RadResistant01",
+        "form": "Fallout4.esm:0x1D2479",
+        "name": "Rad Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rad_resistant.2",
+      "name": "Rad Resistant Rank 2",
+      "kind": "location",
+      "perk": "perk.rad_resistant",
+      "rank": 2,
+      "slot": "END 6",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_RadResistant2",
+        "form": "FO4Archipelago.esp:0x00B05F"
+      },
+      "real": {
+        "edid": "RadResistant02",
+        "form": "Fallout4.esm:0x1D247A",
+        "name": "Rad Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rad_resistant.3",
+      "name": "Rad Resistant Rank 3",
+      "kind": "location",
+      "perk": "perk.rad_resistant",
+      "rank": 3,
+      "slot": "END 6",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_RadResistant3",
+        "form": "FO4Archipelago.esp:0x00B060"
+      },
+      "real": {
+        "edid": "RadResistant03",
+        "form": "Fallout4.esm:0x1D247B",
+        "name": "Rad Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.adamantium_skeleton.1",
+      "name": "Adamantium Skeleton Rank 1",
+      "kind": "location",
+      "perk": "perk.adamantium_skeleton",
+      "rank": 1,
+      "slot": "END 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_AdamantiumSkeleton1",
+        "form": "FO4Archipelago.esp:0x00B061"
+      },
+      "real": {
+        "edid": "AdamantiumSkeleton01",
+        "form": "Fallout4.esm:0x04C92D",
+        "name": "Adamantium Skeleton"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.adamantium_skeleton.2",
+      "name": "Adamantium Skeleton Rank 2",
+      "kind": "location",
+      "perk": "perk.adamantium_skeleton",
+      "rank": 2,
+      "slot": "END 7",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_AdamantiumSkeleton2",
+        "form": "FO4Archipelago.esp:0x00B062"
+      },
+      "real": {
+        "edid": "AdamantiumSkeleton02",
+        "form": "Fallout4.esm:0x024AFD",
+        "name": "Adamantium Skeleton"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.adamantium_skeleton.3",
+      "name": "Adamantium Skeleton Rank 3",
+      "kind": "location",
+      "perk": "perk.adamantium_skeleton",
+      "rank": 3,
+      "slot": "END 7",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_AdamantiumSkeleton3",
+        "form": "FO4Archipelago.esp:0x00B063"
+      },
+      "real": {
+        "edid": "AdamantiumSkeleton03",
+        "form": "Fallout4.esm:0x024AFE",
+        "name": "Adamantium Skeleton"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cannibal.1",
+      "name": "Cannibal Rank 1",
+      "kind": "location",
+      "perk": "perk.cannibal",
+      "rank": 1,
+      "slot": "END 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Cannibal1",
+        "form": "FO4Archipelago.esp:0x00B064"
+      },
+      "real": {
+        "edid": "Cannibal01",
+        "form": "Fallout4.esm:0x04B259",
+        "name": "Cannibal"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cannibal.2",
+      "name": "Cannibal Rank 2",
+      "kind": "location",
+      "perk": "perk.cannibal",
+      "rank": 2,
+      "slot": "END 8",
+      "level": 19,
+      "game": {
+        "edid": "FO4AP_Slot_Cannibal2",
+        "form": "FO4Archipelago.esp:0x00B065"
+      },
+      "real": {
+        "edid": "Cannibal02",
+        "form": "Fallout4.esm:0x1D1A62",
+        "name": "Cannibal"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cannibal.3",
+      "name": "Cannibal Rank 3",
+      "kind": "location",
+      "perk": "perk.cannibal",
+      "rank": 3,
+      "slot": "END 8",
+      "level": 38,
+      "game": {
+        "edid": "FO4AP_Slot_Cannibal3",
+        "form": "FO4Archipelago.esp:0x00B066"
+      },
+      "real": {
+        "edid": "Cannibal03",
+        "form": "Fallout4.esm:0x1D1A63",
+        "name": "Cannibal"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ghoulish.1",
+      "name": "Ghoulish Rank 1",
+      "kind": "location",
+      "perk": "perk.ghoulish",
+      "rank": 1,
+      "slot": "END 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Ghoulish1",
+        "form": "FO4Archipelago.esp:0x00B067"
+      },
+      "real": {
+        "edid": "Ghoulish01",
+        "form": "Fallout4.esm:0x04D89E",
+        "name": "Ghoulish"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ghoulish.2",
+      "name": "Ghoulish Rank 2",
+      "kind": "location",
+      "perk": "perk.ghoulish",
+      "rank": 2,
+      "slot": "END 9",
+      "level": 24,
+      "game": {
+        "edid": "FO4AP_Slot_Ghoulish2",
+        "form": "FO4Archipelago.esp:0x00B068"
+      },
+      "real": {
+        "edid": "Ghoulish02",
+        "form": "Fallout4.esm:0x065E22",
+        "name": "Ghoulish"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ghoulish.3",
+      "name": "Ghoulish Rank 3",
+      "kind": "location",
+      "perk": "perk.ghoulish",
+      "rank": 3,
+      "slot": "END 9",
+      "level": 48,
+      "game": {
+        "edid": "FO4AP_Slot_Ghoulish3",
+        "form": "FO4Archipelago.esp:0x00B069"
+      },
+      "real": {
+        "edid": "Ghoulish03",
+        "form": "Fallout4.esm:0x065E23",
+        "name": "Ghoulish"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.solar_powered.1",
+      "name": "Solar Powered Rank 1",
+      "kind": "location",
+      "perk": "perk.solar_powered",
+      "rank": 1,
+      "slot": "END 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_SolarPowered1",
+        "form": "FO4Archipelago.esp:0x00B06A"
+      },
+      "real": {
+        "edid": "SolarPowered01",
+        "form": "Fallout4.esm:0x04D8A7",
+        "name": "Solar Powered"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.solar_powered.2",
+      "name": "Solar Powered Rank 2",
+      "kind": "location",
+      "perk": "perk.solar_powered",
+      "rank": 2,
+      "slot": "END 10",
+      "level": 27,
+      "game": {
+        "edid": "FO4AP_Slot_SolarPowered2",
+        "form": "FO4Archipelago.esp:0x00B06B"
+      },
+      "real": {
+        "edid": "SolarPowered02",
+        "form": "Fallout4.esm:0x1D2484",
+        "name": "Solar Powered"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.solar_powered.3",
+      "name": "Solar Powered Rank 3",
+      "kind": "location",
+      "perk": "perk.solar_powered",
+      "rank": 3,
+      "slot": "END 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_SolarPowered3",
+        "form": "FO4Archipelago.esp:0x00B06C"
+      },
+      "real": {
+        "edid": "SolarPowered03",
+        "form": "Fallout4.esm:0x1D2485",
+        "name": "Solar Powered"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cap_collector.1",
+      "name": "Cap Collector Rank 1",
+      "kind": "location",
+      "perk": "perk.cap_collector",
+      "rank": 1,
+      "slot": "CHR 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_CapCollector1",
+        "form": "FO4Archipelago.esp:0x00B06D"
+      },
+      "real": {
+        "edid": "CapCollector01",
+        "form": "Fallout4.esm:0x1D2456",
+        "name": "Cap Collector"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cap_collector.2",
+      "name": "Cap Collector Rank 2",
+      "kind": "location",
+      "perk": "perk.cap_collector",
+      "rank": 2,
+      "slot": "CHR 1",
+      "level": 20,
+      "game": {
+        "edid": "FO4AP_Slot_CapCollector2",
+        "form": "FO4Archipelago.esp:0x00B06E"
+      },
+      "real": {
+        "edid": "CapCollector02",
+        "form": "Fallout4.esm:0x0D75E2",
+        "name": "Cap Collector"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cap_collector.3",
+      "name": "Cap Collector Rank 3",
+      "kind": "location",
+      "perk": "perk.cap_collector",
+      "rank": 3,
+      "slot": "CHR 1",
+      "level": 41,
+      "game": {
+        "edid": "FO4AP_Slot_CapCollector3",
+        "form": "FO4Archipelago.esp:0x00B06F"
+      },
+      "real": {
+        "edid": "CapCollector03",
+        "form": "Fallout4.esm:0x1D2457",
+        "name": "Cap Collector"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lady_killer.1",
+      "name": "Lady Killer/Black Widow Rank 1",
+      "kind": "location",
+      "perk": "perk.lady_killer",
+      "rank": 1,
+      "slot": "CHR 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_LadyKiller1",
+        "form": "FO4Archipelago.esp:0x00B070",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_BlackWidow1",
+            "form": "FO4Archipelago.esp:0x00B071"
+          }
+        ]
+      },
+      "real": {
+        "edid": "LadyKiller01",
+        "form": "Fallout4.esm:0x019AA3",
+        "name": "Lady Killer",
+        "female": {
+          "edid": "BlackWidow01",
+          "form": "Fallout4.esm:0x04A0D4",
+          "name": "Black Widow"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lady_killer.2",
+      "name": "Lady Killer/Black Widow Rank 2",
+      "kind": "location",
+      "perk": "perk.lady_killer",
+      "rank": 2,
+      "slot": "CHR 2",
+      "level": 7,
+      "game": {
+        "edid": "FO4AP_Slot_LadyKiller2",
+        "form": "FO4Archipelago.esp:0x00B072",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_BlackWidow2",
+            "form": "FO4Archipelago.esp:0x00B073"
+          }
+        ]
+      },
+      "real": {
+        "edid": "LadyKiller02",
+        "form": "Fallout4.esm:0x065E33",
+        "name": "Lady Killer",
+        "female": {
+          "edid": "BlackWidow02",
+          "form": "Fallout4.esm:0x065E31",
+          "name": "Black Widow"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lady_killer.3",
+      "name": "Lady Killer/Black Widow Rank 3",
+      "kind": "location",
+      "perk": "perk.lady_killer",
+      "rank": 3,
+      "slot": "CHR 2",
+      "level": 16,
+      "game": {
+        "edid": "FO4AP_Slot_LadyKiller3",
+        "form": "FO4Archipelago.esp:0x00B074",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_BlackWidow3",
+            "form": "FO4Archipelago.esp:0x00B075"
+          }
+        ]
+      },
+      "real": {
+        "edid": "LadyKiller03",
+        "form": "Fallout4.esm:0x065E34",
+        "name": "Lady Killer",
+        "female": {
+          "edid": "BlackWidow03",
+          "form": "Fallout4.esm:0x065E32",
+          "name": "Black Widow"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lone_wanderer.1",
+      "name": "Lone Wanderer Rank 1",
+      "kind": "location",
+      "perk": "perk.lone_wanderer",
+      "rank": 1,
+      "slot": "CHR 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_LoneWanderer1",
+        "form": "FO4Archipelago.esp:0x00B076"
+      },
+      "real": {
+        "edid": "LoneWanderer01",
+        "form": "Fallout4.esm:0x1D246B",
+        "name": "Lone Wanderer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lone_wanderer.2",
+      "name": "Lone Wanderer Rank 2",
+      "kind": "location",
+      "perk": "perk.lone_wanderer",
+      "rank": 2,
+      "slot": "CHR 3",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_LoneWanderer2",
+        "form": "FO4Archipelago.esp:0x00B077"
+      },
+      "real": {
+        "edid": "LoneWanderer02",
+        "form": "Fallout4.esm:0x1D246D",
+        "name": "Lone Wanderer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lone_wanderer.3",
+      "name": "Lone Wanderer Rank 3",
+      "kind": "location",
+      "perk": "perk.lone_wanderer",
+      "rank": 3,
+      "slot": "CHR 3",
+      "level": 40,
+      "game": {
+        "edid": "FO4AP_Slot_LoneWanderer3",
+        "form": "FO4Archipelago.esp:0x00B078"
+      },
+      "real": {
+        "edid": "LoneWanderer03",
+        "form": "Fallout4.esm:0x1D246E",
+        "name": "Lone Wanderer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.attack_dog.1",
+      "name": "Attack Dog Rank 1",
+      "kind": "location",
+      "perk": "perk.attack_dog",
+      "rank": 1,
+      "slot": "CHR 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_AttackDog1",
+        "form": "FO4Archipelago.esp:0x00B079"
+      },
+      "real": {
+        "edid": "AttackDog01",
+        "form": "Fallout4.esm:0x04B26D",
+        "name": "Attack Dog"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.attack_dog.2",
+      "name": "Attack Dog Rank 2",
+      "kind": "location",
+      "perk": "perk.attack_dog",
+      "rank": 2,
+      "slot": "CHR 4",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_AttackDog2",
+        "form": "FO4Archipelago.esp:0x00B07A"
+      },
+      "real": {
+        "edid": "AttackDog02",
+        "form": "Fallout4.esm:0x1D244D",
+        "name": "Attack Dog"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.attack_dog.3",
+      "name": "Attack Dog Rank 3",
+      "kind": "location",
+      "perk": "perk.attack_dog",
+      "rank": 3,
+      "slot": "CHR 4",
+      "level": 25,
+      "game": {
+        "edid": "FO4AP_Slot_AttackDog3",
+        "form": "FO4Archipelago.esp:0x00B07B"
+      },
+      "real": {
+        "edid": "AttackDog03",
+        "form": "Fallout4.esm:0x1D244E",
+        "name": "Attack Dog"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.animal_friend.1",
+      "name": "Animal Friend Rank 1",
+      "kind": "location",
+      "perk": "perk.animal_friend",
+      "rank": 1,
+      "slot": "CHR 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_AnimalFriend1",
+        "form": "FO4Archipelago.esp:0x00B07C"
+      },
+      "real": {
+        "edid": "AnimalFriend01",
+        "form": "Fallout4.esm:0x01E67F",
+        "name": "Animal Friend"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.animal_friend.2",
+      "name": "Animal Friend Rank 2",
+      "kind": "location",
+      "perk": "perk.animal_friend",
+      "rank": 2,
+      "slot": "CHR 5",
+      "level": 12,
+      "game": {
+        "edid": "FO4AP_Slot_AnimalFriend2",
+        "form": "FO4Archipelago.esp:0x00B07D"
+      },
+      "real": {
+        "edid": "AnimalFriend02",
+        "form": "Fallout4.esm:0x04A0D9",
+        "name": "Animal Friend"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.animal_friend.3",
+      "name": "Animal Friend Rank 3",
+      "kind": "location",
+      "perk": "perk.animal_friend",
+      "rank": 3,
+      "slot": "CHR 5",
+      "level": 28,
+      "game": {
+        "edid": "FO4AP_Slot_AnimalFriend3",
+        "form": "FO4Archipelago.esp:0x00B07E"
+      },
+      "real": {
+        "edid": "AnimalFriend03",
+        "form": "Fallout4.esm:0x1D2450",
+        "name": "Animal Friend"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.local_leader.1",
+      "name": "Local Leader Rank 1",
+      "kind": "location",
+      "perk": "perk.local_leader",
+      "rank": 1,
+      "slot": "CHR 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_LocalLeader1",
+        "form": "FO4Archipelago.esp:0x00B07F"
+      },
+      "real": {
+        "edid": "LocalLeader01",
+        "form": "Fallout4.esm:0x04D88D",
+        "name": "Local Leader"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.local_leader.2",
+      "name": "Local Leader Rank 2",
+      "kind": "location",
+      "perk": "perk.local_leader",
+      "rank": 2,
+      "slot": "CHR 6",
+      "level": 14,
+      "game": {
+        "edid": "FO4AP_Slot_LocalLeader2",
+        "form": "FO4Archipelago.esp:0x00B080"
+      },
+      "real": {
+        "edid": "LocalLeader02",
+        "form": "Fallout4.esm:0x1D2468",
+        "name": "Local Leader"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.party_boy.1",
+      "name": "Party Boy/Party Girl Rank 1",
+      "kind": "location",
+      "perk": "perk.party_boy",
+      "rank": 1,
+      "slot": "CHR 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_PartyBoy1",
+        "form": "FO4Archipelago.esp:0x00B081",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_PartyGirl1",
+            "form": "FO4Archipelago.esp:0x00B082"
+          }
+        ]
+      },
+      "real": {
+        "edid": "PartyBoy01",
+        "form": "Fallout4.esm:0x04D887",
+        "name": "Party Boy",
+        "female": {
+          "edid": "PartyGirl01",
+          "form": "Fallout4.esm:0x04D888",
+          "name": "Party Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.party_boy.2",
+      "name": "Party Boy/Party Girl Rank 2",
+      "kind": "location",
+      "perk": "perk.party_boy",
+      "rank": 2,
+      "slot": "CHR 7",
+      "level": 15,
+      "game": {
+        "edid": "FO4AP_Slot_PartyBoy2",
+        "form": "FO4Archipelago.esp:0x00B083",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_PartyGirl2",
+            "form": "FO4Archipelago.esp:0x00B084"
+          }
+        ]
+      },
+      "real": {
+        "edid": "PartyBoy02",
+        "form": "Fallout4.esm:0x1D2473",
+        "name": "Party Boy",
+        "female": {
+          "edid": "PartyGirl02",
+          "form": "Fallout4.esm:0x1D2475",
+          "name": "Party Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.party_boy.3",
+      "name": "Party Boy/Party Girl Rank 3",
+      "kind": "location",
+      "perk": "perk.party_boy",
+      "rank": 3,
+      "slot": "CHR 7",
+      "level": 37,
+      "game": {
+        "edid": "FO4AP_Slot_PartyBoy3",
+        "form": "FO4Archipelago.esp:0x00B085",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_PartyGirl3",
+            "form": "FO4Archipelago.esp:0x00B086"
+          }
+        ]
+      },
+      "real": {
+        "edid": "PartyBoy03",
+        "form": "Fallout4.esm:0x1D2474",
+        "name": "Party Boy",
+        "female": {
+          "edid": "PartyGirl03",
+          "form": "Fallout4.esm:0x1D2476",
+          "name": "Party Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.inspirational.1",
+      "name": "Inspirational Rank 1",
+      "kind": "location",
+      "perk": "perk.inspirational",
+      "rank": 1,
+      "slot": "CHR 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Inspirational1",
+        "form": "FO4Archipelago.esp:0x00B087"
+      },
+      "real": {
+        "edid": "Inspirational01",
+        "form": "Fallout4.esm:0x1D2461",
+        "name": "Inspirational"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.inspirational.2",
+      "name": "Inspirational Rank 2",
+      "kind": "location",
+      "perk": "perk.inspirational",
+      "rank": 2,
+      "slot": "CHR 8",
+      "level": 19,
+      "game": {
+        "edid": "FO4AP_Slot_Inspirational2",
+        "form": "FO4Archipelago.esp:0x00B088"
+      },
+      "real": {
+        "edid": "Inspirational02",
+        "form": "Fallout4.esm:0x1D2462",
+        "name": "Inspirational"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.inspirational.3",
+      "name": "Inspirational Rank 3",
+      "kind": "location",
+      "perk": "perk.inspirational",
+      "rank": 3,
+      "slot": "CHR 8",
+      "level": 43,
+      "game": {
+        "edid": "FO4AP_Slot_Inspirational3",
+        "form": "FO4Archipelago.esp:0x00B089"
+      },
+      "real": {
+        "edid": "Inspirational03",
+        "form": "Fallout4.esm:0x1D2463",
+        "name": "Inspirational"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.wasteland_whisperer.1",
+      "name": "Wasteland Whisperer Rank 1",
+      "kind": "location",
+      "perk": "perk.wasteland_whisperer",
+      "rank": 1,
+      "slot": "CHR 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_WastelandWhisperer1",
+        "form": "FO4Archipelago.esp:0x00B08A"
+      },
+      "real": {
+        "edid": "WastelandWhisperer01",
+        "form": "Fallout4.esm:0x1D248A",
+        "name": "Wasteland Whisperer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.wasteland_whisperer.2",
+      "name": "Wasteland Whisperer Rank 2",
+      "kind": "location",
+      "perk": "perk.wasteland_whisperer",
+      "rank": 2,
+      "slot": "CHR 9",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_WastelandWhisperer2",
+        "form": "FO4Archipelago.esp:0x00B08B"
+      },
+      "real": {
+        "edid": "WastelandWhisperer02",
+        "form": "Fallout4.esm:0x1D248B",
+        "name": "Wasteland Whisperer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.wasteland_whisperer.3",
+      "name": "Wasteland Whisperer Rank 3",
+      "kind": "location",
+      "perk": "perk.wasteland_whisperer",
+      "rank": 3,
+      "slot": "CHR 9",
+      "level": 49,
+      "game": {
+        "edid": "FO4AP_Slot_WastelandWhisperer3",
+        "form": "FO4Archipelago.esp:0x00B08C"
+      },
+      "real": {
+        "edid": "WastelandWhisperer03",
+        "form": "Fallout4.esm:0x1D248C",
+        "name": "Wasteland Whisperer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.intimidation.1",
+      "name": "Intimidation Rank 1",
+      "kind": "location",
+      "perk": "perk.intimidation",
+      "rank": 1,
+      "slot": "CHR 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Intimidation1",
+        "form": "FO4Archipelago.esp:0x00B08D"
+      },
+      "real": {
+        "edid": "Intimidation01",
+        "form": "Fallout4.esm:0x1D02B5",
+        "name": "Intimidation"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.intimidation.2",
+      "name": "Intimidation Rank 2",
+      "kind": "location",
+      "perk": "perk.intimidation",
+      "rank": 2,
+      "slot": "CHR 10",
+      "level": 23,
+      "game": {
+        "edid": "FO4AP_Slot_Intimidation2",
+        "form": "FO4Archipelago.esp:0x00B08E"
+      },
+      "real": {
+        "edid": "Intimidation02",
+        "form": "Fallout4.esm:0x1D02B6",
+        "name": "Intimidation"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.intimidation.3",
+      "name": "Intimidation Rank 3",
+      "kind": "location",
+      "perk": "perk.intimidation",
+      "rank": 3,
+      "slot": "CHR 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_Intimidation3",
+        "form": "FO4Archipelago.esp:0x00B08F"
+      },
+      "real": {
+        "edid": "Intimidation03",
+        "form": "Fallout4.esm:0x1D02B7",
+        "name": "Intimidation"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.v_a_n_s.1",
+      "name": "V.A.N.S. Rank 1",
+      "kind": "location",
+      "perk": "perk.v_a_n_s",
+      "rank": 1,
+      "slot": "INT 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_VANS1",
+        "form": "FO4Archipelago.esp:0x00B090"
+      },
+      "real": {
+        "edid": "VANS",
+        "form": "Fallout4.esm:0x0207D1",
+        "name": "V.A.N.S."
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.medic.1",
+      "name": "Medic Rank 1",
+      "kind": "location",
+      "perk": "perk.medic",
+      "rank": 1,
+      "slot": "INT 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Medic1",
+        "form": "FO4Archipelago.esp:0x00B091"
+      },
+      "real": {
+        "edid": "Medic01",
+        "form": "Fallout4.esm:0x04C926",
+        "name": "Medic"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.medic.2",
+      "name": "Medic Rank 2",
+      "kind": "location",
+      "perk": "perk.medic",
+      "rank": 2,
+      "slot": "INT 2",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_Medic2",
+        "form": "FO4Archipelago.esp:0x00B092"
+      },
+      "real": {
+        "edid": "Medic02",
+        "form": "Fallout4.esm:0x06FA1C",
+        "name": "Medic"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.medic.3",
+      "name": "Medic Rank 3",
+      "kind": "location",
+      "perk": "perk.medic",
+      "rank": 3,
+      "slot": "INT 2",
+      "level": 30,
+      "game": {
+        "edid": "FO4AP_Slot_Medic3",
+        "form": "FO4Archipelago.esp:0x00B093"
+      },
+      "real": {
+        "edid": "Medic03",
+        "form": "Fallout4.esm:0x06FA1D",
+        "name": "Medic"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.medic.4",
+      "name": "Medic Rank 4",
+      "kind": "location",
+      "perk": "perk.medic",
+      "rank": 4,
+      "slot": "INT 2",
+      "level": 49,
+      "game": {
+        "edid": "FO4AP_Slot_Medic4",
+        "form": "FO4Archipelago.esp:0x00B094"
+      },
+      "real": {
+        "edid": "Medic04",
+        "form": "Fallout4.esm:0x065E35",
+        "name": "Medic"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_nut.1",
+      "name": "Gun Nut Rank 1",
+      "kind": "location",
+      "perk": "perk.gun_nut",
+      "rank": 1,
+      "slot": "INT 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_GunNut1",
+        "form": "FO4Archipelago.esp:0x00B095"
+      },
+      "real": {
+        "edid": "GunNut01",
+        "form": "Fallout4.esm:0x04A0DA",
+        "name": "Gun Nut"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_nut.2",
+      "name": "Gun Nut Rank 2",
+      "kind": "location",
+      "perk": "perk.gun_nut",
+      "rank": 2,
+      "slot": "INT 3",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_GunNut2",
+        "form": "FO4Archipelago.esp:0x00B096"
+      },
+      "real": {
+        "edid": "GunNut02",
+        "form": "Fallout4.esm:0x04A0DB",
+        "name": "Gun Nut"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_nut.3",
+      "name": "Gun Nut Rank 3",
+      "kind": "location",
+      "perk": "perk.gun_nut",
+      "rank": 3,
+      "slot": "INT 3",
+      "level": 25,
+      "game": {
+        "edid": "FO4AP_Slot_GunNut3",
+        "form": "FO4Archipelago.esp:0x00B097"
+      },
+      "real": {
+        "edid": "GunNut03",
+        "form": "Fallout4.esm:0x04A0DC",
+        "name": "Gun Nut"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_nut.4",
+      "name": "Gun Nut Rank 4",
+      "kind": "location",
+      "perk": "perk.gun_nut",
+      "rank": 4,
+      "slot": "INT 3",
+      "level": 39,
+      "game": {
+        "edid": "FO4AP_Slot_GunNut4",
+        "form": "FO4Archipelago.esp:0x00B098"
+      },
+      "real": {
+        "edid": "GunNut04",
+        "form": "Fallout4.esm:0x16578E",
+        "name": "Gun Nut"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.hacker.1",
+      "name": "Hacker Rank 1",
+      "kind": "location",
+      "perk": "perk.hacker",
+      "rank": 1,
+      "slot": "INT 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Hacker1",
+        "form": "FO4Archipelago.esp:0x00B099"
+      },
+      "real": {
+        "edid": "Hacker01",
+        "form": "Fallout4.esm:0x052403",
+        "name": "Hacker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.hacker.2",
+      "name": "Hacker Rank 2",
+      "kind": "location",
+      "perk": "perk.hacker",
+      "rank": 2,
+      "slot": "INT 4",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_Hacker2",
+        "form": "FO4Archipelago.esp:0x00B09A"
+      },
+      "real": {
+        "edid": "Hacker02",
+        "form": "Fallout4.esm:0x052404",
+        "name": "Hacker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.hacker.3",
+      "name": "Hacker Rank 3",
+      "kind": "location",
+      "perk": "perk.hacker",
+      "rank": 3,
+      "slot": "INT 4",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_Hacker3",
+        "form": "FO4Archipelago.esp:0x00B09B"
+      },
+      "real": {
+        "edid": "Hacker03",
+        "form": "Fallout4.esm:0x052405",
+        "name": "Hacker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.hacker.4",
+      "name": "Hacker Rank 4",
+      "kind": "location",
+      "perk": "perk.hacker",
+      "rank": 4,
+      "slot": "INT 4",
+      "level": 33,
+      "game": {
+        "edid": "FO4AP_Slot_Hacker4",
+        "form": "FO4Archipelago.esp:0x00B09C"
+      },
+      "real": {
+        "edid": "Hacker04",
+        "form": "Fallout4.esm:0x1D245D",
+        "name": "Hacker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrapper.1",
+      "name": "Scrapper Rank 1",
+      "kind": "location",
+      "perk": "perk.scrapper",
+      "rank": 1,
+      "slot": "INT 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Scrapper1",
+        "form": "FO4Archipelago.esp:0x00B09D"
+      },
+      "real": {
+        "edid": "Scrapper01",
+        "form": "Fallout4.esm:0x065E65",
+        "name": "Scrapper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrapper.2",
+      "name": "Scrapper Rank 2",
+      "kind": "location",
+      "perk": "perk.scrapper",
+      "rank": 2,
+      "slot": "INT 5",
+      "level": 23,
+      "game": {
+        "edid": "FO4AP_Slot_Scrapper2",
+        "form": "FO4Archipelago.esp:0x00B09E"
+      },
+      "real": {
+        "edid": "Scrapper02",
+        "form": "Fallout4.esm:0x1D2483",
+        "name": "Scrapper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.science.1",
+      "name": "Science! Rank 1",
+      "kind": "location",
+      "perk": "perk.science",
+      "rank": 1,
+      "slot": "INT 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Science1",
+        "form": "FO4Archipelago.esp:0x00B09F"
+      },
+      "real": {
+        "edid": "Science01",
+        "form": "Fallout4.esm:0x0264D9",
+        "name": "Science!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.science.2",
+      "name": "Science! Rank 2",
+      "kind": "location",
+      "perk": "perk.science",
+      "rank": 2,
+      "slot": "INT 6",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_Science2",
+        "form": "FO4Archipelago.esp:0x00B0A0"
+      },
+      "real": {
+        "edid": "Science02",
+        "form": "Fallout4.esm:0x0264DA",
+        "name": "Science!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.science.3",
+      "name": "Science! Rank 3",
+      "kind": "location",
+      "perk": "perk.science",
+      "rank": 3,
+      "slot": "INT 6",
+      "level": 28,
+      "game": {
+        "edid": "FO4AP_Slot_Science3",
+        "form": "FO4Archipelago.esp:0x00B0A1"
+      },
+      "real": {
+        "edid": "Science03",
+        "form": "Fallout4.esm:0x0264DB",
+        "name": "Science!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.science.4",
+      "name": "Science! Rank 4",
+      "kind": "location",
+      "perk": "perk.science",
+      "rank": 4,
+      "slot": "INT 6",
+      "level": 41,
+      "game": {
+        "edid": "FO4AP_Slot_Science4",
+        "form": "FO4Archipelago.esp:0x00B0A2"
+      },
+      "real": {
+        "edid": "Science04",
+        "form": "Fallout4.esm:0x16578F",
+        "name": "Science!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chemist.1",
+      "name": "Chemist Rank 1",
+      "kind": "location",
+      "perk": "perk.chemist",
+      "rank": 1,
+      "slot": "INT 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Chemist1",
+        "form": "FO4Archipelago.esp:0x00B0A3"
+      },
+      "real": {
+        "edid": "Chemist01",
+        "form": "Fallout4.esm:0x0E36FF",
+        "name": "Chemist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chemist.2",
+      "name": "Chemist Rank 2",
+      "kind": "location",
+      "perk": "perk.chemist",
+      "rank": 2,
+      "slot": "INT 7",
+      "level": 16,
+      "game": {
+        "edid": "FO4AP_Slot_Chemist2",
+        "form": "FO4Archipelago.esp:0x00B0A4"
+      },
+      "real": {
+        "edid": "Chemist02",
+        "form": "Fallout4.esm:0x0E3700",
+        "name": "Chemist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chemist.3",
+      "name": "Chemist Rank 3",
+      "kind": "location",
+      "perk": "perk.chemist",
+      "rank": 3,
+      "slot": "INT 7",
+      "level": 32,
+      "game": {
+        "edid": "FO4AP_Slot_Chemist3",
+        "form": "FO4Archipelago.esp:0x00B0A5"
+      },
+      "real": {
+        "edid": "Chemist03",
+        "form": "Fallout4.esm:0x0E3701",
+        "name": "Chemist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chemist.4",
+      "name": "Chemist Rank 4",
+      "kind": "location",
+      "perk": "perk.chemist",
+      "rank": 4,
+      "slot": "INT 7",
+      "level": 45,
+      "game": {
+        "edid": "FO4AP_Slot_Chemist4",
+        "form": "FO4Archipelago.esp:0x00B0A6"
+      },
+      "real": {
+        "edid": "Chemist04",
+        "form": "Fallout4.esm:0x1D2458",
+        "name": "Chemist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.robotics_expert.1",
+      "name": "Robotics Expert Rank 1",
+      "kind": "location",
+      "perk": "perk.robotics_expert",
+      "rank": 1,
+      "slot": "INT 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_RoboticsExpert1",
+        "form": "FO4Archipelago.esp:0x00B0A7"
+      },
+      "real": {
+        "edid": "RoboticsExpert01",
+        "form": "Fallout4.esm:0x04D889",
+        "name": "Robotics Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.robotics_expert.2",
+      "name": "Robotics Expert Rank 2",
+      "kind": "location",
+      "perk": "perk.robotics_expert",
+      "rank": 2,
+      "slot": "INT 8",
+      "level": 19,
+      "game": {
+        "edid": "FO4AP_Slot_RoboticsExpert2",
+        "form": "FO4Archipelago.esp:0x00B0A8"
+      },
+      "real": {
+        "edid": "RoboticsExpert02",
+        "form": "Fallout4.esm:0x065E64",
+        "name": "Robotics Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.robotics_expert.3",
+      "name": "Robotics Expert Rank 3",
+      "kind": "location",
+      "perk": "perk.robotics_expert",
+      "rank": 3,
+      "slot": "INT 8",
+      "level": 44,
+      "game": {
+        "edid": "FO4AP_Slot_RoboticsExpert3",
+        "form": "FO4Archipelago.esp:0x00B0A9"
+      },
+      "real": {
+        "edid": "RoboticsExpert03",
+        "form": "Fallout4.esm:0x1ACF96",
+        "name": "Robotics Expert"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nuclear_physicist.1",
+      "name": "Nuclear Physicist Rank 1",
+      "kind": "location",
+      "perk": "perk.nuclear_physicist",
+      "rank": 1,
+      "slot": "INT 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_NuclearPhysicist1",
+        "form": "FO4Archipelago.esp:0x00B0AA"
+      },
+      "real": {
+        "edid": "NuclearPhysicist01",
+        "form": "Fallout4.esm:0x1D246F",
+        "name": "Nuclear Physicist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nuclear_physicist.2",
+      "name": "Nuclear Physicist Rank 2",
+      "kind": "location",
+      "perk": "perk.nuclear_physicist",
+      "rank": 2,
+      "slot": "INT 9",
+      "level": 14,
+      "game": {
+        "edid": "FO4AP_Slot_NuclearPhysicist2",
+        "form": "FO4Archipelago.esp:0x00B0AB"
+      },
+      "real": {
+        "edid": "NuclearPhysicist02",
+        "form": "Fallout4.esm:0x1D2470",
+        "name": "Nuclear Physicist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nuclear_physicist.3",
+      "name": "Nuclear Physicist Rank 3",
+      "kind": "location",
+      "perk": "perk.nuclear_physicist",
+      "rank": 3,
+      "slot": "INT 9",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_NuclearPhysicist3",
+        "form": "FO4Archipelago.esp:0x00B0AC"
+      },
+      "real": {
+        "edid": "NuclearPhysicist03",
+        "form": "Fallout4.esm:0x1D2471",
+        "name": "Nuclear Physicist"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nerd_rage.1",
+      "name": "Nerd Rage! Rank 1",
+      "kind": "location",
+      "perk": "perk.nerd_rage",
+      "rank": 1,
+      "slot": "INT 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_NerdRage1",
+        "form": "FO4Archipelago.esp:0x00B0AD"
+      },
+      "real": {
+        "edid": "NerdRage01",
+        "form": "Fallout4.esm:0x04D886",
+        "name": "Nerd Rage!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nerd_rage.2",
+      "name": "Nerd Rage! Rank 2",
+      "kind": "location",
+      "perk": "perk.nerd_rage",
+      "rank": 2,
+      "slot": "INT 10",
+      "level": 31,
+      "game": {
+        "edid": "FO4AP_Slot_NerdRage2",
+        "form": "FO4Archipelago.esp:0x00B0AE"
+      },
+      "real": {
+        "edid": "NerdRage02",
+        "form": "Fallout4.esm:0x065E37",
+        "name": "Nerd Rage!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nerd_rage.3",
+      "name": "Nerd Rage! Rank 3",
+      "kind": "location",
+      "perk": "perk.nerd_rage",
+      "rank": 3,
+      "slot": "INT 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_NerdRage3",
+        "form": "FO4Archipelago.esp:0x00B0AF"
+      },
+      "real": {
+        "edid": "NerdRage03",
+        "form": "Fallout4.esm:0x065E38",
+        "name": "Nerd Rage!"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
     {
       "key": "perk.gunslinger.1",
       "name": "Gunslinger Rank 1",
@@ -126,6 +4588,1702 @@
         "edid": "Gunslinger05",
         "form": "Fallout4.esm:0x065E24",
         "name": "Gunslinger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando.1",
+      "name": "Commando Rank 1",
+      "kind": "location",
+      "perk": "perk.commando",
+      "rank": 1,
+      "slot": "AGI 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Commando1",
+        "form": "FO4Archipelago.esp:0x00B0B0"
+      },
+      "real": {
+        "edid": "Commando01",
+        "form": "Fallout4.esm:0x04A0C5",
+        "name": "Commando"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando.2",
+      "name": "Commando Rank 2",
+      "kind": "location",
+      "perk": "perk.commando",
+      "rank": 2,
+      "slot": "AGI 2",
+      "level": 11,
+      "game": {
+        "edid": "FO4AP_Slot_Commando2",
+        "form": "FO4Archipelago.esp:0x00B0B1"
+      },
+      "real": {
+        "edid": "Commando02",
+        "form": "Fallout4.esm:0x04A0C6",
+        "name": "Commando"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando.3",
+      "name": "Commando Rank 3",
+      "kind": "location",
+      "perk": "perk.commando",
+      "rank": 3,
+      "slot": "AGI 2",
+      "level": 21,
+      "game": {
+        "edid": "FO4AP_Slot_Commando3",
+        "form": "FO4Archipelago.esp:0x00B0B2"
+      },
+      "real": {
+        "edid": "Commando03",
+        "form": "Fallout4.esm:0x04A0C7",
+        "name": "Commando"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando.4",
+      "name": "Commando Rank 4",
+      "kind": "location",
+      "perk": "perk.commando",
+      "rank": 4,
+      "slot": "AGI 2",
+      "level": 35,
+      "game": {
+        "edid": "FO4AP_Slot_Commando4",
+        "form": "FO4Archipelago.esp:0x00B0B3"
+      },
+      "real": {
+        "edid": "Commando04",
+        "form": "Fallout4.esm:0x06FA24",
+        "name": "Commando"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando.5",
+      "name": "Commando Rank 5",
+      "kind": "location",
+      "perk": "perk.commando",
+      "rank": 5,
+      "slot": "AGI 2",
+      "level": 49,
+      "game": {
+        "edid": "FO4AP_Slot_Commando5",
+        "form": "FO4Archipelago.esp:0x00B0B4"
+      },
+      "real": {
+        "edid": "Commando05",
+        "form": "Fallout4.esm:0x065E0D",
+        "name": "Commando"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak.1",
+      "name": "Sneak Rank 1",
+      "kind": "location",
+      "perk": "perk.sneak",
+      "rank": 1,
+      "slot": "AGI 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Sneak1",
+        "form": "FO4Archipelago.esp:0x00B0B5"
+      },
+      "real": {
+        "edid": "Sneak01",
+        "form": "Fallout4.esm:0x04C935",
+        "name": "Sneak"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak.2",
+      "name": "Sneak Rank 2",
+      "kind": "location",
+      "perk": "perk.sneak",
+      "rank": 2,
+      "slot": "AGI 3",
+      "level": 5,
+      "game": {
+        "edid": "FO4AP_Slot_Sneak2",
+        "form": "FO4Archipelago.esp:0x00B0B6"
+      },
+      "real": {
+        "edid": "Sneak02",
+        "form": "Fallout4.esm:0x0B9882",
+        "name": "Sneak"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak.3",
+      "name": "Sneak Rank 3",
+      "kind": "location",
+      "perk": "perk.sneak",
+      "rank": 3,
+      "slot": "AGI 3",
+      "level": 12,
+      "game": {
+        "edid": "FO4AP_Slot_Sneak3",
+        "form": "FO4Archipelago.esp:0x00B0B7"
+      },
+      "real": {
+        "edid": "Sneak03",
+        "form": "Fallout4.esm:0x0B9883",
+        "name": "Sneak"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak.4",
+      "name": "Sneak Rank 4",
+      "kind": "location",
+      "perk": "perk.sneak",
+      "rank": 4,
+      "slot": "AGI 3",
+      "level": 23,
+      "game": {
+        "edid": "FO4AP_Slot_Sneak4",
+        "form": "FO4Archipelago.esp:0x00B0B8"
+      },
+      "real": {
+        "edid": "Sneak04",
+        "form": "Fallout4.esm:0x0B9884",
+        "name": "Sneak"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak.5",
+      "name": "Sneak Rank 5",
+      "kind": "location",
+      "perk": "perk.sneak",
+      "rank": 5,
+      "slot": "AGI 3",
+      "level": 38,
+      "game": {
+        "edid": "FO4AP_Slot_Sneak5",
+        "form": "FO4Archipelago.esp:0x00B0B9"
+      },
+      "real": {
+        "edid": "Sneak05",
+        "form": "Fallout4.esm:0x0B9881",
+        "name": "Sneak"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mister_sandman.1",
+      "name": "Mister Sandman Rank 1",
+      "kind": "location",
+      "perk": "perk.mister_sandman",
+      "rank": 1,
+      "slot": "AGI 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_MisterSandman1",
+        "form": "FO4Archipelago.esp:0x00B0BA"
+      },
+      "real": {
+        "edid": "MisterSandman01",
+        "form": "Fallout4.esm:0x04B258",
+        "name": "Mister Sandman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mister_sandman.2",
+      "name": "Mister Sandman Rank 2",
+      "kind": "location",
+      "perk": "perk.mister_sandman",
+      "rank": 2,
+      "slot": "AGI 4",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_MisterSandman2",
+        "form": "FO4Archipelago.esp:0x00B0BB"
+      },
+      "real": {
+        "edid": "MisterSandman02",
+        "form": "Fallout4.esm:0x1D2490",
+        "name": "Mister Sandman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mister_sandman.3",
+      "name": "Mister Sandman Rank 3",
+      "kind": "location",
+      "perk": "perk.mister_sandman",
+      "rank": 3,
+      "slot": "AGI 4",
+      "level": 30,
+      "game": {
+        "edid": "FO4AP_Slot_MisterSandman3",
+        "form": "FO4Archipelago.esp:0x00B0BC"
+      },
+      "real": {
+        "edid": "MisterSandman03",
+        "form": "Fallout4.esm:0x1D2491",
+        "name": "Mister Sandman"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.action_boy.1",
+      "name": "Action Boy/Action Girl Rank 1",
+      "kind": "location",
+      "perk": "perk.action_boy",
+      "rank": 1,
+      "slot": "AGI 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_ActionBoy1",
+        "form": "FO4Archipelago.esp:0x00B0BD",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_ActionGirl1",
+            "form": "FO4Archipelago.esp:0x00B0BE"
+          }
+        ]
+      },
+      "real": {
+        "edid": "ActionBoy01",
+        "form": "Fallout4.esm:0x04D869",
+        "name": "Action Boy",
+        "female": {
+          "edid": "ActionGirl01",
+          "form": "Fallout4.esm:0x04D872",
+          "name": "Action Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.action_boy.2",
+      "name": "Action Boy/Action Girl Rank 2",
+      "kind": "location",
+      "perk": "perk.action_boy",
+      "rank": 2,
+      "slot": "AGI 5",
+      "level": 18,
+      "game": {
+        "edid": "FO4AP_Slot_ActionBoy2",
+        "form": "FO4Archipelago.esp:0x00B0BF",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_ActionGirl2",
+            "form": "FO4Archipelago.esp:0x00B0C0"
+          }
+        ]
+      },
+      "real": {
+        "edid": "ActionBoy02",
+        "form": "Fallout4.esm:0x065DF5",
+        "name": "Action Boy",
+        "female": {
+          "edid": "ActionGirl02",
+          "form": "Fallout4.esm:0x065DF6",
+          "name": "Action Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.moving_target.1",
+      "name": "Moving Target Rank 1",
+      "kind": "location",
+      "perk": "perk.moving_target",
+      "rank": 1,
+      "slot": "AGI 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_MovingTarget1",
+        "form": "FO4Archipelago.esp:0x00B0C1"
+      },
+      "real": {
+        "edid": "MovingTarget01",
+        "form": "Fallout4.esm:0x04DDEE",
+        "name": "Moving Target"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.moving_target.2",
+      "name": "Moving Target Rank 2",
+      "kind": "location",
+      "perk": "perk.moving_target",
+      "rank": 2,
+      "slot": "AGI 6",
+      "level": 24,
+      "game": {
+        "edid": "FO4AP_Slot_MovingTarget2",
+        "form": "FO4Archipelago.esp:0x00B0C2"
+      },
+      "real": {
+        "edid": "MovingTarget02",
+        "form": "Fallout4.esm:0x1D2492",
+        "name": "Moving Target"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.moving_target.3",
+      "name": "Moving Target Rank 3",
+      "kind": "location",
+      "perk": "perk.moving_target",
+      "rank": 3,
+      "slot": "AGI 6",
+      "level": 44,
+      "game": {
+        "edid": "FO4AP_Slot_MovingTarget3",
+        "form": "FO4Archipelago.esp:0x00B0C3"
+      },
+      "real": {
+        "edid": "MovingTarget03",
+        "form": "Fallout4.esm:0x1E0791",
+        "name": "Moving Target"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ninja.1",
+      "name": "Ninja Rank 1",
+      "kind": "location",
+      "perk": "perk.ninja",
+      "rank": 1,
+      "slot": "AGI 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Ninja1",
+        "form": "FO4Archipelago.esp:0x00B0C4"
+      },
+      "real": {
+        "edid": "Ninja01",
+        "form": "Fallout4.esm:0x04D8A6",
+        "name": "Ninja"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ninja.2",
+      "name": "Ninja Rank 2",
+      "kind": "location",
+      "perk": "perk.ninja",
+      "rank": 2,
+      "slot": "AGI 7",
+      "level": 16,
+      "game": {
+        "edid": "FO4AP_Slot_Ninja2",
+        "form": "FO4Archipelago.esp:0x00B0C5"
+      },
+      "real": {
+        "edid": "Ninja02",
+        "form": "Fallout4.esm:0x0E3704",
+        "name": "Ninja"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ninja.3",
+      "name": "Ninja Rank 3",
+      "kind": "location",
+      "perk": "perk.ninja",
+      "rank": 3,
+      "slot": "AGI 7",
+      "level": 33,
+      "game": {
+        "edid": "FO4AP_Slot_Ninja3",
+        "form": "FO4Archipelago.esp:0x00B0C6"
+      },
+      "real": {
+        "edid": "Ninja03",
+        "form": "Fallout4.esm:0x0E3705",
+        "name": "Ninja"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.quick_hands.1",
+      "name": "Quick Hands Rank 1",
+      "kind": "location",
+      "perk": "perk.quick_hands",
+      "rank": 1,
+      "slot": "AGI 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_QuickHands1",
+        "form": "FO4Archipelago.esp:0x00B0C7"
+      },
+      "real": {
+        "edid": "QuickHands01",
+        "form": "Fallout4.esm:0x0221FC",
+        "name": "Quick Hands"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.quick_hands.2",
+      "name": "Quick Hands Rank 2",
+      "kind": "location",
+      "perk": "perk.quick_hands",
+      "rank": 2,
+      "slot": "AGI 8",
+      "level": 28,
+      "game": {
+        "edid": "FO4AP_Slot_QuickHands2",
+        "form": "FO4Archipelago.esp:0x00B0C8"
+      },
+      "real": {
+        "edid": "QuickHands02",
+        "form": "Fallout4.esm:0x1D2478",
+        "name": "Quick Hands"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blitz.1",
+      "name": "Blitz Rank 1",
+      "kind": "location",
+      "perk": "perk.blitz",
+      "rank": 1,
+      "slot": "AGI 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Blitz1",
+        "form": "FO4Archipelago.esp:0x00B0C9"
+      },
+      "real": {
+        "edid": "Blitz01",
+        "form": "Fallout4.esm:0x1D2451",
+        "name": "Blitz"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blitz.2",
+      "name": "Blitz Rank 2",
+      "kind": "location",
+      "perk": "perk.blitz",
+      "rank": 2,
+      "slot": "AGI 9",
+      "level": 29,
+      "game": {
+        "edid": "FO4AP_Slot_Blitz2",
+        "form": "FO4Archipelago.esp:0x00B0CA"
+      },
+      "real": {
+        "edid": "Blitz02",
+        "form": "Fallout4.esm:0x1D2452",
+        "name": "Blitz"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_fu.1",
+      "name": "Gun Fu Rank 1",
+      "kind": "location",
+      "perk": "perk.gun_fu",
+      "rank": 1,
+      "slot": "AGI 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_GunFu1",
+        "form": "FO4Archipelago.esp:0x00B0CB"
+      },
+      "real": {
+        "edid": "GunFu01",
+        "form": "Fallout4.esm:0x04D881",
+        "name": "Gun-Fu"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_fu.2",
+      "name": "Gun Fu Rank 2",
+      "kind": "location",
+      "perk": "perk.gun_fu",
+      "rank": 2,
+      "slot": "AGI 10",
+      "level": 26,
+      "game": {
+        "edid": "FO4AP_Slot_GunFu2",
+        "form": "FO4Archipelago.esp:0x00B0CC"
+      },
+      "real": {
+        "edid": "GunFu02",
+        "form": "Fallout4.esm:0x1D244F",
+        "name": "Gun-Fu"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_fu.3",
+      "name": "Gun Fu Rank 3",
+      "kind": "location",
+      "perk": "perk.gun_fu",
+      "rank": 3,
+      "slot": "AGI 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_GunFu3",
+        "form": "FO4Archipelago.esp:0x00B0CD"
+      },
+      "real": {
+        "edid": "GunFu03",
+        "form": "Fallout4.esm:0x1D245C",
+        "name": "Gun-Fu"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.fortune_finder.1",
+      "name": "Fortune Finder Rank 1",
+      "kind": "location",
+      "perk": "perk.fortune_finder",
+      "rank": 1,
+      "slot": "LCK 1",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_FortuneFinder1",
+        "form": "FO4Archipelago.esp:0x00B0CE"
+      },
+      "real": {
+        "edid": "FortuneFinder01",
+        "form": "Fallout4.esm:0x04C942",
+        "name": "Fortune Finder"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.fortune_finder.2",
+      "name": "Fortune Finder Rank 2",
+      "kind": "location",
+      "perk": "perk.fortune_finder",
+      "rank": 2,
+      "slot": "LCK 1",
+      "level": 5,
+      "game": {
+        "edid": "FO4AP_Slot_FortuneFinder2",
+        "form": "FO4Archipelago.esp:0x00B0CF"
+      },
+      "real": {
+        "edid": "FortuneFinder02",
+        "form": "Fallout4.esm:0x1ACF98",
+        "name": "Fortune Finder"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.fortune_finder.3",
+      "name": "Fortune Finder Rank 3",
+      "kind": "location",
+      "perk": "perk.fortune_finder",
+      "rank": 3,
+      "slot": "LCK 1",
+      "level": 25,
+      "game": {
+        "edid": "FO4AP_Slot_FortuneFinder3",
+        "form": "FO4Archipelago.esp:0x00B0D0"
+      },
+      "real": {
+        "edid": "FortuneFinder03",
+        "form": "Fallout4.esm:0x1ACF99",
+        "name": "Fortune Finder"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.fortune_finder.4",
+      "name": "Fortune Finder Rank 4",
+      "kind": "location",
+      "perk": "perk.fortune_finder",
+      "rank": 4,
+      "slot": "LCK 1",
+      "level": 40,
+      "game": {
+        "edid": "FO4AP_Slot_FortuneFinder4",
+        "form": "FO4Archipelago.esp:0x00B0D1"
+      },
+      "real": {
+        "edid": "FortuneFinder04",
+        "form": "Fallout4.esm:0x215CD4",
+        "name": "Fortune Finder"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrounger.1",
+      "name": "Scrounger Rank 1",
+      "kind": "location",
+      "perk": "perk.scrounger",
+      "rank": 1,
+      "slot": "LCK 2",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Scrounger1",
+        "form": "FO4Archipelago.esp:0x00B0D2"
+      },
+      "real": {
+        "edid": "Scrounger01",
+        "form": "Fallout4.esm:0x04A0B0",
+        "name": "Scrounger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrounger.2",
+      "name": "Scrounger Rank 2",
+      "kind": "location",
+      "perk": "perk.scrounger",
+      "rank": 2,
+      "slot": "LCK 2",
+      "level": 7,
+      "game": {
+        "edid": "FO4AP_Slot_Scrounger2",
+        "form": "FO4Archipelago.esp:0x00B0D3"
+      },
+      "real": {
+        "edid": "Scrounger02",
+        "form": "Fallout4.esm:0x1ACF9A",
+        "name": "Scrounger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrounger.3",
+      "name": "Scrounger Rank 3",
+      "kind": "location",
+      "perk": "perk.scrounger",
+      "rank": 3,
+      "slot": "LCK 2",
+      "level": 24,
+      "game": {
+        "edid": "FO4AP_Slot_Scrounger3",
+        "form": "FO4Archipelago.esp:0x00B0D4"
+      },
+      "real": {
+        "edid": "Scrounger03",
+        "form": "Fallout4.esm:0x1ACF9B",
+        "name": "Scrounger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrounger.4",
+      "name": "Scrounger Rank 4",
+      "kind": "location",
+      "perk": "perk.scrounger",
+      "rank": 4,
+      "slot": "LCK 2",
+      "level": 37,
+      "game": {
+        "edid": "FO4AP_Slot_Scrounger4",
+        "form": "FO4Archipelago.esp:0x00B0D5"
+      },
+      "real": {
+        "edid": "Scrounger04",
+        "form": "Fallout4.esm:0x1EB99C",
+        "name": "Scrounger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.bloody_mess.1",
+      "name": "Bloody Mess Rank 1",
+      "kind": "location",
+      "perk": "perk.bloody_mess",
+      "rank": 1,
+      "slot": "LCK 3",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_BloodyMess1",
+        "form": "FO4Archipelago.esp:0x00B0D6"
+      },
+      "real": {
+        "edid": "BloodyMessPerk01",
+        "form": "Fallout4.esm:0x04A0BB",
+        "name": "Bloody Mess"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.bloody_mess.2",
+      "name": "Bloody Mess Rank 2",
+      "kind": "location",
+      "perk": "perk.bloody_mess",
+      "rank": 2,
+      "slot": "LCK 3",
+      "level": 9,
+      "game": {
+        "edid": "FO4AP_Slot_BloodyMess2",
+        "form": "FO4Archipelago.esp:0x00B0D7"
+      },
+      "real": {
+        "edid": "BloodyMessPerk02",
+        "form": "Fallout4.esm:0x1D2453",
+        "name": "Bloody Mess"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.bloody_mess.3",
+      "name": "Bloody Mess Rank 3",
+      "kind": "location",
+      "perk": "perk.bloody_mess",
+      "rank": 3,
+      "slot": "LCK 3",
+      "level": 31,
+      "game": {
+        "edid": "FO4AP_Slot_BloodyMess3",
+        "form": "FO4Archipelago.esp:0x00B0D8"
+      },
+      "real": {
+        "edid": "BloodyMessPerk03",
+        "form": "Fallout4.esm:0x1D2454",
+        "name": "Bloody Mess"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.bloody_mess.4",
+      "name": "Bloody Mess Rank 4",
+      "kind": "location",
+      "perk": "perk.bloody_mess",
+      "rank": 4,
+      "slot": "LCK 3",
+      "level": 47,
+      "game": {
+        "edid": "FO4AP_Slot_BloodyMess4",
+        "form": "FO4Archipelago.esp:0x00B0D9"
+      },
+      "real": {
+        "edid": "BloodyMessPerk04",
+        "form": "Fallout4.esm:0x1F418E",
+        "name": "Bloody Mess"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mysterious_stranger.1",
+      "name": "Mysterious Stranger Rank 1",
+      "kind": "location",
+      "perk": "perk.mysterious_stranger",
+      "rank": 1,
+      "slot": "LCK 4",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_MysteriousStranger1",
+        "form": "FO4Archipelago.esp:0x00B0DA"
+      },
+      "real": {
+        "edid": "MysteriousStranger01",
+        "form": "Fallout4.esm:0x04C929",
+        "name": "Mysterious Stranger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mysterious_stranger.2",
+      "name": "Mysterious Stranger Rank 2",
+      "kind": "location",
+      "perk": "perk.mysterious_stranger",
+      "rank": 2,
+      "slot": "LCK 4",
+      "level": 22,
+      "game": {
+        "edid": "FO4AP_Slot_MysteriousStranger2",
+        "form": "FO4Archipelago.esp:0x00B0DB"
+      },
+      "real": {
+        "edid": "MysteriousStranger02",
+        "form": "Fallout4.esm:0x1D2493",
+        "name": "Mysterious Stranger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mysterious_stranger.3",
+      "name": "Mysterious Stranger Rank 3",
+      "kind": "location",
+      "perk": "perk.mysterious_stranger",
+      "rank": 3,
+      "slot": "LCK 4",
+      "level": 41,
+      "game": {
+        "edid": "FO4AP_Slot_MysteriousStranger3",
+        "form": "FO4Archipelago.esp:0x00B0DC"
+      },
+      "real": {
+        "edid": "MysteriousStranger03",
+        "form": "Fallout4.esm:0x1D2494",
+        "name": "Mysterious Stranger"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.idiot_savant.1",
+      "name": "Idiot Savant Rank 1",
+      "kind": "location",
+      "perk": "perk.idiot_savant",
+      "rank": 1,
+      "slot": "LCK 5",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_IdiotSavant1",
+        "form": "FO4Archipelago.esp:0x00B0DD"
+      },
+      "real": {
+        "edid": "IdiotSavant01",
+        "form": "Fallout4.esm:0x1D245E",
+        "name": "Idiot Savant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.idiot_savant.2",
+      "name": "Idiot Savant Rank 2",
+      "kind": "location",
+      "perk": "perk.idiot_savant",
+      "rank": 2,
+      "slot": "LCK 5",
+      "level": 11,
+      "game": {
+        "edid": "FO4AP_Slot_IdiotSavant2",
+        "form": "FO4Archipelago.esp:0x00B0DE"
+      },
+      "real": {
+        "edid": "IdiotSavant02",
+        "form": "Fallout4.esm:0x1D245F",
+        "name": "Idiot Savant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.idiot_savant.3",
+      "name": "Idiot Savant Rank 3",
+      "kind": "location",
+      "perk": "perk.idiot_savant",
+      "rank": 3,
+      "slot": "LCK 5",
+      "level": 34,
+      "game": {
+        "edid": "FO4AP_Slot_IdiotSavant3",
+        "form": "FO4Archipelago.esp:0x00B0DF"
+      },
+      "real": {
+        "edid": "IdiotSavant03",
+        "form": "Fallout4.esm:0x1D2460",
+        "name": "Idiot Savant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.better_criticals.1",
+      "name": "Better Criticals Rank 1",
+      "kind": "location",
+      "perk": "perk.better_criticals",
+      "rank": 1,
+      "slot": "LCK 6",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_BetterCriticals1",
+        "form": "FO4Archipelago.esp:0x00B0E0"
+      },
+      "real": {
+        "edid": "BetterCriticals01",
+        "form": "Fallout4.esm:0x04D87A",
+        "name": "Better Criticals"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.better_criticals.2",
+      "name": "Better Criticals Rank 2",
+      "kind": "location",
+      "perk": "perk.better_criticals",
+      "rank": 2,
+      "slot": "LCK 6",
+      "level": 15,
+      "game": {
+        "edid": "FO4AP_Slot_BetterCriticals2",
+        "form": "FO4Archipelago.esp:0x00B0E1"
+      },
+      "real": {
+        "edid": "BetterCriticals02",
+        "form": "Fallout4.esm:0x065E03",
+        "name": "Better Criticals"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.better_criticals.3",
+      "name": "Better Criticals Rank 3",
+      "kind": "location",
+      "perk": "perk.better_criticals",
+      "rank": 3,
+      "slot": "LCK 6",
+      "level": 40,
+      "game": {
+        "edid": "FO4AP_Slot_BetterCriticals3",
+        "form": "FO4Archipelago.esp:0x00B0E2"
+      },
+      "real": {
+        "edid": "BetterCriticals03",
+        "form": "Fallout4.esm:0x065E04",
+        "name": "Better Criticals"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.critical_banker.1",
+      "name": "Critical Banker Rank 1",
+      "kind": "location",
+      "perk": "perk.critical_banker",
+      "rank": 1,
+      "slot": "LCK 7",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_CriticalBanker1",
+        "form": "FO4Archipelago.esp:0x00B0E3"
+      },
+      "real": {
+        "edid": "CriticalBanker01",
+        "form": "Fallout4.esm:0x04C91F",
+        "name": "Critical Banker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.critical_banker.2",
+      "name": "Critical Banker Rank 2",
+      "kind": "location",
+      "perk": "perk.critical_banker",
+      "rank": 2,
+      "slot": "LCK 7",
+      "level": 17,
+      "game": {
+        "edid": "FO4AP_Slot_CriticalBanker2",
+        "form": "FO4Archipelago.esp:0x00B0E4"
+      },
+      "real": {
+        "edid": "CriticalBanker02",
+        "form": "Fallout4.esm:0x04C920",
+        "name": "Critical Banker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.critical_banker.3",
+      "name": "Critical Banker Rank 3",
+      "kind": "location",
+      "perk": "perk.critical_banker",
+      "rank": 3,
+      "slot": "LCK 7",
+      "level": 43,
+      "game": {
+        "edid": "FO4AP_Slot_CriticalBanker3",
+        "form": "FO4Archipelago.esp:0x00B0E5"
+      },
+      "real": {
+        "edid": "CriticalBanker03",
+        "form": "Fallout4.esm:0x04C921",
+        "name": "Critical Banker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.grim_reapers_sprint.1",
+      "name": "Grim Reaper's Sprint Rank 1",
+      "kind": "location",
+      "perk": "perk.grim_reapers_sprint",
+      "rank": 1,
+      "slot": "LCK 8",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_GrimReapersSprint1",
+        "form": "FO4Archipelago.esp:0x00B0E6"
+      },
+      "real": {
+        "edid": "GrimReaperSprint01",
+        "form": "Fallout4.esm:0x04D8A2",
+        "name": "Grim Reaper's Sprint"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.grim_reapers_sprint.2",
+      "name": "Grim Reaper's Sprint Rank 2",
+      "kind": "location",
+      "perk": "perk.grim_reapers_sprint",
+      "rank": 2,
+      "slot": "LCK 8",
+      "level": 19,
+      "game": {
+        "edid": "FO4AP_Slot_GrimReapersSprint2",
+        "form": "FO4Archipelago.esp:0x00B0E7"
+      },
+      "real": {
+        "edid": "GrimReaperSprint02",
+        "form": "Fallout4.esm:0x065E3E",
+        "name": "Grim Reaper's Sprint"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.grim_reapers_sprint.3",
+      "name": "Grim Reaper's Sprint Rank 3",
+      "kind": "location",
+      "perk": "perk.grim_reapers_sprint",
+      "rank": 3,
+      "slot": "LCK 8",
+      "level": 46,
+      "game": {
+        "edid": "FO4AP_Slot_GrimReapersSprint3",
+        "form": "FO4Archipelago.esp:0x00B0E8"
+      },
+      "real": {
+        "edid": "GrimReaperSprint03",
+        "form": "Fallout4.esm:0x065E3F",
+        "name": "Grim Reaper's Sprint"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.four_leaf_clover.1",
+      "name": "Four Leaf Clover Rank 1",
+      "kind": "location",
+      "perk": "perk.four_leaf_clover",
+      "rank": 1,
+      "slot": "LCK 9",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_FourLeafClover1",
+        "form": "FO4Archipelago.esp:0x00B0E9"
+      },
+      "real": {
+        "edid": "FourLeafClover01",
+        "form": "Fallout4.esm:0x04D895",
+        "name": "Four Leaf Clover"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.four_leaf_clover.2",
+      "name": "Four Leaf Clover Rank 2",
+      "kind": "location",
+      "perk": "perk.four_leaf_clover",
+      "rank": 2,
+      "slot": "LCK 9",
+      "level": 13,
+      "game": {
+        "edid": "FO4AP_Slot_FourLeafClover2",
+        "form": "FO4Archipelago.esp:0x00B0EA"
+      },
+      "real": {
+        "edid": "FourLeafClover02",
+        "form": "Fallout4.esm:0x065E20",
+        "name": "Four Leaf Clover"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.four_leaf_clover.3",
+      "name": "Four Leaf Clover Rank 3",
+      "kind": "location",
+      "perk": "perk.four_leaf_clover",
+      "rank": 3,
+      "slot": "LCK 9",
+      "level": 32,
+      "game": {
+        "edid": "FO4AP_Slot_FourLeafClover3",
+        "form": "FO4Archipelago.esp:0x00B0EB"
+      },
+      "real": {
+        "edid": "FourLeafClover03",
+        "form": "Fallout4.esm:0x065E21",
+        "name": "Four Leaf Clover"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.four_leaf_clover.4",
+      "name": "Four Leaf Clover Rank 4",
+      "kind": "location",
+      "perk": "perk.four_leaf_clover",
+      "rank": 4,
+      "slot": "LCK 9",
+      "level": 48,
+      "game": {
+        "edid": "FO4AP_Slot_FourLeafClover4",
+        "form": "FO4Archipelago.esp:0x00B0EC"
+      },
+      "real": {
+        "edid": "FourLeafClover04",
+        "form": "Fallout4.esm:0x1D245B",
+        "name": "Four Leaf Clover"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ricochet.1",
+      "name": "Ricochet Rank 1",
+      "kind": "location",
+      "perk": "perk.ricochet",
+      "rank": 1,
+      "slot": "LCK 10",
+      "level": 0,
+      "game": {
+        "edid": "FO4AP_Slot_Ricochet1",
+        "form": "FO4Archipelago.esp:0x00B0ED"
+      },
+      "real": {
+        "edid": "Ricochet01",
+        "form": "Fallout4.esm:0x1D247C",
+        "name": "Ricochet"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ricochet.2",
+      "name": "Ricochet Rank 2",
+      "kind": "location",
+      "perk": "perk.ricochet",
+      "rank": 2,
+      "slot": "LCK 10",
+      "level": 29,
+      "game": {
+        "edid": "FO4AP_Slot_Ricochet2",
+        "form": "FO4Archipelago.esp:0x00B0EE"
+      },
+      "real": {
+        "edid": "Ricochet02",
+        "form": "Fallout4.esm:0x1D247D",
+        "name": "Ricochet"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ricochet.3",
+      "name": "Ricochet Rank 3",
+      "kind": "location",
+      "perk": "perk.ricochet",
+      "rank": 3,
+      "slot": "LCK 10",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_Ricochet3",
+        "form": "FO4Archipelago.esp:0x00B0EF"
+      },
+      "real": {
+        "edid": "Ricochet03",
+        "form": "Fallout4.esm:0x1D247E",
+        "name": "Ricochet"
       },
       "rule": {
         "kind": "perk_owned"

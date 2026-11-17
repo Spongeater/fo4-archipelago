@@ -22,11 +22,12 @@ namespace deliver
 				continue;
 			}
 			auto* perk = dataHandler->LookupForm<RE::BGSPerk>(r.localId, r.plugin);
-			if (!perk) {
+			auto* female = r.femalePlugin.empty() ? nullptr : dataHandler->LookupForm<RE::BGSPerk>(r.femaleLocalId, r.femalePlugin);
+			if (!perk || (!r.femalePlugin.empty() && !female)) {
 				REX::WARN("Item {}: rank {} {}:0x{:06X} ({}) not found, skipped", a_row.key, r.rank, r.plugin, r.localId, r.edid);
 				continue;  // a DLC rank without the DLC: the item still grants the ranks that exist
 			}
-			ranks.push_back({ r.key, r.rank, perk });
+			ranks.push_back({ r.key, r.rank, perk, female });
 		}
 		if (ranks.empty()) {
 			REX::WARN("Item {}: no perk ranks found, skipped", a_row.key);
@@ -54,7 +55,7 @@ namespace deliver
 		for (const auto& rank : it->second) {
 			// Also skip a rank that is already on its way (granted this tick, not visible yet).
 			const bool pending = std::ranges::any_of(m_pending, [&](const Pending& p) { return p.rank == &rank; });
-			if (!pending && player->GetPerkRank(rank.perk) == 0) {
+			if (!pending && player->GetPerkRank(rank.For(player)) == 0) {
 				Grant(rank, a_row.name);
 				return;
 			}
@@ -68,8 +69,9 @@ namespace deliver
 		if (!player) {
 			return;
 		}
-		player->AddPerk(a_rank.perk);
-		m_pending.push_back({ &a_rank, a_why, std::chrono::steady_clock::now() + kVerifyTime });
+		auto* perk = a_rank.For(player);
+		player->AddPerk(perk);
+		m_pending.push_back({ &a_rank, perk, a_why, std::chrono::steady_clock::now() + kVerifyTime });
 	}
 
 	// Runs on the thread that fired the check (PerkOwnedDetector posts its poll as a game task).
@@ -100,12 +102,12 @@ namespace deliver
 		}
 		const auto now = std::chrono::steady_clock::now();
 		std::erase_if(m_pending, [&](const Pending& a_p) {
-			if (player->GetPerkRank(a_p.rank->perk) > 0) {
-				REX::INFO("Perk: {}: rank {} granted (0x{:08X})", a_p.why, a_p.rank->rank, a_p.rank->perk->GetFormID());
+			if (player->GetPerkRank(a_p.perk) > 0) {
+				REX::INFO("Perk: {}: rank {} granted (0x{:08X})", a_p.why, a_p.rank->rank, a_p.perk->GetFormID());
 				return true;
 			}
 			if (now > a_p.deadline) {
-				REX::ERROR("Perk: {}: rank {} (0x{:08X}) did not show up after AddPerk", a_p.why, a_p.rank->rank, a_p.rank->perk->GetFormID());
+				REX::ERROR("Perk: {}: rank {} (0x{:08X}) did not show up after AddPerk", a_p.why, a_p.rank->rank, a_p.perk->GetFormID());
 				return true;
 			}
 			return false;

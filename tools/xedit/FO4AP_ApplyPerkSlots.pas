@@ -7,7 +7,11 @@
        winning record: same name, chart position (the GetBaseValue(SPECIAL) >= N condition), level and sound,
        but without effects or scripts and with a placeholder description;
     2. points the placeholder's Next Perk (NNAM) at the next slot of the same perk, so the slots form the
-       same rank chain (last rank -> rank 1) as the real perk;
+       same rank chain (last rank -> rank 1) as the real perk, and sets its rank count to the chain's length
+       (DLC can raise the real perk's count); a single-rank perk gets no next link;
+    2b. sets the animation (FNAM) to the real rank 1's vanilla clip, PerkClip_<rank 1 form ID>.swf: the game
+       finds a vanilla perk's clip by its form ID, so a copy with a new form ID would show the generic one.
+       The folder is taken from a vanilla perk that already names its clip in FNAM;
     3. overrides the real rank with Playable = False, which takes it off the chart. The real record is
        otherwise unchanged, so the game's own checks for it (locks, terminals, dialogue) still work once the
        DLL grants it.
@@ -29,7 +33,8 @@ const
 
 var
   esp: IInterface;
-  created, linked, hidden, problems: integer;
+  created, linked, hidden, animated, problems: integer;
+  clipFolder: string;  // e.g. 'Components\VaultBoys\Perks\', from a vanilla perk's FNAM
 
 function FindFile(name: string): IInterface;
 var
@@ -100,6 +105,32 @@ begin
   Inc(created);
 end;
 
+// The folder part of a vanilla perk's FNAM (its animation file), so ours use the same path format.
+function FindClipFolder: string;
+var
+  f, grp, rec: IInterface;
+  i, j, k: integer;
+  path: string;
+begin
+  Result := '';
+  for i := 0 to Pred(FileCount) do begin
+    f := FileByIndex(i);
+    if not SameText(GetFileName(f), 'Fallout4.esm') then Continue;
+    grp := GroupBySignature(f, 'PERK');
+    for j := 0 to Pred(ElementCount(grp)) do begin
+      rec := ElementByIndex(grp, j);
+      path := GetElementEditValues(rec, 'FNAM');
+      if Pos('.swf', LowerCase(path)) = 0 then Continue;
+      for k := Length(path) downto 1 do
+        if (path[k] = '\') or (path[k] = '/') then begin
+          Result := Copy(path, 1, k);
+          AddMessage('FO4AP: clip folder taken from ' + EditorID(rec) + ' (FNAM ' + path + ')');
+          Exit;
+        end;
+    end;
+  end;
+end;
+
 function Initialize: integer;
 var
   lines, fields: TStringList;
@@ -118,6 +149,11 @@ begin
   fields.Delimiter := #9;
   fields.StrictDelimiter := True;
   lines.LoadFromFile(ScriptsPath + SlotFile);
+  clipFolder := FindClipFolder;
+  if clipFolder = '' then begin
+    clipFolder := 'Components\VaultBoys\Perks\';
+    AddMessage('FO4AP: no vanilla perk names its clip; using ' + clipFolder);
+  end;
 
   // Pass 1: create every slot and hide every real rank.
   for i := 0 to Pred(lines.Count) do begin
@@ -140,23 +176,40 @@ begin
     end;
   end;
 
-  // Pass 2: link each slot to the next one (all slots exist now).
+  // Pass 2: link each slot to the next one (all slots exist now), rank count, animation.
   for i := 0 to Pred(lines.Count) do begin
     if (lines[i] = '') or (Copy(lines[i], 1, 1) = '#') then Continue;
+    // ..., next_slot_local_id (6), chain_length (7), clip_local_id (8)
     fields.DelimitedText := lines[i];
     slot := PluginRecord(TargetPlugin, StrToInt('$' + fields[0]));
     next := PluginRecord(TargetPlugin, StrToInt('$' + fields[6]));
     if not Assigned(slot) or not Assigned(next) then Continue;
-    if not ElementExists(slot, 'NNAM') then Continue;  // a single-rank perk without a next link
-    if GetElementNativeValues(slot, 'NNAM') <> GetLoadOrderFormID(next) then begin
+    if fields[7] = '1' then begin
+      if ElementExists(slot, 'NNAM') then begin
+        RemoveElement(slot, 'NNAM');  // one rank: nothing comes next (DLC may have linked the real one onward)
+        Inc(linked);
+      end;
+    end
+    else if GetElementNativeValues(slot, 'NNAM') <> GetLoadOrderFormID(next) then begin
+      if not ElementExists(slot, 'NNAM') then
+        Add(slot, 'NNAM', True);
       SetElementNativeValues(slot, 'NNAM', GetLoadOrderFormID(next));
       Inc(linked);
+    end;
+    if GetElementEditValues(slot, 'DATA\Num Ranks') <> fields[7] then
+      SetElementEditValues(slot, 'DATA\Num Ranks', fields[7]);
+    // Clip names use the form ID in lower-case hex without leading zeros (PerkClip_4a09f.swf).
+    if GetElementEditValues(slot, 'FNAM') = '' then begin
+      if not ElementExists(slot, 'FNAM') then
+        Add(slot, 'FNAM', True);
+      SetElementEditValues(slot, 'FNAM', clipFolder + 'PerkClip_' + LowerCase(IntToHex(StrToInt('$' + fields[8]), 1)) + '.swf');
+      Inc(animated);
     end;
   end;
 
   AddMessage('FO4AP: ' + IntToStr(created) + ' slot(s) created, ' + IntToStr(linked) + ' linked, ' +
-    IntToStr(hidden) + ' real rank(s) hidden, ' + IntToStr(problems) + ' problem(s). Save ' + TargetPlugin +
-    ' and copy it to the repo''s esp/ folder.');
+    IntToStr(hidden) + ' real rank(s) hidden, ' + IntToStr(animated) + ' animation(s) set, ' + IntToStr(problems) +
+    ' problem(s). Save ' + TargetPlugin + ' and copy it to the repo''s esp/ folder.');
   fields.Free;
   lines.Free;
 end;

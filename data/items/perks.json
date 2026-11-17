@@ -3,6 +3,656 @@
   "category": "progressive_perk",
   "rows": [
     {
+      "key": "perk.iron_fist",
+      "name": "Progressive Iron Fist",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x01DAFE",
+        "edid": "IronFist01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.big_leagues",
+      "name": "Progressive Big Leagues",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0B5",
+        "edid": "BigLeagues01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.armorer",
+      "name": "Progressive Armorer",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B254",
+        "edid": "Armorer01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blacksmith",
+      "name": "Progressive Blacksmith",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B253",
+        "edid": "Blacksmith01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.heavy_gunner",
+      "name": "Progressive Heavy Gunner",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0D6",
+        "edid": "HeavyGunner01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.strong_back",
+      "name": "Progressive Strong Back",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B24E",
+        "edid": "StrongBack01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.steady_aim",
+      "name": "Progressive Steady Aim",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D2487",
+        "edid": "SteadyAim01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.basher",
+      "name": "Progressive Basher",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x065DF9",
+        "edid": "Basher01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rooted",
+      "name": "Progressive Rooted",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D247F",
+        "edid": "Rooted01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pain_train",
+      "name": "Progressive Pain Train",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D89B",
+        "edid": "PainTrain01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.pickpocket",
+      "name": "Progressive Pickpocket",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D88A",
+        "edid": "Pickpocket01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rifleman",
+      "name": "Progressive Rifleman",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0B6",
+        "edid": "Rifleman01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.awareness",
+      "name": "Progressive Awareness",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0D2287",
+        "edid": "Awareness",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.locksmith",
+      "name": "Progressive Locksmith",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0523FF",
+        "edid": "Locksmith01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.demolition_expert",
+      "name": "Progressive Demolition Expert",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C923",
+        "edid": "DemolitionExpert01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.night_person",
+      "name": "Progressive Night Person",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C93B",
+        "edid": "NightPerson01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.refractor",
+      "name": "Progressive Refractor",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0CA99D",
+        "edid": "Refractor01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sniper",
+      "name": "Progressive Sniper",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C92A",
+        "edid": "Sniper01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.penetrator",
+      "name": "Progressive Penetrator",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x024AFF",
+        "edid": "Penetrator01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.concentrated_fire",
+      "name": "Progressive Concentrated Fire",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D890",
+        "edid": "ConcentratedFire01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.toughness",
+      "name": "Progressive Toughness",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0AB",
+        "edid": "Toughness01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lead_belly",
+      "name": "Progressive Lead Belly",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0B9",
+        "edid": "LeadBelly01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lifegiver",
+      "name": "Progressive Lifegiver",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0CF",
+        "edid": "LifeGiver01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chem_resistant",
+      "name": "Progressive Chem Resistant",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0D5",
+        "edid": "ChemResistant01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.aquaboy",
+      "name": "Progressive Aquaboy/Aquagirl",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0E36F9",
+        "edid": "Aquaboy01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.rad_resistant",
+      "name": "Progressive Rad Resistant",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D2479",
+        "edid": "RadResistant01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.adamantium_skeleton",
+      "name": "Progressive Adamantium Skeleton",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C92D",
+        "edid": "AdamantiumSkeleton01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cannibal",
+      "name": "Progressive Cannibal",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B259",
+        "edid": "Cannibal01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ghoulish",
+      "name": "Progressive Ghoulish",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D89E",
+        "edid": "Ghoulish01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.solar_powered",
+      "name": "Progressive Solar Powered",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D8A7",
+        "edid": "SolarPowered01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.cap_collector",
+      "name": "Progressive Cap Collector",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D2456",
+        "edid": "CapCollector01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lady_killer",
+      "name": "Progressive Lady Killer/Black Widow",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x019AA3",
+        "edid": "LadyKiller01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.lone_wanderer",
+      "name": "Progressive Lone Wanderer",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D246B",
+        "edid": "LoneWanderer01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.attack_dog",
+      "name": "Progressive Attack Dog",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B26D",
+        "edid": "AttackDog01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.animal_friend",
+      "name": "Progressive Animal Friend",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x01E67F",
+        "edid": "AnimalFriend01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.local_leader",
+      "name": "Progressive Local Leader",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D88D",
+        "edid": "LocalLeader01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.party_boy",
+      "name": "Progressive Party Boy/Party Girl",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D887",
+        "edid": "PartyBoy01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.inspirational",
+      "name": "Progressive Inspirational",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D2461",
+        "edid": "Inspirational01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.wasteland_whisperer",
+      "name": "Progressive Wasteland Whisperer",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D248A",
+        "edid": "WastelandWhisperer01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.intimidation",
+      "name": "Progressive Intimidation",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D02B5",
+        "edid": "Intimidation01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.v_a_n_s",
+      "name": "Progressive V.A.N.S.",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0207D1",
+        "edid": "VANS",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.medic",
+      "name": "Progressive Medic",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C926",
+        "edid": "Medic01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_nut",
+      "name": "Progressive Gun Nut",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0DA",
+        "edid": "GunNut01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.hacker",
+      "name": "Progressive Hacker",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x052403",
+        "edid": "Hacker01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrapper",
+      "name": "Progressive Scrapper",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x065E65",
+        "edid": "Scrapper01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.science",
+      "name": "Progressive Science!",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0264D9",
+        "edid": "Science01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.chemist",
+      "name": "Progressive Chemist",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0E36FF",
+        "edid": "Chemist01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.robotics_expert",
+      "name": "Progressive Robotics Expert",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D889",
+        "edid": "RoboticsExpert01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nuclear_physicist",
+      "name": "Progressive Nuclear Physicist",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D246F",
+        "edid": "NuclearPhysicist01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.nerd_rage",
+      "name": "Progressive Nerd Rage!",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D886",
+        "edid": "NerdRage01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
       "key": "perk.gunslinger",
       "name": "Progressive Gunslinger",
       "kind": "item",
@@ -11,6 +661,253 @@
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x04A09F",
         "edid": "Gunslinger01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.commando",
+      "name": "Progressive Commando",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0C5",
+        "edid": "Commando01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.sneak",
+      "name": "Progressive Sneak",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C935",
+        "edid": "Sneak01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mister_sandman",
+      "name": "Progressive Mister Sandman",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04B258",
+        "edid": "MisterSandman01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.action_boy",
+      "name": "Progressive Action Boy/Action Girl",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D869",
+        "edid": "ActionBoy01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.moving_target",
+      "name": "Progressive Moving Target",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04DDEE",
+        "edid": "MovingTarget01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ninja",
+      "name": "Progressive Ninja",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D8A6",
+        "edid": "Ninja01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.quick_hands",
+      "name": "Progressive Quick Hands",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x0221FC",
+        "edid": "QuickHands01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.blitz",
+      "name": "Progressive Blitz",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D2451",
+        "edid": "Blitz01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gun_fu",
+      "name": "Progressive Gun Fu",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D881",
+        "edid": "GunFu01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.fortune_finder",
+      "name": "Progressive Fortune Finder",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C942",
+        "edid": "FortuneFinder01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.scrounger",
+      "name": "Progressive Scrounger",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0B0",
+        "edid": "Scrounger01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.bloody_mess",
+      "name": "Progressive Bloody Mess",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04A0BB",
+        "edid": "BloodyMessPerk01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.mysterious_stranger",
+      "name": "Progressive Mysterious Stranger",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C929",
+        "edid": "MysteriousStranger01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.idiot_savant",
+      "name": "Progressive Idiot Savant",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D245E",
+        "edid": "IdiotSavant01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.better_criticals",
+      "name": "Progressive Better Criticals",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D87A",
+        "edid": "BetterCriticals01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.critical_banker",
+      "name": "Progressive Critical Banker",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04C91F",
+        "edid": "CriticalBanker01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.grim_reapers_sprint",
+      "name": "Progressive Grim Reaper's Sprint",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D8A2",
+        "edid": "GrimReaperSprint01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.four_leaf_clover",
+      "name": "Progressive Four Leaf Clover",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x04D895",
+        "edid": "FourLeafClover01",
+        "count": 1
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.ricochet",
+      "name": "Progressive Ricochet",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "progressive_perk",
+        "form": "Fallout4.esm:0x1D247C",
+        "edid": "Ricochet01",
         "count": 1
       },
       "dlc": "base"

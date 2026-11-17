@@ -29,14 +29,22 @@ namespace deliver
 	private:
 		struct Rank
 		{
-			std::string_view slotKey;  // the slot's check key
+			std::string_view slotKey;     // the slot's check key
 			std::int32_t     rank;
-			RE::BGSPerk*     perk;     // the real rank
+			RE::BGSPerk*     perk;        // the real rank
+			RE::BGSPerk*     femalePerk;  // gendered perks: the female player's record, else nullptr
+
+			// The record this player gets (Lady Killer for a male player, Black Widow for a female one).
+			[[nodiscard]] RE::BGSPerk* For(RE::PlayerCharacter* a_player) const
+			{
+				return femalePerk && a_player->GetSex() == RE::SEX::kFemale ? femalePerk : perk;
+			}
 		};
 
 		struct Pending
 		{
 			const Rank*                           rank;
+			RE::BGSPerk*                          perk;  // the record granted
 			std::string_view                      why;  // for logs: item name or "slot taken"
 			std::chrono::steady_clock::time_point deadline;
 		};
