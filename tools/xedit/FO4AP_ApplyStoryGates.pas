@@ -203,8 +203,9 @@ begin
   // Already a Railroad member: Desdemona's line that opens the hand-over ("I have a report here...").
   GateInfo($0B267A, ChipID);
 
-  AddMessage(Format('FO4AP: %d gate(s) added, %d already there. Save %s and copy it to the repo''s esp/ folder.',
-    [added, skipped, TargetPlugin]));
+  // IntToStr, not Format: xEdit's script engine rejects these globals as %d arguments.
+  AddMessage('FO4AP: ' + IntToStr(added) + ' gate(s) added, ' + IntToStr(skipped) + ' already there. Save ' +
+    TargetPlugin + ' and copy it to the repo''s esp/ folder.');
 end;
 
 end.
