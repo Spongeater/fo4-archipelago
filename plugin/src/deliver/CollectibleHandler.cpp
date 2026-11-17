@@ -164,7 +164,12 @@ namespace deliver
 				}
 			}
 			if (now > a_watch.deadline) {
-				REX::WARN("Strip: {}: no bonus appeared within {} s; nothing taken back", b.name, kWatchTime.count());
+				// Normal for a single-rank perk already received as an item: the game's script cannot add it twice.
+				if (b.perk && a_watch.baseline > 0) {
+					REX::INFO("Strip: {}: perk already owned (received as an item); nothing to take back", b.name);
+				} else {
+					REX::WARN("Strip: {}: no bonus appeared within {} s; nothing taken back", b.name, kWatchTime.count());
+				}
 				return true;
 			}
 			return false;
