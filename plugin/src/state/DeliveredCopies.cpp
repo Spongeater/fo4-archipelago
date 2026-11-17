@@ -28,6 +28,13 @@ namespace state::DeliveredCopies
 		return g_copies.contains(std::pair<std::string, std::uint16_t>(std::string(a_key), a_uniqueID));
 	}
 
+	bool Any(std::string_view a_key)
+	{
+		std::scoped_lock lock(g_lock);
+		const auto it = g_copies.lower_bound(std::pair<std::string, std::uint16_t>(std::string(a_key), 0));
+		return it != g_copies.end() && it->first == a_key;
+	}
+
 	void Revert()
 	{
 		std::scoped_lock lock(g_lock);

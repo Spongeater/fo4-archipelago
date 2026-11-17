@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 
-// Which collectible checks (bobbleheads, perk magazines) are AP items in this seed, so picking one up
-// must not keep the game's bonus (co-save record STRP). Filled from the server's location list after the
+// Which linked checks (bobbleheads, perk magazines, story items) are AP items in this seed, so picking one up
+// must not keep the game's bonus or the item itself (co-save record STRP). Filled from the server's location list after the
 // save is verified; saved so it still applies while playing offline.
 namespace state::StripSet
 {

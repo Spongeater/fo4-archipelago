@@ -8,6 +8,7 @@ namespace state::DeliveredCopies
 {
 	void Add(std::string_view a_key, std::uint16_t a_uniqueID);
 	bool Contains(std::string_view a_key, std::uint16_t a_uniqueID);
+	bool Any(std::string_view a_key);  // true once the DLL has delivered at least one copy for this key
 
 	// Co-save hooks, called by state::CoSave.
 	void Revert();

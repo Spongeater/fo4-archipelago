@@ -5,6 +5,7 @@
 #include "deliver/ForceWeatherHandler.h"
 #include "deliver/Registry.h"
 #include "deliver/SpawnActorHandler.h"
+#include "deliver/StoryItemHandler.h"
 
 namespace deliver
 {
@@ -15,6 +16,7 @@ namespace deliver
 		list.push_back(std::make_unique<SpawnActorHandler>());
 		list.push_back(std::make_unique<ForceWeatherHandler>());
 		list.push_back(std::make_unique<CollectibleHandler>());
+		list.push_back(std::make_unique<StoryItemHandler>());
 		return list;
 	}
 }
