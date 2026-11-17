@@ -83,6 +83,7 @@ Console test by the user.
 - A new PERK copied from the real rank (FO4AP_ApplyPerkSlots.pas) sits in the original's spot with its name, description and requirements. Setting the original to Playable = False removes it from the chart cleanly.
 - The copy shows the generic Vault Boy (thumbs up) instead of the perk's animation.
 - Taking the slot sends the check; the real rank granted by AddPerk works as normal and survives a save and load.
+- Setting the placeholder's FNAM to the vanilla clip (`Components\VaultBoys\Perks\PerkClip_4a09f.swf`, the same path format as Fallout4.esm's own `...\Isodoped.swf`) does not change the chart: it still shows the generic Vault Boy. The chart finds clips some other way (likely by the perk's own form ID, which is load-order dependent for an ESP). Left generic for now.
 
 ## Phase 4a gate (13 Nov 2026)
 
