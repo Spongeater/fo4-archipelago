@@ -27,7 +27,8 @@ unit FO4AP_ExportReferences;
 
 const
   // Story items to look up. Add editor IDs here; keys are also found by name below.
-  TargetEDIDs = 'MQ205_CourserChip,MQ206CourserChipHolotape';
+  // MQ206 (QUST): finds the Railroad-member chip conversation (scenes and dialogue that check its stages).
+  TargetEDIDs = 'MQ205_CourserChip,MQ206CourserChipHolotape,MQ206';
   KeyNamePart = 'Kellogg';
   // Fallout4.esm local form IDs (hex). 0B23F1: the Railroad scene where the player hands over the chip.
   TargetForms = '0B23F1';
@@ -208,6 +209,8 @@ begin
       rec := MainRecordByEditorID(GroupBySignature(f, 'MISC'), edids[j]);
       if not Assigned(rec) then
         rec := MainRecordByEditorID(GroupBySignature(f, 'NOTE'), edids[j]);
+      if not Assigned(rec) then
+        rec := MainRecordByEditorID(GroupBySignature(f, 'QUST'), edids[j]);
       if Assigned(rec) then
         if IsMaster(rec) then
           ExportTarget(rec);
