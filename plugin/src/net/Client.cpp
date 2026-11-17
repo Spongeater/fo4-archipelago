@@ -3,11 +3,13 @@
 #include "core/Paths.h"
 #include "core/Settings.h"
 #include "deliver/Inbox.h"
+#include "deliver/SlotNames.h"
 #include "generated/Checks.gen.h"
 #include "generated/Items.gen.h"
 #include "state/CheckQueue.h"
 #include "state/ReceivedIndex.h"
 #include "state/SlotBinding.h"
+#include "state/SlotItems.h"
 #include "state/StripSet.h"
 
 // apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
@@ -79,6 +81,7 @@ namespace net::Client
 					REX::ERROR("AP: slot refused: {}", joined);
 				});
 				m_ap.set_items_received_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnItems(a_items); });
+				m_ap.set_location_info_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnLocationInfo(a_items); });
 				m_ap.set_location_checked_handler([](const std::list<std::int64_t>& a_ids) {
 					REX::INFO("AP: server confirmed {} location(s) checked", a_ids.size());
 				});
@@ -117,6 +120,7 @@ namespace net::Client
 						return;
 					}
 					UpdateStripSet();
+					ScoutSlots();
 					{
 						std::scoped_lock lock(g_lock);
 						if (g_gameChanged || !g_gameReady) {
@@ -202,6 +206,46 @@ namespace net::Client
 						saved->seed, saved->slot, now.seed, now.slot);
 				}
 				return false;
+			}
+
+			// Ask the server what every perk-chart slot of this seed holds; the answer names the slots.
+			void ScoutSlots()
+			{
+				const auto&             ids = LocationIds();
+				const auto              missing = m_ap.get_missing_locations();
+				const auto              checked = m_ap.get_checked_locations();
+				std::list<std::int64_t> scout;
+				for (const auto& rank : generated::kPerkRanks) {
+					const auto it = ids.find(rank.key);
+					if (it != ids.end() && (missing.contains(it->second) || checked.contains(it->second))) {
+						scout.push_back(it->second);
+					}
+				}
+				if (!scout.empty()) {
+					m_ap.LocationScouts(scout);  // create_as_hint 0: only looks, sends no hint
+					REX::INFO("AP: scouting {} perk slot(s)", scout.size());
+				}
+			}
+
+			void OnLocationInfo(const std::list<APClient::NetworkItem>& a_items)
+			{
+				// Location ID -> key, built from the generated table (the reverse of LocationIds()).
+				std::unordered_map<std::int64_t, std::string_view> keys;
+				for (const auto& [key, id] : LocationIds()) {
+					keys.emplace(id, key);
+				}
+				std::vector<state::SlotItems::Entry> entries;
+				for (const auto& item : a_items) {
+					const auto it = keys.find(item.location);
+					if (it == keys.end()) {
+						continue;
+					}
+					entries.push_back({ std::string(it->second), m_ap.get_item_name(item.item, m_ap.get_player_game(item.player)),
+						m_ap.get_player_alias(item.player), item.flags });
+				}
+				REX::INFO("AP: {} perk slot(s) scouted", entries.size());
+				state::SlotItems::Set(std::move(entries));
+				deliver::SlotNames::ApplyLater();
 			}
 
 			// A collectible is an item in this seed when its location is: then its in-game bonus gets stripped.

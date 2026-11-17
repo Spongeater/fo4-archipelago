@@ -1,10 +1,12 @@
 #include "core/Messaging.h"
 
 #include "core/GameInfo.h"
+#include "deliver/SlotNames.h"
 #include "deliver/Deliverer.h"
 #include "deliver/Registry.h"
 #include "detect/Registry.h"
 #include "net/Client.h"
+#include "state/SlotItems.h"
 #include "state/CheckQueue.h"
 #include "state/CoSave.h"
 #include "state/Counters.h"
@@ -54,6 +56,7 @@ namespace core::Messaging
 				GameInfo::LogLoadedMasters();
 				detect::Registry::OnDataReady();
 				deliver::Registry::OnDataReady();
+				deliver::SlotNames::OnDataReady();
 				deliver::Deliverer::Start();
 				break;
 			case F4SEMsg::kPreLoadGame:
@@ -68,6 +71,7 @@ namespace core::Messaging
 					detect::Registry::OnGameLoaded();
 					net::Client::OnGameReady();
 					deliver::Deliverer::Resume();
+					deliver::SlotNames::ApplyLater();  // names from this save's co-save
 				} else {
 					REX::WARN("Save load failed; detectors stay paused");
 				}
@@ -78,10 +82,12 @@ namespace core::Messaging
 				state::SlotBinding::Revert();
 				state::ReceivedIndex::Revert();
 				state::Counters::Revert();
+				state::SlotItems::Revert();
 				REX::INFO("New game: checks, seed binding, received items and counters cleared");
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();
 				deliver::Deliverer::Resume();
+				deliver::SlotNames::ApplyLater();
 				break;
 			default:
 				break;
