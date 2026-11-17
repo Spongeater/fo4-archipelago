@@ -1,5 +1,5 @@
 {
-  FO4AP_ExportObjects: export every BOOK, MISC, KEYM, GLOB, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN and WTHR record, every placed map marker
+  FO4AP_ExportObjects: export every BOOK, MISC, KEYM, GLOB, LVLI, FLST, OMOD, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN and WTHR record, every placed map marker
   (REFR of the MapMarker static) and every placed workshop (REFR with WorkshopScript attached),
   to one TSV file (reference only).
 
@@ -18,6 +18,8 @@
   (leveled enemy lists for the spawn traps) and WTHR (the radiation storm trap) feed the item tables.
   KEYM records are keys (story items such as Kellogg's house key). GLOB records are globals (the perk
   globals FO4AP_ApplyPerkGates.pas creates in FO4Archipelago.esp; validate_forms.py checks their form IDs).
+  LVLI (with its override name), FLST and OMOD records describe the unique weapons: the leveled list a
+  unique comes from, its mod list and its mods.
   Only the record's original (master) copy defines plugin + local ID. Everything else comes
   from the winning override, so UFO4P edits are visible.
   Output is reference data for tools/validate_forms.py. It never becomes locations directly.
@@ -101,6 +103,15 @@ begin
   else if Signature(win) = 'LVLN' then
     // Leveled actor list: entry count only; the spawn traps name the list itself.
     data := 'Entries=' + IntToStr(ElementCount(ElementByName(win, 'Leveled List Entries')))
+  else if Signature(win) = 'LVLI' then
+    // Leveled item list: the override name a unique weapon gets from it (ONAM) and its first entry.
+    data := 'OverrideName=' + GetElementEditValues(win, 'ONAM') + '; Entries=' +
+      IntToStr(ElementCount(ElementByName(win, 'Leveled List Entries'))) + '; First=' +
+      GetElementEditValues(win, 'Leveled List Entries\Leveled List Entry\LVLO\Reference')
+  else if Signature(win) = 'FLST' then
+    data := 'Size=' + IntToStr(ElementCount(ElementByName(win, 'FormIDs')))
+  else if Signature(win) = 'OMOD' then
+    data := ''
   else if Signature(win) = 'NOTE' then
     data := 'DNAM=' + GetElementEditValues(win, 'DNAM') + '; PNAM=' + GetElementEditValues(win, 'PNAM') +
       '; SNAM=' + GetElementEditValues(win, 'SNAM')
@@ -229,12 +240,15 @@ begin
     ExportGroup(f, 'LVLN');
     ExportGroup(f, 'WTHR');
     ExportGroup(f, 'GLOB');
+    ExportGroup(f, 'LVLI');
+    ExportGroup(f, 'FLST');
+    ExportGroup(f, 'OMOD');
     ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, KEYM, GLOB, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN, WTHR, map marker and workshop records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, KEYM, GLOB, LVLI, FLST, OMOD, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN, WTHR, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;
