@@ -32,7 +32,9 @@ const
   // Fallout4.esm local form IDs (hex). 0B23F1: the Railroad scene where the player hands over the chip.
   TargetForms = '0B23F1';
   // 0C9B16: Tinker Tom's terminal in the Old North Church (decodes the chip when the Railroad is hostile).
-  DumpForms = '0C9B16';
+  // 06E450: RR101_0600_01_DesdemonaStart, the scene whose "Start Scene" action starts the chip scene.
+  // 0B23F1: RR101_0600_01a_MQ206CourserChip, the chip scene itself (its phases and conditions).
+  DumpForms = '0C9B16,06E450,0B23F1';
 
 var
   slOut: TStringList;
