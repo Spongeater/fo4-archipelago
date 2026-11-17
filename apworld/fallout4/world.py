@@ -2,6 +2,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from BaseClasses import ItemClassification, Region
+from Options import OptionError
 from worlds.AutoWorld import World
 
 from . import items, locations
@@ -52,7 +53,14 @@ class Fallout4World(World):
         # trap_percentage of the slots that are left are traps and the rest filler.
         active = self.active_locations()
         names = [items.LINKED[loc["key"]] for loc in active if loc["key"] in items.LINKED]
+        if self.options.progressive_perks.value:
+            packs = {"base"}  # DLC packs join when their content arrives (phase 9)
+            for name, copies in items.PROGRESSIVE_PERKS.items():
+                names += [name] * sum(n for pack, n in copies.items() if pack in packs)
         free = len(active) - len(names)
+        if free < 0:
+            raise OptionError(f"{self.player_name}: {len(names)} required items but only {len(active)} locations; "
+                              "turn on more location types or turn off Progressive Perks")
         traps = round(free * self.options.trap_percentage.value / 100) if items.TRAPS else 0
         names += [items.pick(self.random, items.TRAPS) for _ in range(traps)]
         names += [self.get_filler_item_name() for _ in range(free - traps)]

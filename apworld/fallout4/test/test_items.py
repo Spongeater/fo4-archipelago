@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, FILLER, LINKED, TRAPS
+from ..items import CLASSIFICATION, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS
 from .bases import Fallout4TestBase
 
 
@@ -14,8 +14,8 @@ class TestItemPoolDefault(Fallout4TestBase):
         # 15% of the slots left after the linked collectibles.
         names = pool(self)
         traps = sum(name in TRAPS for name in names)
-        linked = sum(name in LINKED.values() for name in names)
-        self.assertEqual(traps, round((len(names) - linked) * 15 / 100))
+        fixed = sum(name in LINKED.values() or name in PROGRESSIVE_PERKS for name in names)
+        self.assertEqual(traps, round((len(names) - fixed) * 15 / 100))
 
     def test_collectibles_are_in_the_pool(self):
         names = pool(self)
@@ -45,7 +45,7 @@ class TestAllTraps(Fallout4TestBase):
 
     def test_only_traps(self):
         # Every slot not taken by a linked collectible.
-        self.assertTrue(all(name in TRAPS or name in LINKED.values() for name in pool(self)))
+        self.assertTrue(all(name in TRAPS or name in LINKED.values() or name in PROGRESSIVE_PERKS for name in pool(self)))
 
 
 class TestItemTables(Fallout4TestBase):
@@ -57,7 +57,7 @@ class TestItemTables(Fallout4TestBase):
 
 
 class TestNoCollectibles(Fallout4TestBase):
-    options = {"bobbleheads": False, "perk_magazines": False, "story_items": False}
+    options = {"bobbleheads": False, "perk_magazines": False, "story_items": False, "progressive_perks": False}
 
     def test_none_in_pool(self):
         names = pool(self)
@@ -90,3 +90,18 @@ class TestNoStoryItems(Fallout4TestBase):
         self.assertNotIn("Kellogg's House Key", names)
         self.assertNotIn("Courser Chip", names)
         self.assertEqual(len(names), len(self.world.active_locations()))
+
+
+class TestProgressivePerks(Fallout4TestBase):
+    def test_one_copy_per_rank(self):
+        names = pool(self)
+        self.assertEqual(names.count("Progressive Gunslinger"), 5)
+        for name, copies in PROGRESSIVE_PERKS.items():
+            self.assertEqual(names.count(name), copies.get("base", 0))
+
+
+class TestNoProgressivePerks(Fallout4TestBase):
+    options = {"progressive_perks": False}
+
+    def test_not_in_pool(self):
+        self.assertNotIn("Progressive Gunslinger", pool(self))

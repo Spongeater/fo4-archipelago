@@ -1,5 +1,5 @@
 {
-  FO4AP_ExportObjects: export every BOOK, MISC, KEYM, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN and WTHR record, every placed map marker
+  FO4AP_ExportObjects: export every BOOK, MISC, KEYM, GLOB, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN and WTHR record, every placed map marker
   (REFR of the MapMarker static) and every placed workshop (REFR with WorkshopScript attached),
   to one TSV file (reference only).
 
@@ -16,7 +16,8 @@
   The placed-reference pass walks every record of every plugin, so the script takes a few minutes.
   PERK records feed perk_owned and perk gating; ALCH (chems, healing), WEAP (throwables) and LVLN
   (leveled enemy lists for the spawn traps) and WTHR (the radiation storm trap) feed the item tables.
-  KEYM records are keys (story items such as Kellogg's house key).
+  KEYM records are keys (story items such as Kellogg's house key). GLOB records are globals (the perk
+  globals FO4AP_ApplyPerkGates.pas creates in FO4Archipelago.esp; validate_forms.py checks their form IDs).
   Only the record's original (master) copy defines plugin + local ID. Everything else comes
   from the winning override, so UFO4P edits are visible.
   Output is reference data for tools/validate_forms.py. It never becomes locations directly.
@@ -227,12 +228,13 @@ begin
     ExportGroup(f, 'WEAP');
     ExportGroup(f, 'LVLN');
     ExportGroup(f, 'WTHR');
+    ExportGroup(f, 'GLOB');
     ExportPlacedRefs(f);
   end;
 
   // Written beside this script, like FO4AP_ExportQuests.
   slObjects.SaveToFile(ScriptsPath + 'FO4AP_objects.tsv');
-  AddMessage(Format('FO4AP: %d BOOK, MISC, KEYM, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN, WTHR, map marker and workshop records written to %s',
+  AddMessage(Format('FO4AP: %d BOOK, MISC, KEYM, GLOB, RACE, NPC_, NOTE, LCTN, PERK, ALCH, WEAP, LVLN, WTHR, map marker and workshop records written to %s',
     [slObjects.Count - 1, ScriptsPath]));
 
   slObjects.Free;

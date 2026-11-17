@@ -1,0 +1,76 @@
+{
+  "_comment": "Hand-curated perk-chart ranks, one row per rank (from the Fallout wiki's perk page, data/dump/wiki). Each rank is gated by its perk's global (Progressive <Perk> items, data/items/perks.json): rank N needs the global at N or more. DLC ranks get their own rows with their dlc tag. Phase 6f makes each rank a location as well. Forms checked by tools/validate_forms.py. Spike: Gunslinger only; the rest follows once the gate works in game.",
+  "category": "perk_rank",
+  "rows": [
+    {
+      "key": "perk.gunslinger.1",
+      "perk": "perk.gunslinger",
+      "rank": 1,
+      "name": "Gunslinger Rank 1",
+      "slot": "AGI 1",
+      "level": 0,
+      "game": {
+        "edid": "Gunslinger01",
+        "form": "Fallout4.esm:0x04A09F",
+        "name": "Gunslinger"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gunslinger.2",
+      "perk": "perk.gunslinger",
+      "rank": 2,
+      "name": "Gunslinger Rank 2",
+      "slot": "AGI 1",
+      "level": 7,
+      "game": {
+        "edid": "Gunslinger02",
+        "form": "Fallout4.esm:0x04A0A9",
+        "name": "Gunslinger"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gunslinger.3",
+      "perk": "perk.gunslinger",
+      "rank": 3,
+      "name": "Gunslinger Rank 3",
+      "slot": "AGI 1",
+      "level": 15,
+      "game": {
+        "edid": "Gunslinger03",
+        "form": "Fallout4.esm:0x04A0AA",
+        "name": "Gunslinger"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gunslinger.4",
+      "perk": "perk.gunslinger",
+      "rank": 4,
+      "name": "Gunslinger Rank 4",
+      "slot": "AGI 1",
+      "level": 27,
+      "game": {
+        "edid": "Gunslinger04",
+        "form": "Fallout4.esm:0x06FA1E",
+        "name": "Gunslinger"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "perk.gunslinger.5",
+      "perk": "perk.gunslinger",
+      "rank": 5,
+      "name": "Gunslinger Rank 5",
+      "slot": "AGI 1",
+      "level": 42,
+      "game": {
+        "edid": "Gunslinger05",
+        "form": "Fallout4.esm:0x065E24",
+        "name": "Gunslinger"
+      },
+      "dlc": "base"
+    }
+  ]
+}

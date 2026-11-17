@@ -34,6 +34,12 @@ def item_rows(root: Path) -> list[dict]:
     return _rows(root, ITEM_FOLDERS)
 
 
+def perk_rank_rows(root: Path) -> list[dict]:
+    """data/perks/*.json: one row per perk-chart rank ({"key", "perk", "rank", "game": {"edid", "form"}, "dlc"}).
+    A rank's "perk" is the key of its Progressive item in data/items/perks.json."""
+    return _rows(root, ("perks",))
+
+
 def counter_sources(root: Path) -> list[dict]:
     """data/counter_sources/*.json: {"sources": [{"counter": key, "quests": [{"edid", "form", "stages"}]}]}.
     A counter counts completions of its quests; counter_reached rows fire when it reaches their count."""

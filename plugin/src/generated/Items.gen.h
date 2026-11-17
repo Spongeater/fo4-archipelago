@@ -171,6 +171,7 @@ namespace generated
 		{ "magazine.wasteland_survival_guide_07", "Wasteland Survival Guide: Water Aerobics for Ghouls", 207, "collectible", "Fallout4.esm", 0x185CC4, 0, "base", "magazine.wasteland_survival_guide_07", "Fallout4.esm", 0x1C63E9, "" },
 		{ "magazine.wasteland_survival_guide_08", "Wasteland Survival Guide: Self-Defense Secrets", 208, "collectible", "Fallout4.esm", 0x185CCA, 0, "base", "magazine.wasteland_survival_guide_08", "Fallout4.esm", 0x1C63EB, "" },
 		{ "magazine.wasteland_survival_guide_09", "Wasteland Survival Guide: Hunting in the Wastes", 209, "collectible", "Fallout4.esm", 0x185CD8, 0, "base", "magazine.wasteland_survival_guide_09", "Fallout4.esm", 0x135F08, "" },
+		{ "perk.gunslinger", "Progressive Gunslinger", 212, "progressive_perk", "FO4Archipelago.esp", 0x00A001, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_acid_25", "Shipment of Acid - 25", 28, "add_form", "Fallout4.esm", 0x1EC133, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_adhesive_25", "Shipment of Adhesive - 25", 29, "add_form", "Fallout4.esm", 0x1EC135, 1, "base", "", "", 0x000000, "" },
 		{ "filler.shipment_adhesive_50", "Shipment of Adhesive - 50", 30, "add_form", "Fallout4.esm", 0x1EC134, 1, "base", "", "", 0x000000, "" },

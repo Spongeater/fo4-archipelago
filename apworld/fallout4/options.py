@@ -143,6 +143,13 @@ class StoryItems(DefaultOnToggle):
     display_name = "Story Items"
 
 
+class ProgressivePerks(DefaultOnToggle):
+    """Every perk rank on the perk chart is locked until its item arrives: one Progressive <Perk> item per rank,
+    for example five Progressive Gunslinger. Each copy unlocks the next rank; you still spend perk points and
+    meet the level and SPECIAL requirements. Off: the perk chart works as in the base game."""
+    display_name = "Progressive Perks"
+
+
 class Achievements(DefaultOnToggle):
     """Checks named after base-game achievements: the level achievements (5, 10, 25, 50), the kill
     achievements Masshole (300 people), Animal Control (300 creatures) and ...The Harder They Fall
@@ -243,6 +250,7 @@ class Fallout4Options(PerGameCommonOptions):
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     story_items: StoryItems
+    progressive_perks: ProgressivePerks
     achievements: Achievements
     touchdown: Touchdown
     legendary_kills: LegendaryKills

@@ -1162,7 +1162,8 @@
     "magazine.wasteland_survival_guide_08": 208,
     "magazine.wasteland_survival_guide_09": 209,
     "story.kelloggs_house_key": 210,
-    "story.courser_chip": 211
+    "story.courser_chip": 211,
+    "perk.gunslinger": 212
   },
   "retired": {
     "locations": {

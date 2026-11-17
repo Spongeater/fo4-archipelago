@@ -14,6 +14,8 @@ TRAPS = {it["name"]: it["weight"] for it in ITEMS if it["classification"] == "tr
 # Linked items (bobbleheads, perk magazines): location key -> item name. One copy goes in the pool for each
 # active linked location, because picking that collectible up no longer gives its bonus in the game.
 LINKED = {it["link"]: it["name"] for it in ITEMS if it["link"]}
+# Progressive perk items: name -> {content pack: copies}. One copy per perk rank of the packs in the seed.
+PROGRESSIVE_PERKS = {it["name"]: it["copies"] for it in ITEMS if it["category"] == "progressive_perk"}
 
 
 class Fallout4Item(Item):

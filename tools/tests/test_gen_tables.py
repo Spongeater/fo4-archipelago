@@ -7,6 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gen_tables as gt  # noqa: E402
 
+TAB, NEWLINE = chr(9), chr(10)
+
 REGISTRY = {"locations": {"mq.a": 1, "mq.b": 2, 'mq."q"': 3}, "items": {"filler.caps": 1, "bobblehead.luck": 2}}
 
 
@@ -173,6 +175,24 @@ class GenTablesTest(unittest.TestCase):
         for bad in ({**item, "link": "bobblehead.none"}, {**item, "handler": {"form": "Fallout4.esm:0x000001"}}):
             with self.assertRaises(ValueError):
                 gt.check_link(bad, locs)
+
+    def test_progressive_copies_and_gate_list(self):
+        item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",
+                "handler": {"kind": "progressive_perk", "form": "FO4Archipelago.esp:0x00A001", "edid": "FO4AP_PerkGunslinger"}}
+        def rank(n, dlc="base"):
+            return {"key": f"perk.gunslinger.{n}", "perk": "perk.gunslinger", "rank": n, "dlc": dlc,
+                    "game": {"edid": f"Gunslinger0{n}", "form": f"Fallout4.esm:0x04A0{n:02X}"}}
+        out = gt.with_copies([item], [rank(1), rank(2), rank(3, "far_harbor")])
+        self.assertEqual(out[0]["copies"], {"base": 2, "far_harbor": 1})
+        gates = gt.render_perk_gates(out, [rank(2), rank(1)])
+        self.assertIn(TAB.join(["00A001", "FO4AP_PerkGunslinger", "Fallout4.esm", "04A001", "1", "Gunslinger01"]) + NEWLINE, gates)
+        self.assertLess(gates.index(TAB + "1" + TAB + "Gunslinger01"), gates.index(TAB + "2" + TAB + "Gunslinger02"))  # sorted by rank
+        with self.assertRaises(ValueError):  # a gap in the ranks
+            gt.with_copies([item], [rank(1), rank(3)])
+        with self.assertRaises(ValueError):  # a rank of an unknown perk
+            gt.with_copies([item], [{**rank(1), "perk": "perk.none"}])
+        with self.assertRaises(ValueError):  # globals live in our own ESP
+            gt.render_perk_gates([{**item, "handler": {**item["handler"], "form": "Fallout4.esm:0x00A001"}}], [rank(1)])
 
     def test_escaping(self):
         text = gt.render_cpp([row('mq."q"', {"kind": "quest_completed"})], REGISTRY, "")

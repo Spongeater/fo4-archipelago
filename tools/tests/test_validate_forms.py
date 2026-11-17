@@ -13,6 +13,8 @@ DUMP = [
                   'Flags=00001; Teaches=PerkMagGunsAndBullets "Guns and Bullets" [PERK:00092A82]; Text Offset='),
     vc.DumpObject("PERK", "Fallout4.esm", "092A82", "PerkMagGunsAndBullets", "Guns and Bullets", []),
     vc.DumpObject("PERK", "Fallout4.esm", "061686", "PerkBobbleheadSneak", "Sneak Bobblehead", []),
+    vc.DumpObject("PERK", "Fallout4.esm", "04A09F", "Gunslinger01", "Gunslinger", [], "Trait=False; Level=0; Num Ranks=5; Playable=True; Hidden=False"),
+    vc.DumpObject("PERK", "Fallout4.esm", "20AEE9", "CourserGunslinger01", "Gunslinger", [], "Trait=False; Level=0; Num Ranks=5; Playable=False; Hidden=False"),
     vc.DumpObject("BOOK", "DLCCoast.esm", "04EF8B", "DLC03_PerkMagIslandersAlmanac01", "Islander's Almanac", ["PerkMagKeyword"]),
     vc.DumpObject("RACE", "Fallout4.esm", "013746", "HumanRace", "Human", []),
     vc.DumpObject("MISC", "Fallout4.esm", "000001", "Dupe", "A", []),
@@ -87,6 +89,25 @@ class ValidateCollectibleItemsTest(unittest.TestCase):
 
     def test_stat_bobblehead(self):
         self.assertEqual(vc.check_item(self.item("BobbleHead_Luck", "Fallout4.esm:0x178B5A", actor_value="Luck"), BY_EDID).status, "ok")
+
+
+
+class ValidatePerkRanksTest(unittest.TestCase):
+    def rank(self, edid, form):
+        return {"key": "k", "game": {"edid": edid, "form": form, "name": "Gunslinger"}}
+
+    def test_playable_rank(self):
+        self.assertEqual(vc.check_rank(self.rank("Gunslinger01", "Fallout4.esm:0x04A09F"), BY_EDID).status, "ok")
+
+    def test_errors(self):
+        self.assertEqual(vc.check_rank(self.rank("Gunslinger01", "Fallout4.esm:0x000001"), BY_EDID).status, "error")
+        self.assertEqual(vc.check_rank(self.rank("CourserGunslinger01", "Fallout4.esm:0x20AEE9"), BY_EDID).status, "error")
+        self.assertEqual(vc.check_rank(self.rank("NoSuchPerk", "Fallout4.esm:0x04A09F"), BY_EDID).status, "error")
+
+    def test_own_global_not_exported_yet_is_a_warning(self):
+        item = {"key": "k", "handler": {"kind": "progressive_perk", "edid": "FO4AP_PerkGunslinger",
+                                         "form": "FO4Archipelago.esp:0x00A001"}}
+        self.assertEqual(vc.check_item(item, BY_EDID).status, "warn")
 
 
 if __name__ == "__main__":

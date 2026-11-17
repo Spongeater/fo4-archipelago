@@ -44,7 +44,10 @@ RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC", "KEYM"}, "kill_count": {"RA
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
                       "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"},
-                      "story_item": {"MISC", "KEYM"}}
+                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"GLOB"}}
+# Records this project creates itself (perk globals, by FO4AP_ApplyPerkGates.pas): missing from an older
+# export is a warning, not an error.
+OWN_PLUGIN = "fo4archipelago.esp"
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
@@ -128,6 +131,8 @@ def check_item(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
     if not edid:
         return Result(key, "warn", "handler.edid missing; form not checked")
     matches = by_edid.get(edid.lower(), [])
+    if not matches and form.lower().startswith(OWN_PLUGIN + ":"):
+        return Result(key, "warn", f"{edid} not in the export yet (created by an xEdit script; re-export after running it)")
     if len(matches) != 1:
         return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
     rec = matches[0]
@@ -151,6 +156,22 @@ def check_perk(key: str, handler: dict, rec: DumpObject, by_edid: dict[str, list
         return Result(key, "error", f"{perk_edid} is {perks[0].form}, row says {handler['perk']}", rec)
     if rec.signature == "BOOK" and f"Teaches={perks[0].edid} " not in rec.data:
         return Result(key, "error", f"{rec.edid} does not teach {perk_edid}", rec)
+    return Result(key, "ok", "", rec)
+
+
+def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """A perk-chart rank (data/perks): game.form must be the playable PERK that game.edid names."""
+    key, game = row["key"], row.get("game", {})
+    matches = [o for o in by_edid.get(game.get("edid", "").lower(), []) if o.signature == "PERK"]
+    if len(matches) != 1:
+        return Result(key, "error", f"{len(matches)} PERK records with editor ID {game.get('edid')!r}")
+    rec = matches[0]
+    if form_key(game.get("form", "")) != form_key(rec.form):
+        return Result(key, "error", f"{rec.edid} is {rec.form}, row says {game.get('form')}", rec)
+    if "Playable=True" not in rec.data:
+        return Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec)
+    if game.get("name") is not None and game["name"] != rec.name:
+        return Result(key, "warn", f"in-game name is now {rec.name!r}, list says {game['name']!r}", rec)
     return Result(key, "ok", "", rec)
 
 
@@ -227,6 +248,11 @@ def main() -> int:
     for path in sorted((args.root / "data" / "items").glob("*.json")):
         for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
             results.append(check_item(row, by_edid))
+
+    # Perk-chart ranks (data/perks): checked only.
+    for path in sorted((args.root / "data" / "perks").glob("*.json")):
+        for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+            results.append(check_rank(row, by_edid))
 
     extra = unlisted(objects, listed)
     report = args.root / REPORT
