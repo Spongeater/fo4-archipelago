@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "a2b9c4a302ab";
+	inline constexpr std::string_view kDataHash = "5cc3a1347559";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1271,5 +1271,41 @@ namespace generated
 		{ "companion.maccready", "Companion: MacCready", 1182, "companion_active", "Fallout4.esm", 0x02740E, "CompanionMacCready", -1, "base", "", 0x000000, 0, "" },
 		{ "companion.strong", "Companion: Strong", 1183, "companion_active", "Fallout4.esm", 0x027682, "CompanionStrong", -1, "base", "", 0x000000, 0, "" },
 		{ "companion.x6_88", "Companion: X6-88", 1184, "companion_active", "Fallout4.esm", 0x0BBEE6, "CompanionX6-88", -1, "base", "", 0x000000, 0, "" },
+		{ "weapon.2076_world_series_baseball_bat", "2076 World Series Baseball Bat", 1185, "item_named", "Fallout4.esm", 0x226438, "DN070WorldSeriesBaseballBat", -1, "base", "", 0x000000, 0, "2076 World Series Baseball Bat" },
+		{ "weapon.alien_blaster_pistol", "Alien Blaster Pistol", 1186, "item_named", "Fallout4.esm", 0x0FF995, "AlienBlaster", -1, "base", "", 0x000000, 0, "Alien Blaster" },
+		{ "weapon.big_boy", "Big Boy", 1187, "item_named", "Fallout4.esm", 0x21A53E, "Aspiration_Weapon_DC_Fatman", -1, "base", "", 0x000000, 0, "Big Boy" },
+		{ "weapon.big_jim", "Big Jim", 1188, "item_named", "Fallout4.esm", 0x23E5EC, "CustomItem_DoNotPlaceDirectly_BigJim", -1, "base", "", 0x000000, 0, "Big Jim" },
+		{ "weapon.broadsider", "Broadsider", 1189, "item_named", "Fallout4.esm", 0x188A6E, "LL_Broadsider", -1, "base", "", 0x000000, 0, "Broadsider" },
+		{ "weapon.cryolator", "Cryolator", 1190, "item_named", "Fallout4.esm", 0x171B2B, "Cryolator", -1, "base", "", 0x000000, 0, "Cryolator" },
+		{ "weapon.death_from_above", "Death From Above", 1191, "item_named", "Fallout4.esm", 0x225969, "CustomItem_DoNotPlaceDirectly_BoSMissileLauncher", -1, "base", "", 0x000000, 0, "Death From Above" },
+		{ "weapon.deliverer", "Deliverer", 1192, "item_named", "Fallout4.esm", 0x0DC8E7, "Deliverer", -1, "base", "", 0x000000, 0, "Deliverer" },
+		{ "weapon.eddies_peace", "Eddie's Peace", 1193, "item_named", "Fallout4.esm", 0x225AE9, "CustomItem_DoNotPlaceDirectly_MS07cEddiesPeace", -1, "base", "", 0x000000, 0, "Eddie's Peace" },
+		{ "weapon.experiment_18_a", "Experiment 18-A", 1194, "item_named", "Fallout4.esm", 0x1F61E9, "Aspiration_Weapon_Institute_AutoPlasmaGun", -1, "base", "", 0x000000, 0, "Experiment 18-A" },
+		{ "weapon.final_judgment", "Final Judgment", 1195, "item_named", "Fallout4.esm", 0x225ABE, "CustomItem_DoNotPlaceDirectly_BoSElderMaxonsGatling", -1, "base", "", 0x000000, 0, "Final Judgment" },
+		{ "weapon.general_chaos_revenge", "General Chao's Revenge", 1196, "item_named", "Fallout4.esm", 0x248387, "Aspiration_Weapon_Drumlin_OfficerSword", -1, "base", "", 0x000000, 0, "General Chao's Revenge" },
+		{ "weapon.good_intentions", "Good Intentions", 1197, "item_named", "Fallout4.esm", 0x22537B, "CustomItem_DoNotPlaceDirectly_DN109_ClintsGun", -1, "base", "", 0x000000, 0, "Good Intentions" },
+		{ "weapon.grognaks_axe", "Grognak's Axe", 1198, "item_named", "Fallout4.esm", 0x183FCD, "DN160_GrognakAxe", -1, "base", "", 0x000000, 0, "Grognak's Axe" },
+		{ "weapon.junk_jet", "Junk Jet", 1199, "item_named", "Fallout4.esm", 0x0E942B, "JunkJet", -1, "base", "", 0x000000, 0, "Junk Jet" },
+		{ "weapon.justice", "Justice", 1200, "item_named", "Fallout4.esm", 0x1F61E4, "Aspiration_Weapon_Covenant_Shotgun", -1, "base", "", 0x000000, 0, "Justice" },
+		{ "weapon.kelloggs_pistol", "Kellogg's Pistol", 1201, "item_named", "Fallout4.esm", 0x225AC1, "CustomItem_DoNotPlaceDirectly_KelloggsGun", -1, "base", "", 0x000000, 0, "Kellogg's Pistol" },
+		{ "weapon.kremvhs_tooth", "Kremvh's Tooth", 1202, "item_named", "Fallout4.esm", 0x22576D, "DN033_LL_Machete_Sacrificial", -1, "base", "", 0x000000, 0, "Kremvh's Tooth" },
+		{ "weapon.le_fusil_terribles", "Le Fusil Terribles", 1203, "item_named", "Fallout4.esm", 0x225771, "CustomItem_DoNotPlaceDirectly_TerribleShotgun", -1, "base", "", 0x000000, 0, "Le Fusil Terribles" },
+		{ "weapon.old_faithful", "Old Faithful", 1204, "item_named", "Fallout4.esm", 0x1F61E2, "Aspiration_Weapon_DC_Lasergun", -1, "base", "", 0x000000, 0, "Old Faithful" },
+		{ "weapon.overseers_guardian", "Overseer's Guardian", 1205, "item_named", "Fallout4.esm", 0x1F61E7, "Aspiration_Weapon_V81_CombatRifle", -1, "base", "", 0x000000, 0, "Overseer's Guardian" },
+		{ "weapon.partystarter", "Partystarter", 1206, "item_named", "Fallout4.esm", 0x1F61E5, "Aspiration_Weapon_Goodneighbor_MissileLauncher", -1, "base", "", 0x000000, 0, "Partystarter" },
+		{ "weapon.pickmans_blade", "Pickman's Blade", 1207, "item_named", "Fallout4.esm", 0x22595F, "CustomItem_DoNotPlaceDirectly_DN101PickmansBlade", -1, "base", "", 0x000000, 0, "Pickman's Blade" },
+		{ "weapon.prototype_up77_limitless_potential", "Prototype UP77 \"Limitless Potential\"", 1208, "item_named", "Fallout4.esm", 0x23E5EE, "CustomItem_DoNotPlaceDirectly_UniversityPointLaserGun", -1, "base", "", 0x000000, 0, "Prototype UP77 \"Limitless Potential\"" },
+		{ "weapon.reckoning", "Reckoning", 1209, "item_named", "Fallout4.esm", 0x22B604, "Aspiration_Weapon_Work_Ripper", -1, "base", "", 0x000000, 0, "Reckoning" },
+		{ "weapon.righteous_authority", "Righteous Authority", 1210, "item_named", "Fallout4.esm", 0x225963, "CustomItem_DoNotPlaceDirectly_BoS101LaserRifle", -1, "base", "", 0x000000, 0, "Righteous Authority" },
+		{ "weapon.rockville_slugger", "Rockville Slugger", 1211, "item_named", "Fallout4.esm", 0x1F2674, "Aspiration_Weapon_DC_Bat", -1, "base", "", 0x000000, 0, "Rockville Slugger" },
+		{ "weapon.sentinels_plasmacaster", "Sentinel's Plasmacaster", 1212, "item_named", "Fallout4.esm", 0x225967, "CustomItem_DoNotPlaceDirectly_BoSPlasmaRifle", -1, "base", "", 0x000000, 0, "Sentinel's Plasmacaster" },
+		{ "weapon.silver_submachine_gun", "Silver Submachine Gun", 1213, "item_named", "Fallout4.esm", 0x1B28F7, "LL_SubmachineGun_SilverShroud", -1, "base", "", 0x000000, 0, "Silver Submachine Gun" },
+		{ "weapon.spray_n_pray", "Spray n' Pray", 1214, "item_named", "Fallout4.esm", 0x1F61E3, "Aspiration_Weapon_Caravan_SMG", -1, "base", "", 0x000000, 0, "Spray n' Pray" },
+		{ "weapon.the_gainer", "The Gainer", 1215, "item_named", "Fallout4.esm", 0x225AE7, "CustomItem_DoNotPlaceDirectly_TheGainer", -1, "base", "", 0x000000, 0, "The Gainer" },
+		{ "weapon.the_last_minute", "The Last Minute", 1216, "item_named", "Fallout4.esm", 0x22B603, "Aspiration_Weapon_Work_GaussRifle", -1, "base", "", 0x000000, 0, "The Last Minute" },
+		{ "weapon.tinker_tom_special", "Tinker Tom Special", 1217, "item_named", "Fallout4.esm", 0x1F2675, "Aspiration_Weapon_Railroad_SniperRifle", -1, "base", "", 0x000000, 0, "Tinker Tom Special" },
+		{ "weapon.virgils_rifle", "Virgil's Rifle", 1218, "item_named", "Fallout4.esm", 0x225ABA, "CustomItem_DoNotPlaceDirectly_DN053VirgilsRifle", -1, "base", "", 0x000000, 0, "Virgil's Rifle" },
+		{ "weapon.wastelanders_friend", "Wastelander's Friend", 1219, "item_named", "Fallout4.esm", 0x1F61E6, "Aspiration_Weapon_BunkerHill_10mm", -1, "base", "", 0x000000, 0, "Wastelander's Friend" },
+		{ "weapon.wazer_wifle", "Wazer Wifle", 1220, "item_named", "Fallout4.esm", 0x225965, "CustomItem_DoNotPlaceDirectly_WazerWifle", -1, "base", "", 0x000000, 0, "Wazer Wifle" },
 	});
 }

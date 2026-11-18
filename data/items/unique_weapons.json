@@ -1,0 +1,721 @@
+{
+  "_comment": "Unique weapons as items: the shim builds each like the game does, from its leveled list (or weapon record) with its mod list (CustomItemQuest's ModsFormlist) and mods (the vendor scripts' AttachMod lines; Ashmaker's incendiary mod from The Big Dig). handler.name is the in-game name the copy gets.",
+  "category": "unique_weapon",
+  "rows": [
+    {
+      "key": "weapon.2076_world_series_baseball_bat",
+      "name": "2076 World Series Baseball Bat",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x226438",
+        "edid": "DN070WorldSeriesBaseballBat",
+        "count": 1,
+        "name": "2076 World Series Baseball Bat"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.alien_blaster_pistol",
+      "name": "Alien Blaster Pistol",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x0FF995",
+        "edid": "AlienBlaster",
+        "count": 1,
+        "name": "Alien Blaster"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.ashmaker",
+      "name": "Ashmaker",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F252E",
+        "edid": "MS16_LL_Minigun_Fahrenheit",
+        "count": 1,
+        "name": "Fahrenheit's Flaming Minigun",
+        "mods": [
+          "Fallout4.esm:0x1E7173"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.big_boy",
+      "name": "Big Boy",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x21A53E",
+        "edid": "Aspiration_Weapon_DC_Fatman",
+        "count": 1,
+        "name": "Big Boy",
+        "mods": [
+          "Fallout4.esm:0x1CC2AB",
+          "Fallout4.esm:0x1CC2AD",
+          "Fallout4.esm:0x21A6B5"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.big_jim",
+      "name": "Big Jim",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x23E5EC",
+        "edid": "CustomItem_DoNotPlaceDirectly_BigJim",
+        "count": 1,
+        "name": "Big Jim",
+        "mod_list": "Fallout4.esm:0x23E5ED"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.broadsider",
+      "name": "Broadsider",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x188A6E",
+        "edid": "LL_Broadsider",
+        "count": 1,
+        "name": "Broadsider"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.cryolator",
+      "name": "Cryolator",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x171B2B",
+        "edid": "Cryolator",
+        "count": 1,
+        "name": "Cryolator"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.death_from_above",
+      "name": "Death From Above",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225969",
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSMissileLauncher",
+        "count": 1,
+        "name": "Death From Above",
+        "mod_list": "Fallout4.esm:0x22596A"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.deliverer",
+      "name": "Deliverer",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x0DC8E7",
+        "edid": "Deliverer",
+        "count": 1,
+        "name": "Deliverer"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.eddies_peace",
+      "name": "Eddie's Peace",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225AE9",
+        "edid": "CustomItem_DoNotPlaceDirectly_MS07cEddiesPeace",
+        "count": 1,
+        "name": "Eddie's Peace",
+        "mod_list": "Fallout4.esm:0x225AEA"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.experiment_18_a",
+      "name": "Experiment 18-A",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E9",
+        "edid": "Aspiration_Weapon_Institute_AutoPlasmaGun",
+        "count": 1,
+        "name": "Experiment 18-A",
+        "mods": [
+          "Fallout4.esm:0x19ECCA",
+          "Fallout4.esm:0x19ECC3",
+          "Fallout4.esm:0x111F7C",
+          "Fallout4.esm:0x1EC56D",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.final_judgment",
+      "name": "Final Judgment",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225ABE",
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSElderMaxonsGatling",
+        "count": 1,
+        "name": "Final Judgment",
+        "mod_list": "Fallout4.esm:0x225ABF"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.general_chaos_revenge",
+      "name": "General Chao's Revenge",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x248387",
+        "edid": "Aspiration_Weapon_Drumlin_OfficerSword",
+        "count": 1,
+        "name": "General Chao's Revenge"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.good_intentions",
+      "name": "Good Intentions",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x22537B",
+        "edid": "CustomItem_DoNotPlaceDirectly_DN109_ClintsGun",
+        "count": 1,
+        "name": "Good Intentions",
+        "mod_list": "Fallout4.esm:0x23E485"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.grognaks_axe",
+      "name": "Grognak's Axe",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x183FCD",
+        "edid": "DN160_GrognakAxe",
+        "count": 1,
+        "name": "Grognak's Axe"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.junk_jet",
+      "name": "Junk Jet",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x0E942B",
+        "edid": "JunkJet",
+        "count": 1,
+        "name": "Junk Jet"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.justice",
+      "name": "Justice",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E4",
+        "edid": "Aspiration_Weapon_Covenant_Shotgun",
+        "count": 1,
+        "name": "Justice",
+        "mods": [
+          "Fallout4.esm:0x148392",
+          "Fallout4.esm:0x178444",
+          "Fallout4.esm:0x1483FB",
+          "Fallout4.esm:0x1E81AB",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.kelloggs_pistol",
+      "name": "Kellogg's Pistol",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225AC1",
+        "edid": "CustomItem_DoNotPlaceDirectly_KelloggsGun",
+        "count": 1,
+        "name": "Kellogg's Pistol",
+        "mod_list": "Fallout4.esm:0x225AC0"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.kremvhs_tooth",
+      "name": "Kremvh's Tooth",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x22576D",
+        "edid": "DN033_LL_Machete_Sacrificial",
+        "count": 1,
+        "name": "Kremvh's Tooth"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.le_fusil_terribles",
+      "name": "Le Fusil Terribles",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225771",
+        "edid": "CustomItem_DoNotPlaceDirectly_TerribleShotgun",
+        "count": 1,
+        "name": "Le Fusil Terribles",
+        "mod_list": "Fallout4.esm:0x225770"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.lorenzos_artifact_gun",
+      "name": "Lorenzo's Artifact Gun",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x2266FB",
+        "edid": "LL_GammaGun_MS09Push",
+        "count": 1,
+        "name": "Gamma Gun"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.old_faithful",
+      "name": "Old Faithful",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E2",
+        "edid": "Aspiration_Weapon_DC_Lasergun",
+        "count": 1,
+        "name": "Old Faithful",
+        "mods": [
+          "Fallout4.esm:0x1877F4",
+          "Fallout4.esm:0x1877E7",
+          "Fallout4.esm:0x1F04B8",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.overseers_guardian",
+      "name": "Overseer's Guardian",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E7",
+        "edid": "Aspiration_Weapon_V81_CombatRifle",
+        "count": 1,
+        "name": "Overseer's Guardian",
+        "mods": [
+          "Fallout4.esm:0x148374",
+          "Fallout4.esm:0x1483BD",
+          "Fallout4.esm:0x14841E",
+          "Fallout4.esm:0x1CC2AD",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.partystarter",
+      "name": "Partystarter",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E5",
+        "edid": "Aspiration_Weapon_Goodneighbor_MissileLauncher",
+        "count": 1,
+        "name": "Partystarter",
+        "mods": [
+          "Fallout4.esm:0x1C6ECE",
+          "Fallout4.esm:0x170377",
+          "Fallout4.esm:0x1E6846",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.pickmans_blade",
+      "name": "Pickman's Blade",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x22595F",
+        "edid": "CustomItem_DoNotPlaceDirectly_DN101PickmansBlade",
+        "count": 1,
+        "name": "Pickman's Blade",
+        "mod_list": "Fallout4.esm:0x225960"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.prototype_up77_limitless_potential",
+      "name": "Prototype UP77 \"Limitless Potential\"",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x23E5EE",
+        "edid": "CustomItem_DoNotPlaceDirectly_UniversityPointLaserGun",
+        "count": 1,
+        "name": "Prototype UP77 \"Limitless Potential\"",
+        "mod_list": "Fallout4.esm:0x23E5EF"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.reba",
+      "name": "Reba",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1ABC92",
+        "edid": "LL_DN083_Rifle_Reba",
+        "count": 1,
+        "name": "Reba"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.reba_ii",
+      "name": "Reba II",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1ABC93",
+        "edid": "CustomItem_DoNotPlaceDirectly_DN083_Rifle_Reba2",
+        "count": 1,
+        "name": "Reba II",
+        "mod_list": "Fallout4.esm:0x23E5EB"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.reckoning",
+      "name": "Reckoning",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x22B604",
+        "edid": "Aspiration_Weapon_Work_Ripper",
+        "count": 1,
+        "name": "Reckoning",
+        "mods": [
+          "Fallout4.esm:0x1F5995",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.righteous_authority",
+      "name": "Righteous Authority",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225963",
+        "edid": "CustomItem_DoNotPlaceDirectly_BoS101LaserRifle",
+        "count": 1,
+        "name": "Righteous Authority",
+        "mod_list": "Fallout4.esm:0x225964"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.rockville_slugger",
+      "name": "Rockville Slugger",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F2674",
+        "edid": "Aspiration_Weapon_DC_Bat",
+        "count": 1,
+        "name": "Rockville Slugger",
+        "mods": [
+          "Fallout4.esm:0x182CCF",
+          "Fallout4.esm:0x2056F0",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.sentinels_plasmacaster",
+      "name": "Sentinel's Plasmacaster",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225967",
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSPlasmaRifle",
+        "count": 1,
+        "name": "Sentinel's Plasmacaster",
+        "mod_list": "Fallout4.esm:0x225968"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.shem_drowne_sword",
+      "name": "Shem Drowne Sword",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x238734",
+        "edid": "LL_RevolutionarySword_ShemDrowne",
+        "count": 1,
+        "name": "Revolutionary Sword"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.silver_submachine_gun",
+      "name": "Silver Submachine Gun",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1B28F7",
+        "edid": "LL_SubmachineGun_SilverShroud",
+        "count": 1,
+        "name": "Silver Submachine Gun"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.spray_n_pray",
+      "name": "Spray n' Pray",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E3",
+        "edid": "Aspiration_Weapon_Caravan_SMG",
+        "count": 1,
+        "name": "Spray n' Pray",
+        "mods": [
+          "Fallout4.esm:0x1B28FA",
+          "Fallout4.esm:0x188A66",
+          "Fallout4.esm:0x1B28FD",
+          "Fallout4.esm:0x1B2900",
+          "Fallout4.esm:0x1E73BD",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.survivors_special",
+      "name": "Survivor's Special",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225ABC",
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSM01BrandisGun",
+        "count": 1,
+        "name": "Survivor's Special",
+        "mod_list": "Fallout4.esm:0x225ABD"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.the_gainer",
+      "name": "The Gainer",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225AE7",
+        "edid": "CustomItem_DoNotPlaceDirectly_TheGainer",
+        "count": 1,
+        "name": "The Gainer",
+        "mod_list": "Fallout4.esm:0x225AE8"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.the_last_minute",
+      "name": "The Last Minute",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x22B603",
+        "edid": "Aspiration_Weapon_Work_GaussRifle",
+        "count": 1,
+        "name": "The Last Minute",
+        "mods": [
+          "Fallout4.esm:0x179B52",
+          "Fallout4.esm:0x1AC253",
+          "Fallout4.esm:0x1C34A1",
+          "Fallout4.esm:0x179B50",
+          "Fallout4.esm:0x1E6D6B",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.tinker_tom_special",
+      "name": "Tinker Tom Special",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F2675",
+        "edid": "Aspiration_Weapon_Railroad_SniperRifle",
+        "count": 1,
+        "name": "Tinker Tom Special",
+        "mods": [
+          "Fallout4.esm:0x161D00",
+          "Fallout4.esm:0x0AF2AF",
+          "Fallout4.esm:0x04F46C",
+          "Fallout4.esm:0x04F46D",
+          "Fallout4.esm:0x04F47F",
+          "Fallout4.esm:0x1F04BD",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.virgils_rifle",
+      "name": "Virgil's Rifle",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225ABA",
+        "edid": "CustomItem_DoNotPlaceDirectly_DN053VirgilsRifle",
+        "count": 1,
+        "name": "Virgil's Rifle",
+        "mod_list": "Fallout4.esm:0x225ABB"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.wastelanders_friend",
+      "name": "Wastelander's Friend",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F61E6",
+        "edid": "Aspiration_Weapon_BunkerHill_10mm",
+        "count": 1,
+        "name": "Wastelander's Friend",
+        "mods": [
+          "Fallout4.esm:0x161CFD",
+          "Fallout4.esm:0x1483B4",
+          "Fallout4.esm:0x091FC1",
+          "Fallout4.esm:0x184C59",
+          "Fallout4.esm:0x1E6D6B",
+          "Fallout4.esm:0x218C55"
+        ]
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.wazer_wifle",
+      "name": "Wazer Wifle",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x225965",
+        "edid": "CustomItem_DoNotPlaceDirectly_WazerWifle",
+        "count": 1,
+        "name": "Wazer Wifle",
+        "mod_list": "Fallout4.esm:0x225966"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.zaos_sword",
+      "name": "Zao's Sword",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x1F0860",
+        "edid": "MS02_LL_ChineseOfficerSword",
+        "count": 1,
+        "name": "Zao's Sword"
+      },
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.zeta_gun",
+      "name": "Zeta Gun",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "Fallout4.esm:0x2266FC",
+        "edid": "LL_GammaGun_MS09JackRadiation",
+        "count": 1,
+        "name": "Gamma Gun"
+      },
+      "dlc": "base"
+    }
+  ]
+}

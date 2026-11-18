@@ -22,7 +22,7 @@ namespace deliver
 			REX::WARN("Item {}: {}:0x{:06X} not found or not a leveled item list or weapon, skipped", a_row.key, a_row.plugin, a_row.localId);
 			return false;
 		}
-		Unique unique{ a_row.name, form->GetFormID(), {}, {} };
+		Unique unique{ a_row.text, form->GetFormID(), {}, {} };  // text: the in-game name
 		for (const auto& m : generated::kItemMods) {
 			if (m.item != a_row.key) {
 				continue;

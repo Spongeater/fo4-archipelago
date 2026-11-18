@@ -188,6 +188,29 @@ def check_slot(key: str, slot: dict, by_edid: dict[str, list[DumpObject]]) -> Re
     return Result(key, "ok", "", slots[0])
 
 
+def check_unique(row: dict, by_form: dict[str, DumpObject]) -> list[Result]:
+    """A unique weapon item: its in-game name must be what the game shows (the list's override name, or the
+    weapon's own name), and every mod list (FLST) and mod (OMOD) must exist."""
+    key, handler = row["key"], row["handler"]
+    results = []
+    rec = by_form.get(form_key(handler.get("form", "")))
+    if rec is not None:
+        override = (rec.data.split("OverrideName=", 1)[1].split(";", 1)[0].strip() if "OverrideName=" in rec.data else "")
+        expected = override or rec.name
+        if rec.signature == "LVLI" and not override:
+            first = rec.data.split("First=", 1)[1] if "First=" in rec.data else ""
+            expected = first.split(" \"", 1)[1].split("\"", 1)[0] if ' "' in first else ""
+        if handler.get("name") != expected:
+            results.append(Result(key, "error", f"in-game name is {expected!r}, row says {handler.get('name')!r}", rec))
+    for field, wanted in (("mod_list", "FLST"), ("mods", "OMOD")):
+        forms = handler.get(field) or []
+        for form in [forms] if isinstance(forms, str) else forms:
+            mod = by_form.get(form_key(form))
+            if mod is None or mod.signature != wanted:
+                results.append(Result(key, "error", f"{field} {form} is not a {wanted} in the export"))
+    return results
+
+
 def check_rank(row: dict, by_edid: dict[str, list[DumpObject]]) -> list[Result]:
     """A perk-chart slot (data/perks): its real rank(s) and its placeholder(s). Gendered perks have a second
     chain: real.female and game.also."""
@@ -271,9 +294,12 @@ def main() -> int:
             path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # Item rows (data/items): forms are written by hand, so they are only checked, never filled.
+    by_form = {form_key(o.form): o for o in objects}
     for path in sorted((args.root / "data" / "items").glob("*.json")):
         for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
             results.append(check_item(row, by_edid))
+            if row.get("handler", {}).get("kind") == "spawn_unique":
+                results += check_unique(row, by_form)
 
     # Perk-chart slots (data/perks): checked only.
     for path in sorted((args.root / "data" / "perks").glob("*.json")):

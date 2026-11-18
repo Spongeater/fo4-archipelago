@@ -265,10 +265,16 @@ def item_to_cpp(row: dict, registry: dict) -> str:
         raise ValueError(f"{row['key']}: handler.count must be at least 1")
     if handler["kind"] in ("story_item", "recruit_companion") and not row.get("link"):
         raise ValueError(f"{row['key']}: a {handler['kind']} needs a link (the location of the same item)")
+    # text: the SPECIAL stat of a collectible, or the in-game name a unique weapon gets (announced on delivery).
+    text = actor_value
+    if handler["kind"] == "spawn_unique":
+        text = handler.get("name", "")
+        if not text:
+            raise ValueError(f"{row['key']}: a spawn_unique needs handler.name (the in-game name)")
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'items', row['key'])}, "
             f"{cpp_str(handler['kind'])}, {cpp_str(plugin)}, 0x{local:06X}, {count}, "
             f"{cpp_str(row.get('dlc', 'base'))}, {cpp_str(row.get('link', ''))}, "
-            f"{cpp_str(perk_plugin)}, 0x{perk_local:06X}, {cpp_str(actor_value)} }},")
+            f"{cpp_str(perk_plugin)}, 0x{perk_local:06X}, {cpp_str(text)} }},")
 
 
 def rank_to_cpp(rank: dict) -> str:
@@ -325,7 +331,8 @@ namespace generated
 		std::string_view link;         // check key whose pickup gives this bonus in the game
 		std::string_view perkPlugin;   // the bonus perk (skill bobbleheads, magazines) ...
 		std::uint32_t    perkLocalId;  // ... and its local form ID
-		std::string_view actorValue;   // or the SPECIAL stat raised by 1 (SPECIAL bobbleheads)
+		std::string_view text;         // collectible: the SPECIAL stat raised by 1 (SPECIAL bobbleheads);
+		                               // spawn_unique: the in-game name the built weapon gets
 	}};
 
 	inline constexpr auto kItems = std::to_array<ItemRow>({{

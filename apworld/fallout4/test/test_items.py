@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS
+from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS, UNIQUE_WEAPONS
 from .bases import Fallout4TestBase
 
 
@@ -14,7 +14,7 @@ class TestItemPoolDefault(Fallout4TestBase):
         # 15% of the slots left after the linked collectibles.
         names = pool(self)
         traps = sum(name in TRAPS for name in names)
-        fixed = sum(name in LINKED.values() or name in PROGRESSIVE_PERKS for name in names)
+        fixed = sum(name in LINKED.values() or name in PROGRESSIVE_PERKS or name in UNIQUE_WEAPONS for name in names)
         self.assertEqual(traps, round((len(names) - fixed) * 15 / 100))
 
     def test_collectibles_are_in_the_pool(self):
@@ -45,7 +45,8 @@ class TestAllTraps(Fallout4TestBase):
 
     def test_only_traps(self):
         # Every slot not taken by a linked collectible.
-        self.assertTrue(all(name in TRAPS or name in LINKED.values() or name in PROGRESSIVE_PERKS for name in pool(self)))
+        self.assertTrue(all(name in TRAPS or name in LINKED.values() or name in PROGRESSIVE_PERKS or name in UNIQUE_WEAPONS
+                            for name in pool(self)))
 
 
 class TestItemTables(Fallout4TestBase):
@@ -155,3 +156,31 @@ class TestNoCompanions(Fallout4TestBase):
     def test_none(self):
         self.assertFalse([name for name in pool(self) if name in COMPANIONS])
         self.assertNotIn("Companion: Piper", {loc["name"] for loc in self.world.active_locations()})
+
+
+class TestUniqueWeapons(Fallout4TestBase):
+    def test_items_and_checks(self):
+        from ..items import UNIQUE_WEAPONS
+        names = pool(self)
+        self.assertEqual(len(UNIQUE_WEAPONS), 44)
+        self.assertTrue(all(names.count(w) == 1 for w in UNIQUE_WEAPONS))
+        locs = {loc["name"] for loc in self.world.active_locations()}
+        self.assertIn("Kellogg's Pistol", locs)
+        self.assertNotIn("Ashmaker", locs)              # choice-dependent: item only
+        self.assertNotIn("Alien Blaster Pistol", locs)  # its own option, off by default
+
+
+class TestAlienBlasterCheck(Fallout4TestBase):
+    options = {"alien_blaster": True}
+
+    def test_alien_blaster_is_a_check(self):
+        self.assertIn("Alien Blaster Pistol", {loc["name"] for loc in self.world.active_locations()})
+
+
+class TestNoUniqueWeapons(Fallout4TestBase):
+    options = {"unique_weapons": False}
+
+    def test_none(self):
+        from ..items import UNIQUE_WEAPONS
+        self.assertFalse([name for name in pool(self) if name in UNIQUE_WEAPONS])
+        self.assertNotIn("Kellogg's Pistol", {loc["name"] for loc in self.world.active_locations()})

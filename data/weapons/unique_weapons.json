@@ -1,0 +1,790 @@
+{
+  "_comment": "Unique weapons as checks: picking up a copy with the weapon's in-game name (rule.name: the leveled list's override name, or the weapon's own name). Hand-curated from the wiki's Unique Weapons page (data/dump/wiki); weapons that depend on a choice (Ashmaker, Lorenzo's Artifact Gun, Zeta Gun, Reba, Reba II, Survivor's Special, Zao's Sword) are items only, and so is the Shem Drowne Sword: its list has no override name, so in the game it is called \"Revolutionary Sword\" like any other. Faction-only ones carry exclusive_to; the Alien Blaster (random encounter) has its own category and option. Forms checked by tools/validate_forms.py.",
+  "category": "unique_weapon",
+  "rows": [
+    {
+      "key": "weapon.2076_world_series_baseball_bat",
+      "name": "2076 World Series Baseball Bat",
+      "kind": "location",
+      "game": {
+        "edid": "DN070WorldSeriesBaseballBat",
+        "form": "Fallout4.esm:0x226438",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "2076 World Series Baseball Bat"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.alien_blaster_pistol",
+      "name": "Alien Blaster Pistol",
+      "kind": "location",
+      "game": {
+        "edid": "AlienBlaster",
+        "form": "Fallout4.esm:0x0FF995",
+        "name": "Alien Blaster"
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Alien Blaster"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base",
+      "category": "unique_weapon_random"
+    },
+    {
+      "key": "weapon.big_boy",
+      "name": "Big Boy",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_DC_Fatman",
+        "form": "Fallout4.esm:0x21A53E",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Big Boy"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.big_jim",
+      "name": "Big Jim",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_BigJim",
+        "form": "Fallout4.esm:0x23E5EC",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Big Jim"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.broadsider",
+      "name": "Broadsider",
+      "kind": "location",
+      "game": {
+        "edid": "LL_Broadsider",
+        "form": "Fallout4.esm:0x188A6E",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Broadsider"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.cryolator",
+      "name": "Cryolator",
+      "kind": "location",
+      "game": {
+        "edid": "Cryolator",
+        "form": "Fallout4.esm:0x171B2B",
+        "name": "Cryolator"
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Cryolator"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.death_from_above",
+      "name": "Death From Above",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSMissileLauncher",
+        "form": "Fallout4.esm:0x225969",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Death From Above"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "minutemen",
+        "railroad"
+      ]
+    },
+    {
+      "key": "weapon.deliverer",
+      "name": "Deliverer",
+      "kind": "location",
+      "game": {
+        "edid": "Deliverer",
+        "form": "Fallout4.esm:0x0DC8E7",
+        "name": "Deliverer"
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Deliverer"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "weapon.eddies_peace",
+      "name": "Eddie's Peace",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_MS07cEddiesPeace",
+        "form": "Fallout4.esm:0x225AE9",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Eddie's Peace"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.experiment_18_a",
+      "name": "Experiment 18-A",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Institute_AutoPlasmaGun",
+        "form": "Fallout4.esm:0x1F61E9",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Experiment 18-A"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "minutemen",
+        "railroad"
+      ]
+    },
+    {
+      "key": "weapon.final_judgment",
+      "name": "Final Judgment",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSElderMaxonsGatling",
+        "form": "Fallout4.esm:0x225ABE",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Final Judgment"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood"
+      ]
+    },
+    {
+      "key": "weapon.general_chaos_revenge",
+      "name": "General Chao's Revenge",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Drumlin_OfficerSword",
+        "form": "Fallout4.esm:0x248387",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "General Chao's Revenge"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.good_intentions",
+      "name": "Good Intentions",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_DN109_ClintsGun",
+        "form": "Fallout4.esm:0x22537B",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Good Intentions"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.grognaks_axe",
+      "name": "Grognak's Axe",
+      "kind": "location",
+      "game": {
+        "edid": "DN160_GrognakAxe",
+        "form": "Fallout4.esm:0x183FCD",
+        "name": "Grognak's Axe"
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Grognak's Axe"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.junk_jet",
+      "name": "Junk Jet",
+      "kind": "location",
+      "game": {
+        "edid": "JunkJet",
+        "form": "Fallout4.esm:0x0E942B",
+        "name": "Junk Jet"
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Junk Jet"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.justice",
+      "name": "Justice",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Covenant_Shotgun",
+        "form": "Fallout4.esm:0x1F61E4",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Justice"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.kelloggs_pistol",
+      "name": "Kellogg's Pistol",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_KelloggsGun",
+        "form": "Fallout4.esm:0x225AC1",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Kellogg's Pistol"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.kremvhs_tooth",
+      "name": "Kremvh's Tooth",
+      "kind": "location",
+      "game": {
+        "edid": "DN033_LL_Machete_Sacrificial",
+        "form": "Fallout4.esm:0x22576D",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Kremvh's Tooth"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.le_fusil_terribles",
+      "name": "Le Fusil Terribles",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_TerribleShotgun",
+        "form": "Fallout4.esm:0x225771",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Le Fusil Terribles"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.old_faithful",
+      "name": "Old Faithful",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_DC_Lasergun",
+        "form": "Fallout4.esm:0x1F61E2",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Old Faithful"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.overseers_guardian",
+      "name": "Overseer's Guardian",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_V81_CombatRifle",
+        "form": "Fallout4.esm:0x1F61E7",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Overseer's Guardian"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.partystarter",
+      "name": "Partystarter",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Goodneighbor_MissileLauncher",
+        "form": "Fallout4.esm:0x1F61E5",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Partystarter"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.pickmans_blade",
+      "name": "Pickman's Blade",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_DN101PickmansBlade",
+        "form": "Fallout4.esm:0x22595F",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Pickman's Blade"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.prototype_up77_limitless_potential",
+      "name": "Prototype UP77 \"Limitless Potential\"",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_UniversityPointLaserGun",
+        "form": "Fallout4.esm:0x23E5EE",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Prototype UP77 \"Limitless Potential\""
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.reckoning",
+      "name": "Reckoning",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Work_Ripper",
+        "form": "Fallout4.esm:0x22B604",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Reckoning"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.righteous_authority",
+      "name": "Righteous Authority",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_BoS101LaserRifle",
+        "form": "Fallout4.esm:0x225963",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Righteous Authority"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.rockville_slugger",
+      "name": "Rockville Slugger",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_DC_Bat",
+        "form": "Fallout4.esm:0x1F2674",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Rockville Slugger"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.sentinels_plasmacaster",
+      "name": "Sentinel's Plasmacaster",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_BoSPlasmaRifle",
+        "form": "Fallout4.esm:0x225967",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Sentinel's Plasmacaster"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "institute",
+        "minutemen",
+        "railroad"
+      ]
+    },
+    {
+      "key": "weapon.silver_submachine_gun",
+      "name": "Silver Submachine Gun",
+      "kind": "location",
+      "game": {
+        "edid": "LL_SubmachineGun_SilverShroud",
+        "form": "Fallout4.esm:0x1B28F7",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Silver Submachine Gun"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.spray_n_pray",
+      "name": "Spray n' Pray",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Caravan_SMG",
+        "form": "Fallout4.esm:0x1F61E3",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Spray n' Pray"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.the_gainer",
+      "name": "The Gainer",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_TheGainer",
+        "form": "Fallout4.esm:0x225AE7",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "The Gainer"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.the_last_minute",
+      "name": "The Last Minute",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Work_GaussRifle",
+        "form": "Fallout4.esm:0x22B603",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "The Last Minute"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ]
+    },
+    {
+      "key": "weapon.tinker_tom_special",
+      "name": "Tinker Tom Special",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_Railroad_SniperRifle",
+        "form": "Fallout4.esm:0x1F2675",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Tinker Tom Special"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
+    },
+    {
+      "key": "weapon.virgils_rifle",
+      "name": "Virgil's Rifle",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_DN053VirgilsRifle",
+        "form": "Fallout4.esm:0x225ABA",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Virgil's Rifle"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "weapon.wastelanders_friend",
+      "name": "Wastelander's Friend",
+      "kind": "location",
+      "game": {
+        "edid": "Aspiration_Weapon_BunkerHill_10mm",
+        "form": "Fallout4.esm:0x1F61E6",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Wastelander's Friend"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "institute"
+      ]
+    },
+    {
+      "key": "weapon.wazer_wifle",
+      "name": "Wazer Wifle",
+      "kind": "location",
+      "game": {
+        "edid": "CustomItem_DoNotPlaceDirectly_WazerWifle",
+        "form": "Fallout4.esm:0x225965",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Wazer Wifle"
+      },
+      "logic": {
+        "region": "commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "minutemen",
+        "railroad"
+      ]
+    }
+  ]
+}

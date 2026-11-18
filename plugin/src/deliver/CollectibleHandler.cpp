@@ -50,10 +50,10 @@ namespace deliver
 		if (!a_row.perkPlugin.empty()) {
 			bonus.perk = dataHandler->LookupForm<RE::BGSPerk>(a_row.perkLocalId, a_row.perkPlugin);
 		} else {
-			bonus.stat = StatByName(a_row.actorValue);
+			bonus.stat = StatByName(a_row.text);
 		}
 		if (!bonus.perk && !bonus.stat) {
-			REX::WARN("Item {}: bonus perk {}:0x{:06X} / stat '{}' not found, skipped", a_row.key, a_row.perkPlugin, a_row.perkLocalId, a_row.actorValue);
+			REX::WARN("Item {}: bonus perk {}:0x{:06X} / stat '{}' not found, skipped", a_row.key, a_row.perkPlugin, a_row.perkLocalId, a_row.text);
 			return false;
 		}
 		// unordered_map keeps each element at a fixed address, so the pointer in m_byLink stays valid.
