@@ -12,8 +12,9 @@ namespace deliver
 	// (CustomItemQuestScript.SpawnCustomItem, QF_AspirationalItems): place one from its leveled list (or weapon
 	// record) out of sight, attach its mod list (FormList) and mods (generated::kItemMods), then move it into the
 	// player's inventory. Only Papyrus can attach mods to a reference, so delivery queues the request and the
-	// shim builds it on its next timer tick (within 5 s). The copy is announced by name first, so it does not
-	// count as picking the weapon up (detect::ItemNamedDetector).
+	// shim builds it on its next timer tick (within 5 s). Each delivery is counted (state::Unlocks, by the item
+	// key, which is also the weapon's check key), so the delivered copy never counts as picking it up
+	// (detect::ItemNamedDetector).
 	class SpawnUniqueHandler final : public Handler
 	{
 	public:

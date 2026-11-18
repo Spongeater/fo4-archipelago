@@ -1,6 +1,6 @@
 #include "deliver/SpawnUniqueHandler.h"
 
-#include "deliver/OwnDelivery.h"
+#include "state/Unlocks.h"
 
 namespace deliver
 {
@@ -45,7 +45,7 @@ namespace deliver
 			return;
 		}
 		const auto& u = it->second;
-		OwnDelivery::ExpectNamed(u.name);  // so its arrival is not taken for a pickup
+		state::Unlocks::AddCount(a_row.key);  // the check counts copies beyond the delivered ones (ItemNamedDetector)
 		std::scoped_lock lock(m_lock);
 		m_pending.push_back(static_cast<std::int32_t>(u.form));
 		m_pending.push_back(static_cast<std::int32_t>(u.lists.size()));

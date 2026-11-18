@@ -7,15 +7,17 @@
 
 namespace detect
 {
-	// Rule kind "item_named": fires when an inventory copy with the row's in-game name (rule.name, e.g.
-	// "Kellogg's Pistol") enters the player's inventory. Unique weapons are ordinary base weapons with their own
-	// name and mods, so the base form alone cannot tell them apart: on each container change into the player,
-	// the arriving copy is found by its inventory unique ID and its display name is compared.
+	// Rule kind "item_named": fires when the player holds a copy with the row's in-game name (rule.name, e.g.
+	// "Kellogg's Pistol") that the multiworld did not deliver. Unique weapons are ordinary base weapons with their
+	// own name and mods, so the base form alone cannot tell them apart.
 	//
-	// Copies the DLL itself delivered (deliver::SpawnUniqueHandler) are announced by name first
-	// (deliver::OwnDelivery::ExpectNamed); the matching arrival is recorded by unique ID in
-	// state::DeliveredCopies and never counts, also later when dropped and picked up again.
-	// Catch-up on load: scans the inventory for listed names that are not delivered copies.
+	// Delivered copies look exactly like originals, and the container event's IDs do not tell them apart either
+	// (6g test: the unique ID it reports is not the arriving copy's, and a copy's ID changes when it is dropped).
+	// So the check counts: whenever a copy of a listed weapon arrives, the copies with that name in the inventory
+	// are counted, and the check fires once there are more than the multiworld has delivered (state::Unlocks
+	// counts per key; deliver::SpawnUniqueHandler). Dropping, storing and picking up a delivered copy never fires
+	// it. Known gap: an original picked up while the delivered copy sits in a container fires only once both are
+	// carried at the same time. The same count runs as a catch-up scan after each load.
 	class ItemNamedDetector final :
 		public Detector,
 		public RE::BSTEventSink<RE::TESContainerChangedEvent>
@@ -35,11 +37,9 @@ namespace detect
 		RE::BSEventNotifyControl ProcessEvent(const RE::TESContainerChangedEvent& a_event, RE::BSTEventSource<RE::TESContainerChangedEvent>*) override;
 
 	private:
-		void Check(std::uint32_t a_baseFormID, std::uint16_t a_uniqueID);  // game task
-		void LogCopies(RE::PlayerCharacter* a_player, std::uint32_t a_baseFormID, std::uint16_t a_eventUniqueID) const;
+		void Count(std::uint32_t a_baseFormID);  // game task; 0 = the whole inventory
 
 		std::unordered_map<std::string, std::vector<std::string_view>> m_keysByName;  // in-game name -> check keys
 		std::atomic<bool>                                              m_inGame{ false };
-		std::string m_lastEvent;  // diagnostic: source container and reference of the last arrival
 	};
 }

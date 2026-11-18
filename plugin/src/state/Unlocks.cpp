@@ -11,11 +11,31 @@ namespace state::Unlocks
 	namespace
 	{
 		constexpr auto          kRecord = CoSave::FourCC("UNLK");
-		constexpr std::uint32_t kVersion = 1;  // u32 key count, keys; u32 option count, name/value pairs (u16-length strings)
+		// v1: u32 key count, keys; u32 option count, name/value pairs (u16-length strings).
+		// v2: v1, then u32 counter count, key/u32 pairs.
+		constexpr std::uint32_t kVersion = 2;
 
 		std::mutex                                       g_lock;  // game thread and network thread
 		std::set<std::string, std::less<>>               g_keys;
 		std::map<std::string, std::string, std::less<>> g_options;
+		std::map<std::string, std::uint32_t, std::less<>> g_counts;
+	}
+
+	void AddCount(std::string_view a_key)
+	{
+		std::scoped_lock lock(g_lock);
+		auto it = g_counts.find(a_key);
+		if (it == g_counts.end()) {
+			it = g_counts.emplace(std::string(a_key), 0u).first;
+		}
+		++it->second;
+	}
+
+	std::uint32_t Count(std::string_view a_key)
+	{
+		std::scoped_lock lock(g_lock);
+		const auto it = g_counts.find(a_key);
+		return it != g_counts.end() ? it->second : 0u;
 	}
 
 	void Add(std::string_view a_key)
@@ -48,12 +68,13 @@ namespace state::Unlocks
 		std::scoped_lock lock(g_lock);
 		g_keys.clear();
 		g_options.clear();
+		g_counts.clear();
 	}
 
 	void Save(const F4SE::SerializationInterface* a_intfc)
 	{
 		std::scoped_lock lock(g_lock);
-		if (g_keys.empty() && g_options.empty()) {
+		if (g_keys.empty() && g_options.empty() && g_counts.empty()) {
 			return;
 		}
 		if (!a_intfc->OpenRecord(kRecord, kVersion)) {
@@ -69,6 +90,11 @@ namespace state::Unlocks
 			CoSave::WriteString(a_intfc, name);
 			CoSave::WriteString(a_intfc, value);
 		}
+		a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_counts.size()));
+		for (const auto& [key, n] : g_counts) {
+			CoSave::WriteString(a_intfc, key);
+			a_intfc->WriteRecordData(n);
+		}
 	}
 
 	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
@@ -78,7 +104,7 @@ namespace state::Unlocks
 		}
 		std::scoped_lock lock(g_lock);
 		std::uint32_t    count = 0;
-		if (a_version != kVersion || a_intfc->ReadRecordDataEx(a_length, count) != sizeof(count)) {
+		if ((a_version != 1 && a_version != kVersion) || a_intfc->ReadRecordDataEx(a_length, count) != sizeof(count)) {
 			REX::ERROR("Co-save: UNLK v{} unreadable; received unlocks are forgotten", a_version);
 			return true;
 		}
@@ -102,7 +128,22 @@ namespace state::Unlocks
 			}
 			g_options.insert_or_assign(std::move(name), std::move(value));
 		}
-		REX::INFO("Co-save: {} unlock(s) received, {} slot option(s)", g_keys.size(), g_options.size());
+		if (a_version >= 2) {
+			if (a_intfc->ReadRecordDataEx(a_length, count) != sizeof(count)) {
+				REX::ERROR("Co-save: UNLK has no counters");
+				return true;
+			}
+			for (std::uint32_t i = 0; i < count; ++i) {
+				std::string   key;
+				std::uint32_t n = 0;
+				if (!CoSave::ReadString(a_intfc, a_length, key) || a_intfc->ReadRecordDataEx(a_length, n) != sizeof(n)) {
+					REX::ERROR("Co-save: UNLK counters truncated");
+					return true;
+				}
+				g_counts.insert_or_assign(std::move(key), n);
+			}
+		}
+		REX::INFO("Co-save: {} unlock(s) received, {} slot option(s), {} counter(s)", g_keys.size(), g_options.size(), g_counts.size());
 		return true;
 	}
 }

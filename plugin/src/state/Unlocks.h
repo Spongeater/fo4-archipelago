@@ -10,6 +10,10 @@ namespace state::Unlocks
 	void Add(std::string_view a_key);
 	bool Has(std::string_view a_key);
 
+	// Counters per key: how many copies of a unique weapon the multiworld has delivered.
+	void          AddCount(std::string_view a_key);
+	std::uint32_t Count(std::string_view a_key);
+
 	void        SetOption(std::string_view a_name, std::string_view a_value);
 	std::string Option(std::string_view a_name);  // empty if never set (not connected to this seed yet)
 

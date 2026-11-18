@@ -11,11 +11,5 @@ namespace deliver::OwnDelivery
 	// From the container-changed event: true (and used up) if this arrival was announced.
 	bool Consume(std::uint32_t a_formID, std::int32_t a_count);
 
-	// The same by in-game name, for items the shim builds (unique weapons), where the DLL does not know the base
-	// form: the next copy with this name entering the inventory is ours. Expires like the above, but later
-	// (30 s), since the shim builds on its next timer tick.
-	void ExpectNamed(std::string_view a_name);
-	bool ConsumeNamed(std::string_view a_name);
-
 	void Clear();  // a save starts loading
 }

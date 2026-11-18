@@ -166,3 +166,8 @@ Fresh seed, unbound save at level 3.
 - The Combat Zone (CZ) is run-once but never sets its completed flag: at stage 550 the flags went 0xA111 -> 0x8110 (running bit off, completed bit 0x0002 never on). Quests without a Complete Quest stage therefore use quest_stage_done on their success stage, with the completed flag kept as an alternative.
 - Greet the Dog (DogmeatQuest, quest_stage_done stage 1) fired on load for a save that already had Dogmeat.
 - Message in a Bottle: picking up a bottle message (BOOK) sent its check.
+
+## Unique weapons (phase 6g, 17 Nov 2026)
+
+- Delivered uniques built by the shim (PlaceAtMe of the leveled list, AttachMod, AddItem) arrive with their name and effect.
+- Unique IDs do not identify weapon copies: three different delivered uniques all got unique ID 7 (baseID 0x14, the player), a world Cryolator picked up next to a delivered one was reported with the same ID, and a delivered copy's ID changed after a drop. The container event's own unique ID is not the arriving copy's. Delivered uniques are therefore counted (copies held with the name vs. copies delivered) instead of identified.
