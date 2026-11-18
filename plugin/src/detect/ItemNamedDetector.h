@@ -36,8 +36,10 @@ namespace detect
 
 	private:
 		void Check(std::uint32_t a_baseFormID, std::uint16_t a_uniqueID);  // game task
+		void LogCopies(RE::PlayerCharacter* a_player, std::uint32_t a_baseFormID, std::uint16_t a_eventUniqueID) const;
 
 		std::unordered_map<std::string, std::vector<std::string_view>> m_keysByName;  // in-game name -> check keys
 		std::atomic<bool>                                              m_inGame{ false };
+		std::string m_lastEvent;  // diagnostic: source container and reference of the last arrival
 	};
 }
