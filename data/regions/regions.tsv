@@ -1,5 +1,33 @@
-# One row per region: its name as hints and trackers will show it, and the player level the region is
-# meant for (its recommended level). Commonwealth is the fallback for everything not placed elsewhere.
+# One row per region: its name as hints and trackers will show it, and the player level the region is		
+# meant for (its recommended level). Commonwealth is the fallback for everything not placed elsewhere.		
 region	level	notes
-Commonwealth		fallback for wilderness and anything without a region
-Sanctuary Hills	1	example row: replace or delete
+Commonwealth	1	fallback for wilderness and anything without a region
+The Year 2077	1	Pre-war intro all that applies is the quest "War Never Changes".
+Sanctuary Hills	1	Just helps be more specific
+Concord	1	
+Cambridge	5	
+Boston	10	
+Diamond City	10	Just helps be more specific
+The Island	30	Far Harbor DLC
+Far Harbor	30	Far Harbor DLC
+Acadia	30	Far Harbor DLC
+East Boston	20	
+Goodneighbor	20	Just helps be more specific
+Western Commonwealth	20	Includes Fort Hagen
+Natick	30	
+The Glowing Sea	40	Exclude the quest "The Glowing Sea" this quest will have no level requirements.
+South Boston	30	
+Quincy	40	
+Salem	40	The Nakano Residence and the quest "Far From Home" are excluded and will be placed under "The Island".
+North Commonwealth	20	Area between Salem and Sanctuary
+Boston Airport	25	
+The Institute	30	Its own worldspace; reached through the Molecular Relay
+Automatron	15	Automatron DLC
+Nuka-World	30	Nuka-World DLC
+Nuka-Town USA	30	Nuka-World DLC
+Kiddie Kingdom	30	Nuka-World DLC
+Galactic Zone	30	Nuka-World DLC
+Dry Rock Gulch	30	Nuka-World DLC
+Safari Adventure	30	Nuka-World DLC
+World of Refreshment	30	Nuka-World DLC
+Vault 88	20	Vault-Tec Workshop DLC
