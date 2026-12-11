@@ -1,0 +1,398 @@
+# One row per base-game location record (LCTN), from the FO4Edit export. Fill in the region column with a
+# region name from regions.tsv. Leave it empty to use the parent's region (or Commonwealth).
+# parent: the location this one sits inside in the game (an interior inside its building, and so on).
+# Rows without a name are internal locations (quest scenes, encounters); usually leave them empty.
+lctn_edid	lctn_name	parent	region
+35CourtLocation	35 Court	CommonwealthLocation	
+CharlestownHouseLocation	Abandoned House	CommonwealthLocation	
+DiamondCityAbbotsHouseLocation	Abbot's House	DiamondCityLocation	
+AbernathyFarmLocation	Abernathy Farm	CommonwealthLocation	
+DiamondCityAllFaithsChapelLocation	All Faiths Chapel	DiamondCityLocation	
+AndrewStationLocation	Andrew Station	CommonwealthLocation	
+LexingtonApartmentsLocation	Apartments	CommonwealthLocation	
+ArcjetSystemsLocation	Arcjet Systems	CommonwealthLocation	
+DiamondCityArturosHouseLocation	Arturo's House	DiamondCityLocation	
+AtomCatsGarageLocation	Atom Cats Garage	CommonwealthLocation	
+AtomsDivideLocation	Atom's Divide	CommonwealthLocation	
+GlowingSeaCraterLocation	Atom's Glow	CommonwealthLocation	
+BackStreetApparelLocation	Back Street Apparel	CommonwealthLocation	
+BADTFLLocation	BADTFL Regional Office	CommonwealthLocation	
+BarneysBunkerLocation	Barney's Bunker	CommonwealthLocation	
+BeaconHillApartmentsLocation	Beacon Hill Apartments	;	
+BeantownBreweryLocation	Beantown Brewery	CommonwealthLocation	
+BedfordStationLocation	Bedford Station	CommonwealthLocation	
+BigJohnsSalvageLocation	Big John's Salvage	CommonwealthLocation	
+BillysHouseLocation	Billy's House	;	
+BobbisNewPlace	Bobbi's Place	CommonwealthLocation	
+GoodneighborBobbisPlaceLocation	Bobbi's Place	GoodneighborLocation	
+BostonAirportLocation	Boston Airport	CommonwealthLocation	
+BostonAirportAliasCellLocation	Boston Airport Alias Cell	CommonwealthLocation	
+BostonAirportRuinsLocation	Boston Airport Ruins	CommonwealthLocation	
+BostonMayoralShelterLocation	Boston Mayoral Shelter	CommonwealthLocation	
+BostonPoliceRationingSiteLocation	Boston Police Rationing Site	CommonwealthLocation	
+BostonPublicLibrary	Boston Public Library	CommonwealthLocation	
+NorthEndBoxingGymLocation	Boxing Gym	CommonwealthLocation	
+BreakheartBanksLocation	Breakheart Banks	CommonwealthLocation	
+BrokenMonorailLocation	Broken Monorail	CommonwealthLocation	
+BunkerHillLocation	Bunker Hill	CommonwealthLocation	
+CabotHouseInteriorLocation	Cabot House	CabotHouseLocation	
+CabotHouseLocation	Cabot House	CommonwealthLocation	
+Cambridge_ConstructionSiteLocation	Cambridge Construction Site	CommonwealthLocation	
+CambridgeCraterLocation	Cambridge Crater	CommonwealthLocation	
+Cambridge_DinerLocation	Cambridge Diner	;	
+InstituteTunnelLocation	Cambridge Intake Sluice	CommonwealthLocation	
+CambridgePlumbingLocation	Cambridge Plumbing	;	
+CambridgePDLocation	Cambridge Police Station	CommonwealthLocation	
+CambridgePolymerLabsLocation	Cambridge Polymer Labs	CommonwealthLocation	
+Cambridge_CampKendallLocation	Camp Kendall	CommonwealthLocation	
+CharlesViewAmphitheaterLocation	Charles View Amphitheater	CommonwealthLocation	
+ChestnutHillockReservoirLocation	Chestnut Hillock Reservoir	CommonwealthLocation	
+EsplanadeChurchLocation	Church	CommonwealthLocation	
+SouthBostonChurchLocation	Church	CommonwealthLocation	
+DiamondCityChurchofAtomLocation	Church of Atom	DiamondCityLocation	
+Cambridge_CITRotundaLocation	CIT Rotunda	CommonwealthLocation	
+CoastGuardPierLocation	Coast Guard Pier	CommonwealthLocation	
+POICoastalCottage_WorkshopLocation	Coastal Cottage	CommonwealthLocation	
+DiamondCityCodmanResidenceLocation	Codman Residence	DiamondCityLocation	
+Cambridge_CollegeAdminBuildingLocation	College Admin Building	;	
+CollegeSquareLocation	College Square	CommonwealthLocation	
+DiamondCityColonialTaphouseLocation	Colonial Taphouse	DiamondCityLocation	
+CombatZoneLocation	Combat Zone	CommonwealthLocation	
+CommonwealthLocation	Commonwealth	;	
+CommonwealthBankLocation	Commonwealth Bank	CommonwealthLocation	
+DebugSALocation	Companion Situational Awareness Test Location	;	
+ConcordLocation	Concord	CommonwealthLocation	
+POIConcordControlPointLocation	Concord	ConcordLocation	
+ConcordUndergroundLocation	Concord Underground	ConcordLocation	
+DiamondCityCookeResidenceLocation	Cooke Residence	DiamondCityLocation	
+CorvegaAssemblyPlantLocation	Corvega Assembly Plant	CommonwealthLocation	
+Farm04Location	County Crossing	CommonwealthLocation	
+CovenantLocation	Covenant	CommonwealthLocation	
+CraterHouseLocation	Crater House	CommonwealthLocation	
+CroupManorLocation	Croup Manor	CommonwealthLocation	
+CrowsCragParkLocation	Crow's Crag Park	CommonwealthLocation	
+CustomHouseLocation	Custom House	CommonwealthLocation	
+CutlerBendLocation	Cutler Bend	CommonwealthLocation	
+DBTechHighSchoolLocation	D.B. Technical High School	;	
+GoodneighborDaisysHouseLocation	Daisy's House	GoodneighborLocation	
+DanversHideoutLocation	Danvers Hideout	CommonwealthLocation	
+DanversLocation	Danvers Hideout	CommonwealthLocation	
+DarkHollowPondLocation	Dark Hollow Pond	CommonwealthLocation	
+DartmouthProfessionalLocation	Dartmouth Professional Building	CommonwealthLocation	
+DiamondCityInteriorEntranceLocation	Diamond City	DiamondCityLocation	
+DiamondCityLocation	Diamond City	CommonwealthLocation	
+DiamondCityRadioLocation	Diamond City Radio	DiamondCityLocation	
+DNPrimeBridge01Location	DNPrime Bridge01 Location	CommonwealthLocation	
+DNPrimeBridge03Location	DNPrime Bridge03 Location	CommonwealthLocation	
+DiamondCityDocCrockersHouseLocation	Doc Crocker's House	DiamondCityLocation	
+DiamondCityDoctorSunsHouseLocation	Doctor Sun's House	DiamondCityLocation	
+SanctuaryHillsDonoghueHouseLocation	Donoghue Residence	SanctuaryHillsLocation	
+CharlestownDrugDenLocation	Drug Den	CommonwealthLocation	
+DrumlinDinerLocation	Drumlin Diner	CommonwealthLocation	
+DiamondCityDugoutInnLocation	Dugout Inn	DiamondCityLocation	
+DunwichBorersLocation	Dunwich Borers	CommonwealthLocation	
+DiamondCityEarlSterlingHouseLocation	Earl Sterling's House	DiamondCityLocation	
+EastBostonPDLocation	East Boston Police Department	CommonwealthLocation	
+EastBostonPrepLocation	East Boston Preparatory School	CommonwealthLocation	
+EasyCityDownsLocation	Easy City Downs	CommonwealthLocation	
+EgretToursMarinaLocation	Egret Tours Marina	CommonwealthLocation	
+POIJoel06Location	Electrical Hobbyist's Club	CommonwealthLocation	
+FensEvansWayLocation	Evans Way Cul-de-Sac	CommonwealthLocation	
+SouthBostonFactoryLocation	Factory	CommonwealthLocation	
+FairlineHillEstatesLocation	Fairline Hill Estates	CommonwealthLocation	
+DiamondCityFallonsBasementLocation	Fallon's Basement	DiamondCityLocation	
+FallonsDepartmentStoreLocation	Fallon's Department Store	CommonwealthLocation	
+FaneuilHallLocation	Faneuil Hall	CommonwealthLocation	
+FederalRationStockpileLocation	Federal Ration Stockpile	CommonwealthLocation	
+FederalSurvCenterLocation	Federal Surveillance Center	CommonwealthLocation	
+FensCafeLocation	Fens Cafe	CommonwealthLocation	
+FensIntersectionLocation	Fens Intersection	CommonwealthLocation	
+FensStreetSewerLocation	Fens Street Sewer	CommonwealthLocation	
+FiddlersGreenLocation	Fiddler's Green Trailer Estates	CommonwealthLocation	
+FinchFarmLocation	Finch Farm	CommonwealthLocation	
+FensBankLocation	First National Bank	CommonwealthLocation	
+ForestGroveMarshLocation	Forest Grove Marsh	CommonwealthLocation	
+FortHagenInteriorLocation	Fort Hagen	FortHagenLocation	
+FortHagenLocation	Fort Hagen	CommonwealthLocation	
+FortHagenWorkshopLocation	Fort Hagen Red Rocket	CommonwealthLocation	
+FortHagenSatelliteArrayLocation	Fort Hagen Satellite Array	FortHagenInteriorLocation	
+FortStrongLocation	Fort Strong	CommonwealthLocation	
+FourLeafFishpackingLocation	Four Leaf Fishpacking Plant	CommonwealthLocation	
+FraternalPost115Location	Fraternal Post 115	CommonwealthLocation	
+GeneralAtomicsFactoryLocation	General Atomics Factory	CommonwealthLocation	
+GeneralAtomicsGalleriaLocation	General Atomics Galleria	CommonwealthLocation	
+GibsonPointPierLocation	Gibson Point Pier	CommonwealthLocation	
+GNNLocation	GNN	CommonwealthLocation	
+GoodneighborLocation	Goodneighbor	CommonwealthLocation	
+GorskiCabinLocation	Gorski Cabin	CommonwealthLocation	
+GraygardenLocation	Graygarden	CommonwealthLocation	
+GraygardenHomesteadLocation	Graygarden Homestead	CommonwealthLocation	
+GreatLinks18Location	Great Links 18	CommonwealthLocation	
+GreaterMassBloodClinicLocation	Greater Mass Blood Clinic	CommonwealthLocation	
+GreenetechGeneticsLocation	Greenetech Genetics	CommonwealthLocation	
+GreenetechGeneticsLocationInterior	Greenetech Genetics	CommonwealthLocation	
+Farm06Location	Greentop Nursery	CommonwealthLocation	
+GwinnettBreweryLocation	Gwinnett Brewery	CommonwealthLocation	
+HalluciGenLocation	HalluciGen, Inc.	CommonwealthLocation	
+GoodneighborHancocksStrongroomLocation	Hancock's Strongroom	GoodneighborLocation	
+FensRaiderCampLocation	Hangman's Alley	CommonwealthLocation	
+WaterfrontHotelLocation	Harbormaster Hotel	CommonwealthLocation	
+HardwareTownLocation	Hardware Town	CommonwealthLocation	
+DiamondCityHawthorneResidenceLocation	Hawthorne Residence	DiamondCityLocation	
+SanctuaryHillsHawthorneHouseLocation	Hawthorne Residence	SanctuaryHillsLocation	
+HaymarketMallLocation	Haymarket Mall	CommonwealthLocation	
+HestersConsumerRoboticsLocation	Hester's Consumer Robotics	CommonwealthLocation	
+HoardersApartmentLocation	Hoarder's Apartment	CommonwealthLocation	
+DiamondCityPlayerHouseLocation	Home Plate	DiamondCityLocation	
+GoodneighborHotelRexfordLocation	Hotel Rexford	GoodneighborLocation	
+Theater_Hub360Location	Hub 360	;	
+HubCityAutoWreckersLocation	Hub City Auto Wreckers	CommonwealthLocation	
+HubrisComicsLocation	Hubris Comics	CommonwealthLocation	
+HydeParkLocation	Hyde Park	CommonwealthLocation	
+InstituteAdvSysLocation	Institute Advanced Systems	InstituteLocation	
+InstituteBioScienceLocation	Institute BioScience	InstituteLocation	
+InstituteConcourseLocation	Institute Concourse	InstituteLocation	
+InstituteTransElevatorLocation	Institute Elevator	InstituteLocation	
+InstituteFEVLabLocation	Institute FEV Lab	InstituteLocation	
+InstituteReactorLocation	Institute Reactor	InstituteLocation	
+InstituteRoboticsLocation	Institute Robotics	InstituteLocation	
+InstituteSRBLocation	Institute SRB	InstituteLocation	
+InstituteStorageLocation	Institute Storage	InstituteLocation	
+InstituteCaveLocation	Institute Sublevel 21-D	InstituteLocation	
+IrishPrideShipyardLocation	Irish Pride Industries Shipyard	CommonwealthLocation	
+IvansLocation	Ivan's	TheCastleLocation	
+JalbertBrothersLocation	Jalbert Brothers Disposal	CommonwealthLocation	
+JamaicaPlainLocation	Jamaica Plain	CommonwealthLocation	
+JoesSpuckiesLocation	Joe's Spuckies	CommonwealthLocation	
+DiamondCityJohnsHouseLocation	John and Jessica's House	DiamondCityLocation	
+DiamondCityKelloggsHouse	Kellogg's House	DiamondCityLocation	
+Cambridge_KendallHospitalLocation	Kendall Hospital	;	
+KingsportLighthouseLocation	Kingsport Lighthouse	CommonwealthLocation	
+GoodneighborKleosHouseLocation	KL-E-0's House	GoodneighborLocation	
+LakeCochituateLocation	Lake Cochituate	CommonwealthLocation	
+LakeQuannapowittLocation	Lake Quannapowitt	CommonwealthLocation	
+DiamondCityLatimerResidenceLocation	Latimer Residence	DiamondCityLocation	
+LaytonTowersLocation	Layton Towers	CommonwealthLocation	
+LexingtonLocation	Lexington	CommonwealthLocation	
+LexingtonLaundromatLocation	Lexington Laundromat	CommonwealthLocation	
+LexingtonGarageLocation	Lexington Parking Garage	CommonwealthLocation	
+LibertaliaLocation	Libertalia	CommonwealthLocation	
+ListeningPostBravoLocation	Listening Post Bravo	CommonwealthLocation	
+LongneckLukowskisLocation	Longneck Lukowski's Cannery	CommonwealthLocation	
+LynnWoodsLocation	Lynn Woods	CommonwealthLocation	
+MS05DeathclawLocation	Lynn Woods	CommonwealthLocation	
+MahkraFishpackingLocation	Mahkra Fishpacking	CommonwealthLocation	
+MaldenCenterLocation	Malden Center	CommonwealthLocation	
+MaldenDrainageLocation	MaldenDrainageLocation	;	
+EsplanadeMansionLocation	Marlborough House	CommonwealthLocation	
+Theater_MassBayMedicalCenterLoctation	Mass Bay Medical Center	;	
+Cambridge_MassChemicalLocation	Mass Chemical	;	
+MassFusionLocation	Mass Fusion Building	CommonwealthLocation	
+MassContainmentShedLocation	Mass Fusion Containment Shed	CommonwealthLocation	
+MassFusionCoolantDisposalLocation	Mass Fusion Disposal Site	CommonwealthLocation	
+MassGravelAndSandLocation	Mass Gravel and Sand	CommonwealthLocation	
+MassPikeInterchangeLocation	Mass Pike Interchange	CommonwealthLocation	
+MassPikeTunnelLocation	Mass Pike Tunnel	CommonwealthLocation	
+MassStateHouseLocation	Massachusetts State House	CommonwealthLocation	
+DiamondCityMayorsOfficeLocation	Mayor's Office	DiamondCityLocation	
+MeanPastriesLocation	Mean Pastries	CommonwealthLocation	
+DiamondCityChoiceChopsLockerLocation	Meat Locker	DiamondCityLocation	
+MedTekResearchLocation	Med-Tek Research	CommonwealthLocation	
+MedfordMemorialLocation	Medford Memorial Hospital	CommonwealthLocation	
+DiamondCityMegaSurgeryLocation	Mega Surgery Center	DiamondCityLocation	
+MQ203Location	Memories	CommonwealthLocation	
+DiamondCityMensRestroomLocation	Men's Restroom	DiamondCityLocation	
+MilitaryCheckpointRJ01Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB01Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB02Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB03Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB04Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB05Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB06Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB07Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB08Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryBB09Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC01Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC02Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC03Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC04Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC05Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC06Location	Military Checkpoint	CommonwealthLocation	
+POIMilitaryMC07Location	Military Checkpoint	CommonwealthLocation	
+MiltonGeneralLocation	Milton General Hospital	CommonwealthLocation	
+DiamondCityMisterZwickysHouse	Mister Zwicky's House	DiamondCityLocation	
+DiamondCityMoeCroninsHouseLocation	Moe Cronin's House	DiamondCityLocation	
+RedRocketCaveLocation	Mole Rat Den	CommonwealthLocation	
+Cambridge_MonsignorPlazaLocation	Monsignor Plaza	;	
+POIBryanB01_WorkshopLocation	Murkwater Construction Site	CommonwealthLocation	
+ConcordMuseumLocation	Museum of Freedom	ConcordLocation	
+SalemWitchMuseumLocation	Museum of Witchcraft	SalemLocation	
+DiamondCitySurplusLocation	Myrna's House	DiamondCityLocation	
+MysticPinesLocation	Mystic Pines	CommonwealthLocation	
+NahantChapelLocation	Nahant Chapel	CommonwealthLocation	
+NahantPDLocation	Nahant Police Department	CommonwealthLocation	
+NatickBanksLocation	Natick Banks	CommonwealthLocation	
+NationalGuardTrainingYardLocation	National Guard Training Yard	CommonwealthLocation	
+NeponsetParkLocation	Neponset Park	CommonwealthLocation	
+NHMFreightDepotLocation	NH&M Freight Depot	CommonwealthLocation	
+Farm02Location	Nordhagen Beach	CommonwealthLocation	
+NorthEndGraveyardLocation	North End Graveyard	CommonwealthLocation	
+Farm03Location	Oberland Station	CommonwealthLocation	
+Cambridge_EastCITRaiderCampLocation	Office Building	CommonwealthLocation	
+OldCornerBookstoreLocation	Old Corner Bookstore	CommonwealthLocation	
+OldGulletSinkholeLocation	Old Gullet Sinkhole	;	
+OldNorthChurchLocation	Old North Church	CommonwealthLocation	
+InstituteOldRoboticsLocation	Old Robotics	CommonwealthLocation	
+GoodneighborOldStateHouseLocation	Old State House	GoodneighborLocation	
+RelayTowerZimonjaLocation	Outpost Zimonja	CommonwealthLocation	
+FensParkviewApartmentsLocation	Parkview Apartments Location	CommonwealthLocation	
+FensParkviewLoungeLocation	Parkview Lounge	CommonwealthLocation	
+MS09POILocation	Parsons Creamery	CommonwealthLocation	
+ParsonsStateLocation	Parsons State Insane Asylum	CommonwealthLocation	
+Theater_PearwoodResidencesLocation	Pearwood Residences	;	
+DiamondCityPembrokeResidenceLocation	Pembroke Residence	DiamondCityLocation	
+LexingtonPharmacyLocation	Pharmacy	CommonwealthLocation	
+PickmanGalleryLocation	Pickman Gallery	CommonwealthLocation	
+DiamondCityPollysHouseLocation	Polly's House	DiamondCityLocation	
+PoseidonEnergyLocation	Poseidon Energy	CommonwealthLocation	
+PoseidonEnergyTurbineLocation	Poseidon Energy Turbine #18-F	CommonwealthLocation	
+PoseidonReservoirLocation	Poseidon Reservoir	CommonwealthLocation	
+ProspectHillLocation	Prospect Hill	CommonwealthLocation	
+PrydwenQuartersLocation	Prydwen Quarters	CommonwealthLocation	
+DiamondCityPublickOccurrencesLocation	Publick Occurrences	DiamondCityLocation	
+QuincyPDLocation	Quincy Police Lockup	;	
+QuincyRuinsLocation	Quincy Ruins	CommonwealthLocation	
+RangerCabinLocation	Ranger Cabin	CommonwealthLocation	
+ReconBunkerThetaLocation	Recon Bunker Theta	CommonwealthLocation	
+LexingtonWorkshopLocation	Red Rocket Lexington	CommonwealthLocation	
+RedRocketTruckStopLocation	Red Rocket Truck Stop	CommonwealthLocation	
+ReebMarinaLocation	Reeb Marina	CommonwealthLocation	
+RelayTower05Location	Relay Tower 1DL-109	CommonwealthLocation	
+RevereBeachStationLocation	Revere Beach Station	CommonwealthLocation	
+RevereSatelliteArrayLocation	Revere Satellite Array	CommonwealthLocation	
+RickyOverpassLocation	Ricky Dalton's Overpass (RR102)	;	
+RoadsidePinesMotelLocation	Roadside Pines Motel	CommonwealthLocation	
+RoboticsDisposalGroundLocation	Robotics Disposal Ground	CommonwealthLocation	
+RoboticsPioneerParkLocation	Robotics Pioneer Park	CommonwealthLocation	
+VirgilsLabLocation	Rocky Cave	CommonwealthLocation	
+RockyNarrowsLocation	Rocky Narrows Park	CommonwealthLocation	
+SanctuaryHillsRosaHouseLocation	Rosa Residence	SanctuaryHillsLocation	
+RottenLandfillLocation	Rotten Landfill	CommonwealthLocation	
+RR303VertibirdAmbushLocation	RR303's Vertibird Ambush	;	
+BoSBattleSiteLocation	Ruined Clinic	CommonwealthLocation	
+RuinedSkyscraperLocation	Ruined Skyscraper	CommonwealthLocation	
+SalemLocation	Salem	CommonwealthLocation	
+NorthEndSalemStreetCottageLocation	Salem Street Cottage	CommonwealthLocation	
+SanctuaryHillsLocation	Sanctuary	CommonwealthLocation	
+PrewarSanctuaryHillsLocation	Sanctuary Hills	;	
+SandyCovesConvalescentHomeLocation	Sandy Coves Convalescent Home	CommonwealthLocation	
+DiamondCitySchoolhouseLocation	Schoolhouse	DiamondCityLocation	
+Cambridge_ScienceCenterGiftShopLocation	Science Center Gift Shop	;	
+DiamondCityScienceCenterLocation	Science! Center	DiamondCityLocation	
+ScrapPalaceLocation	Scrap Palace	CommonwealthLocation	
+DiamondCitySecurityOfficeLocation	Security Office	DiamondCityLocation	
+SentinelSiteLocation	Sentinel Site	CommonwealthLocation	
+ShawHighSchoolLocation	Shaw High School	CommonwealthLocation	
+DiamondCityShengsHouseLocation	Sheng Kawolski's House	DiamondCityLocation	
+ShenleysOysterBarLocation	Shenley's Oyster Bar	CommonwealthLocation	
+SkylanesFlightLocation	Skylanes Flight 1981	CommonwealthLocation	
+SlocumsJoeHQLocation	Slocum's Joe Corporate HQ	CommonwealthLocation	
+DiamondSolomonsHouseLocation	Solomon's House	DiamondCityLocation	
+Farm05Location	Somerville Place	CommonwealthLocation	
+SouthBostonHighSchoolLocation	South Boston HighSchool	CommonwealthLocation	
+SouthBostonCheckpointLocation	South Boston Military Checkpoint	CommonwealthLocation	
+SpectacleIslandInteriorLocation	Spectacle Island	;	
+SpectacleIslandLocation	Spectacle Island	CommonwealthLocation	
+StarlightDriveInLocation	Starlight Drive-In	CommonwealthLocation	
+MS16StrongroomLocation	Strongroom	Vault114Location	
+FensKenmoreStationLocation	Subway Station	CommonwealthLocation	
+SuffolkCountyCharterSchoolLocation	Suffolk County Charter School	CommonwealthLocation	
+SunshineTidingsCoopLocation	Sunshine Tidings Co-Op	CommonwealthLocation	
+SuperDuperMartLocation	Super-Duper Mart	CommonwealthLocation	
+DiamondCitySurgeryCellarLocation	Surgery Cellar	DiamondCityLocation	
+SwansPondLocation	Swan's Pond	CommonwealthLocation	
+TaffingtonBoatHouseLocation	Taffington Boathouse	CommonwealthLocation	
+Farm01Location	Tenpines Bluff	CommonwealthLocation	
+TheBigDigLocation	The Big Dig	CommonwealthLocation	
+BeaconHillBostonBugleLocation	The Boston Bugle	;	
+BoylstonClubLocation	The Boylston Club	CommonwealthLocation	
+TheCastleLocation	The Castle	CommonwealthLocation	
+BostonCommonLocation	The Common	CommonwealthLocation	
+InstituteExteriorLocation	The Institute	;	
+InstituteLocation	The Institute	;	
+GoodneighborTheMemoryDenLocation	The Memory Den	GoodneighborLocation	
+NahantOceanSocietyLocation	The Nahant Oceanological Society	CommonwealthLocation	
+PrydwenLocation	The Prydwen	CommonwealthLocation	
+ShamrockTaphouseLocation	The Shamrock Taphouse	CommonwealthLocation	
+TheSlogLocation	The Slog	CommonwealthLocation	
+SwitchboardLocation	The Switchboard	CommonwealthLocation	
+GoodneighborTheThirdRailLocation	The Third Rail	GoodneighborLocation	
+ThicketExcavationsLocation	Thicket Excavations	CommonwealthLocation	
+Theater_TickerTapeLoungeLocation	Ticker Tape Lounge	;	
+TiconderogaStationLocation	Ticonderoga	CommonwealthLocation	
+TrinityPlazaLocation	Trinity Plaza	;	
+TrinityTowerLocation	Trinity Tower	;	
+Vault114TunnelStartLocation	Tunnel Start	Vault114Location	
+DiamondCityTunnelsLocation	Tunnels	DiamondCityLocation	
+Cambridge_GraveyardLocation	Union's Hope Cathedral	CommonwealthLocation	
+UniversityPointLocation	University Point	CommonwealthLocation	
+USAFSatelliteLocation	USAF Satellite Station Olivia	;	
+USSConstitutionLocation	USS Constitution	CommonwealthLocation	
+NorthEndValentiStationLocation	Valenti Station	;	
+PrewarVault111Location	Vault 111	CommonwealthLocation	
+Vault111Location	Vault 111	CommonwealthLocation	
+Vault111MainEntranceLocation	Vault 111 Main Entrance	Vault111Location	
+Vault114Location	Vault 114	CommonwealthLocation	
+Vault75Location	Vault 75	CommonwealthLocation	
+Vault81Location	Vault 81	CommonwealthLocation	
+Vault81HoldingLocation	Vault 81 Holding Location	CommonwealthLocation	
+Vault95Location	Vault 95	CommonwealthLocation	
+VaultTecOfficeLocation	Vault-Tec Office	CommonwealthLocation	
+VitalePumphouseLocation	Vitale Pumphouse	CommonwealthLocation	
+WaldenPondLocation	Walden Pond	CommonwealthLocation	
+DiamondCityWarehouseALocation	Warehouse	DiamondCityLocation	
+DiamondCityWarehouseCLocation	Warehouse	DiamondCityLocation	
+GoodneighborWarehouse01Location	Warehouse	GoodneighborLocation	
+GoodneighborWarehouse02Location	Warehouse	GoodneighborLocation	
+GoodneighborWarehouse03Location	Warehouse	GoodneighborLocation	
+WaterfrontWarehouseLocation	Warehouse	CommonwealthLocation	
+WarehouseTrapsLocation	Warehouse Traps Location	;	
+WarrenTheaterLocation	Warren Theater	CommonwealthLocation	
+WarwickHomesteadLocation	Warwick Homestead	CommonwealthLocation	
+WaterStreetApartmentsLocation	Water Street Apartments	CommonwealthLocation	
+WatefrontHotelLocation	Waterfront Hotel	CommonwealthLocation	
+WattzLocation	Wattz Consumer Electronics	CommonwealthLocation	
+WeatherbyInvestmentTrustLocation	Weatherby Investment Trust	CommonwealthLocation	
+WestEverettEstatesLocation	West Everett Estates	CommonwealthLocation	
+WestRoxburyStationLocation	West Roxbury Station	CommonwealthLocation	
+WestingEstateLocation	Westing Estate	CommonwealthLocation	
+WestonWaterTreatmentLocation	Weston Water Treatment Plant	CommonwealthLocation	
+WickedShippingFleetLockupLocation	Wicked Shipping Fleet Lockup	CommonwealthLocation	
+WildwoodCemeteryLocation	Wildwood Cemetery	CommonwealthLocation	
+AtomatoysCorporateHQLocation	Wilson Atomatoys Corporate HQ	CommonwealthLocation	
+AtomatoysFactoryLocation	Wilson Atomatoys Factory	CommonwealthLocation	
+DiamondCityWomensRestroomLocation	Women's Restroom	DiamondCityLocation	
+WreckOfTheFMSNorthernStarLocation	Wreck of The FMS Northern Star	CommonwealthLocation	
+USSRiptideLocation	Wreck of the USS Riptide	ConcordLocation	
+WRVRLocation	WRVR Broadcast Station	;	
+YangtzeLocation	Yangtze	CommonwealthLocation	
+SanctuaryHillsPlayerHouseLocation	Your Residence	SanctuaryHillsLocation	
+BeaconHillPubLocation		;	
+DiamondCityExtSuperMutantPOI		CommonwealthLocation	
+DiamondCityValentinesLocation		;	
+DNPrimeBridge02Location		;	
+MinutemanHoldingCellLocation		;	
+MinutemenHomeDummyLocation		CommonwealthLocation	
+MQ106TrackingSite01Location		;	
+MQ106TrackingSite02Location		;	
+MQ106TrackingSite03Location		;	
+MQ106TrackingSite04Location		;	
+MQ106TrackingSite05Location		;	
+MS13LatimerAmbushLocation		CommonwealthLocation	
+PersistAllLocation		;	
+POIJeffB04Location		CommonwealthLocation	
+QuincyQuarryLocation		;	
+RailroadHQLocation		;	
+SaugusIronworksLocation		;	
+SouthBostonPDLocation		;	
+VirtualLocation		;	

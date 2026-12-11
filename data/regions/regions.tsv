@@ -1,0 +1,5 @@
+# One row per region: its name as hints and trackers will show it, and the player level the region is
+# meant for (its recommended level). Commonwealth is the fallback for everything not placed elsewhere.
+region	level	notes
+Commonwealth		fallback for wilderness and anything without a region
+Sanctuary Hills	1	example row: replace or delete
