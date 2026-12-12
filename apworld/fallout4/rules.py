@@ -14,7 +14,7 @@ Requirement tokens:
     companion:<name> hard companion mode: that companion's item
     any_companion    hard companion mode: any companion item
     recruit:<name>   that companion's item; in soft mode the glitch item also counts (they can join normally)
-    relay_components the Molecular Relay components (met automatically until their items exist)
+    relay_components all three Molecular Relay components (the relay recipes need them instead of rare junk)
 
 Level chain (data/logic/levels.json): "Reached Level N" needs the level below it plus that level's anchor items.
 """
@@ -34,6 +34,7 @@ KELLOGG_KEY = "Kellogg's House Key"
 LOCKSMITH = "Progressive Locksmith"
 LOCKSMITH_MASTER_RANK = 3
 COMPANION_PREFIX = "Companion: "
+RELAY_COMPONENTS = ("Relay Dish Component", "Beam Emitter Component", "Control Console Component")
 BY_KEY = {loc["key"]: loc for loc in LOCATIONS}
 
 
@@ -71,6 +72,10 @@ class Logic:
         player = self.player
         return lambda state: state.has(name, player)
 
+    def all_items(self, names) -> Rule:
+        rules = [self.has(name) for name in names]
+        return lambda state: all(rule(state) for rule in rules)
+
     def kellogg(self) -> Rule:
         if KELLOGG_KEY not in self.pool:
             return always  # the game gives out the key itself
@@ -102,6 +107,8 @@ class Logic:
         prefix, _, value = token.partition(":")
         if token == "kelloggs_key":
             return self.kellogg()
+        if token == "relay_components":
+            return self.all_items(RELAY_COMPONENTS)
         if token == "any_companion":
             if not self.hard or not self.companions:
                 return always

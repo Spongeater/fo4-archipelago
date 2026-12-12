@@ -21,8 +21,8 @@ class TestItemPoolDefault(Fallout4TestBase):
         names = pool(self)
         self.assertIn("Luck Bobblehead", names)
         self.assertIn("Guns & Bullets: The Future of Hunting?", names)
-        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98 + 2 + 13)  # + 2 story items + 13 companions
-        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98 + 2 + 13)  # each exactly once
+        self.assertEqual(sum(name in LINKED.values() for name in names), 20 + 98 + 9 + 13)  # + 9 story items + 13 companions
+        self.assertEqual(len(set(LINKED.values()) & set(names)), 20 + 98 + 9 + 13)  # each exactly once
 
     def test_stage_magazines_and_youre_special_are_not_items(self):
         self.assertNotIn("magazine.youre_special", LINKED)

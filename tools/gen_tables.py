@@ -49,7 +49,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "item_named": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
-HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "progressive_perk",
+HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "token_item", "progressive_perk",
                  "recruit_companion", "spawn_unique"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value
@@ -58,9 +58,8 @@ LEVELS_FILE = Path("data/logic/levels.json")      # level anchors: items the "Re
 # logic.requires entries: comma-free tokens, "a|b" = a or b. Prefixed tokens take a key or a name after the colon.
 REQUIRE_WORDS = {"kelloggs_key", "any_companion", "no_level", "relay_components"}
 REQUIRE_PREFIXES = {"after", "started", "item", "companion", "recruit"}
-# Requirements whose items arrive later in 6h (part 3): accepted now, met automatically until the items exist.
-PENDING_REQUIREMENTS = {"relay_components", "item:Beryllium Agitator", "item:Green Paint", "item:Silver Shroud Costume",
-                        "item:FLL3 Turbopump Bearings"}
+# Requirements accepted before their items exist; met automatically until then. Empty: every item exists.
+PENDING_REQUIREMENTS: set[str] = set()
 
 
 def cpp_str(s: str) -> str:
@@ -240,13 +239,16 @@ def split_form(key: str, form: str, field: str) -> tuple[str, int]:
 
 def check_link(row: dict, locations: dict[str, dict]) -> None:
     """link: the location this item stands for (collectibles, story items): picking that form up in the game
-    sends the check, and the DLL takes the bonus or the item back. Same form as the location."""
+    sends the check, and the DLL takes the bonus or the item back. Same form as the location, except for a
+    token_item: a stand-in form, given when the item arrives (or when the linked check fires and it is not in the seed)."""
     link = row.get("link")
     if link is None:
         return
     loc = locations.get(link)
     if loc is None:
         raise ValueError(f"{row['key']}: link {link!r} is not a location key")
+    if row["handler"].get("kind") == "token_item":
+        return
     if loc.get("game", {}).get("form", "").lower() != row["handler"].get("form", "").lower():
         raise ValueError(f"{row['key']}: handler.form differs from the form of its link {link}")
 
@@ -278,7 +280,7 @@ def item_to_cpp(row: dict, registry: dict) -> str:
             perk_plugin, perk_local = split_form(row["key"], handler["perk"], "handler.perk")
     elif count < 1:
         raise ValueError(f"{row['key']}: handler.count must be at least 1")
-    if handler["kind"] in ("story_item", "recruit_companion") and not row.get("link"):
+    if handler["kind"] in ("story_item", "token_item", "recruit_companion") and not row.get("link"):
         raise ValueError(f"{row['key']}: a {handler['kind']} needs a link (the location of the same item)")
     # text: the SPECIAL stat of a collectible, or the in-game name a unique weapon gets (announced on delivery).
     text = actor_value

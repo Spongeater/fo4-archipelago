@@ -993,8 +993,15 @@ sq.trouble_brewin	quest_completed	Fallout4.esm	17D18C	DialogueGoodneighborRufus
 sq.troubled_waters	quest_completed	Fallout4.esm	0482CD	DN151
 sq.vault_75	quest_stage_done	Fallout4.esm	0FCB15	DN143
 sq.vault_81	quest_completed	Fallout4.esm	0B8464	V81_00_Intro
+story.beryllium_agitator	item_acquired	Fallout4.esm	09A5D1	BoS303BerylliumAgitator
 story.courser_chip	item_acquired	Fallout4.esm	06D0E8	MQ205_CourserChip
+story.fll3_turbopump_bearings	item_acquired	Fallout4.esm	09139F	MS11Turbopump
+story.green_paint	item_acquired	Fallout4.esm	01D95C	FFDiamondCity01GreenDONTPLACE
 story.kelloggs_house_key	item_acquired	Fallout4.esm	0F7EEC	DmndKelloggKey
+story.relay_biometric_scanner	item_acquired	Fallout4.esm	154AD3	BiometricScanner
+story.relay_military_circuit_board	item_acquired	Fallout4.esm	154AD2	CircuitBoardMilitary
+story.relay_sensor_module	item_acquired	Fallout4.esm	1ACC8E	SensorModule
+story.silver_shroud_costume	quest_stage	Fallout4.esm	027556	MS04
 weapon.2076_world_series_baseball_bat	item_named	Fallout4.esm	226438	DN070WorldSeriesBaseballBat
 weapon.alien_blaster_pistol	item_named	Fallout4.esm	0FF995	AlienBlaster
 weapon.big_boy	item_named	Fallout4.esm	21A53E	Aspiration_Weapon_DC_Fatman

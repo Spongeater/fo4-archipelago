@@ -43,6 +43,142 @@
       },
       "exclusive_to": [],
       "dlc": "base"
+    },
+    {
+      "key": "story.beryllium_agitator",
+      "name": "Beryllium Agitator",
+      "kind": "location",
+      "game": {
+        "edid": "BoS303BerylliumAgitator",
+        "form": "Fallout4.esm:0x09A5D1",
+        "name": "Beryllium Agitator"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Boston",
+        "requires": [
+          "after:mq.mankind_redefined|after:mq.tactical_thinking"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.green_paint",
+      "name": "Green Paint",
+      "kind": "location",
+      "game": {
+        "edid": "FFDiamondCity01GreenDONTPLACE",
+        "form": "Fallout4.esm:0x01D95C",
+        "name": "Green Paint"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Diamond City",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.silver_shroud_costume",
+      "name": "Silver Shroud Costume",
+      "kind": "location",
+      "game": {
+        "edid": "MS04",
+        "form": "Fallout4.esm:0x027556",
+        "name": "The Silver Shroud"
+      },
+      "rule": {
+        "kind": "quest_stage",
+        "stage": 200
+      },
+      "logic": {
+        "region": "Boston",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.fll3_turbopump_bearings",
+      "name": "FLL3 Turbopump Bearings",
+      "kind": "location",
+      "game": {
+        "edid": "MS11Turbopump",
+        "form": "Fallout4.esm:0x09139F",
+        "name": "FLL3 Turbopump Bearings"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Boston",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.relay_sensor_module",
+      "name": "Molecular Relay Component: Sensor Module",
+      "kind": "location",
+      "game": {
+        "edid": "SensorModule",
+        "form": "Fallout4.esm:0x1ACC8E",
+        "name": "Sensor Module"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.relay_military_circuit_board",
+      "name": "Molecular Relay Component: Military-Grade Circuit Board",
+      "kind": "location",
+      "game": {
+        "edid": "CircuitBoardMilitary",
+        "form": "Fallout4.esm:0x154AD2",
+        "name": "Military-Grade Circuit Board"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
+    },
+    {
+      "key": "story.relay_biometric_scanner",
+      "name": "Molecular Relay Component: Biometric Scanner",
+      "kind": "location",
+      "game": {
+        "edid": "BiometricScanner",
+        "form": "Fallout4.esm:0x154AD3",
+        "name": "Biometric Scanner"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "base"
     }
   ]
 }

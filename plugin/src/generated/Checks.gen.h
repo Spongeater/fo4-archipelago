@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "479fcabd4c41";
+	inline constexpr std::string_view kDataHash = "4c48bd74c177";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -197,6 +197,13 @@ namespace generated
 		{ "sq.plugging_a_leak", "Plugging a Leak", 851, "quest_completed", "Fallout4.esm", 0x0A8257, "InstM02", -1, "base", "", 0x000000, 0, "" },
 		{ "story.kelloggs_house_key", "Kellogg's House Key", 941, "item_acquired", "Fallout4.esm", 0x0F7EEC, "DmndKelloggKey", -1, "base", "", 0x000000, 0, "" },
 		{ "story.courser_chip", "Courser Chip", 942, "item_acquired", "Fallout4.esm", 0x06D0E8, "MQ205_CourserChip", -1, "base", "", 0x000000, 0, "" },
+		{ "story.beryllium_agitator", "Beryllium Agitator", 1221, "item_acquired", "Fallout4.esm", 0x09A5D1, "BoS303BerylliumAgitator", -1, "base", "", 0x000000, 0, "" },
+		{ "story.green_paint", "Green Paint", 1222, "item_acquired", "Fallout4.esm", 0x01D95C, "FFDiamondCity01GreenDONTPLACE", -1, "base", "", 0x000000, 0, "" },
+		{ "story.silver_shroud_costume", "Silver Shroud Costume", 1223, "quest_stage", "Fallout4.esm", 0x027556, "MS04", 200, "base", "", 0x000000, 0, "" },
+		{ "story.fll3_turbopump_bearings", "FLL3 Turbopump Bearings", 1224, "item_acquired", "Fallout4.esm", 0x09139F, "MS11Turbopump", -1, "base", "", 0x000000, 0, "" },
+		{ "story.relay_sensor_module", "Molecular Relay Component: Sensor Module", 1225, "item_acquired", "Fallout4.esm", 0x1ACC8E, "SensorModule", -1, "base", "", 0x000000, 0, "" },
+		{ "story.relay_military_circuit_board", "Molecular Relay Component: Military-Grade Circuit Board", 1226, "item_acquired", "Fallout4.esm", 0x154AD2, "CircuitBoardMilitary", -1, "base", "", 0x000000, 0, "" },
+		{ "story.relay_biometric_scanner", "Molecular Relay Component: Biometric Scanner", 1227, "item_acquired", "Fallout4.esm", 0x154AD3, "BiometricScanner", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.strength", "Strength Bobblehead", 58, "item_acquired", "Fallout4.esm", 0x178B63, "BobbleHead_Strength", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.perception", "Perception Bobblehead", 59, "item_acquired", "Fallout4.esm", 0x178B5D, "BobbleHead_Perception", -1, "base", "", 0x000000, 0, "" },
 		{ "bobblehead.endurance", "Endurance Bobblehead", 60, "item_acquired", "Fallout4.esm", 0x178B55, "BobbleHead_Endurance", -1, "base", "", 0x000000, 0, "" },

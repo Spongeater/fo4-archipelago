@@ -45,7 +45,7 @@ RULE_SIGNATURES = {"item_acquired": {"BOOK", "MISC", "KEYM"}, "kill_count": {"RA
 # Item handler kind -> record types its form may be (data/items/*.json, matched by handler.edid).
 HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO", "KEYM"},
                       "spawn_actor": {"LVLN", "NPC_"}, "force_weather": {"WTHR"}, "collectible": {"MISC", "BOOK"},
-                      "story_item": {"MISC", "KEYM"}, "progressive_perk": {"PERK"}, "recruit_companion": {"NPC_"},
+                      "story_item": {"MISC", "KEYM"}, "token_item": {"MISC"}, "progressive_perk": {"PERK"}, "recruit_companion": {"NPC_"},
                       "spawn_unique": {"LVLI", "WEAP"}}
 # Records this project creates itself (perk globals, by FO4AP_ApplyPerkGates.pas): missing from an older
 # export is a warning, not an error.

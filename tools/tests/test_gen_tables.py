@@ -61,8 +61,7 @@ class GenTablesTest(unittest.TestCase):
 
     def test_logic_requires_checked(self):
         r = row("mq.a", {"kind": "quest_completed"})
-        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "recruit:Piper", "any_companion", "no_level",
-              "item:Green Paint"]  # Green Paint: pending, its item arrives later
+        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "recruit:Piper", "any_companion", "no_level"]
         r["logic"] = {"region": "Commonwealth", "requires": ok}
         gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
         for bad in ("after:mq.zzz", "item:Nothing", "companion:Nobody", "wish", "maybe:x", "no_level|kelloggs_key"):
@@ -203,6 +202,11 @@ class GenTablesTest(unittest.TestCase):
         for bad in ({**item, "link": "bobblehead.none"}, {**item, "handler": {"form": "Fallout4.esm:0x000001"}}):
             with self.assertRaises(ValueError):
                 gt.check_link(bad, locs)
+        # A token stands in for the item: any form, but the link must still exist.
+        token = {**item, "handler": {"kind": "token_item", "form": "FO4Archipelago.esp:0x00C001"}}
+        gt.check_link(token, locs)
+        with self.assertRaises(ValueError):
+            gt.check_link({**token, "link": "bobblehead.none"}, locs)
 
     def test_progressive_copies_slots_and_rank_table(self):
         item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",

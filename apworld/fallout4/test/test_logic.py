@@ -1,5 +1,5 @@
 from ..data.generated import LOCATIONS
-from ..rules import GLITCH_ITEM, KELLOGG_KEY, LOCKSMITH, level_event
+from ..rules import GLITCH_ITEM, KELLOGG_KEY, LOCKSMITH, RELAY_COMPONENTS, level_event
 from .bases import Fallout4TestBase
 
 CHIP = "Courser Chip"
@@ -44,7 +44,15 @@ class TestLevelChain(LogicTestBase):
         self.collect_by_name([KELLOGG_KEY, CHIP])
         self.assertTrue(self.reach(level_event(25)))
         self.assertTrue(self.reach(first_in("Boston Airport")))
-        self.assertTrue(self.reach(level_event(30)))  # the relay components are pending (met) until their items exist
+        self.assertFalse(self.reach(level_event(30)))  # needs all three relay components
+
+    def test_relay_anchor(self):
+        self.collect_by_name([KELLOGG_KEY, CHIP, *RELAY_COMPONENTS[:2]])
+        self.assertFalse(self.reach(level_event(30)))
+        self.assertFalse(self.reach("The Molecular Level"))
+        self.collect_by_name(RELAY_COMPONENTS[2])
+        self.assertTrue(self.reach(level_event(30)))
+        self.assertTrue(self.reach(level_event(50)))  # no anchor above 30
 
     def test_chain_needs_lower_levels(self):
         self.collect_by_name(CHIP)  # the chip alone does not skip level 10
@@ -108,6 +116,28 @@ class TestStoryGates(LogicTestBase):
         self.assertNotIn("After Kellogg", names)
 
 
+class TestNewStoryItems(LogicTestBase):
+    GATES = (("Green Paint", "Painting the Town"), ("Silver Shroud Costume", "The Silver Shroud"),
+             ("FLL3 Turbopump Bearings", "Last Voyage of the U.S.S. Constitution"))
+
+    def test_item_gates(self):
+        self.collect_all_but([item for item, _ in self.GATES])
+        for _, quest in self.GATES:
+            self.assertFalse(self.reach(quest), quest)
+        for item, quest in self.GATES:
+            self.collect_by_name(item)
+            self.assertTrue(self.reach(quest), quest)
+
+    def test_pickups_do_not_need_their_own_item(self):
+        self.collect_all_but(["Beryllium Agitator", "Silver Shroud Costume"])
+        self.assertTrue(self.reach("Beryllium Agitator"))
+        self.assertTrue(self.reach("Silver Shroud Costume"))
+
+    def test_relay_pickups_open_early(self):
+        self.collect_by_name(KELLOGG_KEY)
+        self.assertTrue(self.reach("Molecular Relay Component: Sensor Module"))  # rare junk: anywhere, level 1
+
+
 class TestStoryItemsOff(LogicTestBase):
     options = {"story_items": False}
 
@@ -160,6 +190,9 @@ class TestFactionChains(LogicTestBase):
     options = {"base_game_faction": "brotherhood"}
 
     def test_in_sheeps_clothing_needs_a_nuclear_option_start(self):
-        self.collect_all_but(["Beryllium Agitator"])  # pending: harmless if it does not exist yet
-        self.assertTrue(self.reach("In Sheep's Clothing"))
+        self.collect_all_but(["Beryllium Agitator"])
+        self.assertTrue(self.reach("In Sheep's Clothing"))  # Minutemen's Nuclear Option can start without it
+        self.assertFalse(self.reach("Spoils of War"))
+        self.assertFalse(self.reach("A New Dawn"))
+        self.collect_by_name("Beryllium Agitator")
         self.assertTrue(self.reach("A New Dawn"))

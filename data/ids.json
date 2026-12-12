@@ -1227,7 +1227,14 @@
     "weapon.tinker_tom_special": 1217,
     "weapon.virgils_rifle": 1218,
     "weapon.wastelanders_friend": 1219,
-    "weapon.wazer_wifle": 1220
+    "weapon.wazer_wifle": 1220,
+    "story.beryllium_agitator": 1221,
+    "story.green_paint": 1222,
+    "story.silver_shroud_costume": 1223,
+    "story.fll3_turbopump_bearings": 1224,
+    "story.relay_sensor_module": 1225,
+    "story.relay_military_circuit_board": 1226,
+    "story.relay_biometric_scanner": 1227
   },
   "items": {
     "filler.caps": 1,
@@ -1567,7 +1574,14 @@
     "weapon.wastelanders_friend": 335,
     "weapon.wazer_wifle": 336,
     "weapon.zaos_sword": 337,
-    "weapon.zeta_gun": 338
+    "weapon.zeta_gun": 338,
+    "story.beryllium_agitator": 339,
+    "story.green_paint": 340,
+    "story.silver_shroud_costume": 341,
+    "story.fll3_turbopump_bearings": 342,
+    "story.relay_dish_component": 343,
+    "story.beam_emitter_component": 344,
+    "story.control_console_component": 345
   },
   "retired": {
     "locations": {
