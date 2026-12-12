@@ -19,6 +19,8 @@ PROGRESSIVE_PERKS = {it["name"]: it["copies"] for it in ITEMS if it["category"] 
 COMPANIONS = {it["name"] for it in ITEMS if it["category"] == "companion"}
 # Unique weapons: one of each in the pool when Unique Weapons is on, whether or not they are also checks.
 UNIQUE_WEAPONS = [it["name"] for it in ITEMS if it["category"] == "unique_weapon"]
+# Unlocks (Best Friends): one of each, always in the pool.
+UNLOCKS = [it["name"] for it in ITEMS if it["category"] == "unlock"]
 
 
 class Fallout4Item(Item):

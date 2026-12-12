@@ -9,6 +9,7 @@
 #include "deliver/SpawnActorHandler.h"
 #include "deliver/SpawnUniqueHandler.h"
 #include "deliver/StoryItemHandler.h"
+#include "deliver/SetGlobalHandler.h"
 #include "deliver/SpawnTokenHandler.h"
 #include "deliver/TokenItemHandler.h"
 
@@ -24,6 +25,7 @@ namespace deliver
 		list.push_back(std::make_unique<StoryItemHandler>());
 		list.push_back(std::make_unique<TokenItemHandler>());
 		list.push_back(std::make_unique<SpawnTokenHandler>());
+		list.push_back(std::make_unique<SetGlobalHandler>());
 		list.push_back(std::make_unique<ProgressivePerkHandler>());
 		list.push_back(std::make_unique<RecruitCompanionHandler>());
 		list.push_back(std::make_unique<SpawnUniqueHandler>());

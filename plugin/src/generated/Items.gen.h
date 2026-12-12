@@ -373,6 +373,7 @@ namespace generated
 		{ "weapon.wazer_wifle", "Wazer Wifle", 336, "spawn_unique", "Fallout4.esm", 0x225965, 1, "base", "", "", 0x000000, "Wazer Wifle" },
 		{ "weapon.zaos_sword", "Zao's Sword", 337, "spawn_unique", "Fallout4.esm", 0x1F0860, 1, "base", "", "", 0x000000, "Zao's Sword" },
 		{ "weapon.zeta_gun", "Zeta Gun", 338, "spawn_unique", "Fallout4.esm", 0x2266FC, 1, "base", "", "", 0x000000, "Gamma Gun" },
+		{ "unlock.best_friends", "Best Friends", 347, "set_global", "FO4Archipelago.esp", 0x00C020, 1, "base", "", "", 0x000000, "" },
 	});
 
 	// One row per perk-chart rank. The chart shows a placeholder (the check key's perk_owned form); the real

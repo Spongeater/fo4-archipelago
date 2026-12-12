@@ -1582,7 +1582,8 @@
     "story.relay_dish_component": 343,
     "story.beam_emitter_component": 344,
     "story.control_console_component": 345,
-    "filler.legendary_spawner_token": 346
+    "filler.legendary_spawner_token": 346,
+    "unlock.best_friends": 347
   },
   "retired": {
     "locations": {

@@ -55,7 +55,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "item_named": None}
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
-HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "token_item", "spawn_token", "progressive_perk",
+HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "token_item", "spawn_token", "set_global", "progressive_perk",
                  "recruit_companion", "spawn_unique"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value

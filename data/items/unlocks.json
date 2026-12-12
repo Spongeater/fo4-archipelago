@@ -1,0 +1,7 @@
+{
+  "_comment": "Unlocks: set_global sets a global of FO4Archipelago.esp (made by tools/xedit/FO4AP_CreateGlobals.pas) to handler.count; scripts and conditions read it. Best Friends: Dogmeat and a human companion follow at the same time (esp/scripts/FollowersScript.psc).",
+  "category": "unlock",
+  "rows": [
+    { "key": "unlock.best_friends", "name": "Best Friends", "kind": "item", "classification": "useful", "handler": { "kind": "set_global", "form": "FO4Archipelago.esp:0x00C020", "edid": "FO4AP_BothCompanions", "count": 1 }, "dlc": "base" }
+  ]
+}

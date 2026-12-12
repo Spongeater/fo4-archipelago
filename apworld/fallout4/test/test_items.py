@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS, UNIQUE_WEAPONS
+from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS, UNIQUE_WEAPONS, UNLOCKS
 from .bases import Fallout4TestBase
 
 
@@ -28,6 +28,9 @@ class TestItemPoolDefault(Fallout4TestBase):
         self.assertNotIn("magazine.youre_special", LINKED)
         self.assertNotIn("magazine.hot_rodder_01", LINKED)
 
+    def test_best_friends_once(self):
+        self.assertEqual(pool(self).count("Best Friends"), 1)
+
     def test_legendary_spawner_token_is_filler(self):
         from ..data.generated import ITEMS
         token = next(it for it in ITEMS if it["name"] == "Legendary Spawner Token")
@@ -51,7 +54,7 @@ class TestAllTraps(Fallout4TestBase):
 
     def test_only_traps(self):
         # Every slot not taken by a linked collectible.
-        self.assertTrue(all(name in TRAPS or name in LINKED.values() or name in PROGRESSIVE_PERKS or name in UNIQUE_WEAPONS
+        self.assertTrue(all(name in TRAPS or name in LINKED.values() or name in PROGRESSIVE_PERKS or name in UNIQUE_WEAPONS or name in UNLOCKS
                             for name in pool(self)))
 
 
