@@ -1,4 +1,4 @@
-"""FO4Archipelago.esp after FO4AP_ApplyStoryGates and FO4AP_CreateRelayComponents (phases 6d and 6h).
+"""FO4Archipelago.esp after the xEdit scripts in tools/xedit (phases 6d, 6h and 7).
 
 Reads the saved plugin (tools/plugin_file.py). The lists below mirror the gates in the xEdit scripts.
 """
@@ -102,6 +102,35 @@ class RelayComponentsTest(unittest.TestCase):
             self.assertEqual(parts.get(self.own | local), 1, f"{recipe:06X}: needs one component")
             self.assertNotIn(self.esp.form_id("Fallout4.esm", junk), parts, f"{recipe:06X}: still needs the junk")
 
+
+
+class Phase7RecordsTest(unittest.TestCase):
+    """FO4AP_CreateTokens (7b) and FO4AP_CreateGlobals (7d)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.esp = plugin_file.Plugin(ESP)
+        cls.own = len(cls.esp.masters) << 24
+
+    def record(self, kind: str, local: int, script: str) -> dict:
+        rec = self.esp.records.get((kind, self.own | local))
+        self.assertIsNotNone(rec, f"{kind} {local:06X}: missing; run {script}")
+        return dict(rec)
+
+    def test_legendary_spawner_token(self):
+        data = self.record("ALCH", 0x00C010, "FO4AP_CreateTokens")
+        self.assertEqual(data["EDID"], b"FO4AP_LegendarySpawnerToken\0")
+        self.assertEqual(data["FULL"], b"Legendary Spawner Token\0")
+        self.assertEqual(struct.unpack("<f", data["DATA"])[0], 0.0)             # weight
+        value, flags = struct.unpack_from("<iI", data["ENIT"])
+        self.assertEqual((value, flags), (0, 0))
+        self.assertNotIn("KWDA", data)                                          # no keywords (not food, not a chem)
+        self.assertEqual(data["EFIT"], bytes(12))                               # magnitude, area, duration all 0
+
+    def test_both_companions_global(self):
+        data = self.record("GLOB", 0x00C020, "FO4AP_CreateGlobals")
+        self.assertEqual(data["EDID"], b"FO4AP_BothCompanions\0")
+        self.assertEqual(struct.unpack("<f", data["FLTV"])[0], 0.0)             # off until the item arrives
 
 # Masters the ESP may have. Anything else (a Creation Club file, a patch) means xEdit added every loaded plugin on
 # save: run Clean Masters. Far Harbor and Nuka-World move to DLC-specific ESPs before the public release (phase 8).
