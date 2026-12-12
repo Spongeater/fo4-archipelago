@@ -10,6 +10,9 @@ class TestDefaultGoal(Fallout4TestBase):
         self.assertEqual(event.item.name, "Base Game Complete")
 
     def test_beatable(self):
+        # The goal needs story items now: not from the start, but with everything collected.
+        self.assertBeatable(False)
+        self.collect_all_but([])
         self.assertBeatable(True)
 
 

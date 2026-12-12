@@ -1,54 +1,14 @@
 {
-  "_comment": "k(N): how many checks with a lower level gate must be reachable in logic before the event \"Reached Level N\" (checks stand in for the XP earned doing them). Fixed table, tuned by hand; the apworld caps it at the number of such checks in the seed. Starting point: 3 per level.",
-  "checks": {
-    "2": 3,
-    "3": 6,
-    "4": 9,
-    "5": 12,
-    "6": 15,
-    "7": 18,
-    "8": 21,
-    "9": 24,
-    "10": 27,
-    "11": 30,
-    "12": 33,
-    "13": 36,
-    "14": 39,
-    "15": 42,
-    "16": 45,
-    "17": 48,
-    "18": 51,
-    "19": 54,
-    "20": 57,
-    "21": 60,
-    "22": 63,
-    "23": 66,
-    "24": 69,
-    "25": 72,
-    "26": 75,
-    "27": 78,
-    "28": 81,
-    "29": 84,
-    "30": 87,
-    "31": 90,
-    "32": 93,
-    "33": 96,
-    "34": 99,
-    "35": 102,
-    "36": 105,
-    "37": 108,
-    "38": 111,
-    "39": 114,
-    "40": 117,
-    "41": 120,
-    "42": 123,
-    "43": 126,
-    "44": 129,
-    "45": 132,
-    "46": 135,
-    "47": 138,
-    "48": 141,
-    "49": 144,
-    "50": 147
+  "_comment": "Level events (Lucas, 6h): \"Reached Level N\" is a chain; each level needs the one below it. Anchors add item requirements (same tokens as logic.requires) at a level; levels between anchors only need the level below. No other stand-in for XP.",
+  "anchors": {
+    "10": [
+      "kelloggs_key"
+    ],
+    "25": [
+      "item:Courser Chip"
+    ],
+    "30": [
+      "relay_components"
+    ]
   }
 }

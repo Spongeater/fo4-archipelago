@@ -17,7 +17,7 @@
       "logic": {
         "region": "Sanctuary Hills",
         "requires": [
-          "companion:Dogmeat"
+          "recruit:Dogmeat"
         ]
       },
       "exclusive_to": [],
@@ -38,7 +38,7 @@
       "logic": {
         "region": "Sanctuary Hills",
         "requires": [
-          "companion:Codsworth"
+          "recruit:Codsworth"
         ]
       },
       "exclusive_to": [],
@@ -59,7 +59,7 @@
       "logic": {
         "region": "Concord",
         "requires": [
-          "companion:Preston Garvey"
+          "recruit:Preston Garvey"
         ]
       },
       "exclusive_to": [],
@@ -80,7 +80,7 @@
       "logic": {
         "region": "Diamond City",
         "requires": [
-          "companion:Piper"
+          "recruit:Piper"
         ]
       },
       "exclusive_to": [],
@@ -101,7 +101,7 @@
       "logic": {
         "region": "Diamond City",
         "requires": [
-          "companion:Nick Valentine"
+          "recruit:Nick Valentine"
         ]
       },
       "exclusive_to": [],
@@ -122,7 +122,7 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "companion:Cait"
+          "recruit:Cait"
         ]
       },
       "exclusive_to": [],
@@ -150,7 +150,7 @@
       "logic": {
         "region": "Vault 81",
         "requires": [
-          "companion:Curie"
+          "recruit:Curie"
         ]
       },
       "exclusive_to": [],
@@ -171,7 +171,7 @@
       "logic": {
         "region": "Cambridge",
         "requires": [
-          "companion:Paladin Danse"
+          "recruit:Paladin Danse"
         ]
       },
       "exclusive_to": [],
@@ -192,7 +192,7 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "companion:Deacon"
+          "recruit:Deacon"
         ]
       },
       "exclusive_to": [],
@@ -213,7 +213,7 @@
       "logic": {
         "region": "Goodneighbor",
         "requires": [
-          "companion:Hancock"
+          "recruit:Hancock"
         ]
       },
       "exclusive_to": [],
@@ -234,7 +234,7 @@
       "logic": {
         "region": "Goodneighbor",
         "requires": [
-          "companion:MacCready"
+          "recruit:MacCready"
         ]
       },
       "exclusive_to": [],
@@ -255,7 +255,7 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "companion:Strong"
+          "recruit:Strong"
         ]
       },
       "exclusive_to": [],
@@ -276,7 +276,7 @@
       "logic": {
         "region": "Salem",
         "requires": [
-          "companion:X6-88"
+          "recruit:X6-88"
         ]
       },
       "exclusive_to": [],

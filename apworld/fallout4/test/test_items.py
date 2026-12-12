@@ -137,7 +137,7 @@ class TestCompanionsSoft(Fallout4TestBase):
         self.assertEqual(len(COMPANIONS), 13)
         piper = [item for item in self.multiworld.itempool if item.player == self.player and item.name == "Companion: Piper"]
         self.assertEqual(len(piper), 1)
-        self.assertFalse(piper[0].advancement)
+        self.assertTrue(piper[0].advancement)  # her check waits for her item in both modes (rules.py, recruit:)
         self.assertEqual(self.world.fill_slot_data()["companion_mode"], "soft")
 
 

@@ -1,0 +1,165 @@
+from ..data.generated import LOCATIONS
+from ..rules import GLITCH_ITEM, KELLOGG_KEY, LOCKSMITH, level_event
+from .bases import Fallout4TestBase
+
+CHIP = "Courser Chip"
+
+
+def first_in(region: str, category: str = "location") -> str:
+    """Name of a location of that category in that region (data-driven, so the test survives data edits)."""
+    return next(loc["name"] for loc in LOCATIONS if loc["region"] == region and loc["category"] == category)
+
+
+class LogicTestBase(Fallout4TestBase):
+    def reach(self, name: str) -> bool:
+        self.multiworld.state.sweep_for_advancements()  # collect the level events reachable so far
+        return self.can_reach_location(name)
+
+    def collect_glitch(self) -> None:
+        self.collect(self.world.create_item(GLITCH_ITEM))
+
+
+class TestLevelChain(LogicTestBase):
+    def test_start(self):
+        self.assertTrue(self.reach(first_in("Sanctuary Hills")))  # level 1: open from the start
+        self.assertTrue(self.reach(level_event(5)))               # below the first anchor (10)
+        self.assertFalse(self.reach(level_event(10)))             # needs Kellogg's key
+        self.assertFalse(self.reach(first_in("Boston")))          # a level 10 region
+
+    def test_kellogg_key_anchor(self):
+        self.collect_by_name(KELLOGG_KEY)
+        self.assertTrue(self.reach(level_event(10)))
+        self.assertTrue(self.reach(level_event(20)))  # between anchors: only the level below
+        self.assertTrue(self.reach(first_in("Boston")))
+        self.assertFalse(self.reach(level_event(25)))  # needs the Courser Chip
+        self.assertFalse(self.reach(first_in("Boston Airport")))  # a level 25 region
+
+    def test_locksmith_anchor(self):
+        self.collect(self.get_items_by_name(LOCKSMITH)[:2])
+        self.assertFalse(self.reach(level_event(10)))
+        self.collect(self.get_items_by_name(LOCKSMITH)[2:3])
+        self.assertTrue(self.reach(level_event(10)))  # the third rank opens Master locks
+
+    def test_courser_chip_anchor(self):
+        self.collect_by_name([KELLOGG_KEY, CHIP])
+        self.assertTrue(self.reach(level_event(25)))
+        self.assertTrue(self.reach(first_in("Boston Airport")))
+        self.assertTrue(self.reach(level_event(30)))  # the relay components are pending (met) until their items exist
+
+    def test_chain_needs_lower_levels(self):
+        self.collect_by_name(CHIP)  # the chip alone does not skip level 10
+        self.assertFalse(self.reach(level_event(25)))
+
+    def test_level_check_uses_the_chain(self):
+        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10)
+        self.assertFalse(self.reach(level_10))
+        self.collect_by_name(KELLOGG_KEY)
+        self.assertTrue(self.reach(level_10))
+
+
+class TestGlitchedLogic(LogicTestBase):
+    def test_glitch_item_name(self):
+        self.assertEqual(self.world.glitches_item_name, GLITCH_ITEM)
+        item = self.world.create_item(GLITCH_ITEM)
+        self.assertIsNone(item.code)
+        self.assertTrue(item.advancement)
+        self.assertNotIn(GLITCH_ITEM, {i.name for i in self.multiworld.itempool})
+
+    def test_glitch_skips_region_levels_only(self):
+        self.collect_glitch()
+        self.assertTrue(self.reach(first_in("Boston")))
+        self.assertTrue(self.reach(first_in("The Glowing Sea")))
+        self.assertFalse(self.reach(level_event(10)))  # the events themselves are not glitched
+        self.assertFalse(self.reach("Getting a Clue"))  # story gates still need their items
+        perk = next(loc["name"] for loc in LOCATIONS if loc["category"] == "perk_rank" and loc["level"] >= 10)
+        self.assertFalse(self.reach(perk))  # a perk slot cannot be taken below its level
+        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10)
+        self.assertFalse(self.reach(level_10))
+
+
+class TestStoryGates(LogicTestBase):
+    def test_getting_a_clue_needs_the_key(self):
+        self.collect_all_but([KELLOGG_KEY, LOCKSMITH])
+        self.assertFalse(self.reach("Getting a Clue"))
+        self.assertFalse(self.reach("Reunions"))
+        self.collect_by_name(KELLOGG_KEY)
+        self.assertTrue(self.reach("Getting a Clue"))
+        self.assertTrue(self.reach("Reunions"))
+
+    def test_molecular_level_needs_the_chip(self):
+        self.collect_all_but(CHIP)
+        self.assertFalse(self.reach("The Molecular Level"))
+        self.assertFalse(self.reach("Institutionalized"))  # after: chains through
+        self.collect_by_name(CHIP)
+        self.assertTrue(self.reach("The Molecular Level"))
+        self.assertTrue(self.reach("Institutionalized"))
+
+    def test_glowing_sea_has_no_level(self):
+        self.collect_all_but([])
+        self.assertTrue(self.reach("The Glowing Sea"))
+        glowing = self.multiworld.get_location("The Glowing Sea", self.player)
+        self.assertEqual(glowing.parent_region.name, "The Glowing Sea")
+
+    def test_regions_are_places(self):
+        self.assertEqual(self.multiworld.get_location("Getting a Clue", self.player).parent_region.name, "Diamond City")
+        self.assertEqual(self.multiworld.get_location("Reunions", self.player).parent_region.name, "Western Commonwealth")
+        names = {r.name for r in self.multiworld.get_regions(self.player)}
+        self.assertIn("The Institute", names)
+        self.assertNotIn("After Kellogg", names)
+
+
+class TestStoryItemsOff(LogicTestBase):
+    options = {"story_items": False}
+
+    def test_vanilla_key_opens_level_10(self):
+        # No key in the pool: the game hands it out, so the anchor holds from the start.
+        self.assertNotIn(KELLOGG_KEY, {i.name for i in self.multiworld.itempool})
+        self.assertTrue(self.reach(level_event(10)))
+        self.assertTrue(self.reach(level_event(25)))
+
+
+class TestCompanionLogicSoft(LogicTestBase):
+    def test_check_needs_item_or_glitch(self):
+        piper = "Companion: Piper"
+        self.collect_by_name(KELLOGG_KEY)  # Diamond City's level
+        self.assertFalse(self.reach(piper))
+        self.collect_glitch()
+        self.assertTrue(self.reach(piper))  # soft: she can join the normal way
+
+    def test_companion_quest_ungated(self):
+        self.collect_all_but(["Companion: Cait"])
+        self.assertTrue(self.reach("Benign Intervention"))
+
+
+class TestCompanionLogicHard(LogicTestBase):
+    options = {"companion_mode": "hard"}
+
+    def test_check_needs_item(self):
+        piper = "Companion: Piper"
+        self.collect_by_name(KELLOGG_KEY)
+        self.collect_glitch()
+        self.assertFalse(self.reach(piper))  # hard: no other way to keep her
+        self.collect_by_name(piper)
+        self.assertTrue(self.reach(piper))
+
+    def test_companion_quest_needs_item(self):
+        self.collect_all_but(["Companion: Cait"])
+        self.assertFalse(self.reach("Benign Intervention"))
+        self.collect_by_name("Companion: Cait")
+        self.assertTrue(self.reach("Benign Intervention"))
+
+    def test_lovable_needs_any_companion(self):
+        lovable = next(loc["name"] for loc in LOCATIONS if loc["key"] == "ach.lovable")
+        self.collect_all_but([i for i in self.world.item_name_to_id if i.startswith("Companion: ")])
+        self.assertFalse(self.reach(lovable))
+        self.collect_by_name("Companion: Dogmeat")
+        self.assertTrue(self.reach(lovable))
+
+
+class TestFactionChains(LogicTestBase):
+    options = {"base_game_faction": "brotherhood"}
+
+    def test_in_sheeps_clothing_needs_a_nuclear_option_start(self):
+        self.collect_all_but(["Beryllium Agitator"])  # pending: harmless if it does not exist yet
+        self.assertTrue(self.reach("In Sheep's Clothing"))
+        self.assertTrue(self.reach("A New Dawn"))

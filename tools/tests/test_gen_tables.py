@@ -61,7 +61,7 @@ class GenTablesTest(unittest.TestCase):
 
     def test_logic_requires_checked(self):
         r = row("mq.a", {"kind": "quest_completed"})
-        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "any_companion", "no_level",
+        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "recruit:Piper", "any_companion", "no_level",
               "item:Green Paint"]  # Green Paint: pending, its item arrives later
         r["logic"] = {"region": "Commonwealth", "requires": ok}
         gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
