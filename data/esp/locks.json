@@ -1,0 +1,16 @@
+{
+  "_comment": "Doors FO4Archipelago.esp locks (tools/xedit/FO4AP_ApplyLocks.pas reads the generated tools/xedit/FO4AP_locks.tsv). area: every exterior door of the base game that leads into a cell of that location (or a location under it) must be in locks or exempt; tools/tests/test_locks.py checks it against the placement export.",
+  "areas": [
+    {
+      "name": "Fort Hagen",
+      "location": "FortHagenLocation",
+      "locks": [
+        {"door": "Fallout4.esm:0x0C38BF", "label": "Hatch (into FortHagen01)", "level": "Master", "key": "Fallout4.esm:0x0F7EEC", "key_edid": "DmndKelloggKey"},
+        {"door": "Fallout4.esm:0x130DEC", "label": "Door (into FortHagen01)", "level": "Master", "key": "Fallout4.esm:0x0F7EEC", "key_edid": "DmndKelloggKey"}
+      ],
+      "exempt": [
+        {"door": "Fallout4.esm:0x16852C", "reason": "the Command Center's roof elevator (FortHagen02); it only works once Kellogg is dead (Lucas, 2026-12-12)"}
+      ]
+    }
+  ]
+}
