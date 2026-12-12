@@ -1,0 +1,149 @@
+# Quest logic for 6h, to review. One row per quest location.
+#   place:    a region of data/regions/regions.tsv, or @<map marker> (the region anchors decide)
+#   requires: comma-separated; after:<key> = that quest must be done (in logic) first;
+#             kelloggs_key = Kellogg's House Key OR 3 Progressive Locksmith; item:<name> = that item;
+#             relay_components = the three Molecular Relay components; companion:<name> = that companion's
+#             item (hard companion mode only); no_level = no level requirement for this quest
+#   guess:    GUESS = place or requirement drafted without a source; please check
+# Every location also needs its region's level (unless no_level), except that the glitch item bypasses levels.
+key	place	requires	reason	guess
+mq.war_never_changes	The Year 2077		the pre-war intro	
+mq.out_of_time	Sanctuary Hills	after:mq.war_never_changes	leave Vault 111	
+mq.when_freedom_calls	Concord	after:mq.out_of_time	Museum of Freedom	
+mq.jewel_of_the_commonwealth	Diamond City	after:mq.out_of_time	reach Diamond City	
+mq.unlikely_valentine	@Park Street Station	after:mq.jewel_of_the_commonwealth	Vault 114 under Park Street	
+mq.getting_a_clue	Diamond City	after:mq.unlikely_valentine,kelloggs_key	ends inside Kellogg's house (Master lock)	
+mq.reunions	Western Commonwealth	after:mq.getting_a_clue,kelloggs_key	Fort Hagen, outer doors locked by Kellogg's key	
+mq.dangerous_minds	Goodneighbor	after:mq.reunions	the Memory Den	
+mq.shattered	Goodneighbor	after:mq.reunions	Kellogg's memories in the Memory Den (Logic.txt: inside Dangerous Minds)	GUESS
+mq.the_glowing_sea	The Glowing Sea	after:mq.dangerous_minds,no_level	Virgil's lab; Lucas: this quest has no level requirement	
+mq.hunter_hunted	@C.I.T. Ruins	after:mq.the_glowing_sea	hunt the Courser	
+mq.the_molecular_level	The Institute	after:mq.hunter_hunted,item:Courser Chip,relay_components	decode the chip, build the relay, teleport in	
+mq.institutionalized	The Institute	after:mq.the_molecular_level	meet Father	
+mq.banished_from_the_institute	Commonwealth	after:mq.institutionalized	an outcome, not a place	
+mq.the_first_step	@Tenpines Bluff	after:mq.when_freedom_calls	Preston's first settlement	
+mq.taking_independence	@The Castle	after:mq.the_first_step	retake the Castle	
+mq.old_guns	@The Castle	after:mq.taking_independence	artillery at the Castle	
+mq.inside_job	The Institute	after:mq.the_molecular_level	Logic.txt: after The Molecular Level	
+mq.form_ranks	Commonwealth	after:mq.inside_job,after:mq.taking_independence	Logic.txt names two requirements: Taking Independence (main tree) or being Banished (Minutemen tree); used Taking Independence	GUESS
+mq.with_our_powers_combined	Boston Airport	after:mq.old_guns	attack on the Prydwen; needs being an enemy of the Brotherhood	
+mq.defend_the_castle	@The Castle	after:mq.old_guns	can come after each Minutemen quest (Logic.txt)	
+mq.the_nuclear_option_minutemen	The Institute	after:mq.form_ranks	the Institute assault	
+mq.fire_support	@Cambridge Police Station	after:mq.reunions	Logic.txt: after Reunions	
+mq.reveille	Boston Airport	after:mq.reunions	the Prydwen arrives (Logic.txt)	
+mq.call_to_arms	@ArcJet Systems	after:mq.fire_support	with Danse at ArcJet	
+mq.semper_invicta	Boston Airport	after:mq.call_to_arms	join the Brotherhood	
+mq.shadow_of_steel	Boston Airport	after:mq.semper_invicta,after:mq.reunions	board the Prydwen (Logic.txt)	
+mq.tour_of_duty	Boston Airport	after:mq.shadow_of_steel	on the Prydwen	
+mq.show_no_mercy	@Fort Strong	after:mq.tour_of_duty	Fort Strong	GUESS
+mq.from_within	Boston Airport	after:mq.show_no_mercy,after:mq.the_molecular_level	Logic.txt	
+mq.outside_the_wire	Boston Airport	after:mq.show_no_mercy,after:mq.the_molecular_level	Logic.txt	GUESS
+mq.liberty_reprimed	Boston Airport	after:mq.from_within,after:mq.outside_the_wire	Liberty Prime (Logic.txt)	
+mq.blind_betrayal	@Listening Post Bravo	after:mq.liberty_reprimed	Danse at Listening Post Bravo	GUESS
+mq.tactical_thinking	Boston Airport	after:mq.blind_betrayal	rest of the Brotherhood line	GUESS
+mq.spoils_of_war	@Mass Fusion Building	after:mq.tactical_thinking,item:Beryllium Agitator	Mass Fusion; the Beryllium Agitator gate (Quest Items.txt)	
+mq.ad_victoriam	The Institute	after:mq.spoils_of_war,after:mq.tactical_thinking	Logic.txt: requires Tactical Thinking	
+mq.the_nuclear_option_brotherhood	The Institute	after:mq.ad_victoriam	Logic.txt	
+mq.a_new_dawn	Boston Airport	after:mq.the_nuclear_option_brotherhood	Logic.txt	
+mq.road_to_freedom	@Railroad HQ	after:mq.out_of_time	Freedom Trail to the Old North Church; not in Logic.txt	GUESS
+mq.tradecraft	Boston	after:mq.road_to_freedom	the Switchboard; not in Logic.txt	GUESS
+mq.underground_undercover	The Institute	after:mq.tradecraft,after:mq.the_molecular_level	Logic.txt: requires Tradecraft	
+mq.precipice_of_war	Boston Airport	after:mq.underground_undercover	Logic.txt	
+mq.rockets_red_glare	Boston Airport	after:mq.precipice_of_war	Logic.txt	
+mq.the_nuclear_option_railroad	The Institute	after:mq.rockets_red_glare	Logic.txt	
+mq.synth_retention	@Liberitalia	after:mq.institutionalized	Logic.txt	GUESS
+mq.the_battle_of_bunker_hill	@Bunker Hill	after:mq.synth_retention	Logic.txt	
+mq.mankind_redefined	The Institute	after:mq.the_battle_of_bunker_hill	Logic.txt	
+mq.mass_fusion	@Mass Fusion Building	after:mq.mankind_redefined,item:Beryllium Agitator	the Beryllium Agitator gate (Quest Items.txt)	
+mq.pinned	The Institute	after:mq.mass_fusion	Logic.txt (or Spoils of War)	
+mq.powering_up	The Institute	after:mq.pinned	Logic.txt	
+mq.end_of_the_line	@Railroad HQ	after:mq.powering_up	destroy the Railroad (Logic.txt)	
+mq.airship_down	Boston Airport	after:mq.end_of_the_line	Logic.txt	
+mq.nuclear_family	The Institute	after:mq.airship_down	Logic.txt	
+cq.benign_intervention	@Vault 95	companion:Cait	Cait's quest; needs her item in hard companion mode	GUESS
+cq.emergent_behavior	Goodneighbor	companion:Curie	Curie and Amari (Logic.txt: at max affinity)	
+cq.long_road_ahead	@Med-Tek Research	companion:MacCready	MacCready's quest	
+cq.long_time_coming	@Andrew Station	companion:Nick Valentine	Nick's quest, ends at Andrew Station (Lucas)	
+story.kelloggs_house_key	Diamond City	after:mq.getting_a_clue	from Geneva or McDonough	
+story.courser_chip	@C.I.T. Ruins	after:mq.hunter_hunted	on the Courser's body	
+sq.cambridge_polymer_labs	@Cambridge Polymer Labs			
+sq.confidence_man	Goodneighbor			GUESS
+sq.curtain_call	Goodneighbor			GUESS
+sq.dependency	Diamond City			GUESS
+sq.diamond_city_blues	Diamond City			
+sq.emogene_takes_a_lover	Diamond City			
+sq.here_kitty_kitty	Diamond City			GUESS
+sq.here_there_be_monsters	Boston		Zao's submarine in the harbour	GUESS
+sq.hole_in_the_wall	Goodneighbor			GUESS
+sq.human_error	@Covenant			
+sq.in_sheeps_clothing	Commonwealth			GUESS
+sq.kid_in_a_fridge	Diamond City			
+sq.last_voyage_of_the_u_s_s_constitution	@USS Constitution	item:FLL3 Turbopump Bearings	the Turbopump Bearings gate (Quest Items.txt)	
+sq.mystery_meat	Diamond City			
+sq.order_up	Goodneighbor			GUESS
+sq.out_in_left_field	Diamond City			
+sq.painting_the_town	Diamond City	item:Green Paint	the Green Paint gate (Quest Items.txt)	
+sq.pickmans_gift	@Pickman Gallery			
+sq.public_knowledge	@Boston Public Library			
+sq.pull_the_plug	Goodneighbor			GUESS
+sq.short_stories	Diamond City			
+sq.special_delivery	Diamond City			
+sq.story_of_the_century	Diamond City	after:mq.jewel_of_the_commonwealth	Piper (Logic.txt)	
+sq.the_big_dig	Goodneighbor			GUESS
+sq.the_devils_due	Goodneighbor			GUESS
+sq.the_disappearing_act	Diamond City	after:mq.unlikely_valentine	a Detective Case File (Logic.txt)	
+sq.the_gilded_grasshopper	@Old Corner Bookstore	after:mq.unlikely_valentine	a Detective Case File (Logic.txt)	
+sq.the_marowski_heist	Diamond City			GUESS
+sq.the_memory_den	Goodneighbor			
+sq.the_secret_of_cabot_house	@Cabot House			
+sq.the_silver_shroud	Goodneighbor	item:Silver Shroud Costume	the Silver Shroud Costume gate (Quest Items.txt)	
+sq.trouble_brewin	Goodneighbor			GUESS
+sq.vault_75	@Vault 75			
+sq.vault_81	Vault 81			
+sq.out_of_the_fire	Commonwealth	after:mq.the_first_step	a Minutemen radiant settlement	GUESS
+sq.returning_the_favor	Commonwealth	after:mq.the_first_step	a Minutemen radiant settlement	GUESS
+sq.sanctuary	Sanctuary Hills	after:mq.when_freedom_calls		
+sq.troubled_waters	Commonwealth	after:mq.the_first_step	a Minutemen settlement quest	GUESS
+sq.a_loose_end	Boston Airport	after:mq.blind_betrayal		GUESS
+sq.duty_or_dishonor	Boston Airport	after:mq.semper_invicta		GUESS
+sq.the_lost_patrol	Boston Airport	after:mq.semper_invicta		GUESS
+sq.boston_after_dark	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.mercer_safehouse	@Mercer Safehouse	after:mq.the_molecular_level	Logic.txt	
+sq.burning_cover	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.butchers_bill	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.butchers_bill_2	@Railroad HQ	after:sq.butchers_bill		GUESS
+sq.memory_interrupted	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.operation_ticonderoga	@Ticonderoga	after:mq.tradecraft		GUESS
+sq.to_the_mattresses	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.randolph_safehouse	@Railroad HQ	after:mq.tradecraft		GUESS
+sq.a_house_divided	The Institute	after:mq.mass_fusion	Logic.txt	
+sq.building_a_better_crop	The Institute	after:mq.institutionalized	Logic.txt	
+sq.plugging_a_leak	The Institute	after:mq.institutionalized		GUESS
+misc.art_appreciation	Diamond City			GUESS
+misc.atom_cats	@Atom Cats Garage			
+misc.botany_class	Diamond City			GUESS
+misc.the_combat_zone	@Combat Zone			
+misc.detective_case_files	Diamond City	after:mq.unlikely_valentine	Logic.txt	
+misc.diamond_citys_most_wanted_raiders	Diamond City			
+misc.diamond_citys_most_wanted_super_mutants	Diamond City			
+misc.diamond_citys_most_wanted_ghouls	Diamond City			
+misc.fallen_hero	Commonwealth			GUESS
+misc.find_the_treasures_of_jamaica_plain	@Jamaica Plain			
+misc.fly_fishing	Commonwealth			GUESS
+misc.galleria	@General Atomics Galleria			
+misc.giddyup_n_go	Commonwealth			GUESS
+misc.greet_the_dog	Sanctuary Hills	after:mq.out_of_time	Dogmeat at the Red Rocket	
+misc.gun_run	Commonwealth			GUESS
+misc.hazardous_material	Commonwealth			GUESS
+misc.home_plate	Diamond City			
+misc.maccready_for_action	Goodneighbor		the Third Rail	
+misc.meet_ness_at_the_crash_site	Commonwealth			GUESS
+misc.nuka_cola_needs	Commonwealth			GUESS
+misc.pool_cleaning	Commonwealth			GUESS
+misc.prep_school	@East Boston Preparatory School			
+misc.recruiting_hancock	Goodneighbor			
+misc.the_cleaner	Goodneighbor			GUESS
+misc.traffic_jam	Commonwealth			GUESS
+misc.vault_81_tour	Vault 81			
+misc.virgils_cure	The Glowing Sea	after:mq.the_glowing_sea	Virgil (Logic.txt)	
+misc.the_sight	Sanctuary Hills	after:mq.when_freedom_calls	Mama Murphy (Logic.txt)	
