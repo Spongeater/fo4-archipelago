@@ -27,17 +27,16 @@ unit FO4AP_ExportReferences;
 
 const
   // Story items to look up. Add editor IDs here; keys are also found by name below.
-  // MQ206 (QUST): finds the Railroad-member chip conversation (scenes and dialogue that check its stages).
-  TargetEDIDs = 'MQ205_CourserChip,MQ206CourserChipHolotape,MQ206';
+  // Phase 6h: Beryllium Agitator (Mass Fusion / Spoils of War), Green Paint (Painting the Town), the Silver
+  // Shroud costume (the item Kent asks for, and the outfit he gives back), FLL3 Turbopump Bearings (Last
+  // Voyage of the U.S.S. Constitution), and the rare junk of the Molecular Relay recipes.
+  TargetEDIDs = 'BoS303BerylliumAgitator,FFDiamondCity01GreenDONTPLACE,MS04_ShroudCostume,ClothesSilverShroud,' +
+    'MS11Turbopump,SensorModule,CircuitBoardMilitary,BiometricScanner';
   KeyNamePart = 'Kellogg';
-  // Fallout4.esm local form IDs (hex). 0B23F1: the Railroad scene where the player hands over the chip.
-  // 04A09F: Gunslinger01, to see which records place a perk on the perk chart (phase 6e/6f).
-  TargetForms = '0B23F1,04A09F';
-  // 0C9B16: Tinker Tom's terminal in the Old North Church (decodes the chip when the Railroad is hostile).
-  // 06E450: RR101_0600_01_DesdemonaStart, the scene whose "Start Scene" action starts the chip scene.
-  // 0B23F1: RR101_0600_01a_MQ206CourserChip, the chip scene itself (its phases and conditions).
-  // 04A09F / 04A0A9: Gunslinger ranks 1 and 2 in full (chart position fields, next-rank link, conditions).
-  DumpForms = '0C9B16,06E450,0B23F1,04A09F,04A0A9';
+  // Fallout4.esm local form IDs (hex) to look up as well.
+  TargetForms = '';
+  // Fallout4.esm records written out whole (none needed yet; fill after reading the first export).
+  DumpForms = '';
 
 var
   slOut: TStringList;
