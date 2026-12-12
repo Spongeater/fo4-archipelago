@@ -1,5 +1,7 @@
 #include "net/Client.h"
 
+#include "net/Status.h"
+
 #include "core/Paths.h"
 #include "core/Settings.h"
 #include "deliver/Inbox.h"
@@ -115,10 +117,17 @@ namespace net::Client
 				m_ap(a_uuid, kGame, a_settings.server, a_certStore, &m_itemNames)
 			{
 				m_ap.set_socket_connected_handler([] { REX::INFO("AP: socket connected"); });
-				m_ap.set_socket_error_handler([](const std::string& a_err) { REX::WARN("AP: socket error: {}", a_err); });
+				m_ap.set_socket_error_handler([](const std::string& a_err) {
+					REX::WARN("AP: socket error: {}", a_err);
+					Status::SetError(a_err);
+				});
 				m_ap.set_socket_disconnected_handler([this] {
 					REX::WARN("AP: disconnected; checks are kept and resent on reconnect");
 					m_verified = false;
+					const bool wasUp = Status::Get() == Status::State::kConnected || Status::Get() == Status::State::kWaiting;
+					// apclientpp reconnects by itself (1.5 s, doubling up to 15 s); tell the player once.
+					Status::Set(Status::State::kConnecting, {},
+						wasUp ? "Archipelago: connection lost, reconnecting. Checks are kept."sv : ""sv);
 				});
 				m_ap.set_room_info_handler([this] {
 					REX::INFO("AP: room info received, connecting as slot {}", m_settings.slot);
@@ -131,6 +140,8 @@ namespace net::Client
 						joined += (joined.empty() ? "" : ", ") + e;
 					}
 					REX::ERROR("AP: slot refused: {}", joined);
+					Status::Set(Status::State::kRefused, "Reason: " + joined,
+						"Archipelago: the server refused the slot (" + joined + "). Check FO4Archipelago.ini, then Reconnect in the MCM.");
 				});
 				m_ap.set_items_received_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnItems(a_items); });
 				m_ap.set_location_info_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnLocationInfo(a_items); });
@@ -164,7 +175,11 @@ namespace net::Client
 					}
 				}
 
-				if (m_ap.get_state() != APClient::State::SLOT_CONNECTED || !gameReady) {
+				if (m_ap.get_state() != APClient::State::SLOT_CONNECTED) {
+					return;
+				}
+				if (!gameReady) {
+					Status::Set(Status::State::kWaiting);
 					return;
 				}
 				if (!m_verified) {
@@ -184,6 +199,7 @@ namespace net::Client
 						deliver::Inbox::SetOpen(true);  // under g_lock, so a load cannot slip in between
 					}
 					REX::INFO("AP: item delivery open, {} item(s) received from the server", deliver::Inbox::Size());
+					Status::Set(Status::State::kConnected, {}, "Archipelago: connected as " + m_ap.get_slot());
 					SendAll();
 				} else if (!fresh.empty()) {
 					Send(fresh);
@@ -247,7 +263,7 @@ namespace net::Client
 				if (saved->seed == now.seed && saved->slot == now.slot) {
 					return true;
 				}
-				if (core::Settings::Get().debugMode) {
+				if (core::Settings::DebugMode()) {
 					// Item delivery is still closed here, so resetting the index cannot race a delivery.
 					REX::WARN("AP: debug mode: this save belonged to seed {} slot {}; rebinding it to seed {} slot {} and delivering items from #0 again",
 						saved->seed, saved->slot, now.seed, now.slot);
@@ -259,6 +275,8 @@ namespace net::Client
 					m_blockedSeed = now.seed + "/" + now.slot;
 					REX::ERROR("AP: this save belongs to seed {} slot {}, but the server is seed {} slot {}. Not sending checks or delivering items.",
 						saved->seed, saved->slot, now.seed, now.slot);
+					Status::Set(Status::State::kWrongSeed, std::format("This save belongs to slot {} of another seed.", saved->slot),
+						"Archipelago: this save belongs to another seed or slot. Nothing is sent or received.");
 				}
 				return false;
 			}
@@ -445,12 +463,17 @@ namespace net::Client
 		const auto& settings = core::Settings::Get();
 		if (settings.server.empty()) {
 			REX::INFO("AP: no server configured; offline (checks are kept for later)");
+			Status::Set(Status::State::kOffline);
 			return;
 		}
 		if (settings.slot.empty()) {
 			REX::ERROR("AP: sServer is set but sSlot is empty; offline");
+			Status::Set(Status::State::kOffline);
+			Status::SetError("sSlot is empty in FO4Archipelago.ini");
 			return;
 		}
+		Status::Set(Status::State::kConnecting);
+		Status::SetError({});
 		g_thread = std::jthread(Run);
 	}
 
@@ -460,6 +483,25 @@ namespace net::Client
 			g_thread.request_stop();
 			g_thread.join();
 		}
+	}
+
+	void Reconnect()
+	{
+		// One reconnect at a time: a second press while the first still runs is ignored.
+		static std::mutex busy;
+		std::unique_lock  lock(busy, std::try_to_lock);
+		if (!lock.owns_lock()) {
+			return;
+		}
+		REX::INFO("AP: reconnect requested; reloading the INI");
+		Stop();
+		core::Settings::Load();  // safe now: the network thread has ended
+		{
+			std::scoped_lock state(g_lock);
+			g_gameChanged = true;  // the new session verifies the loaded save and resends every check
+			deliver::Inbox::SetOpen(false);  // the INI may name another slot: no delivery until verified again
+		}
+		Start();
 	}
 
 	void OnCheck(std::string_view a_key)

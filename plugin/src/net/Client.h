@@ -8,6 +8,10 @@ namespace net::Client
 	void Start();
 	void Stop();
 
+	// Drop the connection, re-read FO4Archipelago.ini and connect again (the MCM button). Any thread but the
+	// network thread; blocks until the old connection is closed.
+	void Reconnect();
+
 	// CheckQueue sink: a new check fired (any thread).
 	void OnCheck(std::string_view a_key);
 

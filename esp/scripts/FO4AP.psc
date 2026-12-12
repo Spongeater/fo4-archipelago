@@ -54,3 +54,13 @@ int[] Function TakeCompanionActions() native global
 ; Unique weapons the DLL has delivered, to build now: flat list form (leveled list or weapon), mod list count,
 ; FormList IDs..., mod count, ObjectMod IDs..., then the next weapon. Taking them empties the queue.
 int[] Function TakePendingUniques() native global
+
+; MCM panel. Several lines on the connection: state, server, slot, checks found, items received, last error.
+string Function GetStatusText() native global
+
+; Drop the connection, re-read FO4Archipelago.ini and connect again. Returns at once; the DLL reports the result.
+Function Reconnect() native global
+
+; [Debug] bDebugMode of FO4Archipelago.ini. SetDebugMode also writes it to the INI.
+bool Function GetDebugMode() native global
+Function SetDebugMode(bool abOn) native global

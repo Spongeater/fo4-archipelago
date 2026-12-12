@@ -11,7 +11,8 @@ namespace core::Settings
 	namespace
 	{
 		// Anonymous namespace = file-private, like a GDScript var nobody else can see.
-		Values g_values;
+		Values            g_values;
+		std::atomic<bool> g_debugMode{ false };  // atomic: read on the network thread, set from the MCM
 
 		constexpr auto kIniPath = "Data/F4SE/Plugins/FO4Archipelago.ini"sv;
 
@@ -70,9 +71,9 @@ namespace core::Settings
 		REX::INFO("Settings: [Archipelago] sServer={} sSlot={} sPassword={}",
 			g_values.server, g_values.slot, g_values.password.empty() ? "(empty)" : "(set)");
 
-		g_values.debugMode = ini.GetBoolValue("Debug", "bDebugMode", false);
-		REX::INFO("Settings: [Debug] bDebugMode={}", g_values.debugMode);
-		if (g_values.debugMode) {
+		g_debugMode = ini.GetBoolValue("Debug", "bDebugMode", false);
+		REX::INFO("Settings: [Debug] bDebugMode={}", g_debugMode.load());
+		if (g_debugMode) {
 			REX::WARN("Settings: debug mode is on; a save bound to another seed will be rebound to the server's seed");
 		}
 	}
@@ -80,5 +81,28 @@ namespace core::Settings
 	const Values& Get()
 	{
 		return g_values;
+	}
+
+	bool DebugMode()
+	{
+		return g_debugMode;
+	}
+
+	void SetDebugMode(bool a_on)
+	{
+		g_debugMode = a_on;
+		REX::INFO("Settings: debug mode {} (from the MCM)", a_on ? "on" : "off");
+		// Keep the file in step so the choice survives a restart. Load first: SaveFile rewrites the whole file.
+		CSimpleIniA ini;
+		ini.SetUnicode();
+		const std::string path{ kIniPath };
+		if (std::filesystem::exists(path) && ini.LoadFile(path.c_str()) < 0) {
+			REX::ERROR("Settings: could not read {}; debug mode not saved", path);
+			return;
+		}
+		ini.SetBoolValue("Debug", "bDebugMode", a_on);
+		if (ini.SaveFile(path.c_str()) < 0) {
+			REX::ERROR("Settings: could not write {}; debug mode not saved", path);
+		}
 	}
 }

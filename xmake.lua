@@ -73,4 +73,6 @@ target("FO4Archipelago", function()
     -- Papyrus shim: compiled scripts to Data/Scripts/, sources to Data/Scripts/Source/User/ for the CK.
     add_installfiles("build/papyrus/(*.pex)", { prefixdir = "Scripts" })
     add_installfiles("esp/scripts/(*.psc)", { prefixdir = "Scripts/Source/User" })
+    -- Mod Configuration Menu panel (needs the MCM mod; without it the file does nothing).
+    add_installfiles("mcm/(config.json)", { prefixdir = "MCM/Config/FO4Archipelago" })
 end)

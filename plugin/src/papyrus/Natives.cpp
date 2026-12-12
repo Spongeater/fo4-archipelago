@@ -1,5 +1,9 @@
 #include "papyrus/Natives.h"
 
+#include "core/Settings.h"
+#include "net/Client.h"
+#include "net/Status.h"
+
 #include "deliver/RecruitCompanionHandler.h"
 #include "deliver/SpawnActorHandler.h"
 #include "deliver/SpawnUniqueHandler.h"
@@ -140,6 +144,28 @@ namespace papyrus::Natives
 			return deliver::SpawnUniqueHandler::TakePending();
 		}
 
+		// MCM panel (MCM/Config/FO4Archipelago/config.json calls these through the shim quest).
+		std::string GetStatusText(std::monostate)
+		{
+			return net::Status::Text();
+		}
+
+		void Reconnect(std::monostate)
+		{
+			// Closing the old connection can take a moment: do it on a thread of its own, not the script VM's.
+			std::thread([] { net::Client::Reconnect(); }).detach();
+		}
+
+		bool GetDebugMode(std::monostate)
+		{
+			return core::Settings::DebugMode();
+		}
+
+		void SetDebugMode(std::monostate, bool a_on)
+		{
+			core::Settings::SetDebugMode(a_on);
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -162,6 +188,10 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "ReportHasBeenCompanion"sv, ReportHasBeenCompanion, true);
 			a_vm->BindNativeMethod(kScript, "TakeCompanionActions"sv, TakeCompanionActions, true);
 			a_vm->BindNativeMethod(kScript, "TakePendingUniques"sv, TakePendingUniques, true);
+			a_vm->BindNativeMethod(kScript, "GetStatusText"sv, GetStatusText, true);
+			a_vm->BindNativeMethod(kScript, "Reconnect"sv, Reconnect, true);
+			a_vm->BindNativeMethod(kScript, "GetDebugMode"sv, GetDebugMode, true);
+			a_vm->BindNativeMethod(kScript, "SetDebugMode"sv, SetDebugMode, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

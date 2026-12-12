@@ -6,6 +6,9 @@ Attached to the start-game-enabled quest FO4AP_ShimQuest in FO4Archipelago.esp.}
 int Property MarkerTimerID = 1 AutoReadOnly
 float Property MarkerPollSeconds = 5.0 AutoReadOnly
 
+; Read by the MCM debug switch (PropertyValueBool); kept in step with the DLL on every poll.
+bool Property MCM_DebugMode = false Auto
+
 int CountedQuestsRegistered = 0 ; how many counted quests have a remote OnStageSet registration (saved with the game)
 
 Event OnQuestInit()
@@ -24,6 +27,7 @@ Event OnTimer(int aiTimerID)
 		PollCompanions()
 		CompanionActions()
 		SpawnUniques()
+		MCM_DebugMode = FO4AP.GetDebugMode()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -254,6 +258,45 @@ EndFunction
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers
 ; Logs every map marker in the loaded area: is it visible on the map, can the player fast travel to it.
+;------------------------------------------------------------------------------------------------------------------
+; MCM panel (MCM/Config/FO4Archipelago/config.json). Buttons call these on the shim quest.
+;------------------------------------------------------------------------------------------------------------------
+
+Function MCM_ShowStatus()
+	Debug.MessageBox(FO4AP.GetStatusText())
+EndFunction
+
+Function MCM_Reconnect()
+	FO4AP.Reconnect()
+	Debug.Notification("Archipelago: reconnecting...")
+EndFunction
+
+; The switch passes its new value.
+Function MCM_SetDebugMode(bool abOn)
+	FO4AP.SetDebugMode(abOn)
+	MCM_DebugMode = abOn
+EndFunction
+
+; Bring the current companion and Dogmeat to the player, however they were recruited.
+Function MCM_TeleportCompanions()
+	FollowersScript followers = FollowersScript.GetScript()
+	Actor player = Game.GetPlayer()
+	int moved = 0
+	moved += TeleportToPlayer(followers.Companion.GetActorReference(), player)
+	moved += TeleportToPlayer(followers.DogmeatCompanion.GetActorReference(), player)
+	If moved == 0
+		Debug.Notification("No companion is following you.")
+	EndIf
+EndFunction
+
+int Function TeleportToPlayer(Actor akFollower, Actor akPlayer)
+	If !akFollower || akFollower.IsDead()
+		Return 0
+	EndIf
+	akFollower.MoveTo(akPlayer)
+	Return 1
+EndFunction
+
 Function TestMarkers()
 	Actor player = Game.GetPlayer()
 	Form mapMarker = Game.GetFormFromFile(0x00000010, "Fallout4.esm") ; the MapMarker static every marker uses
