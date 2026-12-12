@@ -317,6 +317,7 @@ namespace generated
 		{ "filler.cryo_mine", "Cryo Mine", 78, "add_form", "Fallout4.esm", 0x10C669, 2, "base", "", "", 0x000000, "" },
 		{ "filler.bottlecap_mine", "Bottlecap Mine", 79, "add_form", "Fallout4.esm", 0x10771F, 2, "base", "", "", 0x000000, "" },
 		{ "filler.nuke_mine", "Nuke Mine", 80, "add_form", "Fallout4.esm", 0x10A340, 1, "base", "", "", 0x000000, "" },
+		{ "filler.legendary_spawner_token", "Legendary Spawner Token", 346, "spawn_token", "FO4Archipelago.esp", 0x00C010, 1, "base", "", "", 0x000000, "legendary" },
 		{ "trap.deathclaw", "Deathclaw Trap", 81, "spawn_actor", "Fallout4.esm", 0x07533D, 1, "base", "", "", 0x000000, "" },
 		{ "trap.raiders", "Raider Trap", 82, "spawn_actor", "Fallout4.esm", 0x022E48, 3, "base", "", "", 0x000000, "" },
 		{ "trap.synths", "Synth Trap", 83, "spawn_actor", "Fallout4.esm", 0x0E6B42, 3, "base", "", "", 0x000000, "" },

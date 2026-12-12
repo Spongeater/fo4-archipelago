@@ -31,10 +31,15 @@ namespace deliver
 		if (it == m_forms.end()) {
 			return;
 		}
-		std::scoped_lock lock(s_lock);
-		s_pending.push_back(static_cast<std::int32_t>(it->second->GetFormID()));
-		s_pending.push_back(static_cast<std::int32_t>(a_row.count));
+		Enqueue(it->second, a_row.count);
 		REX::INFO("Trap: {} queued for the shim ({} x 0x{:08X})", a_row.name, a_row.count, it->second->GetFormID());
+	}
+
+	void SpawnActorHandler::Enqueue(RE::TESForm* a_form, std::int32_t a_count)
+	{
+		std::scoped_lock lock(s_lock);
+		s_pending.push_back(static_cast<std::int32_t>(a_form->GetFormID()));
+		s_pending.push_back(a_count);
 	}
 
 	std::vector<std::int32_t> SpawnActorHandler::TakePending()

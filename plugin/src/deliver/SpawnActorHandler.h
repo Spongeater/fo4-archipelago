@@ -25,6 +25,9 @@ namespace deliver
 		// For the Papyrus native (any thread): flat pairs form ID, count, ... and empties the queue.
 		static std::vector<std::int32_t> TakePending();
 
+		// Queue a spawn for the shim from elsewhere (a spent spawn_token). Any thread.
+		static void Enqueue(RE::TESForm* a_form, std::int32_t a_count);
+
 	private:
 		std::unordered_map<std::string_view, RE::TESForm*> m_forms;  // row key -> LVLN or NPC_
 

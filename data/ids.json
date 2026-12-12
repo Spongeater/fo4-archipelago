@@ -1581,7 +1581,8 @@
     "story.fll3_turbopump_bearings": 342,
     "story.relay_dish_component": 343,
     "story.beam_emitter_component": 344,
-    "story.control_console_component": 345
+    "story.control_console_component": 345,
+    "filler.legendary_spawner_token": 346
   },
   "retired": {
     "locations": {

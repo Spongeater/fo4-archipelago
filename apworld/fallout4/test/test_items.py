@@ -28,6 +28,12 @@ class TestItemPoolDefault(Fallout4TestBase):
         self.assertNotIn("magazine.youre_special", LINKED)
         self.assertNotIn("magazine.hot_rodder_01", LINKED)
 
+    def test_legendary_spawner_token_is_filler(self):
+        from ..data.generated import ITEMS
+        token = next(it for it in ITEMS if it["name"] == "Legendary Spawner Token")
+        self.assertEqual(token["classification"], "filler")
+        self.assertGreater(token["weight"], 0)
+
     def test_filler_is_varied(self):
         # Weighted picks over 80 filler rows: hundreds of slots should use many different rows.
         self.assertGreater(len({name for name in pool(self) if name in FILLER}), 20)

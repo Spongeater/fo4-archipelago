@@ -208,6 +208,24 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             gt.check_link({**token, "link": "bobblehead.none"}, locs)
 
+    def test_spawn_pools(self):
+        pools = [{"pool": "legendary", "spawns": [{"edid": "LCharRaiderLegendary", "form": "Fallout4.esm:0x184756"}]}]
+        text = gt.render_spawn_pools_cpp(pools)
+        self.assertIn('{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary" },', text)
+        token = {"key": "filler.t", "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010", "pool": "legendary"}}
+        gt.check_spawn_pools([token], pools)
+        with self.assertRaises(ValueError):
+            gt.check_spawn_pools([{**token, "handler": {**token["handler"], "pool": "nope"}}], pools)
+        for bad in ([{"pool": "a", "spawns": []}], pools + pools):  # empty, defined twice
+            with self.assertRaises(ValueError):
+                gt.render_spawn_pools_cpp(bad)
+        row = {"key": "filler.t", "name": "T", "kind": "item", "classification": "filler", "weight": 1,
+               "handler": token["handler"]}
+        self.assertIn('"spawn_token"', gt.render_items_cpp([row], {"items": {"filler.t": 1}}))
+        with self.assertRaises(ValueError):  # no pool
+            gt.render_items_cpp([{**row, "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010"}}],
+                                {"items": {"filler.t": 1}})
+
     def test_progressive_copies_slots_and_rank_table(self):
         item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",
                 "handler": {"kind": "progressive_perk", "form": "Fallout4.esm:0x04A09F"}}
