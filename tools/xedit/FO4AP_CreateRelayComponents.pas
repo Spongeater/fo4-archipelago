@@ -9,7 +9,8 @@
 
   Each component is a copy of the junk it replaces (same look), with no weight, no value, no scrap components
   and no keywords. The winning copy of each recipe (for example UFO4P's) is overridden; one of the component is
-  needed. Running it twice changes nothing more.
+  needed. Running it again changes nothing more, except that it repairs a component link stored with the
+  load-order index instead of the plugin's own index (an earlier version wrote that).
 
   Use: copy this file into FO4Edit's "Edit Scripts" folder. Load all plugins including FO4Archipelago.esp,
   right-click anywhere > Apply Script > FO4AP_CreateRelayComponents, save FO4Archipelago.esp (close FO4Edit
@@ -89,8 +90,8 @@ end;
 
 procedure SwapComponent(recipeID, junkID, newID: integer; edid, fullName: string);
 var
-  junk, comp, recipe, comps, entry: IInterface;
-  i: integer;
+  junk, comp, recipe, comps, entry, linked: IInterface;
+  i, fileID: integer;
   found: boolean;
 begin
   junk := OwnRecord(master, junkID);
@@ -109,23 +110,25 @@ begin
   end;
   recipe := OverrideInEsp(recipe);
   comps := ElementByName(recipe, 'FVPA - Components');
+  // Form IDs inside a record are stored relative to that plugin's master list (ours: index = master count),
+  // not as load-order IDs, so convert before writing.
+  fileID := LoadOrderFormIDtoFileFormID(GetFile(recipe), GetLoadOrderFormID(comp));
   found := False;
   for i := 0 to Pred(ElementCount(comps)) do begin
     entry := ElementByIndex(comps, i);
-    if GetElementNativeValues(entry, 'Component') = GetLoadOrderFormID(comp) then begin
+    linked := LinksTo(ElementByName(entry, 'Component'));
+    if not (Equals(linked, junk) or Equals(linked, comp)) then Continue;
+    found := True;
+    if Equals(linked, comp) and (GetElementNativeValues(entry, 'Component') = fileID) then begin
       AddMessage('FO4AP: ' + EditorID(recipe) + ' already uses ' + edid);
-      found := True;
       Break;
     end;
-    if GetElementNativeValues(entry, 'Component') = GetLoadOrderFormID(junk) then begin
-      SetElementNativeValues(entry, 'Component', GetLoadOrderFormID(comp));
-      SetElementNativeValues(entry, 'Count', 1);
-      AddMessage('FO4AP: ' + EditorID(recipe) + ': ' + EditorID(junk) + ' -> ' + GetElementEditValues(entry, 'Component') +
-        ' x' + GetElementEditValues(entry, 'Count'));
-      Inc(swapped);
-      found := True;
-      Break;
-    end;
+    SetElementNativeValues(entry, 'Component', fileID);
+    SetElementNativeValues(entry, 'Count', 1);
+    AddMessage('FO4AP: ' + EditorID(recipe) + ': component -> ' + GetElementEditValues(entry, 'Component') +
+      ' x' + GetElementEditValues(entry, 'Count') + ' (stored as ' + IntToHex(fileID, 8) + ')');
+    Inc(swapped);
+    Break;
   end;
   if not found then begin
     AddMessage('FO4AP: ' + EditorID(recipe) + ' has no ' + EditorID(junk) + ' component');

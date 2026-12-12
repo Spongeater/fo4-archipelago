@@ -1,0 +1,107 @@
+"""FO4Archipelago.esp after FO4AP_ApplyStoryGates and FO4AP_CreateRelayComponents (phases 6d and 6h).
+
+Reads the saved plugin (tools/plugin_file.py). The lists below mirror the gates in the xEdit scripts.
+"""
+
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # tools/ on the import path
+import plugin_file  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+ESP = ROOT / "esp" / "FO4Archipelago.esp"
+GET_ITEM_COUNT = 47   # condition function index of GetItemCount
+PLAYER_REF = 0x14
+RUN_ON_REFERENCE = 2
+
+AGITATOR, GREEN_PAINT, SHROUD_TOKEN = 0x09A5D1, 0x01D95C, 0x03450A
+# (record type, Fallout4.esm local ID, item): a GetItemCount(item) >= 1 on PlayerRef condition must be there.
+INFO_GATES = [("INFO", 0x02A510, SHROUD_TOKEN),  # Kent: "There she is! ... The Silver Shroud costume herself."
+              ("INFO", 0x15D2D9, AGITATOR),      # Ingram's greeting after Mass Fusion (Spoils of War)
+              ("INFO", 0x162A3F, AGITATOR),      # "I was able to keep the Institute from getting ... the Agitator."
+              ("INFO", 0x192E39, AGITATOR)]      # "Doctor Filmore..." (Institute's Mass Fusion)
+WALL_MESSAGE = 0x01DB75                          # Painting the Town: the Wall's menu
+# (recipe, junk it needed, our component)
+RELAY = [(0x0CEA7A, 0x1ACC8E, 0x00C001), (0x0CEA6F, 0x154AD2, 0x00C002), (0x0CEA7B, 0x154AD3, 0x00C003)]
+
+
+def conditions(subs: list[tuple[str, bytes]]) -> list[dict]:
+    out = []
+    for kind, data in subs:
+        if kind != "CTDA":
+            continue
+        ctype, value, function, param1, _param2, run_on, reference = struct.unpack_from("<B3xfH2xIIII", data)
+        out.append({"type": ctype, "value": value, "function": function, "param1": param1, "run_on": run_on,
+                    "reference": reference})
+    return out
+
+
+def is_gate(cond: dict, item_form_id: int) -> bool:
+    return (cond["function"] == GET_ITEM_COUNT and cond["param1"] == item_form_id and cond["type"] & 0xE0 == 0x60
+            and cond["value"] == 1.0 and cond["run_on"] == RUN_ON_REFERENCE and cond["reference"] == PLAYER_REF)
+
+
+class StoryGatesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.esp = plugin_file.Plugin(ESP)
+
+    def subrecords(self, kind: str, local_id: int) -> list[tuple[str, bytes]]:
+        subs = self.esp.records.get((kind, self.esp.form_id("Fallout4.esm", local_id)))
+        self.assertIsNotNone(subs, f"{kind} {local_id:06X}: no override in the ESP; run FO4AP_ApplyStoryGates")
+        return subs
+
+    def test_dialogue_gates(self):
+        for kind, local_id, item in INFO_GATES:
+            conds = conditions(self.subrecords(kind, local_id))
+            gate = self.esp.form_id("Fallout4.esm", item)
+            self.assertTrue(is_gate(conds[-1], gate), f"{kind} {local_id:06X}: last condition is not the gate")
+            # The condition before the gate joins it with AND (bit 0 of type = OR).
+            self.assertEqual(conds[-2]["type"] & 1, 0, f"{kind} {local_id:06X}: OR flag left before the gate")
+
+    def test_every_wall_colour_needs_green_paint(self):
+        subs = self.subrecords("MESG", WALL_MESSAGE)
+        buttons, current = [], None
+        for kind, data in subs:  # each menu button starts with its text (ITXT); its conditions follow
+            if kind == "ITXT":
+                current = []
+                buttons.append(current)
+            elif kind == "CTDA" and current is not None:
+                current.append((kind, data))
+        self.assertEqual(len(buttons), 3 + 1)  # green, blue, yellow, and leave
+        green = self.esp.form_id("Fallout4.esm", GREEN_PAINT)
+        painted = [b for b in buttons if b]
+        self.assertEqual(len(painted), 3)
+        for button in painted:
+            self.assertTrue(any(is_gate(c, green) for c in conditions(button)))
+
+
+class RelayComponentsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.esp = plugin_file.Plugin(ESP)
+        cls.own = len(cls.esp.masters) << 24  # our own records' top byte
+
+    def test_components_are_weightless(self):
+        for _, _, local in RELAY:
+            rec = self.esp.records.get(("MISC", self.own | local))
+            self.assertIsNotNone(rec, f"{local:06X}: missing; run FO4AP_CreateRelayComponents")
+            data = dict(rec)
+            value, weight = struct.unpack_from("<if", data["DATA"])
+            self.assertEqual((value, weight), (0, 0.0))
+            self.assertNotIn("CVPA", data)  # cannot be scrapped into junk
+            self.assertTrue(data["FULL"].startswith(b"AP: "))
+
+    def test_recipes_use_the_components(self):
+        for recipe, junk, local in RELAY:
+            fvpa = dict(self.esp.record("COBJ", "Fallout4.esm", recipe))["FVPA"]
+            parts = dict(struct.unpack_from("<II", fvpa, i) for i in range(0, len(fvpa), 8))
+            self.assertEqual(parts.get(self.own | local), 1, f"{recipe:06X}: needs one component")
+            self.assertNotIn(self.esp.form_id("Fallout4.esm", junk), parts, f"{recipe:06X}: still needs the junk")
+
+
+if __name__ == "__main__":
+    unittest.main()
