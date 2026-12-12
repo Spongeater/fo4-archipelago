@@ -27,16 +27,15 @@ unit FO4AP_ExportReferences;
 
 const
   // Story items to look up. Add editor IDs here; keys are also found by name below.
-  // Phase 6h: Beryllium Agitator (Mass Fusion / Spoils of War), Green Paint (Painting the Town), the Silver
-  // Shroud costume (the item Kent asks for, and the outfit he gives back), FLL3 Turbopump Bearings (Last
-  // Voyage of the U.S.S. Constitution), and the rare junk of the Molecular Relay recipes.
-  TargetEDIDs = 'BoS303BerylliumAgitator,FFDiamondCity01GreenDONTPLACE,MS04_ShroudCostume,ClothesSilverShroud,' +
-    'MS11Turbopump,SensorModule,CircuitBoardMilitary,BiometricScanner';
+  // Phase 6h, second pass: what refers to the quests that hand over the Beryllium Agitator (BoS303 = Spoils of
+  // War and the Mass Fusion mission, InstMassFusion = the Institute's Mass Fusion) and to The Silver Shroud (MS04),
+  // to find where the agitator is handed over and which item is the costume Kent asks for.
+  TargetEDIDs = 'BoS303,InstMassFusion,MS04';
   KeyNamePart = 'Kellogg';
   // Fallout4.esm local form IDs (hex) to look up as well.
   TargetForms = '';
-  // Fallout4.esm records written out whole (none needed yet; fill after reading the first export).
-  DumpForms = '';
+  // Written out whole: MS04 (its aliases name the costume) and InstMassFusion.
+  DumpForms = '027556,15BD39';
 
 var
   slOut: TStringList;
