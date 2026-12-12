@@ -14,7 +14,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -35,7 +35,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -53,7 +53,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -71,7 +71,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -92,7 +92,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -110,7 +110,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -128,7 +128,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -149,7 +149,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -167,7 +167,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -185,7 +185,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -203,8 +203,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "started:mq.the_nuclear_option_brotherhood|started:mq.the_nuclear_option_minutemen|started:mq.the_nuclear_option_railroad"
+        ]
       },
       "exclusive_to": [
         "brotherhood",
@@ -231,7 +233,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -253,8 +255,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "item:FLL3 Turbopump Bearings"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -274,7 +278,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -304,7 +308,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -322,7 +326,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -340,8 +344,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "item:Green Paint"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -361,7 +367,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -391,7 +397,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -412,7 +418,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -442,7 +448,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -460,7 +466,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -478,8 +484,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "after:mq.jewel_of_the_commonwealth"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -500,7 +508,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -518,7 +526,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -536,8 +544,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "after:mq.unlikely_valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -554,8 +564,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.unlikely_valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -572,7 +584,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -590,7 +602,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -609,7 +621,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -630,8 +642,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Goodneighbor",
+        "requires": [
+          "item:Silver Shroud Costume"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -648,7 +662,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -669,7 +683,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -688,7 +702,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Vault 81",
         "requires": []
       },
       "exclusive_to": [],
@@ -706,8 +720,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.the_first_step"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -734,8 +750,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.the_first_step"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -760,8 +778,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Sanctuary Hills",
+        "requires": [
+          "after:mq.when_freedom_calls"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -785,8 +805,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.the_first_step"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -813,8 +835,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.liberty_reprimed"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -848,8 +872,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.semper_invicta"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -885,8 +911,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.semper_invicta"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -910,8 +938,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -938,8 +968,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "East Boston",
+        "requires": [
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -963,8 +995,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -983,8 +1017,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1008,8 +1044,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:sq.butchers_bill"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1033,8 +1071,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1058,8 +1098,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Cambridge",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1086,8 +1128,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1110,8 +1154,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tradecraft"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1136,8 +1182,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.mass_fusion"
+        ]
       },
       "exclusive_to": [
         "institute"
@@ -1161,8 +1209,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.institutionalized"
+        ]
       },
       "exclusive_to": [
         "institute"
@@ -1186,8 +1236,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.institutionalized"
+        ]
       },
       "exclusive_to": [
         "institute"

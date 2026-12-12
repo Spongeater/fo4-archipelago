@@ -15,7 +15,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -36,7 +36,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -64,7 +64,7 @@
         "count": 5
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],

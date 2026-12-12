@@ -19,6 +19,7 @@ Both outputs carry the same DATA_HASH so the DLL can tell when the apworld diffe
 from __future__ import annotations
 
 import argparse
+import csv
 import functools
 import hashlib
 import json
@@ -48,6 +49,14 @@ HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "sto
                  "recruit_companion", "spawn_unique"}  # kinds the DLL has a delivery handler for
 CLASSIFICATIONS = {"progression", "useful", "filler", "trap"}  # names of Archipelago's ItemClassification flags
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}  # collectible actor_value
+REGIONS_FILE = Path("data/regions/regions.tsv")  # region names and levels (hand-made)
+LEVELS_FILE = Path("data/logic/levels.json")      # k(N): checks needed before "Reached Level N"
+# logic.requires entries: comma-free tokens, "a|b" = a or b. Prefixed tokens take a key or a name after the colon.
+REQUIRE_WORDS = {"kelloggs_key", "any_companion", "no_level", "relay_components"}
+REQUIRE_PREFIXES = {"after", "started", "item", "companion"}
+# Requirements whose items arrive later in 6h (part 3): accepted now, met automatically until the items exist.
+PENDING_REQUIREMENTS = {"relay_components", "item:Beryllium Agitator", "item:Green Paint", "item:Silver Shroud Costume",
+                        "item:FLL3 Turbopump Bearings"}
 
 
 def cpp_str(s: str) -> str:
@@ -415,12 +424,72 @@ namespace generated
 """
 
 
-def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str) -> str:
-    locs = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "locations", r["key"]),
-             "category": r["category"], "dlc": r.get("dlc", "base"), "exclusive_to": r.get("exclusive_to", []),
-             "other_factions": r.get("other_factions", []),
-             "goal_for": r.get("goal_for", []),
-             "tier": r.get("tier", 0)} for r in locations]  # tier: place in a counted series, 0 if none
+def read_regions(root: Path) -> dict[str, int]:
+    """data/regions/regions.tsv -> {region: level}, in file order."""
+    lines = [l for l in (root / REGIONS_FILE).read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    rows = list(csv.DictReader(lines, delimiter="\t"))
+    return {r["region"]: int(r["level"]) for r in rows}
+
+
+def read_levels(root: Path) -> dict[int, int]:
+    """data/logic/levels.json -> {level: checks needed}."""
+    doc = json.loads((root / LEVELS_FILE).read_text(encoding="utf-8"))
+    return {int(level): int(k) for level, k in doc["checks"].items()}
+
+
+def check_requires(row: dict, keys: set[str], item_names: set[str]) -> None:
+    for entry in row["logic"].get("requires", []):
+        alternatives = entry.split("|")
+        if "no_level" in alternatives and len(alternatives) > 1:
+            raise ValueError(f"{row['key']}: no_level cannot be part of an a|b alternative")
+        for token in alternatives:
+            prefix, colon, value = token.partition(":")
+            if not colon:
+                if token not in REQUIRE_WORDS:
+                    raise ValueError(f"{row['key']}: unknown requirement {token!r}")
+                continue
+            if prefix not in REQUIRE_PREFIXES:
+                raise ValueError(f"{row['key']}: unknown requirement {token!r}")
+            if prefix in ("after", "started") and value not in keys:
+                raise ValueError(f"{row['key']}: {token!r} names no location key")
+            if prefix == "item" and value not in item_names and token not in PENDING_REQUIREMENTS:
+                raise ValueError(f"{row['key']}: {token!r} names no item")
+            if prefix == "companion" and f"Companion: {value}" not in item_names:
+                raise ValueError(f"{row['key']}: {token!r} names no companion item")
+
+
+def level_gate(row: dict, regions: dict[str, int]) -> tuple[int, bool]:
+    """(level, glitchable) for a location. Perk slots open at their rank's level and level checks at theirs: those
+    are hard limits. Everything else waits for its region's level, which the glitch item may skip (see rules.py).
+    no_level in requires drops the region level."""
+    region = row["logic"]["region"]
+    if region not in regions:
+        raise ValueError(f"{row['key']}: region {region!r} is not in {REGIONS_FILE}")
+    if row["category"] == "perk_rank":
+        return max(1, int(row.get("level", 0))), False
+    if row["rule"]["kind"] == "level_reached":
+        return int(row["rule"]["level"]), False
+    if "no_level" in row["logic"].get("requires", []):
+        return 1, False
+    return max(1, regions[region]), True
+
+
+def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str,
+              regions: dict[str, int] | None = None, levels: dict[int, int] | None = None) -> str:
+    regions = regions or {"Commonwealth": 1}
+    locs = []
+    for r in locations:
+        r = {**r, "logic": r.get("logic") or {"region": "Commonwealth", "requires": []}}
+        level, glitchable = level_gate(r, regions)
+        locs.append({"key": r["key"], "name": r["name"], "id": ap_id(registry, "locations", r["key"]),
+                     "category": r["category"], "dlc": r.get("dlc", "base"), "exclusive_to": r.get("exclusive_to", []),
+                     "other_factions": r.get("other_factions", []),
+                     "goal_for": r.get("goal_for", []),
+                     "tier": r.get("tier", 0),  # tier: place in a counted series, 0 if none
+                     # logic: region (a place), level (the "Reached Level N" it waits for; 1 = none), glitchable
+                     # (the glitch item may skip that level), requires (story gates; see rules.py)
+                     "region": r["logic"]["region"], "level": level, "glitchable": glitchable,
+                     "requires": [e for e in r["logic"].get("requires", []) if e != "no_level"]})
     # weight: relative chance when the apworld fills the pool with filler or traps; 0 = never picked at random.
     its = [{"key": r["key"], "name": r["name"], "id": ap_id(registry, "items", r["key"]),
             "dlc": r.get("dlc", "base"), "classification": r["classification"],
@@ -428,7 +497,12 @@ def render_py(locations: list[dict], items: list[dict], registry: dict, digest: 
             "link": r.get("link", ""),  # link: the location this item stands for (collectibles)
             "copies": r.get("copies", {})} for r in items]  # copies: progressive items, {dlc: copies in the pool}
     lines = ["# GENERATED by tools/gen_tables.py from data/. Do not edit by hand.", "",
-             f"DATA_HASH = {digest!r}", "", "LOCATIONS = ["]
+             f"DATA_HASH = {digest!r}", "",
+             "# Region -> level (data/regions/regions.tsv)", f"REGIONS = {regions!r}", "",
+             "# Level -> checks of a lower level that must be reachable before \"Reached Level N\" (data/logic/levels.json)",
+             f"LEVEL_CHECKS = {levels or {}!r}", "",
+             "# Requirements met automatically until their items exist (later in phase 6h)",
+             f"PENDING_REQUIREMENTS = {sorted(PENDING_REQUIREMENTS)!r}", "", "LOCATIONS = ["]
     lines += [f"    {loc!r}," for loc in locs]
     lines += ["]", "", "ITEMS = ["]
     lines += [f"    {it!r}," for it in its]
@@ -519,11 +593,19 @@ def render_all(root: Path) -> dict[Path, str]:
     by_key = {r["key"]: r for r in locations}
     for r in items:
         check_link(r, by_key)
+    regions, levels = read_regions(root), read_levels(root)
+    item_names = {r["name"] for r in items}
+    for r in locations:
+        if r.get("logic"):
+            check_requires(r, set(by_key), item_names)
+            gate, _ = level_gate(r, regions)
+            if gate > 1 and gate not in levels:
+                raise ValueError(f"{r['key']}: level {gate} has no entry in {LEVELS_FILE}")
     digest = data_hash(locations, items, registry)
     return {OUT_CPP: render_cpp(locations, registry, digest),
             OUT_ITEMS_CPP: render_items_cpp(items, registry, ranks),
             OUT_COUNTERS_CPP: render_counters_cpp(datafiles.counter_sources(root)),
-            OUT_PY: render_py(locations, items, registry, digest),
+            OUT_PY: render_py(locations, items, registry, digest, regions, levels),
             OUT_PERK_SLOTS: render_perk_slots(ranks),
             OUT_PLACEMENT_FORMS: render_placement_forms(locations)}
 

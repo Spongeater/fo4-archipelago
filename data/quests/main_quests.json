@@ -14,7 +14,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Year 2077",
         "requires": []
       },
       "exclusive_to": [],
@@ -33,8 +33,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Sanctuary Hills",
+        "requires": [
+          "after:mq.war_never_changes"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -51,8 +53,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "after:mq.out_of_time"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -69,8 +73,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.jewel_of_the_commonwealth"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -87,8 +93,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "after:mq.unlikely_valentine",
+          "kelloggs_key"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -105,8 +114,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Western Commonwealth",
+        "requires": [
+          "after:mq.getting_a_clue",
+          "kelloggs_key"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -123,8 +135,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Goodneighbor",
+        "requires": [
+          "after:mq.reunions"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -142,8 +156,10 @@
         "stage": 1100
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Goodneighbor",
+        "requires": [
+          "after:mq.reunions"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -161,8 +177,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Glowing Sea",
+        "requires": [
+          "after:mq.dangerous_minds",
+          "no_level"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -179,8 +198,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Cambridge",
+        "requires": [
+          "after:mq.the_glowing_sea"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -197,8 +218,12 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.hunter_hunted",
+          "item:Courser Chip",
+          "relay_components"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -215,8 +240,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -233,8 +260,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Concord",
+        "requires": [
+          "after:mq.out_of_time"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -252,8 +281,10 @@
         "stage": 500
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "North Commonwealth",
+        "requires": [
+          "after:mq.when_freedom_calls"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -279,8 +310,10 @@
         "stage": 650
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "South Boston",
+        "requires": [
+          "after:mq.the_first_step"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -305,8 +338,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "South Boston",
+        "requires": [
+          "after:mq.taking_independence"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -330,8 +365,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -356,8 +393,12 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.institutionalized",
+          "after:mq.inside_job",
+          "after:mq.banished_from_the_institute"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -376,8 +417,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.old_guns"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -402,8 +445,10 @@
         "stage": 450
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "South Boston",
+        "requires": [
+          "after:mq.old_guns"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -423,8 +468,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.form_ranks"
+        ]
       },
       "exclusive_to": [
         "minutemen"
@@ -447,8 +494,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.reunions"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -473,8 +522,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Cambridge",
+        "requires": [
+          "after:mq.reunions"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -498,8 +549,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Western Commonwealth",
+        "requires": [
+          "after:mq.fire_support"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -523,8 +576,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.call_to_arms"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -548,8 +603,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.semper_invicta",
+          "after:mq.reunions"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -573,8 +631,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.shadow_of_steel"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -598,8 +658,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.tour_of_duty"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -623,8 +685,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.show_no_mercy",
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -643,8 +708,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.show_no_mercy",
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -663,8 +731,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.from_within",
+          "after:mq.outside_the_wire"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -683,8 +754,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "North Commonwealth",
+        "requires": [
+          "after:mq.liberty_reprimed"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -703,8 +776,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.blind_betrayal"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -723,8 +798,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.tactical_thinking",
+          "item:Beryllium Agitator"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -744,8 +822,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.spoils_of_war"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -764,8 +844,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.ad_victoriam"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -785,8 +867,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.the_nuclear_option_brotherhood"
+        ]
       },
       "exclusive_to": [
         "brotherhood"
@@ -809,7 +893,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [
@@ -834,8 +918,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.road_to_freedom"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -859,8 +945,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.tradecraft",
+          "after:mq.the_molecular_level"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -880,8 +969,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "East Boston",
+        "requires": [
+          "after:mq.institutionalized"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -905,8 +996,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "East Boston",
+        "requires": [
+          "after:mq.synth_retention"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -931,8 +1024,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.the_battle_of_bunker_hill"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -956,8 +1051,11 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.mankind_redefined",
+          "item:Beryllium Agitator"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -980,8 +1078,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.mass_fusion"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -1004,8 +1104,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.pinned"
+        ]
       },
       "exclusive_to": [
         "institute",
@@ -1028,8 +1130,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.underground_undercover"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1048,8 +1152,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.precipice_of_war"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1068,8 +1174,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.rockets_red_glare"
+        ]
       },
       "exclusive_to": [
         "railroad"
@@ -1092,8 +1200,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.institutionalized"
+        ]
       },
       "exclusive_to": [
         "brotherhood",
@@ -1261,8 +1371,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston",
+        "requires": [
+          "after:mq.powering_up"
+        ]
       },
       "exclusive_to": [
         "institute"
@@ -1284,8 +1396,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Boston Airport",
+        "requires": [
+          "after:mq.end_of_the_line"
+        ]
       },
       "exclusive_to": [
         "institute"
@@ -1307,8 +1421,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Institute",
+        "requires": [
+          "after:mq.airship_down"
+        ]
       },
       "exclusive_to": [
         "institute"

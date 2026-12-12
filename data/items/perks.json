@@ -175,7 +175,7 @@
       "key": "perk.locksmith",
       "name": "Progressive Locksmith",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x0523FF",

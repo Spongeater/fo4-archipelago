@@ -14,7 +14,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -35,7 +35,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -53,7 +53,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -74,7 +74,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -107,8 +107,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Diamond City",
+        "requires": [
+          "after:mq.unlikely_valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -137,7 +139,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -155,7 +157,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -173,7 +175,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -191,7 +193,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -212,7 +214,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -242,7 +244,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -263,7 +265,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -296,7 +298,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -329,8 +331,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Sanctuary Hills",
+        "requires": [
+          "after:mq.out_of_time"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -351,7 +355,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -381,7 +385,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -399,7 +403,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -420,7 +424,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -453,7 +457,7 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -483,7 +487,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -501,7 +505,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -519,7 +523,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -537,7 +541,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -555,7 +559,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -573,7 +577,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -591,7 +595,7 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Vault 81",
         "requires": []
       },
       "exclusive_to": [],
@@ -612,8 +616,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Glowing Sea",
+        "requires": [
+          "after:mq.the_glowing_sea"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -631,8 +637,10 @@
         "kind": "quest_completed"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Sanctuary Hills",
+        "requires": [
+          "after:mq.when_freedom_calls"
+        ]
       },
       "exclusive_to": [
         "minutemen"

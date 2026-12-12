@@ -16,7 +16,9 @@
       },
       "logic": {
         "region": "Sanctuary Hills",
-        "requires": []
+        "requires": [
+          "companion:Dogmeat"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -35,7 +37,9 @@
       },
       "logic": {
         "region": "Sanctuary Hills",
-        "requires": []
+        "requires": [
+          "companion:Codsworth"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -54,7 +58,9 @@
       },
       "logic": {
         "region": "Concord",
-        "requires": []
+        "requires": [
+          "companion:Preston Garvey"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -73,7 +79,9 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "companion:Piper"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -92,7 +100,9 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "companion:Nick Valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -111,7 +121,9 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "companion:Cait"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -137,7 +149,9 @@
       },
       "logic": {
         "region": "Vault 81",
-        "requires": []
+        "requires": [
+          "companion:Curie"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -156,7 +170,9 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "companion:Paladin Danse"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -175,7 +191,9 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "companion:Deacon"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -194,7 +212,9 @@
       },
       "logic": {
         "region": "Goodneighbor",
-        "requires": []
+        "requires": [
+          "companion:Hancock"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -213,7 +233,9 @@
       },
       "logic": {
         "region": "Goodneighbor",
-        "requires": []
+        "requires": [
+          "companion:MacCready"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -232,7 +254,9 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "companion:Strong"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -251,7 +275,9 @@
       },
       "logic": {
         "region": "Salem",
-        "requires": []
+        "requires": [
+          "companion:X6-88"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"

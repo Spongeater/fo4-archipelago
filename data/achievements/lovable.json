@@ -72,8 +72,10 @@
         "kind": "perk_owned"
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Commonwealth",
+        "requires": [
+          "any_companion"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",

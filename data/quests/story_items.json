@@ -16,7 +16,9 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:mq.unlikely_valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -35,7 +37,9 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.hunter_hunted"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base"

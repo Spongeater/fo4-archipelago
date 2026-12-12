@@ -38,9 +38,37 @@ class GenTablesTest(unittest.TestCase):
         exec(text, ns)  # the generated module must be valid Python
         self.assertEqual(ns["DATA_HASH"], "abc")
         self.assertEqual(ns["LOCATIONS"][0], {"key": "mq.a", "name": "Mq.A", "id": 1, "category": "main_quest", "dlc": "base",
-                                              "exclusive_to": ["railroad"], "other_factions": [], "goal_for": ["railroad"], "tier": 0})
+                                              "exclusive_to": ["railroad"], "other_factions": [], "goal_for": ["railroad"], "tier": 0,
+                                              "region": "Commonwealth", "level": 1, "glitchable": True, "requires": []})
         self.assertEqual(ns["ITEMS"][0]["id"], 1)
         self.assertEqual((ns["ITEMS"][0]["category"], ns["ITEMS"][0]["weight"]), ("", 0))
+
+    def test_logic_level_gates(self):
+        regions = {"Commonwealth": 1, "Boston": 10}
+        boston = row("mq.a", {"kind": "quest_completed"})
+        boston["logic"] = {"region": "Boston", "requires": []}
+        self.assertEqual(gt.level_gate(boston, regions), (10, True))  # region level; the glitch item may skip it
+        boston["logic"]["requires"] = ["no_level"]
+        self.assertEqual(gt.level_gate(boston, regions), (1, False))
+        level = row("mq.a", {"kind": "level_reached", "level": 25})
+        level["logic"] = {"region": "Commonwealth", "requires": []}
+        self.assertEqual(gt.level_gate(level, regions), (25, False))  # a hard limit: no glitch
+        perk = {**level, "category": "perk_rank", "level": 18, "rule": {"kind": "perk_owned"}}
+        self.assertEqual(gt.level_gate(perk, regions), (18, False))
+        boston["logic"]["region"] = "Nowhere"
+        with self.assertRaises(ValueError):
+            gt.level_gate(boston, regions)
+
+    def test_logic_requires_checked(self):
+        r = row("mq.a", {"kind": "quest_completed"})
+        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "any_companion", "no_level",
+              "item:Green Paint"]  # Green Paint: pending, its item arrives later
+        r["logic"] = {"region": "Commonwealth", "requires": ok}
+        gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
+        for bad in ("after:mq.zzz", "item:Nothing", "companion:Nobody", "wish", "maybe:x", "no_level|kelloggs_key"):
+            r["logic"]["requires"] = [bad]
+            with self.assertRaises(ValueError, msg=bad):
+                gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
 
     def test_level_row_needs_no_form(self):
         text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")

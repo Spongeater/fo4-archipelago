@@ -17,7 +17,7 @@ mq.getting_a_clue	Diamond City	after:mq.unlikely_valentine,kelloggs_key	ends ins
 mq.reunions	Western Commonwealth	after:mq.getting_a_clue,kelloggs_key	Fort Hagen, outer doors locked by Kellogg's key	
 mq.dangerous_minds	Goodneighbor	after:mq.reunions	the Memory Den	
 mq.shattered	Goodneighbor	after:mq.reunions	Kellogg's memories in the Memory Den; Lucas confirmed	
-mq.the_glowing_sea	The Glowing Sea	after:mq.dangerous_minds;no_level	Virgil's lab; Lucas: this quest has no level requirement	
+mq.the_glowing_sea	The Glowing Sea	after:mq.dangerous_minds,no_level	Virgil's lab; Lucas: this quest has no level requirement	
 mq.hunter_hunted	@C.I.T. Ruins	after:mq.the_glowing_sea	hunt the Courser	
 mq.the_molecular_level	The Institute	after:mq.hunter_hunted,item:Courser Chip,relay_components	decode the chip, build the relay, teleport in	
 mq.institutionalized	The Institute	after:mq.the_molecular_level	meet Father	
@@ -65,7 +65,7 @@ cq.benign_intervention	@Vault 95	companion:Cait	Cait's quest; needs her item in 
 cq.emergent_behavior	Goodneighbor	companion:Curie	Curie and Amari (Logic.txt: at max affinity)	
 cq.long_road_ahead	@Med-Tek Research	companion:MacCready	MacCready's quest	
 cq.long_time_coming	@Andrew Station	companion:Nick Valentine	Nick's quest, ends at Andrew Station (Lucas)	
-story.kelloggs_house_key	Diamond City	after:mq.getting_a_clue	from Geneva or McDonough	
+story.kelloggs_house_key	Diamond City	after:mq.unlikely_valentine	from Geneva or McDonough during Getting a Clue	
 story.courser_chip	@C.I.T. Ruins	after:mq.hunter_hunted	on the Courser's body	
 sq.cambridge_polymer_labs	@Cambridge Polymer Labs			
 sq.confidence_man	Goodneighbor			

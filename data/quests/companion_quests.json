@@ -17,8 +17,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "The Glowing Sea",
+        "requires": [
+          "companion:Cait"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -39,8 +41,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "Goodneighbor",
+        "requires": [
+          "companion:Curie"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -61,8 +65,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "North Commonwealth",
+        "requires": [
+          "companion:MacCready"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -83,8 +89,10 @@
         ]
       },
       "logic": {
-        "region": "commonwealth",
-        "requires": []
+        "region": "South Boston",
+        "requires": [
+          "companion:Nick Valentine"
+        ]
       },
       "exclusive_to": [],
       "dlc": "base",
