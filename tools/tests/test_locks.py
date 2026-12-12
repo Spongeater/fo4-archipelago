@@ -8,8 +8,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # tools/ on the import path
 import assign_regions as ar  # noqa: E402
 import gen_tables as gt  # noqa: E402
+import plugin_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+ESP = ROOT / "esp" / "FO4Archipelago.esp"
+LOCK_LEVEL_BYTES = {"Novice": 1, "Advanced": 25, "Expert": 50, "Master": 100}  # XLOC level byte; Master = 100 seen in the xEdit log, the others unverified
 BASE_PLUGINS = {"fallout4.esm"}  # DLC entrances (Automatron's Fort Hagen trapdoor) wait for phase 9
 
 
@@ -76,6 +79,34 @@ class EntrancesCoveredTest(unittest.TestCase):
     def test_fort_hagen_entrances(self):
         found = self.entrances("FortHagenLocation")
         self.assertEqual(found, {("fallout4.esm", "0C38BF"), ("fallout4.esm", "130DEC"), ("fallout4.esm", "16852C")})
+
+
+class EspLocksTest(unittest.TestCase):
+    """FO4Archipelago.esp (after FO4AP_ApplyLocks) holds every lock of data/esp/locks.json, and no exempt door."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.esp = plugin_file.Plugin(ESP)
+
+    def test_locked_doors_in_esp(self):
+        for area in load_areas():
+            for lock in area["locks"]:
+                plugin, local = lock["door"].rpartition(":")[0], int(lock["door"].rpartition(":")[2], 16)
+                ref = self.esp.record("REFR", plugin, local)
+                self.assertIsNotNone(ref, f"{lock['label']}: no override in the ESP; run FO4AP_ApplyLocks")
+                xloc = ref.get("XLOC", b"")
+                self.assertGreaterEqual(len(xloc), 9, f"{lock['label']}: no lock data")
+                level, key, flags = xloc[0], int.from_bytes(xloc[4:8], "little"), xloc[8]
+                self.assertEqual(level, LOCK_LEVEL_BYTES[lock["level"]], lock["label"])
+                k_plugin, k_local = lock["key"].rpartition(":")[0], int(lock["key"].rpartition(":")[2], 16)
+                self.assertEqual(key, self.esp.form_id(k_plugin, k_local), f"{lock['label']}: wrong key")
+                self.assertEqual(flags & 0x04, 0, f"{lock['label']}: leveled lock flag set")
+
+    def test_exempt_doors_untouched(self):
+        for area in load_areas():
+            for door in area.get("exempt", []):
+                plugin, local = door["door"].rpartition(":")[0], int(door["door"].rpartition(":")[2], 16)
+                self.assertIsNone(self.esp.record("REFR", plugin, local), door["reason"])
 
 
 if __name__ == "__main__":
