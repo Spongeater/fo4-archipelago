@@ -15,7 +15,7 @@
         "kind": "actor_killed"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],

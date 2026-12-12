@@ -15,7 +15,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -34,7 +34,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -53,7 +53,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -72,7 +72,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -91,7 +91,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -110,7 +110,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -129,7 +129,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -148,7 +148,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -167,7 +167,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [],
@@ -186,7 +186,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -205,7 +205,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -224,7 +224,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -243,7 +243,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -262,7 +262,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -281,7 +281,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -300,7 +300,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -319,7 +319,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -338,7 +338,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -357,7 +357,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -376,7 +376,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -395,7 +395,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -414,7 +414,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -433,7 +433,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -452,7 +452,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -471,7 +471,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -490,7 +490,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -509,7 +509,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -528,7 +528,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -547,7 +547,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -566,7 +566,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -585,7 +585,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -604,7 +604,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -623,7 +623,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -642,7 +642,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -661,7 +661,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -680,7 +680,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -699,7 +699,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -718,7 +718,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -737,7 +737,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -756,7 +756,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -775,7 +775,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -801,7 +801,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -820,7 +820,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -839,7 +839,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [],
@@ -858,7 +858,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -877,7 +877,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -896,7 +896,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -915,7 +915,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -934,7 +934,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -953,7 +953,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -972,7 +972,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -998,7 +998,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1017,7 +1017,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -1036,7 +1036,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1055,7 +1055,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1074,7 +1074,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1093,7 +1093,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1112,7 +1112,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1131,7 +1131,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1150,7 +1150,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1169,7 +1169,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1188,7 +1188,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1207,7 +1207,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -1226,7 +1226,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1245,7 +1245,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1264,7 +1264,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1283,7 +1283,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1302,7 +1302,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1321,7 +1321,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -1340,7 +1340,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1359,7 +1359,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1378,7 +1378,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1397,7 +1397,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1416,7 +1416,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1435,7 +1435,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1454,7 +1454,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1473,7 +1473,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1492,7 +1492,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1511,7 +1511,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1530,7 +1530,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1549,7 +1549,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -1568,7 +1568,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1587,7 +1587,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -1606,7 +1606,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1625,7 +1625,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1644,7 +1644,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1663,7 +1663,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1682,7 +1682,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -1701,7 +1701,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -1720,7 +1720,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -1739,7 +1739,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1758,7 +1758,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1777,7 +1777,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1796,7 +1796,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -1815,7 +1815,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -1834,7 +1834,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1853,7 +1853,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -1872,7 +1872,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1891,7 +1891,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1910,7 +1910,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1929,7 +1929,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -1948,7 +1948,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1967,7 +1967,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -1986,7 +1986,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2005,7 +2005,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2024,7 +2024,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2043,7 +2043,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -2062,7 +2062,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -2081,7 +2081,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -2100,7 +2100,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -2119,7 +2119,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2138,7 +2138,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -2157,7 +2157,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2176,7 +2176,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2195,7 +2195,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2214,7 +2214,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2233,7 +2233,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -2252,7 +2252,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -2271,7 +2271,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -2290,7 +2290,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -2309,7 +2309,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2328,7 +2328,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -2347,7 +2347,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2366,7 +2366,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -2385,7 +2385,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -2404,7 +2404,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -2423,7 +2423,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2442,7 +2442,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2461,7 +2461,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2480,7 +2480,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2506,7 +2506,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -2525,7 +2525,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2544,7 +2544,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -2563,7 +2563,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2582,7 +2582,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2601,7 +2601,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2620,7 +2620,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2639,7 +2639,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2658,7 +2658,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2677,7 +2677,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -2696,7 +2696,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -2715,7 +2715,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2734,7 +2734,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2753,7 +2753,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2772,7 +2772,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -2791,7 +2791,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2810,7 +2810,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2829,7 +2829,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -2848,7 +2848,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2867,7 +2867,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -2886,7 +2886,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2905,7 +2905,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -2924,7 +2924,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],
@@ -2943,7 +2943,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -2962,7 +2962,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -2981,7 +2981,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -3000,7 +3000,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -3019,7 +3019,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -3038,7 +3038,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -3057,7 +3057,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -3076,7 +3076,7 @@
         "kind": "location_cleared"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Natick",
         "requires": []
       },
       "exclusive_to": [],

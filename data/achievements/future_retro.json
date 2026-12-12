@@ -37,7 +37,7 @@
         "kind": "item_equipped"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],

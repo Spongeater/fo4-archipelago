@@ -15,7 +15,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -34,7 +34,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -53,7 +53,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -72,7 +72,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [],
@@ -91,7 +91,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],
@@ -110,7 +110,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],

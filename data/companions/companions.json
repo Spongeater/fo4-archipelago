@@ -15,7 +15,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -34,7 +34,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -53,7 +53,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Concord",
         "requires": []
       },
       "exclusive_to": [],
@@ -72,7 +72,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -91,7 +91,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -110,7 +110,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -136,7 +136,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Vault 81",
         "requires": []
       },
       "exclusive_to": [],
@@ -155,7 +155,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -174,7 +174,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -193,7 +193,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -212,7 +212,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -231,7 +231,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -250,7 +250,7 @@
         "kind": "companion_active"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Salem",
         "requires": []
       },
       "exclusive_to": [],

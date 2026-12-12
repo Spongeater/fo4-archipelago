@@ -15,7 +15,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -34,7 +34,7 @@
         "kind": "item_acquired"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],

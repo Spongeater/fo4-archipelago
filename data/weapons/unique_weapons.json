@@ -16,7 +16,7 @@
         "name": "2076 World Series Baseball Bat"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -36,7 +36,7 @@
         "name": "Alien Blaster"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -57,7 +57,7 @@
         "name": "Big Boy"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -77,7 +77,7 @@
         "name": "Big Jim"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -97,7 +97,7 @@
         "name": "Broadsider"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -117,7 +117,7 @@
         "name": "Cryolator"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Sanctuary Hills",
         "requires": []
       },
       "exclusive_to": [],
@@ -137,7 +137,7 @@
         "name": "Death From Above"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [
@@ -164,7 +164,7 @@
         "name": "Deliverer"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [
@@ -191,7 +191,7 @@
         "name": "Eddie's Peace"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -211,7 +211,7 @@
         "name": "Experiment 18-A"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Institute",
         "requires": []
       },
       "exclusive_to": [
@@ -238,7 +238,7 @@
         "name": "Final Judgment"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [
@@ -265,7 +265,7 @@
         "name": "General Chao's Revenge"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -285,7 +285,7 @@
         "name": "Good Intentions"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Quincy",
         "requires": []
       },
       "exclusive_to": [],
@@ -305,7 +305,7 @@
         "name": "Grognak's Axe"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -325,7 +325,7 @@
         "name": "Junk Jet"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -345,7 +345,7 @@
         "name": "Justice"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -365,7 +365,7 @@
         "name": "Kellogg's Pistol"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Western Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -385,7 +385,7 @@
         "name": "Kremvh's Tooth"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "North Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -405,7 +405,7 @@
         "name": "Le Fusil Terribles"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -425,7 +425,7 @@
         "name": "Old Faithful"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -445,7 +445,7 @@
         "name": "Overseer's Guardian"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Vault 81",
         "requires": []
       },
       "exclusive_to": [],
@@ -465,7 +465,7 @@
         "name": "Partystarter"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -485,7 +485,7 @@
         "name": "Pickman's Blade"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -505,7 +505,7 @@
         "name": "Prototype UP77 \"Limitless Potential\""
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [],
@@ -525,7 +525,7 @@
         "name": "Reckoning"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -545,7 +545,7 @@
         "name": "Righteous Authority"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Cambridge",
         "requires": []
       },
       "exclusive_to": [],
@@ -565,7 +565,7 @@
         "name": "Rockville Slugger"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Diamond City",
         "requires": []
       },
       "exclusive_to": [],
@@ -585,7 +585,7 @@
         "name": "Sentinel's Plasmacaster"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [
@@ -612,7 +612,7 @@
         "name": "Silver Submachine Gun"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Goodneighbor",
         "requires": []
       },
       "exclusive_to": [],
@@ -632,7 +632,7 @@
         "name": "Spray n' Pray"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Commonwealth",
         "requires": []
       },
       "exclusive_to": [],
@@ -652,7 +652,7 @@
         "name": "The Gainer"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston Airport",
         "requires": []
       },
       "exclusive_to": [],
@@ -672,7 +672,7 @@
         "name": "The Last Minute"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "South Boston",
         "requires": []
       },
       "exclusive_to": [
@@ -699,7 +699,7 @@
         "name": "Tinker Tom Special"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [
@@ -726,7 +726,7 @@
         "name": "Virgil's Rifle"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Glowing Sea",
         "requires": []
       },
       "exclusive_to": [],
@@ -746,7 +746,7 @@
         "name": "Wastelander's Friend"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "East Boston",
         "requires": []
       },
       "exclusive_to": [
@@ -773,7 +773,7 @@
         "name": "Wazer Wifle"
       },
       "logic": {
-        "region": "commonwealth",
+        "region": "The Institute",
         "requires": []
       },
       "exclusive_to": [
