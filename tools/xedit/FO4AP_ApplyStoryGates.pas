@@ -2,12 +2,14 @@
   FO4AP_ApplyStoryGates: add "the player holds <item>" conditions to FO4Archipelago.esp, so quest steps that
   the base game never ties to a story item wait until the item is in the player's inventory. Used for the
   Courser Chip (phase 6d): the DLL takes a picked-up chip back until the multiworld sends it, and these
-  conditions make the decode wait for it.
+  conditions make the decode wait for it. Phase 6h adds the Beryllium Agitator hand-overs, the Silver Shroud
+  costume token for Kent, and Green Paint for every colour of the Wall.
 
   Each gate names a Fallout4.esm record, the part of it to gate, and the item:
     TERM  a menu entry, chosen by its Item ID (ITID)
     SCEN  a phase, chosen by its name (NAM0); the phase's start conditions are gated
     INFO  a dialogue line; its own conditions are gated
+    MESG  the menu buttons whose conditions already ask for a given item (the other ways through) are gated
   The winning copy of the record (for example UFO4P's) is copied into FO4Archipelago.esp as an override, and
   the condition GetItemCount(item) >= 1 on PlayerRef is added with AND to the existing ones. Bethesda
   conditions bind OR tighter than AND, so "A OR B OR C AND new" means "(A OR B OR C) AND new". The OR flag
@@ -24,6 +26,12 @@ unit FO4AP_ApplyStoryGates;
 const
   TargetPlugin = 'FO4Archipelago.esp';
   ChipID = $06D0E8;  // MQ205_CourserChip (MISC, Fallout4.esm)
+  // Phase 6h story items (Fallout4.esm):
+  AgitatorID = $09A5D1;     // BoS303BerylliumAgitator (MISC)
+  GreenPaintID = $01D95C;   // FFDiamondCity01GreenDONTPLACE "Green Paint" (MISC)
+  BluePaintID = $01D95A;    // PaintCanBlue
+  YellowPaintID = $01D95B;  // PaintCanYellow
+  ShroudTokenID = $03450A;  // MS04_ShroudCostume "Silver Shroud Costume" (MISC, unused by the game: our token)
 
 var
   esp, master: IInterface;
@@ -171,6 +179,27 @@ begin
   AddMessage(Format('FO4AP: %s has no phase named "%s"', [EditorID(scen), phaseName]));
 end;
 
+// Gate every menu button of a message whose conditions ask for ifItem (GetItemCount), e.g. the other paints.
+procedure GateMessageButtons(localID, ifItem, gateItem: integer);
+var
+  mesg, buttons, button, conds: IInterface;
+  i, n: integer;
+begin
+  mesg := OverrideInEsp(localID);
+  if not Assigned(mesg) then Exit;
+  buttons := ElementByName(mesg, 'Menu Buttons');
+  n := 0;
+  for i := 0 to Pred(ElementCount(buttons)) do begin
+    button := ElementByIndex(buttons, i);
+    conds := ElementByName(button, 'Conditions');
+    if not Assigned(conds) or not HasGate(conds, ifItem) then Continue;
+    AddGate(conds, gateItem, EditorID(mesg) + ' button "' + GetElementEditValues(button, 'ITXT') + '"');
+    Inc(n);
+  end;
+  if n = 0 then
+    AddMessage(Format('FO4AP: %s has no button asking for %.6x', [EditorID(mesg), ifItem]));
+end;
+
 // Gate a dialogue line's own conditions.
 procedure GateInfo(localID, gateItem: integer);
 var
@@ -202,6 +231,18 @@ begin
   GateScenePhase($06E450, 'Jump to Courser Chip if we''re on that quest', ChipID);
   // Already a Railroad member: Desdemona's line that opens the hand-over ("I have a report here...").
   GateInfo($0B267A, ChipID);
+
+  // Painting the Town: every wall colour needs the Green Paint (the green option already asks for it).
+  GateMessageButtons($01DB75, BluePaintID, GreenPaintID);
+  GateMessageButtons($01DB75, YellowPaintID, GreenPaintID);
+  // The Silver Shroud: Kent's "There she is! ... The Silver Shroud costume herself." (the costume hand-over).
+  GateInfo($02A510, ShroudTokenID);
+  // Spoils of War: Ingram's greeting after Mass Fusion, and the player's report "I was able to keep the
+  // Institute from getting their hands on the Beryllium Agitator."
+  GateInfo($15D2D9, AgitatorID);
+  GateInfo($162A3F, AgitatorID);
+  // Mass Fusion (Institute): the player's report to Doctor Filmore after the reactor.
+  GateInfo($192E39, AgitatorID);
 
   // IntToStr, not Format: xEdit's script engine rejects these globals as %d arguments.
   AddMessage('FO4AP: ' + IntToStr(added) + ' gate(s) added, ' + IntToStr(skipped) + ' already there. Save ' +
