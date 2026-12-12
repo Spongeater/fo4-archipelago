@@ -103,5 +103,17 @@ class RelayComponentsTest(unittest.TestCase):
             self.assertNotIn(self.esp.form_id("Fallout4.esm", junk), parts, f"{recipe:06X}: still needs the junk")
 
 
+# Masters the ESP may have. Anything else (a Creation Club file, a patch) means xEdit added every loaded plugin on
+# save: run Clean Masters. Far Harbor and Nuka-World move to DLC-specific ESPs before the public release (phase 8).
+ALLOWED_MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
+
+
+class MastersTest(unittest.TestCase):
+    def test_only_allowed_masters(self):
+        masters = plugin_file.Plugin(ESP).masters
+        self.assertEqual([m for m in masters if m not in ALLOWED_MASTERS], [], "run Clean Masters in FO4Edit")
+        self.assertEqual(masters[0], "Fallout4.esm")
+
+
 if __name__ == "__main__":
     unittest.main()
