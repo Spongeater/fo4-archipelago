@@ -1,0 +1,42 @@
+# Locations the placement export cannot place (vendor and quest uniques, a few others). A PROPOSAL to review.
+# region: a region of regions.tsv, or "@<map marker name>" to place the location at that marker and let the
+# anchors decide its region. note: where the item is (from the wiki), GUESS marks an uncertain place.
+key	region	note
+story.courser_chip	@C.I.T. Ruins	the Courser in Hunter/Hunted
+achievement.future_retro	Commonwealth	equip a holotape game anywhere
+cleared.mystic_pines	@Mystic Pines
+magazine.guns_and_bullets_08	Commonwealth	GUESS: in a container the export did not follow; where is it?
+weapon.2076_world_series_baseball_bat	@Jamaica Plain
+weapon.alien_blaster_pistol	Commonwealth	random encounter
+weapon.big_boy	Diamond City	Arturo Rodriguez
+weapon.big_jim	@Walden Pond	sewer tunnel under Walden Pond
+weapon.broadsider	@USS Constitution
+weapon.death_from_above	@The Prydwen	Proctor Teagan
+weapon.deliverer	@Railroad HQ	Tradecraft reward from Desdemona
+weapon.eddies_peace	Commonwealth	GUESS: found during Long Time Coming; where does that quest end?
+weapon.experiment_18_a	The Institute	Synth Requisition Officer
+weapon.final_judgment	@The Prydwen	Elder Maxson
+weapon.general_chaos_revenge	@Drumlin Diner	Trudy
+weapon.good_intentions	@Freeway Pileup	GUESS: Gunner leader Clint on the elevated freeway camp
+weapon.grognaks_axe	@Hubris Comics
+weapon.justice	@Covenant	Penny
+weapon.kelloggs_pistol	Western Commonwealth	Fort Hagen, Reunions
+weapon.kremvhs_tooth	@Dunwich Borers
+weapon.le_fusil_terribles	@Liberitalia
+weapon.old_faithful	Diamond City	Arturo Rodriguez
+weapon.overseers_guardian	@Vault 81 Atrium	Alexis Combes
+weapon.partystarter	Goodneighbor	KL-E-0
+weapon.pickmans_blade	@Pickman Gallery
+weapon.prototype_up77_limitless_potential	@University Point	GUESS: University Credit Union safe
+weapon.reckoning	Commonwealth	any level 4 workshop weapons merchant
+weapon.righteous_authority	@Cambridge Police Station	Call to Arms
+weapon.rockville_slugger	Diamond City	Moe Cronin
+weapon.sentinels_plasmacaster	@The Prydwen	Proctor Teagan
+weapon.silver_submachine_gun	Goodneighbor	The Silver Shroud (Kent Connolly)
+weapon.spray_n_pray	Commonwealth	Cricket, a wandering caravan
+weapon.the_gainer	Commonwealth	GUESS: Vitale Pumphouse number puzzle; which region is it in?
+weapon.the_last_minute	@The Castle	Ronnie Shaw after Old Guns
+weapon.tinker_tom_special	@Railroad HQ	Tinker Tom
+weapon.virgils_rifle	The Glowing Sea	Virgil's lab
+weapon.wastelanders_friend	@Bunker Hill	Deb
+weapon.wazer_wifle	The Institute	Shaun

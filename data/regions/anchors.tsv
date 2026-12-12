@@ -1,0 +1,88 @@
+# How locations are put in the regions of regions.tsv (tools/assign_regions.py). A PROPOSAL to review on the
+# region map; region names and levels are Lucas's (regions.tsv), the anchors are not.
+#   kind location:   the location record (LCTN) and everything inside it belong to the region, exactly
+#   kind worldspace: everything in that worldspace belongs to the region, exactly
+#   kind marker:     a map marker (by its map name) that pulls nearby outdoor places into the region; anything
+#                    not caught by an exact rule goes to the region of its nearest marker anchor
+# Exact rules win over markers; among exact rules, the most specific location wins.
+region	kind	value
+The Year 2077	worldspace	SanctuaryHillsWorld
+Diamond City	worldspace	DiamondCity
+Diamond City	worldspace	DiamondCityFX
+Diamond City	location	DiamondCityLocation
+Goodneighbor	worldspace	Goodneighbor
+Goodneighbor	location	GoodneighborLocation
+The Institute	location	InstituteLocation
+Western Commonwealth	location	FortHagenLocation
+Sanctuary Hills	marker	Sanctuary
+Sanctuary Hills	marker	Vault 111
+Sanctuary Hills	marker	Red Rocket Truck Stop
+Concord	marker	Concord
+Concord	marker	Museum of Freedom
+Concord	marker	Thicket Excavations
+Western Commonwealth	marker	Fort Hagen
+Western Commonwealth	marker	Fort Hagen Satellite Array
+Western Commonwealth	marker	Federal Ration Stockpile
+Western Commonwealth	marker	Lonely Chapel
+Western Commonwealth	marker	Greater Mass Blood Clinic
+Western Commonwealth	marker	Fiddler's Green Trailer Estates
+Western Commonwealth	marker	ArcJet Systems
+Western Commonwealth	marker	Oberland Station
+North Commonwealth	marker	Lexington
+North Commonwealth	marker	Starlight Drive-In
+North Commonwealth	marker	Covenant
+North Commonwealth	marker	Malden Center
+North Commonwealth	marker	Medford Memorial Hospital
+North Commonwealth	marker	Saugus Ironworks
+North Commonwealth	marker	Lynn Woods
+North Commonwealth	marker	Tenpines Bluff
+North Commonwealth	marker	Corvega Assembly Plant
+Salem	marker	Salem
+Salem	marker	Museum of Witchcraft
+Salem	marker	Kingsport Lighthouse
+Salem	marker	Rook Family House
+Salem	marker	Coastal Cottage
+Salem	marker	Crater House
+Cambridge	marker	Cambridge Police Station
+Cambridge	marker	Kendall Hospital
+Cambridge	marker	Cambridge Polymer Labs
+Cambridge	marker	C.I.T. Ruins
+Cambridge	marker	Cambridge Crater
+Boston	marker	Boston Common
+Boston	marker	Massachusetts State House
+Boston	marker	Boston Public Library
+Boston	marker	Trinity Tower
+Boston	marker	Hubris Comics
+Boston	marker	Mass Fusion Building
+Boston	marker	Faneuil Hall
+Boston	marker	Old North Church
+East Boston	marker	East Boston Police Station
+East Boston	marker	East Boston Preparatory School
+East Boston	marker	Bunker Hill
+East Boston	marker	Navy Yard
+Boston Airport	marker	Boston Airport
+Boston Airport	marker	Boston Airport Ruins
+Boston Airport	marker	The Prydwen
+South Boston	marker	S. Boston Military Checkpoint
+South Boston	marker	South Boston Police Department
+South Boston	marker	The Castle
+South Boston	marker	South Boston High School
+South Boston	marker	Dorchester Heights Monument
+South Boston	marker	Jamaica Plain
+Quincy	marker	Quincy Ruins
+Quincy	marker	Quincy Quarries
+Quincy	marker	Quincy Police Station
+Quincy	marker	Spectacle Island
+Quincy	marker	Murkwater Construction Site
+Natick	marker	Natick Banks
+Natick	marker	Natick Police Department
+Natick	marker	Roadside Pines Motel
+Natick	marker	Poseidon Reservoir
+Natick	marker	Lake Cochituate
+The Glowing Sea	marker	Crater of Atom
+The Glowing Sea	marker	Sentinel Site
+The Glowing Sea	marker	Skylanes Flight 1665
+The Glowing Sea	marker	Decayed Reactor Site
+The Glowing Sea	marker	Forgotten Church
+The Glowing Sea	marker	Hopesmarch Pentecostal Church
+The Glowing Sea	marker	Federal Surveillance Center K-21B
