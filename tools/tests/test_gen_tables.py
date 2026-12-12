@@ -1,5 +1,6 @@
 """Tests for tools/gen_tables.py. Run: python -m unittest discover -s tools/tests"""
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -225,6 +226,20 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # no pool
             gt.render_items_cpp([{**row, "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010"}}],
                                 {"items": {"filler.t": 1}})
+
+    def test_kickouts(self):
+        row = {"key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood",
+               "global": "Fallout4.esm:0x0C9B0C", "edid": "PlayerBoS_KickedOut", "message": "Gone."}
+        self.assertIn('{ "kickout.brotherhood", "base_game_faction", "brotherhood", "Fallout4.esm", 0x0C9B0C, '
+                      '"PlayerBoS_KickedOut", "Gone." },', gt.render_kickouts_cpp([row]))
+        for bad in ({**row, "value": "enclave"}, {**row, "option": "goal"}, {**row, "message": ""}):
+            with self.assertRaises(ValueError):
+                gt.render_kickouts_cpp([bad])
+
+    def test_kickout_data_covers_factions_that_can_kick(self):
+        rows = json.loads((gt.ROOT / gt.KICKOUTS_FILE).read_text(encoding="utf-8"))["kickouts"]
+        self.assertEqual({r["value"] for r in rows if r["option"] == "base_game_faction"},
+                         {"brotherhood", "institute", "railroad"})  # the Minutemen never throw you out
 
     def test_progressive_copies_slots_and_rank_table(self):
         item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",

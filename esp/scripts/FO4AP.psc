@@ -64,3 +64,6 @@ Function Reconnect() native global
 ; [Debug] bDebugMode of FO4Archipelago.ini. SetDebugMode also writes it to the INI.
 bool Function GetDebugMode() native global
 Function SetDebugMode(bool abOn) native global
+
+; A notice the DLL wants shown in a message box now (for example: your faction turned on you), or "" for none.
+string Function TakeNotice() native global

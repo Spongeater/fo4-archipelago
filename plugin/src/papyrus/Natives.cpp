@@ -3,6 +3,7 @@
 #include "core/Settings.h"
 #include "net/Client.h"
 #include "net/Status.h"
+#include "warn/Kickouts.h"
 
 #include "deliver/RecruitCompanionHandler.h"
 #include "deliver/SpawnActorHandler.h"
@@ -166,6 +167,12 @@ namespace papyrus::Natives
 			core::Settings::SetDebugMode(a_on);
 		}
 
+		// A notice to show in a message box now (a faction kick-out), or "" for none.
+		std::string TakeNotice(std::monostate)
+		{
+			return warn::Kickouts::Check();
+		}
+
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)
 		{
 			if (!a_vm) {
@@ -192,6 +199,7 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "Reconnect"sv, Reconnect, true);
 			a_vm->BindNativeMethod(kScript, "GetDebugMode"sv, GetDebugMode, true);
 			a_vm->BindNativeMethod(kScript, "SetDebugMode"sv, SetDebugMode, true);
+			a_vm->BindNativeMethod(kScript, "TakeNotice"sv, TakeNotice, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;
 		}

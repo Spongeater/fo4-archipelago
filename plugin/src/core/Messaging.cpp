@@ -1,5 +1,7 @@
 #include "core/Messaging.h"
 
+#include "warn/Kickouts.h"
+
 #include "core/GameInfo.h"
 #include "deliver/SlotNames.h"
 #include "deliver/Deliverer.h"
@@ -61,6 +63,7 @@ namespace core::Messaging
 				deliver::Deliverer::Start();
 				break;
 			case F4SEMsg::kPreLoadGame:
+				warn::Kickouts::OnPreLoad();
 				detect::Registry::OnPreLoad();
 				deliver::Deliverer::Pause();
 				net::Client::OnPreLoad();
@@ -86,6 +89,7 @@ namespace core::Messaging
 				state::SlotItems::Revert();
 				state::Unlocks::Revert();
 				REX::INFO("New game: checks, seed binding, received items and counters cleared");
+				warn::Kickouts::OnPreLoad();
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();
 				deliver::Deliverer::Resume();

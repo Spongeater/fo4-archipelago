@@ -1,0 +1,11 @@
+{
+  "_comment": "Factions that can throw the player out. When the slot option names this faction and the game sets the global (vanilla MQ00Script.MQFactionKickoutPlayer / the kick-out quests), the seed's goal can no longer be finished on this save: the DLL shows the message once per loaded save. Nothing is undone. The Minutemen have no kick-out. DLC rows (nuka_world_faction, DLC04PlayerKickedOut) come in phase 9.",
+  "kickouts": [
+    { "key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood", "global": "Fallout4.esm:0x0C9B0C", "edid": "PlayerBoS_KickedOut",
+      "message": "The Brotherhood of Steel has turned on you. Your Archipelago goal needs the Brotherhood, so it can no longer be finished on this save. Load a save from before this happened." },
+    { "key": "kickout.institute", "option": "base_game_faction", "value": "institute", "global": "Fallout4.esm:0x0C9B0D", "edid": "PlayerInstitute_KickedOut",
+      "message": "The Institute has banished you. Your Archipelago goal needs the Institute, so it can no longer be finished on this save. Load a save from before this happened." },
+    { "key": "kickout.railroad", "option": "base_game_faction", "value": "railroad", "global": "Fallout4.esm:0x0B42DC", "edid": "PlayerRailroad_KickedOut",
+      "message": "The Railroad has turned on you. Your Archipelago goal needs the Railroad, so it can no longer be finished on this save. Load a save from before this happened." }
+  ]
+}

@@ -188,6 +188,7 @@ namespace net::Client
 					}
 					UpdateStripSet();
 					state::Unlocks::SetOption("companion_mode", m_companionMode);
+					state::Unlocks::SetOption("base_game_faction", m_faction);  // warn::Kickouts reads it, offline too
 					ScoutSlots();
 					{
 						std::scoped_lock lock(g_lock);
@@ -214,6 +215,7 @@ namespace net::Client
 				m_goalSent = false;
 				m_disguiseTraps = a_slotData.value("disguise_trap_names", true);
 				m_companionMode = a_slotData.value("companion_mode", std::string{ "soft" });
+				m_faction = a_slotData.value("base_game_faction", std::string{});
 				m_blockedSeed.clear();
 				deliver::Inbox::Reset();  // the server now resends every item from index 0
 
@@ -419,6 +421,7 @@ namespace net::Client
 			APClient                      m_ap;
 			bool                          m_disguiseTraps{ true };  // slot data "disguise_trap_names"
 			std::string                   m_companionMode{ "soft" };  // slot data "companion_mode", saved at verification
+			std::string                   m_faction;                  // slot data "base_game_faction", saved at verification
 			std::vector<std::string>      m_goalKeys;
 			std::string                   m_blockedSeed;
 			bool                          m_verified{ false };

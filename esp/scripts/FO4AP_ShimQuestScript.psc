@@ -28,6 +28,7 @@ Event OnTimer(int aiTimerID)
 		CompanionActions()
 		SpawnUniques()
 		MCM_DebugMode = FO4AP.GetDebugMode()
+		ShowNotice()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
 EndEvent
@@ -258,6 +259,14 @@ EndFunction
 
 ; Spike B. Console: cqf FO4AP_ShimQuest TestMarkers
 ; Logs every map marker in the loaded area: is it visible on the map, can the player fast travel to it.
+; Notices the DLL decided on (a faction kick-out): one message box, shown once.
+Function ShowNotice()
+	string notice = FO4AP.TakeNotice()
+	If notice != ""
+		Debug.MessageBox(notice)
+	EndIf
+EndFunction
+
 ;------------------------------------------------------------------------------------------------------------------
 ; MCM panel (MCM/Config/FO4Archipelago/config.json). Buttons call these on the shim quest.
 ;------------------------------------------------------------------------------------------------------------------
