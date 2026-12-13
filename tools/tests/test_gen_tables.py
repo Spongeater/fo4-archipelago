@@ -212,10 +212,15 @@ class GenTablesTest(unittest.TestCase):
     def test_spawn_pools(self):
         pools = [{"pool": "legendary", "spawns": [{"edid": "LCharRaiderLegendary", "form": "Fallout4.esm:0x184756"}]}]
         text = gt.render_spawn_pools_cpp(pools)
-        self.assertIn('{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary", "", 0x000000, "" },', text)
+        self.assertIn('{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary", "", 0x000000, "", 1 },', text)
         keyed = [{**pools[0], "keyword": {"edid": "EncTypeLegendary", "form": "Fallout4.esm:0x1CF26C"}}]
-        self.assertIn('0x184756, "LCharRaiderLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },',
+        self.assertIn('0x184756, "LCharRaiderLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },',
                       gt.render_spawn_pools_cpp(keyed))
+        late = [{"pool": "legendary", "spawns": [{**pools[0]["spawns"][0], "min_level": 20}]}]
+        self.assertIn('"LCharRaiderLegendary", "", 0x000000, "", 20 },', gt.render_spawn_pools_cpp(late))
+        for bad in (0, "20", 2.5):
+            with self.assertRaises(ValueError):
+                gt.render_spawn_pools_cpp([{"pool": "legendary", "spawns": [{**pools[0]["spawns"][0], "min_level": bad}]}])
         token = {"key": "filler.t", "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010", "pool": "legendary"}}
         gt.check_spawn_pools([token], pools)
         with self.assertRaises(ValueError):
@@ -234,6 +239,9 @@ class GenTablesTest(unittest.TestCase):
         # The LChar*Legendary lists give normal enemies at low levels; without the keyword the token spawns them.
         pools = {p["pool"]: p for p in gt.datafiles.spawn_pools(gt.ROOT)}
         self.assertEqual(pools["legendary"]["keyword"]["edid"], "EncTypeLegendary")
+        late = {s["edid"] for s in pools["legendary"]["spawns"] if s.get("min_level", 1) >= 20}
+        self.assertEqual(late, {"LCharDeathclawLegendary", "LCharAssaultronLegendary", "LCharMrGutsyLegendary",
+                                "LCharFeralGhoulGlowingOneLegendary"})  # Lucas: none of these before level 20
 
     def test_kickouts(self):
         row = {"key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood",

@@ -1,5 +1,5 @@
 {
-  "_comment": "Spawn pools for spawn_token items. Each use picks one source at random, then the DLL walks that leveled list (and its sub-lists) for NPCs with the pool's keyword at or below the player's level and spawns the highest-level one, as the game's own lists do. The keyword matters: the LChar*Legendary lists start with normal enemies at low levels (LCharMirelurkAllLegendary gives a plain mirelurk below level 12). Left out on purpose: the Ambush lists (they wait buried or hidden), Brotherhood soldiers and Institute synths (faction members, not reliably hostile).",
+  "_comment": "Spawn pools for spawn_token items. Each use picks one source at random, then the DLL walks that leveled list (and its sub-lists) for NPCs with the pool's keyword at or below the player's level and spawns the highest-level one, as the game's own lists do. The keyword matters: the LChar*Legendary lists start with normal enemies at low levels (LCharMirelurkAllLegendary gives a plain mirelurk below level 12). Left out on purpose: the Ambush lists (they wait buried or hidden), Brotherhood soldiers and Institute synths (faction members, not reliably hostile). min_level (optional): the source is not used below this player level, whatever the list allows (Lucas: no Deathclaw, Assaultron, Mr. Gutsy or Glowing One before 20).",
   "pools": [
     {
       "pool": "legendary",
@@ -14,7 +14,8 @@
         },
         {
           "edid": "LCharFeralGhoulGlowingOneLegendary",
-          "form": "Fallout4.esm:0x165575"
+          "form": "Fallout4.esm:0x165575",
+          "min_level": 20
         },
         {
           "edid": "LCharBloatflyLegendary",
@@ -34,7 +35,8 @@
         },
         {
           "edid": "LCharDeathclawLegendary",
-          "form": "Fallout4.esm:0x17E71E"
+          "form": "Fallout4.esm:0x17E71E",
+          "min_level": 20
         },
         {
           "edid": "LCharBloodbugLegendary",
@@ -78,11 +80,13 @@
         },
         {
           "edid": "LCharMrGutsyLegendary",
-          "form": "Fallout4.esm:0x2499B3"
+          "form": "Fallout4.esm:0x2499B3",
+          "min_level": 20
         },
         {
           "edid": "LCharAssaultronLegendary",
-          "form": "Fallout4.esm:0x2499C5"
+          "form": "Fallout4.esm:0x2499C5",
+          "min_level": 20
         },
         {
           "edid": "LCharMutantHoundLegendary",

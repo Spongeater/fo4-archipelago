@@ -17,28 +17,29 @@ namespace generated
 		std::string_view kwPlugin;   // the pool's keyword: only NPCs with it are spawned ("" = any NPC)
 		std::uint32_t    kwLocalId;  // its local form ID (KYWD), 0 when there is none
 		std::string_view kwEdid;     // its editor ID, for logs only
+		std::uint16_t    minLevel;   // not used below this player level (1 = whatever the list allows)
 	};
 
 	inline constexpr auto kSpawnPools = std::to_array<SpawnPoolRow>({
-		{ "legendary", "Fallout4.esm", 0x165569, "LCharFeralGhoulLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x165575, "LCharFeralGhoulGlowingOneLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x17E6CE, "LCharBloatflyLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x17E6E2, "LCharMirelurkAllLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x1A0D16, "LCharSuperMutantAllLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x17E705, "LCharRadScorpionLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x17E71E, "LCharDeathclawLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x17E724, "LCharBloodbugLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x18451B, "LCharStingwingLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x184525, "LCharViciousDogLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x184583, "LCharRadStagLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x1846DA, "LCharMoleratLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x184750, "LCharSynthLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x184765, "LCharGunnerLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x1B34CF, "LCharYaoGuaiLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x2404B7, "LCharTriggermanLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x2499B3, "LCharMrGutsyLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x2499C5, "LCharAssaultronLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
-		{ "legendary", "Fallout4.esm", 0x2499C7, "LCharMutantHoundLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },
+		{ "legendary", "Fallout4.esm", 0x165569, "LCharFeralGhoulLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x165575, "LCharFeralGhoulGlowingOneLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 20 },
+		{ "legendary", "Fallout4.esm", 0x17E6CE, "LCharBloatflyLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x17E6E2, "LCharMirelurkAllLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x1A0D16, "LCharSuperMutantAllLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x17E705, "LCharRadScorpionLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x17E71E, "LCharDeathclawLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 20 },
+		{ "legendary", "Fallout4.esm", 0x17E724, "LCharBloodbugLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x18451B, "LCharStingwingLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x184525, "LCharViciousDogLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x184583, "LCharRadStagLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x1846DA, "LCharMoleratLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x184750, "LCharSynthLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x184765, "LCharGunnerLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x1B34CF, "LCharYaoGuaiLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x2404B7, "LCharTriggermanLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
+		{ "legendary", "Fallout4.esm", 0x2499B3, "LCharMrGutsyLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 20 },
+		{ "legendary", "Fallout4.esm", 0x2499C5, "LCharAssaultronLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 20 },
+		{ "legendary", "Fallout4.esm", 0x2499C7, "LCharMutantHoundLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary", 1 },
 	});
 }

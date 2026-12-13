@@ -100,7 +100,7 @@ namespace deliver
 			}
 			auto*  actor = dataHandler->LookupForm(spawn.localId, spawn.plugin);
 			Source source{ spawn.edid, {} };
-			Flatten(actor, 1, keyword, source.candidates);
+			Flatten(actor, std::max<std::uint16_t>(spawn.minLevel, 1), keyword, source.candidates);  // min_level raises every entry
 			if (source.candidates.empty()) {
 				REX::WARN("Item {}: spawn {} ({}:0x{:06X}) gives no NPC{}; left out", a_row.key, spawn.edid, spawn.plugin,
 					spawn.localId, keyword ? std::format(" with {}", spawn.kwEdid) : std::string{});

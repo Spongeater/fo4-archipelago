@@ -50,7 +50,7 @@ def counter_sources(root: Path) -> list[dict]:
 
 
 def spawn_pools(root: Path) -> list[dict]:
-    """data/spawn_pools/*.json: {"pools": [{"pool": name, "keyword"?: {"edid", "form"}, "spawns": [{"edid", "form"}]}]}.
+    """data/spawn_pools/*.json: {"pools": [{"pool": name, "keyword"?: {"edid", "form"}, "spawns": [{"edid", "form", "min_level"?}]}]}.
     A spawn_token item names one pool (handler.pool); each use picks one source, and only NPCs with the keyword spawn."""
     out = []
     for path in sorted((root / "data" / "spawn_pools").glob("*.json")):

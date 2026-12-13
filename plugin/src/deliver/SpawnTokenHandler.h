@@ -15,7 +15,7 @@ namespace deliver
 	// sight behind the player, hostile, once the menu closes.
 	//
 	// Each pool source (a leveled list) is flattened at load into the NPCs it can give that carry the pool's
-	// keyword (EncTypeLegendary), each with the lowest player level it appears at. A use picks a random source
+	// keyword (EncTypeLegendary), each with the lowest player level it appears at (raised to the row's min_level). A use picks a random source
 	// that has one at or below the player's level, then the highest such level, as the game's lists do. The
 	// NPC record is spawned directly, so the list's normal low-level entries never come out.
 	class SpawnTokenHandler final :
