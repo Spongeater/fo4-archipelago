@@ -42,14 +42,14 @@ class OtherFactionQuests(Toggle):
 
 
 class SideQuests(DefaultOnToggle):
-    """A check for finishing each side quest: the Commonwealth's own (Kid in a Fridge, The Silver Shroud, ...) and the factions' side quests.
+    """A check for finishing each side quest: the Commonwealth's own (Kid in a Fridge, The Silver Shroud, etc.) and the factions' side quests.
 
     Faction side quests follow Base Game Faction and Other Faction Quests."""
     display_name = "Side Quests"
 
 
 class MiscQuests(DefaultOnToggle):
-    """A check for finishing each misc quest (Botany Class, Gun Run, Diamond City's Most Wanted, ...) and for picking up each of the six Message in a Bottle notes."""
+    """A check for finishing each misc quest (Botany Class, Gun Run, Diamond City's Most Wanted, etc.) and for picking up each of the six Message in a Bottle notes."""
     display_name = "Misc Quests"
 
 
@@ -61,9 +61,7 @@ class CompanionQuests(DefaultOnToggle):
 
 
 class MinutemenRadiants(DefaultOnToggle):
-    """Checks for finishing repeatable Minutemen quests (Taking Point, Ghoul Problem, Defend (settlement), ...). Set how many with Minutemen Radiant Count.
-
-    Only quests finished with the mod installed count."""
+    """Checks for finishing repeatable Minutemen quests (Taking Point, Ghoul Problem, Defend (settlement), etc.). Set how many with Minutemen Radiant Count."""
     display_name = "Minutemen Radiant Quests"
 
 
@@ -76,9 +74,7 @@ class MinutemenRadiantCount(Range):
 
 
 class BrotherhoodRadiants(DefaultOnToggle):
-    """Checks for finishing repeatable Brotherhood of Steel quests (Cleansing the Commonwealth, Feeding the Troops, ...). Set how many with Brotherhood Radiant Count.
-
-    Only quests finished with the mod installed count."""
+    """Checks for finishing repeatable Brotherhood of Steel quests (Cleansing the Commonwealth, Feeding the Troops, etc.). Set how many with Brotherhood Radiant Count."""
     display_name = "Brotherhood Radiant Quests"
 
 
@@ -91,9 +87,7 @@ class BrotherhoodRadiantCount(Range):
 
 
 class RailroadRadiants(DefaultOnToggle):
-    """Checks for finishing repeatable Railroad quests (Jackpot, Variable Removal, Weathervane, ...). Set how many with Railroad Radiant Count.
-
-    Only quests finished with the mod installed count."""
+    """Checks for finishing repeatable Railroad quests (Jackpot, Variable Removal, Weathervane, etc.). Set how many with Railroad Radiant Count."""
     display_name = "Railroad Radiant Quests"
 
 
@@ -106,9 +100,7 @@ class RailroadRadiantCount(Range):
 
 
 class InstituteRadiants(DefaultOnToggle):
-    """Checks for finishing repeatable Institute quests (Pest Control, Hypothesis, Appropriation, ...). Set how many with Institute Radiant Count.
-
-    Only quests finished with the mod installed count."""
+    """Checks for finishing repeatable Institute quests (Pest Control, Hypothesis, Appropriation, etc.). Set how many with Institute Radiant Count."""
     display_name = "Institute Radiant Quests"
 
 
@@ -121,9 +113,7 @@ class InstituteRadiantCount(Range):
 
 
 class MiscRadiants(DefaultOnToggle):
-    """Checks for finishing repeatable treasure hunts (Search for caps in (location), Look for the stash of chems in (location), ...). Set how many with Misc Radiant Count.
-
-    Only quests finished with the mod installed count."""
+    """Checks for finishing repeatable treasure hunts (Search for caps in (location), Look for the stash of chems in (location), etc.). Set how many with Misc Radiant Count."""
     display_name = "Misc Radiant Quests"
 
 
@@ -154,9 +144,9 @@ class PerkMagazines(DefaultOnToggle):
 class StoryItems(DefaultOnToggle):
     """Items that quests need become Archipelago items.
 
-    **Main quest:** Kellogg's House Key, the Courser Chip, and the three Signal Interceptor parts (Relay Dish, Beam Emitter and Control Console Component).
+    **Main quest:** Kellogg's House Key, the Courser Chip, the three Signal Interceptor parts (Relay Dish, Beam Emitter and Control Console Component), and the Beryllium Agitator (Institute and BoS endings).
 
-    **Side quests:** the Beryllium Agitator, Green Paint, the Silver Shroud Costume and the FLL3 Turbopump Bearings.
+    **Side quests:** Green Paint, the Silver Shroud Costume and the FLL3 Turbopump Bearings.
 
     Finding one in the game sends a check, and the quest that needs it waits until the multiworld sends it to you. Kellogg's front door can still be picked at Master level.
 
@@ -182,9 +172,7 @@ class Achievements(DefaultOnToggle):
 
     **Stats:** Armed and Dangerous (50 weapon mods), Fix-Er-Upper (100 armor mods), RobCo's Worst Nightmare (50 terminals hacked), Scavver (1000 junk items), Wasteland D.I.Y. (100 objects built), What's Yours Is Mine (50 locks picked).
 
-    **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion).
-
-    Counts from the Pip-Boy include what you did before installing the mod. ...The Harder They Fall only counts kills made with the mod installed."""
+    **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion)."""
     display_name = "Achievements"
 
 
@@ -194,9 +182,7 @@ class Touchdown(Toggle):
 
 
 class LegendaryKills(DefaultOnToggle):
-    """A check for each legendary enemy you kill, up to Legendary Kill Count.
-
-    Uses the Pip-Boy's Legendary Enemies Killed stat, so kills from before the mod count."""
+    """A check for each legendary enemy you kill, up to Legendary Kill Count."""
     display_name = "Legendary Kills"
 
 
@@ -209,16 +195,12 @@ class LegendaryKillCount(Range):
 
 
 class LocationDiscovery(DefaultOnToggle):
-    """A check for discovering each of the 245 base-game locations with a map marker. It is sent when you can fast travel there.
-
-    Locations you found before the mod count the first time you load."""
+    """A check for discovering each of the 245 base-game locations with a map marker. It is sent when you can fast travel there."""
     display_name = "Location Discovery"
 
 
 class Workshops(DefaultOnToggle):
-    """A check for each base-game settlement workshop, sent when the settlement becomes yours.
-
-    Settlements you unlocked before the mod count the first time you load."""
+    """A check for each base-game settlement workshop, sent when the settlement becomes yours."""
     display_name = "Workshops"
 
 
@@ -229,9 +211,7 @@ class ClearedLocations(Choice):
 
     **Counted:** Locations Cleared 1 up to Cleared Location Count, using the Pip-Boy's Locations Cleared stat.
 
-    **Disabled:** no cleared-location checks.
-
-    Locations cleared before the mod count the first time you load."""
+    **Disabled:** no cleared-location checks."""
     display_name = "Cleared Locations"
     option_disabled = 0
     option_per_location = 1
@@ -283,7 +263,7 @@ class UniqueWeapons(DefaultOnToggle):
 
 
 class AlienBlaster(Toggle):
-    """Picking up the Alien Blaster Pistol is a check. It comes from a random encounter, so it is off by default.
+    """Picking up the Alien Blaster Pistol is a check. It comes from a rare random encounter, so it is off by default.
 
     The Alien Blaster is an item either way when Unique Weapons is on."""
     display_name = "Alien Blaster Check"
@@ -292,7 +272,7 @@ class AlienBlaster(Toggle):
 class TrapPercentage(Range):
     """What percentage of filler items are replaced by traps. A trap spawns enemies behind you (Deathclaws, Raiders, Synths, Super Mutants, ...) that scale with your level.
 
-    Traps wait while you are in a conversation or inside Vault 111, but they can still hit you in settlements."""
+    Traps wait while you are in a conversation or inside Vault 111, but they spawn everywhere else."""
     display_name = "Trap Percentage"
     range_start = 0
     range_end = 100
@@ -300,9 +280,7 @@ class TrapPercentage(Range):
 
 
 class DisguiseTrapNames(DefaultOnToggle):
-    """A perk-chart rank that holds a trap shows the name of a real item from the receiving player's game instead (for example, "Synth Trap" might show as "Plasma Grenade"), so you can't spot traps before spending the point.
-
-    The rank's description always reads like a filler item."""
+    """A perk-chart rank that holds a trap shows the name of a real item from the receiving player's game instead (for example, "Synth Trap" might show as "Plasma Grenade"), so you can't spot traps before spending the point."""
     display_name = "Disguise Trap Names"
 
 
