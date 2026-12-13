@@ -116,3 +116,7 @@ sSlot=Lucas
 GPL-3.0 (`LICENSE`). Credits and third-party licenses: `CREDITS.md`. Player docs: `apworld/fallout4/docs/`
 (the setup guide and game page Archipelago's website shows; `tools/package.py` also builds the release README
 from them).
+
+## AI Disclosure
+
+AI was used for all of the programing and tools made for this project. I tested everyhing in game and did a lot of the research.

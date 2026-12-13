@@ -5,13 +5,18 @@
 - Fallout 4 on runtime **1.11.240** (the current Steam version). The DLC are not needed.
 - [F4SE](https://f4se.silverlock.org) 0.7.9 or later for that runtime.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
-- [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497) (MCM).
+- [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
 - The **FO4Archipelago** mod zip and `fallout4.apworld` from the release.
 
 ## Recommended
 
 - [Unofficial Fallout 4 Patch](https://www.nexusmods.com/fallout4/mods/4598). Not needed by this mod (and it
   needs every DLC), but it fixes many quest bugs.
+- [Addictol](https://www.nexusmods.com/fallout4/mods/84214). Fixes many diffrent engine bugs.
+- [Community Fixes Merged](https://www.nexusmods.com/fallout4/mods/74945). Fixes several diffrent bugs.
+- [High FPS Physics Fix](https://www.nexusmods.com/fallout4/mods/44798). Allows the game to run somewhat well past 60 FPS.
+- [Cell Offset Generator](https://www.nexusmods.com/fallout4/mods/104454). Improves cell loading times. You must set this "bEnableMenu = false" in the "CellOffsetGenerator.toml" next to the DLL to prevent a bug where dialouge only plays while the game is paused. 
+- [Raze My Settlement](https://www.nexusmods.com/fallout4/mods/39948). Makes scrapping settlements quick and easy so you can spend the time getting checks.
 
 ## Installing
 
@@ -23,7 +28,7 @@
 4. Always start the game through F4SE (`f4se_loader.exe`, or the F4SE entry in your mod manager).
 
 The mod replaces the game's `FollowersScript` with a version based on the Unofficial Fallout 4 Patch's, so a
-companion and Dogmeat can follow you together. Other mods that replace that script conflict with it.
+companion and Dogmeat can follow you together. Other mods that replace that script conflict with it. (Such as Everyone's Best Friend)
 
 ## Creating your options
 
@@ -32,7 +37,7 @@ Archipelago Launcher's Generate Template Options). Each option explains itself t
 
 ## Connecting
 
-1. Start a new game, or load a save made for this seed. A save belongs to one seed and slot: the mod refuses to
+1. Start a new game. A save belongs to one seed and slot: the mod refuses to
    send or receive anything for a save from another one.
 2. In the pause menu, open **Mod Config > Archipelago > Connection**. Select a field, type, and press Enter to
    save it: the server address (for example `archipelago.gg:38281`), your slot name and the password, if the
