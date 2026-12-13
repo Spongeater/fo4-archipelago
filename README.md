@@ -119,4 +119,4 @@ from them).
 
 ## AI Disclosure
 
-AI was used for all of the programing and tools made for this project. I tested everyhing in game and did a lot of the research.
+AI was used for all of the programming and tools made for this project. I tested everything in game and did a lot of the research.

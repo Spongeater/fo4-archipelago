@@ -12,10 +12,10 @@
 
 - [Unofficial Fallout 4 Patch](https://www.nexusmods.com/fallout4/mods/4598). Not needed by this mod (and it
   needs every DLC), but it fixes many quest bugs.
-- [Addictol](https://www.nexusmods.com/fallout4/mods/84214). Fixes many diffrent engine bugs.
-- [Community Fixes Merged](https://www.nexusmods.com/fallout4/mods/74945). Fixes several diffrent bugs.
+- [Addictol](https://www.nexusmods.com/fallout4/mods/84214). Fixes many different engine bugs.
+- [Community Fixes Merged](https://www.nexusmods.com/fallout4/mods/74945). Fixes several different bugs.
 - [High FPS Physics Fix](https://www.nexusmods.com/fallout4/mods/44798). Allows the game to run somewhat well past 60 FPS.
-- [Cell Offset Generator](https://www.nexusmods.com/fallout4/mods/104454). Improves cell loading times. You must set this "bEnableMenu = false" in the "CellOffsetGenerator.toml" next to the DLL to prevent a bug where dialouge only plays while the game is paused. 
+- [Cell Offset Generator](https://www.nexusmods.com/fallout4/mods/104454). Improves cell loading times. You must set this "bEnableMenu = false" in the "CellOffsetGenerator.toml" next to the DLL to prevent a bug where dialogue only plays while the game is paused.
 - [Raze My Settlement](https://www.nexusmods.com/fallout4/mods/39948). Makes scrapping settlements quick and easy so you can spend the time getting checks.
 
 ## Installing
