@@ -134,7 +134,7 @@ def apworld_version(root: Path) -> str:
 
 def player_readme(root: Path, version: str) -> str:
     """The README in the zip: the setup guide and game page that Archipelago's website shows, then the credits."""
-    parts = [f"# Fallout 4 Archipelago {version}\n\nSource and issues: https://github.com/Spongeater/fo4-archipelago\n"]
+    parts = [f"# Fallout 4 Archipelago {version}\n\nSource and issues: https://github.com/Spongeater/fo4-archipelago"]
     for doc in APWORLD_DOCS + ["CREDITS.md"]:
         text = (root / doc).read_text(encoding="utf-8").strip()
         parts.append("#" + text.replace("\n#", "\n##"))  # one heading level down, under the title
