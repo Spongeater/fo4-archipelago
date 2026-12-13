@@ -8,6 +8,11 @@ float Property MarkerPollSeconds = 5.0 AutoReadOnly
 
 ; Read by the MCM debug switch (PropertyValueBool); kept in step with the DLL on every poll.
 bool Property MCM_DebugMode = false Auto
+; Read by the MCM connection text fields (PropertyValueString); kept in step with the INI the same way.
+; MCM_Password shows "(saved)" once one is saved, never the password itself.
+string Property MCM_Server = "" Auto
+string Property MCM_Slot = "" Auto
+string Property MCM_Password = "" Auto
 
 int CountedQuestsRegistered = 0 ; how many counted quests have a remote OnStageSet registration (saved with the game)
 
@@ -28,6 +33,7 @@ Event OnTimer(int aiTimerID)
 		CompanionActions()
 		SpawnUniques()
 		MCM_DebugMode = FO4AP.GetDebugMode()
+		RefreshConnectionFields()
 		ShowNotice()
 		StartTimer(MarkerPollSeconds, MarkerTimerID)
 	EndIf
@@ -171,6 +177,9 @@ Function CompanionActions()
 		EndWhile
 		If !a
 			FO4AP.Log("Companion: no living actor for action " + kind)
+			If kind == 1
+				Debug.Notification("That companion can't come: they are dead or not in the world yet.")
+			EndIf
 		ElseIf kind == 1
 			If IsDogmeat(a)
 				followers.SetDogmeatCompanion(a)
@@ -178,6 +187,7 @@ Function CompanionActions()
 				followers.SetCompanion(a)
 			EndIf
 			a.MoveTo(player)
+			Debug.Notification(a.GetDisplayName() + " is on their way.")
 			FO4AP.Log("Companion: recruited " + a)
 		ElseIf kind == 2
 			If IsDogmeat(a)
@@ -277,7 +287,33 @@ EndFunction
 
 Function MCM_Reconnect()
 	FO4AP.Reconnect()
-	Debug.Notification("Archipelago: reconnecting...")
+	Debug.Notification("Archipelago: connecting...")
+EndFunction
+
+; A connection text field was confirmed (Enter). asField: "server", "slot" or "password".
+Function MCM_SetConnection(string asField, string asValue)
+	If FO4AP.SetConnectionSetting(asField, asValue)
+		Debug.Notification("Archipelago: saved. Press Connect to use it.")
+	Else
+		Debug.Notification("Archipelago: could not save to FO4Archipelago.ini; see the log.")
+	EndIf
+	RefreshConnectionFields() ; also replaces a typed password with "(saved)"
+EndFunction
+
+Function RefreshConnectionFields()
+	MCM_Server = FO4AP.GetConnectionSetting("server")
+	MCM_Slot = FO4AP.GetConnectionSetting("slot")
+	MCM_Password = FO4AP.GetConnectionSetting("password")
+EndFunction
+
+; A Summon button: asItemKey is the companion item's key. The DLL decides whether they are unlocked.
+Function MCM_Summon(string asItemKey)
+	string reason = FO4AP.SummonCompanion(asItemKey)
+	If reason != ""
+		Debug.Notification(reason)
+		Return
+	EndIf
+	CompanionActions() ; now, not at the next poll
 EndFunction
 
 ; The switch passes its new value.

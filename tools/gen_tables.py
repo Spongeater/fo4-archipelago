@@ -8,6 +8,7 @@ Outputs:
     tools/xedit/FO4AP_perk_slots.tsv      perk-chart slots and the real ranks they replace, for FO4AP_ApplyPerkSlots.pas
     tools/xedit/FO4AP_placement_forms.tsv every form a location points at, for FO4AP_ExportPlacement.pas (regions)
     tools/xedit/FO4AP_locks.tsv           doors to lock and their keys, for FO4AP_ApplyLocks.pas (data/esp/locks.json)
+    mcm/config.json                       MCM menu: mcm/config.base.json plus a Summon button per companion item
 
 Usage (from the repo root):
     python tools/gen_tables.py           # write outputs that changed
@@ -44,6 +45,9 @@ OUT_PERK_SLOTS = Path("tools/xedit/FO4AP_perk_slots.tsv")
 OUT_PLACEMENT_FORMS = Path("tools/xedit/FO4AP_placement_forms.tsv")
 OUT_LOCKS = Path("tools/xedit/FO4AP_locks.tsv")
 LOCKS_FILE = Path("data/esp/locks.json")
+MCM_BASE = Path("mcm/config.base.json")
+OUT_MCM = Path("mcm/config.json")
+MCM_SHIM = "FO4Archipelago.esp|F99"  # the shim quest the MCM calls (FO4AP_ShimQuestScript)
 LOCK_LEVELS = {"Novice", "Advanced", "Expert", "Master"}  # xEdit's names for a lock's level
 TAB, NEWLINE = chr(9), chr(10)  # spelled out: the slot list is plain tab-separated text for xEdit
 # Rule kind -> the rule field that holds its number (None: no number). Kinds not listed are rejected.
@@ -703,6 +707,40 @@ def render_locks(areas: list[dict]) -> str:
     return NEWLINE.join(lines) + NEWLINE
 
 
+def render_mcm(base: dict, items: list[dict]) -> str:
+    """The MCM config: the base with each {"generated": "companion_summon_buttons"} entry replaced by one
+    Summon button per recruit_companion item, in data order. The button passes the item key to MCM_Summon."""
+    buttons = []
+    for row in items:
+        if row.get("handler", {}).get("kind") != "recruit_companion":
+            continue
+        name = row["name"].removeprefix("Companion: ")
+        buttons.append({"text": f"Summon {name}", "type": "button",
+                        "help": f"Recruits {name} and brings them to you, if unlocked: their item arrived, or (soft "
+                                f"companion mode) the game has made them available.",
+                        "action": {"type": "CallFunction", "form": MCM_SHIM, "function": "MCM_Summon",
+                                   "params": [row["key"]]}})
+    if not buttons:
+        raise ValueError(f"{MCM_BASE}: no recruit_companion items for the Summon buttons")
+
+    def expand(content: list) -> list:
+        out = []
+        for entry in content:
+            kind = entry.get("generated")
+            if kind is None:
+                out.append(entry)
+            elif kind == "companion_summon_buttons":
+                out.extend(buttons)
+            else:
+                raise ValueError(f"{MCM_BASE}: unknown generated entry {kind!r}")
+        return out
+
+    config = {k: v for k, v in base.items() if k != "_comment"}  # JSON has no comments; MCM gets none
+    config["content"] = expand(config.get("content", []))
+    config["pages"] = [{**page, "content": expand(page["content"])} for page in config.get("pages", [])]
+    return json.dumps(config, indent=2) + NEWLINE
+
+
 def render_all(root: Path) -> dict[Path, str]:
     locations, items, registry = load(root)
     ranks = datafiles.perk_rank_rows(root)
@@ -732,7 +770,8 @@ def render_all(root: Path) -> dict[Path, str]:
             OUT_PY: render_py(locations, items, registry, digest, regions, levels),
             OUT_PERK_SLOTS: render_perk_slots(ranks),
             OUT_PLACEMENT_FORMS: render_placement_forms(locations),
-            OUT_LOCKS: render_locks(json.loads((root / LOCKS_FILE).read_text(encoding="utf-8"))["areas"])}
+            OUT_LOCKS: render_locks(json.loads((root / LOCKS_FILE).read_text(encoding="utf-8"))["areas"]),
+            OUT_MCM: render_mcm(json.loads((root / MCM_BASE).read_text(encoding="utf-8")), items)}
 
 
 def main() -> int:

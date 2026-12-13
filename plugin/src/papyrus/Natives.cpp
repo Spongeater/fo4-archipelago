@@ -148,7 +148,46 @@ namespace papyrus::Natives
 		// MCM panel (MCM/Config/FO4Archipelago/config.json calls these through the shim quest).
 		std::string GetStatusText(std::monostate)
 		{
-			return net::Status::Text();
+			auto text = net::Status::Text();
+			text += core::Settings::GetConnection("password"sv).empty() ? "Password: none\n" : "Password: saved\n";
+			const auto companions = deliver::RecruitCompanionHandler::UnlockedNames();
+			text += "Companions you can summon: ";
+			if (companions.empty()) {
+				text += "none yet";
+			}
+			for (std::size_t i = 0; i < companions.size(); ++i) {
+				text += (i ? ", " : "") + companions[i];
+			}
+			return text + "\n";
+		}
+
+		// What the MCM password field shows once a password is saved, so the password itself is not on screen.
+		constexpr auto kSavedPassword = "(saved)"sv;
+
+		// FO4AP.GetConnectionSetting(string asField): "server", "slot" or "password" as the MCM field shows it.
+		std::string GetConnectionSetting(std::monostate, std::string a_field)
+		{
+			auto value = core::Settings::GetConnection(a_field);
+			if (a_field == "password"sv && !value.empty()) {
+				return std::string{ kSavedPassword };
+			}
+			return value;
+		}
+
+		// FO4AP.SetConnectionSetting(string asField, string asValue): writes it to the INI. Used on the next
+		// Connect. The password field's placeholder text means "unchanged".
+		bool SetConnectionSetting(std::monostate, std::string a_field, std::string a_value)
+		{
+			if (a_field == "password"sv && a_value == kSavedPassword) {
+				return true;
+			}
+			return core::Settings::SetConnection(a_field, a_value);
+		}
+
+		// FO4AP.SummonCompanion(string asItemKey): "" when the companion is on their way, else why not.
+		std::string SummonCompanion(std::monostate, std::string a_itemKey)
+		{
+			return deliver::RecruitCompanionHandler::Summon(a_itemKey);
 		}
 
 		void Reconnect(std::monostate)
@@ -199,6 +238,9 @@ namespace papyrus::Natives
 			a_vm->BindNativeMethod(kScript, "Reconnect"sv, Reconnect, true);
 			a_vm->BindNativeMethod(kScript, "GetDebugMode"sv, GetDebugMode, true);
 			a_vm->BindNativeMethod(kScript, "SetDebugMode"sv, SetDebugMode, true);
+			a_vm->BindNativeMethod(kScript, "GetConnectionSetting"sv, GetConnectionSetting, true);
+			a_vm->BindNativeMethod(kScript, "SetConnectionSetting"sv, SetConnectionSetting, true);
+			a_vm->BindNativeMethod(kScript, "SummonCompanion"sv, SummonCompanion, true);
 			a_vm->BindNativeMethod(kScript, "TakeNotice"sv, TakeNotice, true);
 			REX::INFO("Papyrus: natives bound on script {}", kScript);
 			return true;

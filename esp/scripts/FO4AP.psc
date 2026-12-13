@@ -65,5 +65,14 @@ Function Reconnect() native global
 bool Function GetDebugMode() native global
 Function SetDebugMode(bool abOn) native global
 
+; [Archipelago] of FO4Archipelago.ini for the MCM text fields: asField is "server", "slot" or "password".
+; A saved password reads back as "(saved)"; setting "(saved)" leaves it unchanged. Used on the next Reconnect.
+string Function GetConnectionSetting(string asField) native global
+bool Function SetConnectionSetting(string asField, string asValue) native global
+
+; MCM Summon button: recruit an unlocked companion (asItemKey: their item's key, e.g. "companion.piper") and
+; bring them to the player through TakeCompanionActions. Returns "" when queued, else the reason to show.
+string Function SummonCompanion(string asItemKey) native global
+
 ; A notice the DLL wants shown in a message box now (for example: your faction turned on you), or "" for none.
 string Function TakeNotice() native global

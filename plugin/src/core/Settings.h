@@ -25,4 +25,11 @@ namespace core::Settings
 	// Any thread may read it; SetDebugMode (the MCM switch) also writes it to the INI.
 	bool DebugMode();
 	void SetDebugMode(bool a_on);
+
+	// [Archipelago] as the MCM text fields see it: the INI's current values, including edits not yet used by a
+	// connection (Values above only changes on Load, when Reconnect runs). Fields: "server", "slot", "password".
+	// SetConnection trims the text and writes it to the INI; returns false for an unknown field or a failed write.
+	// Any thread.
+	std::string GetConnection(std::string_view a_field);
+	bool        SetConnection(std::string_view a_field, std::string_view a_value);
 }

@@ -241,6 +241,30 @@ class GenTablesTest(unittest.TestCase):
         self.assertEqual({r["value"] for r in rows if r["option"] == "base_game_faction"},
                          {"brotherhood", "institute", "railroad"})  # the Minutemen never throw you out
 
+    def test_mcm_summon_buttons(self):
+        items = [{"key": "companion.piper", "name": "Companion: Piper", "handler": {"kind": "recruit_companion"}},
+                 {"key": "filler.caps", "name": "Caps", "handler": {"kind": "add_form"}}]
+        base = {"_comment": "x", "content": [], "pages": [
+            {"pageDisplayName": "Companions", "content": [{"text": "a", "type": "text"},
+                                                           {"generated": "companion_summon_buttons"}]}]}
+        config = json.loads(gt.render_mcm(base, items))
+        self.assertNotIn("_comment", config)
+        content = config["pages"][0]["content"]
+        self.assertEqual([e.get("text") for e in content], ["a", "Summon Piper"])
+        self.assertEqual(content[1]["action"]["function"], "MCM_Summon")
+        self.assertEqual(content[1]["action"]["params"], ["companion.piper"])
+        with self.assertRaises(ValueError):  # no companions at all: the generator is looking at the wrong data
+            gt.render_mcm(base, items[1:])
+        with self.assertRaises(ValueError):
+            gt.render_mcm({"content": [{"generated": "nope"}]}, items)
+
+    def test_mcm_has_a_button_per_companion_item(self):
+        config = json.loads((gt.ROOT / gt.OUT_MCM).read_text(encoding="utf-8"))
+        params = [e["action"]["params"][0] for page in config["pages"] for e in page["content"]
+                  if e.get("action", {}).get("function") == "MCM_Summon"]
+        rows = json.loads((gt.ROOT / "data/items/companions.json").read_text(encoding="utf-8"))["rows"]
+        self.assertEqual(params, [r["key"] for r in rows])
+
     def test_progressive_copies_slots_and_rank_table(self):
         item = {"key": "perk.gunslinger", "name": "Progressive Gunslinger", "classification": "useful",
                 "handler": {"kind": "progressive_perk", "form": "Fallout4.esm:0x04A09F"}}

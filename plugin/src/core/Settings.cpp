@@ -16,6 +16,59 @@ namespace core::Settings
 
 		constexpr auto kIniPath = "Data/F4SE/Plugins/FO4Archipelago.ini"sv;
 
+		// The [Archipelago] values the MCM shows. Guarded: the MCM writes on a script thread, Load runs elsewhere.
+		struct Connection
+		{
+			std::string server, slot, password;
+		};
+		std::mutex g_connectionLock;
+		Connection g_connection;
+
+		// The INI key for an MCM field, or nullptr. The member pointer picks the matching Connection field.
+		struct Field
+		{
+			std::string_view         name;
+			const char*              key;
+			std::string Connection::*member;  // "pointer to member": which string of a Connection
+		};
+		constexpr std::array kFields{ Field{ "server"sv, "sServer", &Connection::server },
+			Field{ "slot"sv, "sSlot", &Connection::slot }, Field{ "password"sv, "sPassword", &Connection::password } };
+
+		const Field* FindField(std::string_view a_name)
+		{
+			const auto it = std::ranges::find(kFields, a_name, &Field::name);
+			return it == kFields.end() ? nullptr : &*it;
+		}
+
+		// Load the INI, change one value, save. SaveFile rewrites the whole file, so load it first.
+		template <class F>
+		bool WriteIni(std::string_view a_what, F&& a_change)
+		{
+			CSimpleIniA ini;
+			ini.SetUnicode();
+			const std::string path{ kIniPath };
+			if (std::filesystem::exists(path) && ini.LoadFile(path.c_str()) < 0) {
+				REX::ERROR("Settings: could not read {}; {} not saved", path, a_what);
+				return false;
+			}
+			a_change(ini);
+			if (ini.SaveFile(path.c_str()) < 0) {
+				REX::ERROR("Settings: could not write {}; {} not saved", path, a_what);
+				return false;
+			}
+			return true;
+		}
+
+		std::string Trim(std::string_view a_text)
+		{
+			const auto first = a_text.find_first_not_of(" \t\r\n");
+			if (first == std::string_view::npos) {
+				return {};
+			}
+			const auto last = a_text.find_last_not_of(" \t\r\n");
+			return std::string{ a_text.substr(first, last - first + 1) };
+		}
+
 		void ApplyLogLevel(const std::string& a_level)
 		{
 			const auto level = spdlog::level::from_str(a_level);  // unknown names map to "off"
@@ -70,6 +123,10 @@ namespace core::Settings
 		g_values.password = ini.GetValue("Archipelago", "sPassword", "");
 		REX::INFO("Settings: [Archipelago] sServer={} sSlot={} sPassword={}",
 			g_values.server, g_values.slot, g_values.password.empty() ? "(empty)" : "(set)");
+		{
+			std::scoped_lock lock(g_connectionLock);
+			g_connection = { g_values.server, g_values.slot, g_values.password };
+		}
 
 		g_debugMode = ini.GetBoolValue("Debug", "bDebugMode", false);
 		REX::INFO("Settings: [Debug] bDebugMode={}", g_debugMode.load());
@@ -92,17 +149,35 @@ namespace core::Settings
 	{
 		g_debugMode = a_on;
 		REX::INFO("Settings: debug mode {} (from the MCM)", a_on ? "on" : "off");
-		// Keep the file in step so the choice survives a restart. Load first: SaveFile rewrites the whole file.
-		CSimpleIniA ini;
-		ini.SetUnicode();
-		const std::string path{ kIniPath };
-		if (std::filesystem::exists(path) && ini.LoadFile(path.c_str()) < 0) {
-			REX::ERROR("Settings: could not read {}; debug mode not saved", path);
-			return;
+		// Keep the file in step so the choice survives a restart.
+		WriteIni("debug mode"sv, [&](CSimpleIniA& a_ini) { a_ini.SetBoolValue("Debug", "bDebugMode", a_on); });
+	}
+
+	std::string GetConnection(std::string_view a_field)
+	{
+		const auto* field = FindField(a_field);
+		if (!field) {
+			return {};
 		}
-		ini.SetBoolValue("Debug", "bDebugMode", a_on);
-		if (ini.SaveFile(path.c_str()) < 0) {
-			REX::ERROR("Settings: could not write {}; debug mode not saved", path);
+		std::scoped_lock lock(g_connectionLock);
+		return g_connection.*(field->member);  // .* reads the member the pointer names
+	}
+
+	bool SetConnection(std::string_view a_field, std::string_view a_value)
+	{
+		const auto* field = FindField(a_field);
+		if (!field) {
+			REX::WARN("Settings: unknown connection field '{}'", a_field);
+			return false;
 		}
+		const auto value = Trim(a_value);
+		REX::INFO("Settings: [Archipelago] {} set from the MCM to {}", field->key,
+			field->name == "password"sv ? (value.empty() ? "(empty)" : "(set)") : value);
+		std::scoped_lock lock(g_connectionLock);  // one writer at a time: each write is load, change, save
+		if (!WriteIni(field->key, [&](CSimpleIniA& a_ini) { a_ini.SetValue("Archipelago", field->key, value.c_str()); })) {
+			return false;
+		}
+		g_connection.*(field->member) = value;
+		return true;
 	}
 }

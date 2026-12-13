@@ -8,6 +8,13 @@ namespace deliver
 	namespace
 	{
 		constexpr std::int32_t kCapsInstead = 500;  // the companion has been yours before
+
+		// "Companion: Piper" -> "Piper".
+		std::string_view DisplayName(std::string_view a_itemName)
+		{
+			constexpr auto prefix = "Companion: "sv;
+			return a_itemName.starts_with(prefix) ? a_itemName.substr(prefix.size()) : a_itemName;
+		}
 	}
 
 	RecruitCompanionHandler::RecruitCompanionHandler()
@@ -141,6 +148,61 @@ namespace deliver
 		std::scoped_lock lock(self->m_lock);
 		self->m_dismissRequested.clear();  // a dismissal handed over now; ask again if they are still there next poll
 		return std::exchange(self->m_actions, {});
+	}
+
+	bool RecruitCompanionHandler::IsUnlocked(const Companion& a_companion)
+	{
+		if (state::Unlocks::Has(a_companion.link)) {
+			return true;
+		}
+		if (state::Unlocks::Option("companion_mode"sv) == "hard") {
+			return false;  // hard: only the item unlocks
+		}
+		std::scoped_lock lock(m_lock);
+		return std::ranges::any_of(a_companion.bases, [&](std::uint32_t a_base) { return m_hasBeen.contains(a_base); });
+	}
+
+	std::string RecruitCompanionHandler::Summon(std::string_view a_itemKey)
+	{
+		auto* self = s_instance.load();
+		if (!self) {
+			return "Archipelago is not ready yet.";
+		}
+		const auto it = self->m_byKey.find(a_itemKey);
+		if (it == self->m_byKey.end()) {
+			REX::WARN("Companion: summon: no companion for '{}' (its DLC missing?)", a_itemKey);
+			return "That companion is not in this game.";
+		}
+		const auto& companion = it->second;
+		const auto  name = DisplayName(companion.name);
+		if (!self->m_reported) {
+			return "Companions are still being checked. Try again in a few seconds.";
+		}
+		if (!self->IsUnlocked(companion)) {
+			REX::INFO("Companion: summon {}: not unlocked", name);
+			return state::Unlocks::Option("companion_mode"sv) == "hard" ?
+			           std::format("{} needs their Archipelago item first.", name) :
+			           std::format("{} is not unlocked yet: meet them in the game or receive their item.", name);
+		}
+		self->Queue(kRecruit, companion.bases);
+		REX::INFO("Companion: summon {}: queued for the shim to recruit", name);
+		return {};
+	}
+
+	std::vector<std::string> RecruitCompanionHandler::UnlockedNames()
+	{
+		std::vector<std::string> names;
+		auto*                    self = s_instance.load();
+		if (!self) {
+			return names;
+		}
+		for (const auto& [key, companion] : self->m_byKey) {  // [key, value]: unpacks each map entry
+			if (self->IsUnlocked(companion)) {
+				names.emplace_back(DisplayName(companion.name));
+			}
+		}
+		std::ranges::sort(names);
+		return names;
 	}
 
 	void RecruitCompanionHandler::OnPreLoad()

@@ -1,0 +1,169 @@
+{
+  "_comment": "Hand-written base of the MCM config. tools/gen_tables.py writes mcm/config.json from it: every entry {\"generated\": \"companion_summon_buttons\"} becomes one Summon button per companion item (data/items/companions.json).",
+  "modName": "FO4Archipelago",
+  "displayName": "Archipelago",
+  "minMcmVersion": 2,
+  "pluginRequirements": [
+    "FO4Archipelago.esp"
+  ],
+  "content": [
+    {
+      "text": "<p align='center'><font size='30'>Archipelago</font></p>",
+      "html": true,
+      "type": "text"
+    },
+    {
+      "text": "Connection and companions are on the pages below.",
+      "type": "text"
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Connection",
+      "content": [
+        {
+          "text": "Connection",
+          "type": "section"
+        },
+        {
+          "text": "Select a field, type, then press Enter to save it (Esc cancels, Tab clears). Press Connect when done. Saved to Data/F4SE/Plugins/FO4Archipelago.ini.",
+          "type": "text"
+        },
+        {
+          "text": "Server",
+          "type": "textinput",
+          "help": "Address and port, for example archipelago.gg:38281 or localhost:38281. Empty = play offline; checks are kept and sent later.",
+          "valueOptions": {
+            "sourceType": "PropertyValueString",
+            "sourceForm": "FO4Archipelago.esp|F99",
+            "propertyName": "MCM_Server"
+          },
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_SetConnection",
+            "params": [
+              "server",
+              "{value}"
+            ]
+          }
+        },
+        {
+          "text": "Slot",
+          "type": "textinput",
+          "help": "Your slot (player) name from your YAML.",
+          "valueOptions": {
+            "sourceType": "PropertyValueString",
+            "sourceForm": "FO4Archipelago.esp|F99",
+            "propertyName": "MCM_Slot"
+          },
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_SetConnection",
+            "params": [
+              "slot",
+              "{value}"
+            ]
+          }
+        },
+        {
+          "text": "Password",
+          "type": "textinput",
+          "help": "The room password, if the room has one. It shows while you type; once saved the field shows (saved). Tab then Enter clears it.",
+          "valueOptions": {
+            "sourceType": "PropertyValueString",
+            "sourceForm": "FO4Archipelago.esp|F99",
+            "propertyName": "MCM_Password"
+          },
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_SetConnection",
+            "params": [
+              "password",
+              "{value}"
+            ]
+          }
+        },
+        {
+          "text": "Connect",
+          "type": "button",
+          "help": "Drops any connection, reads the saved details and connects. Checks found offline are kept and sent.",
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_Reconnect"
+          }
+        },
+        {
+          "text": "Show Status",
+          "type": "button",
+          "help": "Shows the connection state, server, slot, checks found, items received, which companions you can summon and the last error.",
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_ShowStatus"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Companions",
+      "content": [
+        {
+          "text": "Companions",
+          "type": "section"
+        },
+        {
+          "text": "Teleport Companions To Me",
+          "type": "button",
+          "help": "Brings your current companion and Dogmeat to you, however they were recruited. Takes effect when you leave the menu.",
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_TeleportCompanions"
+          }
+        },
+        {
+          "text": "Summon",
+          "type": "section"
+        },
+        {
+          "text": "Recruit an unlocked companion and bring them to you. Unlocked = you received their item, or (soft companion mode) the game has made them available. Takes effect when you leave the menu.",
+          "type": "text"
+        },
+        {
+          "generated": "companion_summon_buttons"
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Debug",
+      "content": [
+        {
+          "text": "Debug",
+          "type": "section"
+        },
+        {
+          "text": "Debug Mode",
+          "type": "switcher",
+          "help": "For testing with throwaway seeds: a save bound to another seed or slot is rebound to the server's instead of refused, and items are delivered again from the first one. Saved to FO4Archipelago.ini.",
+          "valueOptions": {
+            "sourceType": "PropertyValueBool",
+            "sourceForm": "FO4Archipelago.esp|F99",
+            "propertyName": "MCM_DebugMode"
+          },
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_SetDebugMode",
+            "params": [
+              "{value}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
