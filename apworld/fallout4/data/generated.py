@@ -11,6 +11,9 @@ LEVEL_ANCHORS = {10: ['kelloggs_key'], 25: ['item:Courser Chip'], 30: ['relay_co
 # Requirements met automatically until their items exist (later in phase 6h)
 PENDING_REQUIREMENTS = []
 
+# Slot data the apworld must send: key -> type (data/slot_data.json)
+SLOT_DATA = {'data_hash': 'str', 'goals': 'list[str]', 'base_game_faction': 'str', 'goal_keys': 'list[str]', 'disguise_trap_names': 'bool', 'companion_mode': 'str', 'death_link': 'bool', 'death_link_amnesty': 'int'}
+
 LOCATIONS = [
     {'key': 'cq.benign_intervention', 'name': 'Benign Intervention', 'id': 936, 'category': 'companion_quest', 'dlc': 'base', 'exclusive_to': [], 'other_factions': [], 'goal_for': [], 'tier': 0, 'region': 'The Glowing Sea', 'level': 40, 'glitchable': True, 'requires': ['companion:Cait']},
     {'key': 'cq.emergent_behavior', 'name': 'Emergent Behavior', 'id': 937, 'category': 'companion_quest', 'dlc': 'base', 'exclusive_to': [], 'other_factions': [], 'goal_for': [], 'tier': 0, 'region': 'Goodneighbor', 'level': 20, 'glitchable': True, 'requires': ['companion:Curie']},

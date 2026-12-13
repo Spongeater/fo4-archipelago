@@ -1,0 +1,49 @@
+{
+  "_comment": [
+    "The slot data the apworld sends and the DLL reads. One entry per key: its type and who reads it.",
+    "Tests check both sides: the apworld must send exactly these keys with these types (apworld/fallout4/test/test_slot_data.py), and every key the DLL reads must be here with \"dll\": true (tools/tests/test_slot_data.py, which scans plugin/src). Types: bool, int, str, list[str].",
+    "Changing a key's type or meaning breaks saves and clients in the field: add a new key instead."
+  ],
+  "keys": {
+    "data_hash": {
+      "type": "str",
+      "dll": true,
+      "about": "DATA_HASH of the tables the apworld was built from; the DLL warns when its own differs"
+    },
+    "goals": {
+      "type": "list[str]",
+      "dll": false,
+      "about": "the chosen goals, for trackers"
+    },
+    "base_game_faction": {
+      "type": "str",
+      "dll": true,
+      "about": "brotherhood, institute, railroad or minutemen"
+    },
+    "goal_keys": {
+      "type": "list[str]",
+      "dll": true,
+      "about": "check keys that must all fire before the DLL reports the goal"
+    },
+    "disguise_trap_names": {
+      "type": "bool",
+      "dll": true,
+      "about": "traps show a disguised name in notices"
+    },
+    "companion_mode": {
+      "type": "str",
+      "dll": true,
+      "about": "soft or hard"
+    },
+    "death_link": {
+      "type": "bool",
+      "dll": true,
+      "about": "DeathLink on"
+    },
+    "death_link_amnesty": {
+      "type": "int",
+      "dll": true,
+      "about": "send every Nth death (1 = every death)"
+    }
+  }
+}

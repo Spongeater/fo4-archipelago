@@ -29,10 +29,12 @@ Run these from PowerShell. From Git Bash, xmake did not find the Windows SDK hea
 Tests:
 
 ```
-xmake build FO4APTests; xmake run FO4APTests     # DLL logic that needs no game (DeathLink causes)
+xmake build FO4APTests; xmake run FO4APTests     # DLL logic that needs no game (DeathLink causes, co-save format)
 python -m unittest discover -s tools/tests       # data pipeline and ESP checks
 python tools/apworld.py test                     # apworld (needs refs/archipelago and its venv)
 ```
+
+The apworld tests include a sweep of random option combinations (24 per run). To search harder, set `FO4_SWEEP` first, for example `$env:FO4_SWEEP=300` in PowerShell.
 
 ## Install (Mod Organizer 2)
 

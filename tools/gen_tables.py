@@ -46,6 +46,7 @@ OUT_PERK_SLOTS = Path("tools/xedit/FO4AP_perk_slots.tsv")
 OUT_PLACEMENT_FORMS = Path("tools/xedit/FO4AP_placement_forms.tsv")
 OUT_LOCKS = Path("tools/xedit/FO4AP_locks.tsv")
 LOCKS_FILE = Path("data/esp/locks.json")
+SLOT_DATA_FILE = Path("data/slot_data.json")  # the slot-data contract (apworld -> DLL)
 DEATHLINK_FILE = Path("data/deathlink/FO4Archipelago_DeathLink.json")  # also installed for players to edit
 OUT_DEATHLINK_CPP = Path("plugin/src/generated/DeathLinkCauses.gen.h")
 MCM_BASE = Path("mcm/config.base.json")
@@ -598,8 +599,23 @@ def level_gate(row: dict, regions: dict[str, int]) -> tuple[int, bool]:
     return max(1, regions[region]), True
 
 
+SLOT_DATA_TYPES = {"bool", "int", "str", "list[str]"}
+
+
+def read_slot_data(doc: dict) -> dict[str, str]:
+    """The slot-data contract as {key: type}. Raises on an entry without a known type or a dll flag."""
+    keys = doc.get("keys")
+    if not isinstance(keys, dict) or not keys:
+        raise ValueError(f"{SLOT_DATA_FILE}: needs a non-empty \"keys\" object")
+    for key, entry in keys.items():
+        if entry.get("type") not in SLOT_DATA_TYPES or not isinstance(entry.get("dll"), bool):
+            raise ValueError(f"{SLOT_DATA_FILE}: {key} needs a type ({', '.join(sorted(SLOT_DATA_TYPES))}) and dll true/false")
+    return {key: entry["type"] for key, entry in keys.items()}
+
+
 def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str,
-              regions: dict[str, int] | None = None, levels: dict[int, list[str]] | None = None) -> str:
+              regions: dict[str, int] | None = None, levels: dict[int, list[str]] | None = None,
+              slot_data: dict[str, str] | None = None) -> str:
     regions = regions or {"Commonwealth": 1}
     locs = []
     for r in locations:
@@ -626,7 +642,9 @@ def render_py(locations: list[dict], items: list[dict], registry: dict, digest: 
              "# Level -> what \"Reached Level N\" needs besides the level below it (data/logic/levels.json)",
              f"LEVEL_ANCHORS = {levels or {}!r}", "",
              "# Requirements met automatically until their items exist (later in phase 6h)",
-             f"PENDING_REQUIREMENTS = {sorted(PENDING_REQUIREMENTS)!r}", "", "LOCATIONS = ["]
+             f"PENDING_REQUIREMENTS = {sorted(PENDING_REQUIREMENTS)!r}", "",
+             "# Slot data the apworld must send: key -> type (data/slot_data.json)",
+             f"SLOT_DATA = {slot_data or {}!r}", "", "LOCATIONS = ["]
     lines += [f"    {loc!r}," for loc in locs]
     lines += ["]", "", "ITEMS = ["]
     lines += [f"    {it!r}," for it in its]
@@ -814,7 +832,8 @@ def render_all(root: Path) -> dict[Path, str]:
             OUT_COUNTERS_CPP: render_counters_cpp(datafiles.counter_sources(root)),
             OUT_SPAWN_POOLS_CPP: render_spawn_pools_cpp(pools),
             OUT_KICKOUTS_CPP: render_kickouts_cpp(json.loads((root / KICKOUTS_FILE).read_text(encoding="utf-8"))["kickouts"]),
-            OUT_PY: render_py(locations, items, registry, digest, regions, levels),
+            OUT_PY: render_py(locations, items, registry, digest, regions, levels,
+                              read_slot_data(json.loads((root / SLOT_DATA_FILE).read_text(encoding="utf-8")))),
             OUT_PERK_SLOTS: render_perk_slots(ranks),
             OUT_PLACEMENT_FORMS: render_placement_forms(locations),
             OUT_LOCKS: render_locks(json.loads((root / LOCKS_FILE).read_text(encoding="utf-8"))["areas"]),
