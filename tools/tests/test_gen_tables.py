@@ -212,7 +212,10 @@ class GenTablesTest(unittest.TestCase):
     def test_spawn_pools(self):
         pools = [{"pool": "legendary", "spawns": [{"edid": "LCharRaiderLegendary", "form": "Fallout4.esm:0x184756"}]}]
         text = gt.render_spawn_pools_cpp(pools)
-        self.assertIn('{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary" },', text)
+        self.assertIn('{ "legendary", "Fallout4.esm", 0x184756, "LCharRaiderLegendary", "", 0x000000, "" },', text)
+        keyed = [{**pools[0], "keyword": {"edid": "EncTypeLegendary", "form": "Fallout4.esm:0x1CF26C"}}]
+        self.assertIn('0x184756, "LCharRaiderLegendary", "Fallout4.esm", 0x1CF26C, "EncTypeLegendary" },',
+                      gt.render_spawn_pools_cpp(keyed))
         token = {"key": "filler.t", "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010", "pool": "legendary"}}
         gt.check_spawn_pools([token], pools)
         with self.assertRaises(ValueError):
@@ -226,6 +229,11 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # no pool
             gt.render_items_cpp([{**row, "handler": {"kind": "spawn_token", "form": "FO4Archipelago.esp:0x00C010"}}],
                                 {"items": {"filler.t": 1}})
+
+    def test_legendary_pool_keeps_its_keyword(self):
+        # The LChar*Legendary lists give normal enemies at low levels; without the keyword the token spawns them.
+        pools = {p["pool"]: p for p in gt.datafiles.spawn_pools(gt.ROOT)}
+        self.assertEqual(pools["legendary"]["keyword"]["edid"], "EncTypeLegendary")
 
     def test_kickouts(self):
         row = {"key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood",

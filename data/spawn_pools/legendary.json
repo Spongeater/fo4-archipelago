@@ -1,29 +1,93 @@
 {
-  "_comment": "Spawn pools for spawn_token items: one is picked at random each time a token is used. Leveled lists (LVLN), so the enemy scales with the player. Left out on purpose: the Ambush lists (they wait buried or hidden), Brotherhood soldiers and Institute synths (faction members, not reliably hostile).",
+  "_comment": "Spawn pools for spawn_token items. Each use picks one source at random, then the DLL walks that leveled list (and its sub-lists) for NPCs with the pool's keyword at or below the player's level and spawns the highest-level one, as the game's own lists do. The keyword matters: the LChar*Legendary lists start with normal enemies at low levels (LCharMirelurkAllLegendary gives a plain mirelurk below level 12). Left out on purpose: the Ambush lists (they wait buried or hidden), Brotherhood soldiers and Institute synths (faction members, not reliably hostile).",
   "pools": [
     {
       "pool": "legendary",
+      "keyword": {
+        "edid": "EncTypeLegendary",
+        "form": "Fallout4.esm:0x1CF26C"
+      },
       "spawns": [
-        {"edid": "LCharFeralGhoulLegendary", "form": "Fallout4.esm:0x165569"},
-        {"edid": "LCharFeralGhoulGlowingOneLegendary", "form": "Fallout4.esm:0x165575"},
-        {"edid": "LCharBloatflyLegendary", "form": "Fallout4.esm:0x17E6CE"},
-        {"edid": "LCharMirelurkAllLegendary", "form": "Fallout4.esm:0x17E6E2"},
-        {"edid": "LCharSuperMutantAllLegendary", "form": "Fallout4.esm:0x1A0D16"},
-        {"edid": "LCharRadScorpionLegendary", "form": "Fallout4.esm:0x17E705"},
-        {"edid": "LCharDeathclawLegendary", "form": "Fallout4.esm:0x17E71E"},
-        {"edid": "LCharBloodbugLegendary", "form": "Fallout4.esm:0x17E724"},
-        {"edid": "LCharStingwingLegendary", "form": "Fallout4.esm:0x18451B"},
-        {"edid": "LCharViciousDogLegendary", "form": "Fallout4.esm:0x184525"},
-        {"edid": "LCharRadStagLegendary", "form": "Fallout4.esm:0x184583"},
-        {"edid": "LCharMoleratLegendary", "form": "Fallout4.esm:0x1846DA"},
-        {"edid": "LCharSynthLegendary", "form": "Fallout4.esm:0x184750"},
-        {"edid": "LCharRaiderLegendary", "form": "Fallout4.esm:0x184756"},
-        {"edid": "LCharGunnerLegendary", "form": "Fallout4.esm:0x184765"},
-        {"edid": "LCharYaoGuaiLegendary", "form": "Fallout4.esm:0x1B34CF"},
-        {"edid": "LCharTriggermanLegendary", "form": "Fallout4.esm:0x2404B7"},
-        {"edid": "LCharMrGutsyLegendary", "form": "Fallout4.esm:0x2499B3"},
-        {"edid": "LCharAssaultronLegendary", "form": "Fallout4.esm:0x2499C5"},
-        {"edid": "LCharMutantHoundLegendary", "form": "Fallout4.esm:0x2499C7"}
+        {
+          "edid": "LCharFeralGhoulLegendary",
+          "form": "Fallout4.esm:0x165569"
+        },
+        {
+          "edid": "LCharFeralGhoulGlowingOneLegendary",
+          "form": "Fallout4.esm:0x165575"
+        },
+        {
+          "edid": "LCharBloatflyLegendary",
+          "form": "Fallout4.esm:0x17E6CE"
+        },
+        {
+          "edid": "LCharMirelurkAllLegendary",
+          "form": "Fallout4.esm:0x17E6E2"
+        },
+        {
+          "edid": "LCharSuperMutantAllLegendary",
+          "form": "Fallout4.esm:0x1A0D16"
+        },
+        {
+          "edid": "LCharRadScorpionLegendary",
+          "form": "Fallout4.esm:0x17E705"
+        },
+        {
+          "edid": "LCharDeathclawLegendary",
+          "form": "Fallout4.esm:0x17E71E"
+        },
+        {
+          "edid": "LCharBloodbugLegendary",
+          "form": "Fallout4.esm:0x17E724"
+        },
+        {
+          "edid": "LCharStingwingLegendary",
+          "form": "Fallout4.esm:0x18451B"
+        },
+        {
+          "edid": "LCharViciousDogLegendary",
+          "form": "Fallout4.esm:0x184525"
+        },
+        {
+          "edid": "LCharRadStagLegendary",
+          "form": "Fallout4.esm:0x184583"
+        },
+        {
+          "edid": "LCharMoleratLegendary",
+          "form": "Fallout4.esm:0x1846DA"
+        },
+        {
+          "edid": "LCharSynthLegendary",
+          "form": "Fallout4.esm:0x184750"
+        },
+        {
+          "edid": "LCharRaiderLegendary",
+          "form": "Fallout4.esm:0x184756"
+        },
+        {
+          "edid": "LCharGunnerLegendary",
+          "form": "Fallout4.esm:0x184765"
+        },
+        {
+          "edid": "LCharYaoGuaiLegendary",
+          "form": "Fallout4.esm:0x1B34CF"
+        },
+        {
+          "edid": "LCharTriggermanLegendary",
+          "form": "Fallout4.esm:0x2404B7"
+        },
+        {
+          "edid": "LCharMrGutsyLegendary",
+          "form": "Fallout4.esm:0x2499B3"
+        },
+        {
+          "edid": "LCharAssaultronLegendary",
+          "form": "Fallout4.esm:0x2499C5"
+        },
+        {
+          "edid": "LCharMutantHoundLegendary",
+          "form": "Fallout4.esm:0x2499C7"
+        }
       ]
     }
   ]
