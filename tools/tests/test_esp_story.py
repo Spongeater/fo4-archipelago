@@ -144,5 +144,23 @@ class MastersTest(unittest.TestCase):
         self.assertEqual(masters[0], "Fallout4.esm")
 
 
+class DlcEspTest(unittest.TestCase):
+    """The DLC ESPs made by tools/xedit/FO4AP_SplitDLC.pas: each masters exactly Fallout4.esm, its DLC and our ESP,
+    is ESL-flagged, and holds only overrides (an ESL-flagged plugin with new records would need ESL form IDs)."""
+
+    def test_dlc_esps(self):
+        sys.path.insert(0, str(ESP.parent.parent / "tools"))
+        import package  # noqa: E402  (DLC_PLUGINS: the one list of DLC ESPs)
+        for path in sorted(ESP.parent.glob("FO4Archipelago - *.esp")):
+            with self.subTest(esp=path.name):
+                self.assertIn(path.name, package.DLC_PLUGINS)
+                plugin = plugin_file.Plugin(path)
+                self.assertEqual(package.esp_problems(path.name, plugin.masters), [])
+                flags = int.from_bytes(path.read_bytes()[8:12], "little")
+                self.assertTrue(flags & 0x200, "not ESL-flagged")
+                own = [hex(fid) for (_, fid) in plugin.records if fid >> 24 >= len(plugin.masters)]
+                self.assertEqual(own, [], "a DLC ESP may only override records")
+
+
 if __name__ == "__main__":
     unittest.main()

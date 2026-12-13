@@ -22,7 +22,9 @@
 
 1. Install F4SE, Address Library and MCM as their pages describe.
 2. Install the FO4Archipelago zip with your mod manager (Mod Organizer 2: Install a new mod from archive) and
-   enable `FO4Archipelago.esp`.
+   enable `FO4Archipelago.esp`. The installer adds a small extra ESP for each DLC you have
+   (`FO4Archipelago - Far Harbor.esp` and so on); enable those too. Installing by hand: copy the contents of
+   `Core` into `Data`, plus the ESP in `DLC` for each DLC you own.
 3. Install the apworld: double-click `fallout4.apworld`, or copy it into `custom_worlds` in your Archipelago
    folder.
 4. Always start the game through F4SE (`f4se_loader.exe`, or the F4SE entry in your mod manager).

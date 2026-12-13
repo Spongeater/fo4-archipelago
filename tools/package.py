@@ -8,11 +8,13 @@ Refuses when:
 - generated files are stale (tools/gen_tables.py --check);
 - the DLL is older than any source it is built from, or a Papyrus script has no newer .pex;
 - the DLL does not contain the apworld's DATA_HASH (built from other data);
-- the ESP has a master other than Fallout4.esm (DLC records belong in the DLC ESPs);
+- FO4Archipelago.esp has a master other than Fallout4.esm, or a DLC ESP has other masters than Fallout4.esm, its
+  DLC and FO4Archipelago.esp (tools/xedit/FO4AP_SplitDLC.pas moves DLC references into the DLC ESPs);
 - the git working tree has uncommitted changes (a release must match a commit);
 - the DLL version (xmake.lua) and the apworld version (archipelago.json) differ.
 
-The zip has the layout of the game's Data folder, so Mod Organizer 2 installs it as is. The file list mirrors
+The zip is a FOMOD installer: Core/ has the layout of the game's Data folder and is always installed; each DLC ESP
+in DLC/ is installed only when its DLC is active (Mod Organizer 2 and Vortex do this by themselves). The file list mirrors
 xmake.lua's add_installfiles (tools/tests/test_package.py checks they agree), plus the player docs
 (DOCS_DIR): README.md (built from the apworld's docs pages and CREDITS.md), LICENSE.txt and CREDITS.md.
 """
@@ -39,6 +41,15 @@ AP_PYTHON = AP / ".venv" / "Scripts" / "python.exe"
 OUT = ROOT / "build" / "release"
 ESP = Path("esp/FO4Archipelago.esp")
 ALLOWED_MASTERS = ["Fallout4.esm"]
+# Our ESP for each DLC -> the DLC master it goes with. Same list as tools/xedit/FO4AP_SplitDLC.pas (a test checks).
+DLC_PLUGINS = {
+    "FO4Archipelago - Far Harbor.esp": "DLCCoast.esm",
+    "FO4Archipelago - Nuka-World.esp": "DLCNukaWorld.esm",
+    "FO4Archipelago - Automatron.esp": "DLCRobot.esm",
+    "FO4Archipelago - Wasteland Workshop.esp": "DLCworkshop01.esm",
+    "FO4Archipelago - Contraptions Workshop.esp": "DLCworkshop02.esm",
+    "FO4Archipelago - Vault-Tec Workshop.esp": "DLCworkshop03.esm",
+}
 DLL_NAME = "FO4Archipelago.dll"
 BUILD_MODES = ("release", "releasedbg")  # debug builds are never packaged
 # What the DLL is built from: newer than the DLL = the DLL is stale.
@@ -87,6 +98,20 @@ class Problems:
 def stray_masters(masters: list[str]) -> list[str]:
     allowed = {m.lower() for m in ALLOWED_MASTERS}
     return [m for m in masters if m.lower() not in allowed]
+
+
+def esp_problems(name: str, masters: list[str]) -> list[str]:
+    """What is wrong with an ESP's masters: ours needs only Fallout4.esm, a DLC ESP exactly its three."""
+    if name == ESP.name:
+        strays = stray_masters(masters)
+        return [f"{name} has master(s) {', '.join(strays)}; only Fallout4.esm is allowed. Run "
+                "tools/xedit/FO4AP_SplitDLC.pas (DLC references belong in the DLC ESPs)"] if strays else []
+    if name not in DLC_PLUGINS:
+        return [f"esp/{name} is neither {ESP.name} nor a known DLC ESP ({', '.join(DLC_PLUGINS)})"]
+    want = {"fallout4.esm", DLC_PLUGINS[name].lower(), ESP.name.lower()}
+    if {m.lower() for m in masters} != want:
+        return [f"{name} has masters {masters}; it needs exactly Fallout4.esm, {DLC_PLUGINS[name]} and {ESP.name}"]
+    return []
 
 
 def newest(paths: list[Path]) -> tuple[float, Path | None]:
@@ -149,16 +174,53 @@ def data_hash(root: Path) -> str:
 
 
 def zip_files(root: Path, dll: Path) -> list[tuple[Path, str]]:
-    """(file on disk, path inside the zip) for everything the mod installs."""
-    out = [(dll, f"F4SE/Plugins/{DLL_NAME}")]
+    """(file on disk, path inside the zip) for everything the mod installs: DLC ESPs in DLC/, the rest in Core/."""
+    out = [(dll, f"Core/F4SE/Plugins/{DLL_NAME}")]
     for e in LAYOUT:
         matches = sorted((root / e.source).glob(e.pattern))
         if not matches:
             raise SystemExit(f"nothing matches {e.source}/{e.pattern}; build first (xmake)")
         for f in matches:
             inner = f.relative_to(root / e.source).as_posix()  # keeps a sub-folder of the pattern (FO4Archipelago/)
-            out.append((f, f"{e.dest}/{inner}" if e.dest else inner))
+            if f.name in DLC_PLUGINS:
+                out.append((f, f"DLC/{f.name}"))
+            else:
+                out.append((f, f"Core/{e.dest}/{inner}" if e.dest else f"Core/{inner}"))
     return out
+
+
+def fomod_info(version: str) -> str:
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<fomod>
+  <Name>Fallout 4 Archipelago</Name>
+  <Author>Spongeater</Author>
+  <Version>{version}</Version>
+  <Website>https://github.com/Spongeater/fo4-archipelago</Website>
+  <Description>Archipelago multiworld randomizer for Fallout 4.</Description>
+</fomod>
+"""
+
+
+def fomod_config(dlc_esps: list[str]) -> str:
+    """Core is always installed; each DLC ESP only when its DLC is active (no questions asked)."""
+    patterns = "".join(f"""
+      <pattern>
+        <dependencies operator="And"><fileDependency file="{DLC_PLUGINS[name]}" state="Active"/></dependencies>
+        <files><file source="DLC/{name}" destination="{name}" priority="0"/></files>
+      </pattern>""" for name in dlc_esps)
+    conditional = f"""
+  <conditionalFileInstalls>
+    <patterns>{patterns}
+    </patterns>
+  </conditionalFileInstalls>""" if dlc_esps else ""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Fallout 4 Archipelago</moduleName>
+  <requiredInstallFiles>
+    <folder source="Core" destination="" priority="0"/>
+  </requiredInstallFiles>{conditional}
+</config>
+"""
 
 
 def run_checks(root: Path, problems: Problems) -> Path | None:
@@ -178,10 +240,9 @@ def run_checks(root: Path, problems: Problems) -> Path | None:
     for text in stale_scripts(root / "esp/scripts", root / "build/papyrus"):
         problems.add(f"Papyrus: {text} (run xmake with the Creation Kit compiler installed)")
 
-    strays = stray_masters(Plugin(root / ESP).masters)
-    if strays:
-        problems.add(f"{ESP.name} has master(s) {', '.join(strays)}; only {', '.join(ALLOWED_MASTERS)} is allowed "
-                     "(DLC records belong in the DLC ESPs)")
+    for esp in sorted((root / "esp").glob("*.esp")):
+        for text in esp_problems(esp.name, Plugin(esp).masters):
+            problems.add(text)
 
     if read_version(root) != apworld_version(root):
         problems.add(f"versions differ: xmake.lua {read_version(root)}, archipelago.json {apworld_version(root)}")
@@ -247,7 +308,10 @@ def main() -> int:
     files = zip_files(ROOT, dll)
     mod_zip = OUT / f"FO4Archipelago-{version}.zip"
     docs = doc_texts(ROOT, version)
-    write_zip(mod_zip, files, {f"{DOCS_DIR}/{name}": text for name, text in docs.items()})
+    texts = {f"Core/{DOCS_DIR}/{name}": text for name, text in docs.items()}
+    texts["fomod/info.xml"] = fomod_info(version)
+    texts["fomod/ModuleConfig.xml"] = fomod_config([Path(inner).name for _, inner in files if inner.startswith("DLC/")])
+    write_zip(mod_zip, files, texts)
     for name, text in docs.items():
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
     apworld = OUT / "fallout4.apworld"
@@ -260,8 +324,8 @@ def main() -> int:
     print(f"\n{mod_zip.name} contains:")
     for _, inner in files:
         print(f"  {inner}")
-    for name in docs:
-        print(f"  {DOCS_DIR}/{name}")
+    for name in texts:
+        print(f"  {name}")
     return 0
 
 

@@ -38,6 +38,32 @@ class DocsTest(unittest.TestCase):
         self.assertIn("Version 3, 29 June 2007", text)
 
 
+class DlcEspTest(unittest.TestCase):
+    def test_same_list_as_xedit_script(self):
+        pas = (ROOT / "tools/xedit/FO4AP_SplitDLC.pas").read_text(encoding="utf-8")
+        pairs = dict((esp, dlc) for dlc, esp in re.findall(r"dlcFiles\.Add\('([^']+)'\);\s*dlcEsps\.Add\('([^']+)'\)", pas))
+        self.assertEqual(pairs, pk.DLC_PLUGINS)
+
+    def test_esp_problems(self):
+        self.assertEqual(pk.esp_problems("FO4Archipelago.esp", ["Fallout4.esm"]), [])
+        self.assertEqual(len(pk.esp_problems("FO4Archipelago.esp", ["Fallout4.esm", "DLCCoast.esm"])), 1)
+        fh = "FO4Archipelago - Far Harbor.esp"
+        self.assertEqual(pk.esp_problems(fh, ["Fallout4.esm", "DLCCoast.esm", "FO4Archipelago.esp"]), [])
+        self.assertEqual(len(pk.esp_problems(fh, ["Fallout4.esm", "FO4Archipelago.esp"])), 1)
+        self.assertEqual(len(pk.esp_problems(fh, ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm", "FO4Archipelago.esp"])), 1)
+        self.assertEqual(len(pk.esp_problems("Other.esp", ["Fallout4.esm"])), 1)
+
+    def test_fomod(self):
+        import xml.dom.minidom
+        config = pk.fomod_config(["FO4Archipelago - Far Harbor.esp"])
+        xml.dom.minidom.parseString(config)  # well-formed
+        xml.dom.minidom.parseString(pk.fomod_config([]))
+        xml.dom.minidom.parseString(pk.fomod_info("1.0.0"))
+        self.assertIn('file="DLCCoast.esm" state="Active"', config)
+        self.assertIn('source="DLC/FO4Archipelago - Far Harbor.esp"', config)
+        self.assertNotIn("conditionalFileInstalls", pk.fomod_config([]))
+
+
 class ChecksTest(unittest.TestCase):
     def test_masters(self):
         self.assertEqual(pk.stray_masters(["Fallout4.esm"]), [])
