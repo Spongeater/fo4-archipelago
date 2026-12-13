@@ -1,6 +1,7 @@
 #include "deliver/RecruitCompanionHandler.h"
 
 #include "generated/Checks.gen.h"
+#include "net/Status.h"
 #include "state/Unlocks.h"
 
 namespace deliver
@@ -79,6 +80,8 @@ namespace deliver
 			return;
 		}
 		const auto& companion = it->second;
+		// Owned = their item came before, or the game counts them as a former companion. Checked before Add.
+		const bool  hadItem = state::Unlocks::Has(companion.link);
 		state::Unlocks::Add(companion.link);
 		bool        hasBeen = false;
 		std::size_t known = 0;
@@ -87,12 +90,18 @@ namespace deliver
 			hasBeen = std::ranges::any_of(companion.bases, [&](std::uint32_t a_base) { return m_hasBeen.contains(a_base); });
 			known = m_hasBeen.size();
 		}
-		REX::INFO("Companion: {}: has been a companion {} ({} former companion record(s) known)", companion.name, hasBeen, known);
-		if (hasBeen) {
-			if (auto* player = RE::PlayerCharacter::GetSingleton(); player && m_caps) {
-				player->AddObjectToContainer(m_caps, nullptr, kCapsInstead, nullptr, RE::ITEM_REMOVE_REASON::kNone);
+		REX::INFO("Companion: {}: has been a companion {}, item received before {} ({} former companion record(s) known)",
+			companion.name, hasBeen, hadItem, known);
+		if (hasBeen || hadItem) {
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			if (!player || !m_caps) {
+				REX::ERROR("Companion: {}: player or Caps001 missing; no caps given", companion.name);
+				return;
 			}
-			REX::INFO("Companion: {} has been your companion before; {} caps instead", companion.name, kCapsInstead);
+			player->AddObjectToContainer(m_caps, nullptr, kCapsInstead, nullptr, RE::ITEM_REMOVE_REASON::kNone);
+			// AddObjectToContainer shows nothing on screen; say what happened.
+			net::Status::Notify(std::format("{} is already yours: {} caps instead.", DisplayName(companion.name), kCapsInstead));
+			REX::INFO("Companion: {} already yours; {} caps instead", companion.name, kCapsInstead);
 			return;
 		}
 		Queue(kRecruit, companion.bases);

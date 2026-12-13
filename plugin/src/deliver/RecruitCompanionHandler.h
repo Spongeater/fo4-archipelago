@@ -10,9 +10,9 @@
 namespace deliver
 {
 	// "recruit_companion": the item makes the companion your current companion and brings them to you, even
-	// before their own quest gets there; if they have been your companion before (FollowersScript's
-	// HasBeenCompanionFaction, reported by the shim), it gives 500 caps instead. The item is remembered in the
-	// co-save (state::Unlocks) either way.
+	// before their own quest gets there; if they are already yours (FollowersScript's HasBeenCompanionFaction,
+	// reported by the shim, or an earlier copy of their item) it gives 500 caps instead, with a notice. The item
+	// is remembered in the co-save (state::Unlocks) either way.
 	//
 	// companion_mode "hard" (slot data, kept in state::Unlocks): a companion who is your current companion
 	// without their item is dismissed again through the shim, with a message.
