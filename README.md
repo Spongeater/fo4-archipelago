@@ -62,6 +62,19 @@ folder and the vanilla sources unzipped to `Data/Scripts/Source/Base`; without t
 `xmake install` copies the `.pex` files to `Scripts/` and the sources to `Scripts/Source/User/`, where the
 Creation Kit finds them when it is started through MO2.
 
+## Release
+
+```
+xmake
+python tools/package.py          # build/release/: FO4Archipelago-<version>.zip, fallout4.apworld, Fallout 4.yaml
+python tools/package.py --dev    # a test build: problems are warnings and the zip is marked -dev
+```
+
+`package.py` refuses when the generated files are stale, the DLL is older than its sources or was built from
+other data than the apworld, a Papyrus script has no newer `.pex`, the ESP has a master other than
+`Fallout4.esm`, or the working tree has uncommitted changes. The zip has the layout of the `Data` folder and the
+same files as `xmake install`. The YAML template comes from Archipelago's own generator.
+
 ## Files at runtime
 
 | File | Path |

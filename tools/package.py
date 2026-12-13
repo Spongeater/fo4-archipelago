@@ -1,0 +1,231 @@
+"""Build a release: the mod zip, the apworld and the YAML template, in build/release/.
+
+Usage (from the repo root, after `xmake` has built the DLL and scripts):
+    python tools/package.py          # refuses if anything is stale or not releasable
+    python tools/package.py --dev    # same checks, but problems are warnings; files are marked -dev
+
+Refuses when:
+- generated files are stale (tools/gen_tables.py --check);
+- the DLL is older than any source it is built from, or a Papyrus script has no newer .pex;
+- the DLL does not contain the apworld's DATA_HASH (built from other data);
+- the ESP has a master other than Fallout4.esm (DLC records belong in the DLC ESPs);
+- the git working tree has uncommitted changes (a release must match a commit).
+
+The zip has the layout of the game's Data folder, so Mod Organizer 2 installs it as is. The file list mirrors
+xmake.lua's add_installfiles (tools/tests/test_package.py checks they agree).
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from plugin_file import Plugin  # noqa: E402
+
+AP = ROOT / "refs" / "archipelago"
+AP_PYTHON = AP / ".venv" / "Scripts" / "python.exe"
+OUT = ROOT / "build" / "release"
+ESP = Path("esp/FO4Archipelago.esp")
+ALLOWED_MASTERS = ["Fallout4.esm"]
+DLL_NAME = "FO4Archipelago.dll"
+BUILD_MODES = ("release", "releasedbg")  # debug builds are never packaged
+# What the DLL is built from: newer than the DLL = the DLL is stale.
+DLL_SOURCES = ["plugin/src", "xmake.lua", "data/deathlink/FO4Archipelago_DeathLink.json"]
+
+
+@dataclass(frozen=True)
+class Entry:
+    """Files matching `pattern` in `source` go to `dest` inside the zip (paths are relative to the repo)."""
+    source: str
+    pattern: str
+    dest: str
+
+
+# Same files and places as xmake.lua's add_installfiles. The DLL is added separately (its folder depends on the
+# build mode).
+LAYOUT = [
+    Entry("esp", "*.esp", ""),
+    Entry("plugin/dist", "*.ini", "F4SE/Plugins"),
+    Entry("data/deathlink", "FO4Archipelago_DeathLink.json", "F4SE/Plugins"),
+    Entry("plugin/dist", "FO4Archipelago/*.pem", "F4SE/Plugins"),
+    Entry("build/papyrus", "*.pex", "Scripts"),
+    Entry("esp/scripts", "*.psc", "Scripts/Source/User"),
+    Entry("mcm", "config.json", "MCM/Config/FO4Archipelago"),
+]
+
+
+class Problems:
+    """Collects reasons not to release. In --dev mode they are only printed."""
+
+    def __init__(self, dev: bool):
+        self.dev = dev
+        self.items: list[str] = []
+
+    def add(self, text: str) -> None:
+        self.items.append(text)
+        print(("WARNING (dev): " if self.dev else "PROBLEM: ") + text)
+
+
+# --- checks (pure where possible, so tests can call them) -----------------------------------------------------
+
+def stray_masters(masters: list[str]) -> list[str]:
+    allowed = {m.lower() for m in ALLOWED_MASTERS}
+    return [m for m in masters if m.lower() not in allowed]
+
+
+def newest(paths: list[Path]) -> tuple[float, Path | None]:
+    """The newest modification time among the files (folders are searched), and which file it was."""
+    best, which = 0.0, None
+    for path in paths:
+        files = [p for p in path.rglob("*") if p.is_file()] if path.is_dir() else [path] if path.exists() else []
+        for f in files:
+            if "__pycache__" in f.parts:
+                continue
+            t = f.stat().st_mtime
+            if t > best:
+                best, which = t, f
+    return best, which
+
+
+def stale_scripts(psc_dir: Path, pex_dir: Path) -> list[str]:
+    """Scripts whose .pex is missing or older than the .psc."""
+    out = []
+    for psc in sorted(psc_dir.glob("*.psc")):
+        pex = pex_dir / (psc.stem + ".pex")
+        if not pex.exists():
+            out.append(f"{psc.name} has no compiled {pex.name}")
+        elif pex.stat().st_mtime < psc.stat().st_mtime:
+            out.append(f"{pex.name} is older than {psc.name}")
+    return out
+
+
+def find_dll(root: Path) -> Path | None:
+    candidates = [root / "build" / "windows" / "x64" / mode / DLL_NAME for mode in BUILD_MODES]
+    existing = [c for c in candidates if c.exists()]
+    return max(existing, key=lambda p: p.stat().st_mtime) if existing else None
+
+
+def read_version(root: Path) -> str:
+    match = re.search(r'set_version\("([^"]+)"\)', (root / "xmake.lua").read_text(encoding="utf-8"))
+    if not match:
+        raise SystemExit("xmake.lua has no set_version(...)")
+    return match.group(1)
+
+
+def data_hash(root: Path) -> str:
+    match = re.search(r"DATA_HASH = '(\w+)'", (root / "apworld/fallout4/data/generated.py").read_text(encoding="utf-8"))
+    if not match:
+        raise SystemExit("apworld/fallout4/data/generated.py has no DATA_HASH")
+    return match.group(1)
+
+
+def zip_files(root: Path, dll: Path) -> list[tuple[Path, str]]:
+    """(file on disk, path inside the zip) for everything the mod installs."""
+    out = [(dll, f"F4SE/Plugins/{DLL_NAME}")]
+    for e in LAYOUT:
+        matches = sorted((root / e.source).glob(e.pattern))
+        if not matches:
+            raise SystemExit(f"nothing matches {e.source}/{e.pattern}; build first (xmake)")
+        for f in matches:
+            inner = f.relative_to(root / e.source).as_posix()  # keeps a sub-folder of the pattern (FO4Archipelago/)
+            out.append((f, f"{e.dest}/{inner}" if e.dest else inner))
+    return out
+
+
+def run_checks(root: Path, problems: Problems) -> Path | None:
+    if subprocess.run([sys.executable, str(root / "tools/gen_tables.py"), "--check"], cwd=root).returncode != 0:
+        problems.add("generated files are stale: run tools/gen_tables.py (or xmake) and commit the result")
+
+    dll = find_dll(root)
+    if dll is None:
+        problems.add(f"no {DLL_NAME} in build/windows/x64/{{{','.join(BUILD_MODES)}}}: run xmake")
+        return None
+    src_time, src_file = newest([root / p for p in DLL_SOURCES])
+    if src_time > dll.stat().st_mtime:
+        problems.add(f"{DLL_NAME} is older than {src_file.relative_to(root)}: run xmake")
+    if data_hash(root).encode() not in dll.read_bytes():
+        problems.add(f"{DLL_NAME} does not contain the apworld's DATA_HASH {data_hash(root)}: it was built from other data")
+
+    for text in stale_scripts(root / "esp/scripts", root / "build/papyrus"):
+        problems.add(f"Papyrus: {text} (run xmake with the Creation Kit compiler installed)")
+
+    strays = stray_masters(Plugin(root / ESP).masters)
+    if strays:
+        problems.add(f"{ESP.name} has master(s) {', '.join(strays)}; only {', '.join(ALLOWED_MASTERS)} is allowed "
+                     "(DLC records belong in the DLC ESPs)")
+
+    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout.strip()
+    if dirty:
+        problems.add("the git working tree has uncommitted changes:\n    " + "\n    ".join(dirty.splitlines()[:10]))
+    return dll
+
+
+# --- outputs ---------------------------------------------------------------------------------------------------
+
+def write_zip(path: Path, files: list[tuple[Path, str]]) -> None:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for src, inner in files:
+            z.write(src, inner)
+
+
+def write_apworld(path: Path, root: Path) -> None:
+    src = root / "apworld" / "fallout4"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(src.rglob("*")):
+            if f.is_file() and "__pycache__" not in f.parts:
+                z.write(f, Path("fallout4") / f.relative_to(src))
+
+
+def write_yaml_template(out_dir: Path, root: Path) -> Path:
+    """Archipelago's own template generator, run in its venv with our apworld linked in (tools/apworld.py link)."""
+    subprocess.run([sys.executable, str(root / "tools/apworld.py"), "link"], check=True, cwd=root)
+    with tempfile.TemporaryDirectory() as tmp:  # every game's template lands here; only ours is kept
+        code = "import sys, worlds, Options; Options.generate_yaml_templates(sys.argv[1], False)"
+        subprocess.run([str(AP_PYTHON), "-c", code, tmp], check=True, cwd=AP, capture_output=True)
+        target = out_dir / "Fallout 4.yaml"
+        shutil.copyfile(Path(tmp) / "Fallout 4.yaml", target)
+    return target
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dev", action="store_true", help="warn instead of refusing; mark the files -dev")
+    args = parser.parse_args()
+
+    problems = Problems(args.dev)
+    dll = run_checks(ROOT, problems)
+    if problems.items and not args.dev:
+        print(f"\nNot packaged: {len(problems.items)} problem(s). Fix them, or use --dev for a test build.")
+        return 1
+    if dll is None:
+        return 1
+
+    version = read_version(ROOT) + ("-dev" if args.dev else "")
+    OUT.mkdir(parents=True, exist_ok=True)
+    files = zip_files(ROOT, dll)
+    mod_zip = OUT / f"FO4Archipelago-{version}.zip"
+    write_zip(mod_zip, files)
+    apworld = OUT / "fallout4.apworld"
+    write_apworld(apworld, ROOT)
+    yaml = write_yaml_template(OUT, ROOT)
+
+    print(f"\nBuilt from {dll.relative_to(ROOT)}, data hash {data_hash(ROOT)}:")
+    for f in (mod_zip, apworld, yaml):
+        print(f"  {f.relative_to(ROOT)}  ({f.stat().st_size // 1024} KB)")
+    print(f"\n{mod_zip.name} contains:")
+    for _, inner in files:
+        print(f"  {inner}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
