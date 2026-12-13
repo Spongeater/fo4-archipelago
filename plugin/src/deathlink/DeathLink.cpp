@@ -1,5 +1,7 @@
 #include "deathlink/DeathLink.h"
 
+#include "detect/QuestCompletedDetector.h"
+#include "generated/Checks.gen.h"
 #include "net/Status.h"
 
 #include <condition_variable>
@@ -37,7 +39,8 @@ namespace deathlink
 		std::optional<std::chrono::steady_clock::time_point> g_killedByUs;  // when we applied an incoming death
 		std::uint32_t                                        g_companionBase = 0;
 		std::uint32_t                                        g_dogmeatBase = 0;
-		std::vector<std::string>                             g_templates;
+		std::vector<Causes::Template>                        g_templates;
+		std::string                                          g_lastWorldspace;  // the last outdoor world, for {worldspace} indoors
 
 		std::jthread      g_thread;
 		std::atomic<bool> g_taskPending{ false };
@@ -49,12 +52,124 @@ namespace deathlink
 			return npc && npc->GetFullName() ? npc->GetFullName() : std::string{};
 		}
 
+		std::string NameOf(const RE::TESForm* a_form)
+		{
+			return a_form ? std::string(RE::TESFullName::GetFullName(*a_form)) : std::string{};
+		}
+
+		// Game thread, every tick: remember the outdoor world the player is in, so {worldspace} works indoors.
+		void TrackWorldspace()
+		{
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			auto* cell = player ? player->GetParentCell() : nullptr;
+			if (cell && cell->IsExterior() && cell->worldSpace) {
+				if (auto name = NameOf(cell->worldSpace); !name.empty()) {
+					std::scoped_lock lock(g_lock);
+					g_lastWorldspace = std::move(name);
+				}
+			}
+		}
+
+		std::string WeaponName(RE::PlayerCharacter* a_player)
+		{
+			auto* process = a_player->currentProcess;
+			auto* data = process ? process->middleHigh : nullptr;
+			if (!data) {
+				return {};
+			}
+			for (const auto& equipped : data->equippedItems) {
+				auto* form = equipped.item.object;
+				if (form && form->Is(RE::ENUM_FORM_ID::kWEAP)) {
+					auto name = NameOf(form);
+					// Fists count as a weapon record; treat them as no weapon.
+					if (!name.empty() && _stricmp(name.c_str(), "Unarmed") != 0) {
+						return name;
+					}
+				}
+			}
+			return {};
+		}
+
+		// A random playable, named perk the player has at least one rank of. Scans every perk record, once per death.
+		std::string RandomPerk(RE::PlayerCharacter* a_player, std::mt19937& a_rng)
+		{
+			auto* dataHandler = RE::TESDataHandler::GetSingleton();
+			if (!dataHandler) {
+				return {};
+			}
+			std::vector<std::string> names;
+			for (auto* perk : dataHandler->GetFormArray<RE::BGSPerk>()) {
+				if (perk && perk->data.playable && !perk->data.hidden && a_player->GetPerkRank(perk) > 0) {
+					if (auto name = NameOf(perk); !name.empty() && std::ranges::find(names, name) == names.end()) {
+						names.push_back(std::move(name));
+					}
+				}
+			}
+			return names.empty() ? std::string{} : names[std::uniform_int_distribution<std::size_t>(0, names.size() - 1)(a_rng)];
+		}
+
+		// A random quest the player has selected in the Pip-Boy. Quests with objectives on the HUD are read
+		// from the player's objective list; the selected ones carry the quest's "active" flag (0x0800, the flag
+		// behind Papyrus Quest.IsActive; unverified in-game). If none is flagged, any quest with a shown
+		// objective is used.
+		std::string TrackedQuest(RE::PlayerCharacter* a_player, std::mt19937& a_rng)
+		{
+			constexpr std::uint16_t kActiveFlag = 0x0800;
+			constexpr std::int32_t  kDisplayed = 1;  // QUEST_OBJECTIVE_STATE: 0 dormant, 1 displayed, 2 completed, ...
+			std::vector<std::string> active;
+			std::vector<std::string> shown;
+			for (const auto& entry : a_player->objectives) {
+				auto* quest = entry.objective ? entry.objective->ownerQuest : nullptr;
+				if (!quest || entry.enstanceState.underlying() != kDisplayed) {
+					continue;
+				}
+				auto  name = NameOf(quest);
+				auto& list = (quest->data.flags & kActiveFlag) ? active : shown;
+				if (!name.empty() && std::ranges::find(list, name) == list.end()) {
+					list.push_back(std::move(name));
+				}
+			}
+			auto& pick = active.empty() ? shown : active;
+			return pick.empty() ? std::string{} : pick[std::uniform_int_distribution<std::size_t>(0, pick.size() - 1)(a_rng)];
+		}
+
+		// The furthest main quest the player has completed: the last completed one in data/quests/main_quests.json order.
+		std::string StoryQuest()
+		{
+			auto* dataHandler = RE::TESDataHandler::GetSingleton();
+			std::string last;
+			for (const auto& row : generated::kChecks) {
+				if (!row.key.starts_with("mq.") || !dataHandler) {
+					continue;
+				}
+				auto* quest = dataHandler->LookupForm<RE::TESQuest>(row.localId, row.plugin);
+				if (quest && (quest->data.flags & detect::QuestCompletedDetector::kCompletedFlag)) {
+					last = row.name;
+				}
+			}
+			return last;
+		}
+
 		// The cause values only the game knows, read on the game thread at the moment of death. A value left
 		// empty makes the templates that use it unusable for this death.
 		Causes::Values GameValues(RE::PlayerCharacter* a_player, RE::TESObjectREFR* a_killer)
 		{
+			static std::mt19937 rng{ std::random_device{}() };  // static: one generator, made on first use
+			TrackWorldspace();
 			Causes::Values v;
 			v["level"] = std::to_string(a_player->GetLevel());
+			if (const char* name = a_player->GetDisplayFullName(); name && *name) {
+				v["playername"] = name;
+			}
+			if (auto* npc = a_player->GetNPC()) {
+				const auto sex = npc->GetSex();
+				v["sex"] = sex == RE::SEX::kFemale ? "female" : sex == RE::SEX::kMale ? "male" : "";
+			}
+			v["powerarmor"] = RE::PowerArmor::PlayerInPowerArmor() ? "yes" : "no";
+			v["weapon"] = WeaponName(a_player);
+			v["perk"] = RandomPerk(a_player, rng);
+			v["trackedquest"] = TrackedQuest(a_player, rng);
+			v["storyquest"] = StoryQuest();
 			if (a_killer && a_killer != a_player) {  // no killer: a fall, radiation, your own grenade
 				if (const char* name = a_killer->GetDisplayFullName(); name && *name) {
 					v["killer"] = name;
@@ -63,10 +178,8 @@ namespace deathlink
 			if (auto* location = a_player->GetCurrentLocation(); location && location->GetFullName()) {
 				v["location"] = location->GetFullName();
 			}
-			if (auto* cell = a_player->GetParentCell(); cell && cell->IsExterior() && cell->worldSpace && cell->worldSpace->GetFullName()) {
-				v["worldspace"] = cell->worldSpace->GetFullName();  // interiors have no worldspace
-			}
 			std::scoped_lock lock(g_lock);
+			v["worldspace"] = g_lastWorldspace;
 			auto companion = NameOf(g_companionBase);
 			v["companionname"] = companion.empty() ? NameOf(g_dogmeatBase) : companion;
 			return v;
@@ -161,7 +274,7 @@ namespace deathlink
 		void LoadTemplates()
 		{
 			std::vector<std::string> problems;
-			std::vector<std::string> loaded;
+			std::vector<Causes::Template> loaded;
 			if (std::ifstream file{ std::string(kTemplateFile) }) {
 				std::stringstream text;
 				text << file.rdbuf();
@@ -201,20 +314,16 @@ namespace deathlink
 		} else {
 			REX::ERROR("DeathLink: death event source not found; deaths cannot be sent");
 		}
-		// Timer thread: never touches game data itself, only posts ApplyIncoming to the game thread.
+		// Timer thread: never touches game data itself; it posts TrackWorldspace and ApplyIncoming to the game thread.
 		g_thread = std::jthread([](std::stop_token a_stop) {
 			std::mutex                  mutex;
 			std::condition_variable_any wake;
 			while (!a_stop.stop_requested()) {
 				std::unique_lock lock(mutex);
 				wake.wait_for(lock, a_stop, kTick, [] { return false; });
-				bool waiting = false;
-				{
-					std::scoped_lock state(g_lock);
-					waiting = g_incoming.has_value();
-				}
-				if (waiting && g_inGame && !g_taskPending.exchange(true)) {
+				if (g_inGame && !g_taskPending.exchange(true)) {
 					F4SE::GetTaskInterface()->AddTask([] {
+						TrackWorldspace();
 						ApplyIncoming();
 						g_taskPending = false;
 					});
@@ -229,6 +338,7 @@ namespace deathlink
 		std::scoped_lock lock(g_lock);
 		g_incoming.reset();  // never carry a death into the next save: dying reloads one
 		g_outgoing.reset();
+		g_lastWorldspace.clear();  // the next save may be somewhere else
 	}
 
 	void OnGameReady()
@@ -260,7 +370,7 @@ namespace deathlink
 		g_incoming = Incoming{ std::move(a_source), std::move(a_cause), std::chrono::steady_clock::now() };
 	}
 
-	std::vector<std::string> Templates()
+	std::vector<Causes::Template> Templates()
 	{
 		std::scoped_lock lock(g_lock);
 		return g_templates;  // a copy: the network thread uses it outside the lock

@@ -34,7 +34,7 @@ namespace deathlink
 	// Network thread.
 	std::optional<Outgoing>          TakeOutgoing();
 	void                             OnIncoming(std::string a_source, std::string a_cause);
-	std::vector<std::string>         Templates();
+	std::vector<Causes::Template>    Templates();
 
 	// One line for the MCM status box.
 	std::string StatusLine();

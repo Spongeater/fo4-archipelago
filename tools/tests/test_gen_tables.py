@@ -244,11 +244,14 @@ class GenTablesTest(unittest.TestCase):
                                 "LCharFeralGhoulGlowingOneLegendary"})  # Lucas: none of these before level 20
 
     def test_deathlink_causes(self):
-        text = gt.render_deathlink_cpp({"causes": ["{slotname} was killed by {killer}.", "{slotname} died."]})
-        self.assertIn('"{slotname} was killed by {killer}.",', text)
-        for bad in ({}, {"causes": []}, {"causes": ["{slotname} fell.", ""]}, {"causes": ["{slotname} fell."]}):
-            with self.assertRaises(ValueError):  # missing, empty, an empty entry, no plain fallback
-                gt.render_deathlink_cpp(bad)
+        good = {"causes": ["{slotname} was killed by {killer}.", {"text": "{slotname} drowned.", "when": {"worldspace": "Nuka-World"}}, "{slotname} died."]}
+        text = gt.render_deathlink_cpp(json.dumps(good, indent=2))
+        self.assertIn('R"fo4ap(    "{slotname} was killed by {killer}.",\n)fo4ap"', text)
+        bad = ({}, {"causes": []}, {"causes": ["{slotname} fell.", ""]}, {"causes": [{"when": {}}, "{slotname} died."]},
+               {"causes": ["{slotname} fell."]}, {"causes": ["x )fo4ap", "{slotname} died."]})
+        for doc in bad:  # missing, empty, an empty entry, an object without text, no plain fallback, the delimiter
+            with self.assertRaises(ValueError):
+                gt.render_deathlink_cpp(json.dumps(doc))
 
     def test_kickouts(self):
         row = {"key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood",

@@ -48,6 +48,14 @@ namespace deathlink::Causes
 		return out;
 	}
 
+	namespace
+	{
+		bool IsKnownPlaceholder(std::string_view a_name)
+		{
+			return std::ranges::find(kPlaceholders, a_name) != std::end(kPlaceholders);
+		}
+	}
+
 	std::string Problem(std::string_view a_template)
 	{
 		if (a_template.find_first_not_of(" \t") == std::string_view::npos) {
@@ -58,18 +66,80 @@ namespace deathlink::Causes
 			return "a { has no matching }";
 		}
 		for (const auto& name : *names) {
-			if (std::ranges::find(kPlaceholders, name) == std::end(kPlaceholders)) {
+			if (!IsKnownPlaceholder(name)) {
 				return "unknown placeholder {" + name + "}";
 			}
 		}
 		return {};
 	}
 
-	std::string Choose(const std::vector<std::string>& a_templates, const Values& a_values, std::mt19937& a_rng)
+	namespace
+	{
+		// ASCII lower case, for comparisons that ignore case ("nuka-world" matches "Nuka-World").
+		std::string Lower(std::string_view a_text)
+		{
+			std::string out(a_text);
+			for (auto& c : out) {
+				if (c >= 'A' && c <= 'Z') {
+					c = static_cast<char>(c - 'A' + 'a');
+				}
+			}
+			return out;
+		}
+
+		// One "when" entry from JSON: "value", "!value", or a list of those. "" if fine, else the problem.
+		std::string ReadCondition(const std::string& a_name, const nlohmann::json& a_value, Condition& a_out)
+		{
+			if (!IsKnownPlaceholder(a_name)) {
+				return "unknown placeholder \"" + a_name + "\" in when";
+			}
+			a_out.name = a_name;
+			// A single string is treated as a list of one.
+			const auto list = a_value.is_array() ? a_value : nlohmann::json::array({ a_value });
+			for (const auto& v : list) {
+				if (!v.is_string() || v.get<std::string>().empty() || v.get<std::string>() == "!") {
+					return "when \"" + a_name + "\" needs text values, got " + v.dump();
+				}
+				const auto text = v.get<std::string>();
+				if (text.front() == '!') {
+					a_out.none.push_back(Lower(text.substr(1)));
+				} else {
+					a_out.any.push_back(Lower(text));
+				}
+			}
+			if (a_out.any.empty() && a_out.none.empty()) {
+				return "when \"" + a_name + "\" has no values";
+			}
+			return {};
+		}
+	}
+
+	bool Matches(const std::vector<Condition>& a_when, const Values& a_values)
+	{
+		for (const auto& c : a_when) {
+			const auto it = a_values.find(c.name);
+			if (it == a_values.end() || it->second.empty()) {
+				return false;
+			}
+			const auto value = Lower(it->second);
+			if (!c.any.empty() && std::ranges::find(c.any, value) == c.any.end()) {
+				return false;
+			}
+			if (std::ranges::find(c.none, value) != c.none.end()) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	std::string Choose(const std::vector<Template>& a_templates, const Values& a_values, std::mt19937& a_rng)
 	{
 		std::vector<std::string> usable;
 		for (const auto& t : a_templates) {
-			if (auto filled = Fill(t, a_values)) {
+			if (!Matches(t.when, a_values)) {
+				continue;
+			}
+			if (auto filled = Fill(t.text, a_values)) {
 				usable.push_back(std::move(*filled));
 			}
 		}
@@ -80,16 +150,19 @@ namespace deathlink::Causes
 		return usable[std::uniform_int_distribution<std::size_t>(0, usable.size() - 1)(a_rng)];
 	}
 
-	const std::vector<std::string>& Defaults()
+	const std::vector<Template>& Defaults()
 	{
 		// static: built once, on first use, from the generated copy of data/deathlink/FO4Archipelago_DeathLink.json.
-		static const std::vector<std::string> defaults(generated::kDeathLinkCauses.begin(), generated::kDeathLinkCauses.end());
+		static const std::vector<Template> defaults = [] {
+			std::vector<std::string> problems;
+			return Parse(generated::kDeathLinkJson, problems);  // tests/cpp checks this has no problems
+		}();
 		return defaults;
 	}
 
-	std::vector<std::string> Parse(std::string_view a_json, std::vector<std::string>& a_problems)
+	std::vector<Template> Parse(std::string_view a_json, std::vector<std::string>& a_problems)
 	{
-		std::vector<std::string> out;
+		std::vector<Template> out;
 		// parse(..., nullptr, false): no exceptions; a bad file gives a "discarded" value instead.
 		const auto doc = nlohmann::json::parse(a_json, nullptr, false);
 		if (doc.is_discarded() || !doc.is_object() || !doc.contains("causes") || !doc["causes"].is_array()) {
@@ -97,16 +170,38 @@ namespace deathlink::Causes
 			return out;
 		}
 		for (const auto& entry : doc["causes"]) {
-			if (!entry.is_string()) {
-				a_problems.emplace_back("an entry is not a string: " + entry.dump());
+			Template t;
+			std::string problem;
+			if (entry.is_string()) {
+				t.text = entry.get<std::string>();
+			} else if (entry.is_object() && entry.contains("text") && entry["text"].is_string()) {
+				t.text = entry["text"].get<std::string>();
+				if (entry.contains("when")) {
+					if (!entry["when"].is_object()) {
+						problem = "when must be an object, like {\"worldspace\": \"Nuka-World\"}";
+					} else {
+						for (const auto& [name, value] : entry["when"].items()) {  // items(): key/value pairs, like a GDScript dict loop
+							Condition c;
+							problem = ReadCondition(name, value, c);
+							if (!problem.empty()) {
+								break;
+							}
+							t.when.push_back(std::move(c));
+						}
+					}
+				}
+			} else {
+				a_problems.emplace_back("an entry is not a string or {\"text\": ...}: " + entry.dump());
 				continue;
 			}
-			const auto text = entry.get<std::string>();
-			if (auto problem = Problem(text); !problem.empty()) {
-				a_problems.emplace_back("\"" + text + "\": " + problem);
+			if (problem.empty()) {
+				problem = Problem(t.text);
+			}
+			if (!problem.empty()) {
+				a_problems.emplace_back("\"" + t.text + "\": " + problem);
 				continue;
 			}
-			out.push_back(text);
+			out.push_back(std::move(t));
 		}
 		return out;
 	}

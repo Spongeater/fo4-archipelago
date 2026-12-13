@@ -152,9 +152,12 @@ namespace net::Client
 					REX::INFO("AP: server confirmed {} location(s) checked", a_ids.size());
 				});
 				// Server chat and item messages. The explicit std::function picks one of several overloads.
-				m_ap.set_print_json_handler(std::function<void(const std::list<APClient::TextNode>&)>(
-					[this](const std::list<APClient::TextNode>& a_msg) {
-						REX::INFO("AP: {}", m_ap.render_json(a_msg, APClient::RenderFormat::TEXT));
+				m_ap.set_print_json_handler(std::function<void(const APClient::PrintJSONArgs&)>(
+					[this](const APClient::PrintJSONArgs& a_msg) {
+						REX::INFO("AP: {}", m_ap.render_json(a_msg.data, APClient::RenderFormat::TEXT));
+						if (a_msg.type == "ItemSend" && a_msg.item && a_msg.receiving) {
+							OnItemSend(*a_msg.item, *a_msg.receiving);
+						}
 					}));
 			}
 
@@ -283,6 +286,17 @@ namespace net::Client
 					values["randomslotname"] = other->alias.empty() ? other->name : other->alias;
 					values["randomservergame"] = m_ap.get_player_game(other->slot);
 				}
+				values["lastlocation"] = m_lastSent.location;
+				values["lastitem"] = m_lastSent.item;
+				values["lastitemplayer"] = m_lastSent.player;
+				values["lastitemgame"] = m_lastSent.game;
+				values["worldlocation"] = m_worldSent.location;
+				values["worlditem"] = m_worldSent.item;
+				values["worldfinder"] = m_worldSent.finder;
+				values["worlditemplayer"] = m_worldSent.player;
+				values["worlditemgame"] = m_worldSent.game;
+				values["receiveditem"] = m_receivedItem;
+				values["receivedfrom"] = m_receivedFrom;
 				const auto cause = deathlink::Causes::Choose(deathlink::Templates(), values, m_rng);
 				// "time" is Unix seconds with fractions, as other DeathLink clients send it.
 				const double now = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
@@ -291,8 +305,40 @@ namespace net::Client
 			}
 
 			// The server sends items in order with an index; on connect it resends all of them from 0.
+			// apclientpp answers "Unknown" for names it has no data for; a DeathLink value is better left empty.
+			static std::string Known(std::string a_name)
+			{
+				return a_name == "Unknown" ? std::string{} : a_name;
+			}
+
+			std::string PlayerName(int a_slot) const
+			{
+				return Known(m_ap.get_player_alias(a_slot));
+			}
+
+			// The server tells every client about every item sent in the multiworld. Kept for DeathLink causes.
+			// item.player is the player who found it; a_receiving the one who gets it.
+			void OnItemSend(const APClient::NetworkItem& a_item, int a_receiving)
+			{
+				SentItem sent{
+					.location = Known(m_ap.get_location_name(a_item.location, m_ap.get_player_game(a_item.player))),
+					.item = Known(m_ap.get_item_name(a_item.item, m_ap.get_player_game(a_receiving))),
+					.finder = PlayerName(a_item.player),
+					.player = PlayerName(a_receiving),
+					.game = Known(m_ap.get_player_game(a_receiving)),
+				};
+				if (a_item.player == m_ap.get_player_number()) {
+					m_lastSent = sent;
+				}
+				m_worldSent = std::move(sent);
+			}
+
 			void OnItems(const std::list<APClient::NetworkItem>& a_items)
 			{
+				if (!a_items.empty()) {  // the server resends the whole list on connect, so this is known right away
+					m_receivedItem = Known(m_ap.get_item_name(a_items.back().item, kGame));
+					m_receivedFrom = PlayerName(a_items.back().player);
+				}
 				for (const auto& item : a_items) {
 					deliver::Inbox::Inbound in{
 						.index = static_cast<std::uint32_t>(item.index),
@@ -487,6 +533,16 @@ namespace net::Client
 			bool                          m_verified{ false };
 			bool                          m_goalSent{ false };
 			std::mt19937                  m_rng{ std::random_device{}() };  // DeathLink cause and random player
+
+			// For DeathLink causes. In memory only: the server does not replay old item messages on connect.
+			struct SentItem
+			{
+				std::string location, item, finder, player, game;
+			};
+			SentItem    m_lastSent;   // the last item this slot sent
+			SentItem    m_worldSent;  // the last item anyone sent
+			std::string m_receivedItem;
+			std::string m_receivedFrom;
 		};
 
 		void Run(std::stop_token a_stop)
