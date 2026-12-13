@@ -110,3 +110,9 @@ sSlot=Lucas
 | CA certificates for `wss://` | `Data/F4SE/Plugins/FO4Archipelago/cacert.pem` (curl's CA extract, Mozilla data, MPL 2.0) |
 | Client ID | `Documents/My Games/Fallout4/F4SE/FO4Archipelago.uuid` |
 | Data package cache | `%LOCALAPPDATA%/Archipelago/Cache` (shared with Archipelago's own client) |
+
+## License
+
+GPL-3.0 (`LICENSE`). Credits and third-party licenses: `CREDITS.md`. Player docs: `apworld/fallout4/docs/`
+(the setup guide and game page Archipelago's website shows; `tools/package.py` also builds the release README
+from them).

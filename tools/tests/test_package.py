@@ -24,6 +24,20 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(set(pk.LAYOUT), xmake, "tools/package.py LAYOUT and xmake.lua add_installfiles differ")
 
 
+class DocsTest(unittest.TestCase):
+    def test_player_readme(self):
+        text = pk.player_readme(ROOT, "9.9.9")
+        self.assertTrue(text.startswith("# Fallout 4 Archipelago 9.9.9"))
+        self.assertEqual(text.count("\n# "), 0, "only the title is a top-level heading")
+        for heading in ("## Fallout 4 setup guide", "## Fallout 4\n", "## Credits"):
+            self.assertIn(heading, text)
+
+    def test_license_is_gpl3(self):
+        text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("GNU GENERAL PUBLIC LICENSE", text)
+        self.assertIn("Version 3, 29 June 2007", text)
+
+
 class ChecksTest(unittest.TestCase):
     def test_masters(self):
         self.assertEqual(pk.stray_masters(["Fallout4.esm"]), [])
@@ -58,6 +72,7 @@ class ChecksTest(unittest.TestCase):
 
     def test_version_and_hash(self):
         self.assertRegex(pk.read_version(ROOT), r"^\d+\.\d+\.\d+")
+        self.assertEqual(pk.read_version(ROOT), pk.apworld_version(ROOT), "xmake.lua and archipelago.json versions differ")
         self.assertRegex(pk.data_hash(ROOT), r"^[0-9a-f]{12}$")
 
 

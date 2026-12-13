@@ -4,7 +4,7 @@
 
 set_xmakever("3.0.0")
 set_project("FO4Archipelago")
-set_version("0.0.1")
+set_version("1.0.0")
 set_arch("x64")
 set_defaultplat("windows")  -- otherwise xmake run from Git Bash picks MinGW
 set_languages("c++23")

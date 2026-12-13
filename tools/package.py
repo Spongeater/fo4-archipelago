@@ -9,15 +9,18 @@ Refuses when:
 - the DLL is older than any source it is built from, or a Papyrus script has no newer .pex;
 - the DLL does not contain the apworld's DATA_HASH (built from other data);
 - the ESP has a master other than Fallout4.esm (DLC records belong in the DLC ESPs);
-- the git working tree has uncommitted changes (a release must match a commit).
+- the git working tree has uncommitted changes (a release must match a commit);
+- the DLL version (xmake.lua) and the apworld version (archipelago.json) differ.
 
 The zip has the layout of the game's Data folder, so Mod Organizer 2 installs it as is. The file list mirrors
-xmake.lua's add_installfiles (tools/tests/test_package.py checks they agree).
+xmake.lua's add_installfiles (tools/tests/test_package.py checks they agree), plus the player docs
+(DOCS_DIR): README.md (built from the apworld's docs pages and CREDITS.md), LICENSE.txt and CREDITS.md.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -61,6 +64,10 @@ LAYOUT = [
     Entry("esp/scripts", "*.psc", "Scripts/Source/User"),
     Entry("mcm", "config.json", "MCM/Config/FO4Archipelago"),
 ]
+
+
+DOCS_DIR = "F4SE/Plugins/FO4Archipelago"  # where the docs go inside the zip; out of the way of the game
+APWORLD_DOCS = ["apworld/fallout4/docs/setup_en.md", "apworld/fallout4/docs/en_Fallout 4.md"]
 
 
 class Problems:
@@ -121,6 +128,19 @@ def read_version(root: Path) -> str:
     return match.group(1)
 
 
+def apworld_version(root: Path) -> str:
+    return json.loads((root / "apworld/fallout4/archipelago.json").read_text(encoding="utf-8"))["world_version"]
+
+
+def player_readme(root: Path, version: str) -> str:
+    """The README in the zip: the setup guide and game page that Archipelago's website shows, then the credits."""
+    parts = [f"# Fallout 4 Archipelago {version}\n\nSource and issues: https://github.com/Spongeater/fo4-archipelago\n"]
+    for doc in APWORLD_DOCS + ["CREDITS.md"]:
+        text = (root / doc).read_text(encoding="utf-8").strip()
+        parts.append("#" + text.replace("\n#", "\n##"))  # one heading level down, under the title
+    return "\n\n".join(parts) + "\n"
+
+
 def data_hash(root: Path) -> str:
     match = re.search(r"DATA_HASH = '(\w+)'", (root / "apworld/fallout4/data/generated.py").read_text(encoding="utf-8"))
     if not match:
@@ -163,6 +183,9 @@ def run_checks(root: Path, problems: Problems) -> Path | None:
         problems.add(f"{ESP.name} has master(s) {', '.join(strays)}; only {', '.join(ALLOWED_MASTERS)} is allowed "
                      "(DLC records belong in the DLC ESPs)")
 
+    if read_version(root) != apworld_version(root):
+        problems.add(f"versions differ: xmake.lua {read_version(root)}, archipelago.json {apworld_version(root)}")
+
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout.strip()
     if dirty:
         problems.add("the git working tree has uncommitted changes:\n    " + "\n    ".join(dirty.splitlines()[:10]))
@@ -171,10 +194,19 @@ def run_checks(root: Path, problems: Problems) -> Path | None:
 
 # --- outputs ---------------------------------------------------------------------------------------------------
 
-def write_zip(path: Path, files: list[tuple[Path, str]]) -> None:
+def write_zip(path: Path, files: list[tuple[Path, str]], texts: dict[str, str]) -> None:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for src, inner in files:
             z.write(src, inner)
+        for inner, text in texts.items():
+            z.writestr(inner, text)
+
+
+def doc_texts(root: Path, version: str) -> dict[str, str]:
+    """Docs by file name: shipped in the zip (under DOCS_DIR) and next to it."""
+    return {"README.md": player_readme(root, version),
+            "LICENSE.txt": (root / "LICENSE").read_text(encoding="utf-8"),
+            "CREDITS.md": (root / "CREDITS.md").read_text(encoding="utf-8")}
 
 
 def write_apworld(path: Path, root: Path) -> None:
@@ -183,6 +215,7 @@ def write_apworld(path: Path, root: Path) -> None:
         for f in sorted(src.rglob("*")):
             if f.is_file() and "__pycache__" not in f.parts:
                 z.write(f, Path("fallout4") / f.relative_to(src))
+        z.write(root / "LICENSE", "fallout4/LICENSE")
 
 
 def write_yaml_template(out_dir: Path, root: Path) -> Path:
@@ -213,7 +246,10 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     files = zip_files(ROOT, dll)
     mod_zip = OUT / f"FO4Archipelago-{version}.zip"
-    write_zip(mod_zip, files)
+    docs = doc_texts(ROOT, version)
+    write_zip(mod_zip, files, {f"{DOCS_DIR}/{name}": text for name, text in docs.items()})
+    for name, text in docs.items():
+        (OUT / name).write_text(text, encoding="utf-8", newline="\n")
     apworld = OUT / "fallout4.apworld"
     write_apworld(apworld, ROOT)
     yaml = write_yaml_template(OUT, ROOT)
@@ -224,6 +260,8 @@ def main() -> int:
     print(f"\n{mod_zip.name} contains:")
     for _, inner in files:
         print(f"  {inner}")
+    for name in docs:
+        print(f"  {DOCS_DIR}/{name}")
     return 0
 
 
