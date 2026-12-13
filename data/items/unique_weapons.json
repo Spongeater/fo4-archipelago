@@ -131,10 +131,13 @@
       "classification": "useful",
       "handler": {
         "kind": "spawn_unique",
-        "form": "Fallout4.esm:0x0DC8E7",
-        "edid": "Deliverer",
+        "form": "Fallout4.esm:0x188A6F",
+        "edid": "LL_Deliverer",
         "count": 1,
-        "name": "Deliverer"
+        "name": "Deliverer",
+        "mods": [
+          "Fallout4.esm:0x1CC2AA"
+        ]
       },
       "dlc": "base"
     },

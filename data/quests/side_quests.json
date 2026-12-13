@@ -746,7 +746,7 @@
       "rule": {
         "kind": "quest_stage_done",
         "stages": [
-          500
+          450
         ]
       },
       "logic": {

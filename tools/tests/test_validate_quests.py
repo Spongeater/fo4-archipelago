@@ -60,6 +60,20 @@ class ValidateQuestsTest(unittest.TestCase):
         self.assertTrue(vq.has_flag("00000000101", 8, "run once"))
         self.assertTrue(vq.has_flag("Complete Quest", 0, "complete quest"))  # name form still works
 
+    def test_shutdown_stage_is_an_error(self):
+        # MinRecruit-style quest: 450 is the turn-in, 500 the Shut Down stage (INDX flags bit 2).
+        stages = STAGES_TSV + ("Fallout4.esm\t01ED87\tMQ102\t450\tStage Index=450; Flags=000; Unknown=26\t0\t1\n"
+                               "Fallout4.esm\t01ED87\tMQ102\t500\tStage Index=500; Flags=001; Unknown=26\t0\t1\n")
+        (self.root / "data" / "dump" / "FO4AP_stages.tsv").write_text(stages, encoding="utf-8")
+        dump = vq.load_dump(self.root / "data" / "dump")
+        r = row("sq.a", "Out of Time", form="Fallout4.esm:0x01ED87")
+        r["rule"] = {"kind": "quest_stage_done", "stages": [500]}
+        res = vq.validate_row(r, dump)
+        self.assertEqual(res.status, "error")
+        self.assertTrue(any("Shut Down" in m for m in res.messages))
+        r["rule"] = {"kind": "quest_stage_done", "stages": [450]}
+        self.assertNotEqual(vq.validate_row(r, dump).status, "error")
+
     def test_match_by_form_edid_and_name(self):
         dump = vq.load_dump(self.root / "data" / "dump")
         by_form = vq.validate_row(row("mq.a", "War Never Changes", "MQ101", "Fallout4.esm:0x01ED86"), dump)

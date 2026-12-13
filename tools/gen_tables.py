@@ -187,13 +187,18 @@ def rule_text(row: dict) -> str:
     return "|".join(stats)
 
 
+AFTER_KINDS = {"marker_discovered", "workshop_owned"}  # detectors that apply rule.after (detect/QuestGate)
+
+
 def after_gate(row: dict) -> tuple[str, int, int]:
     """rule.after: the check may only fire once a quest is completed ({"quest": form, "completed": true})
     or has reached a stage ({"quest": form, "stage": N}). Returns (plugin, local ID, stage); stage -1 means
-    "completed", and an empty plugin means no gate. Only detectors that read it apply it (marker_discovered)."""
+    "completed", and an empty plugin means no gate. Only the detectors in AFTER_KINDS apply it."""
     after = row["rule"].get("after")
     if not after:
         return "", 0, 0
+    if row["rule"]["kind"] not in AFTER_KINDS:
+        raise ValueError(f"{row['key']}: rule.after is ignored by {row['rule']['kind']} (only {sorted(AFTER_KINDS)})")
     plugin, _, local = after.get("quest", "").rpartition(":")
     if not plugin:
         raise ValueError(f"{row['key']}: rule.after.quest must be 'Plugin.esm:0xID'")

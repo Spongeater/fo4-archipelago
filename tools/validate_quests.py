@@ -43,6 +43,7 @@ class DumpQuest:
     complete_stages: list[int] = field(default_factory=list)
     fail_stages: list[int] = field(default_factory=list)
     stages: set[int] = field(default_factory=set)  # every stage the record has
+    shutdown_stages: set[int] = field(default_factory=set)  # stages flagged Shut Down: they run on every Stop()
 
     @property
     def form(self) -> str:
@@ -79,6 +80,15 @@ def has_flag(value: str, bit: int, name: str) -> bool:
 
 # Log entry (QSDT) flag bits.
 LOG_COMPLETE_BIT, LOG_FAIL_BIT = 0, 1
+# Stage (INDX) flag bits. A Shut Down stage runs whenever the quest stops, also when a radiant quest stops itself
+# right after starting, so it is never proof the quest was done (1.0.0 counted Minutemen radiants that way).
+STAGE_SHUTDOWN_BIT = 2
+
+
+def stage_flags(indx: str) -> str:
+    """The Flags= part of the export's indx column ("Stage Index=500; Flags=001; Unknown=26")."""
+    m = re.search(r"Flags=([^;]*)", indx)
+    return m.group(1).strip() if m else ""
 
 
 @dataclass
@@ -122,6 +132,8 @@ def load_dump(dump_dir: Path) -> list[DumpQuest]:
             continue
         stage = int(r["stage"])
         q.stages.add(stage)
+        if has_flag(stage_flags(r.get("indx", "")), STAGE_SHUTDOWN_BIT, "shut down stage"):
+            q.shutdown_stages.add(stage)
         flags = r.get("log_flags", "")
         if has_flag(flags, LOG_COMPLETE_BIT, "complete quest") and stage not in q.complete_stages:
             q.complete_stages.append(stage)
@@ -187,6 +199,11 @@ def validate_row(row: dict, dump: list[DumpQuest]) -> RowResult:
         if missing:
             res.status = "error"
             res.messages.append(f"stage(s) {missing} not on the quest (stages: {sorted(q.stages)})")
+        shutdown = [s for s in row["rule"].get("stages", []) if s in q.shutdown_stages]
+        if shutdown:
+            res.status = "error"
+            res.messages.append(f"stage(s) {shutdown} are Shut Down stages (they run on every Stop()); "
+                                "use the stage that sets them, e.g. the turn-in stage")
         fails = [s for s in row["rule"].get("stages", []) if s in q.fail_stages]
         if fails:
             res.messages.append(f"stage(s) {fails} also carry a Fail Quest log entry")

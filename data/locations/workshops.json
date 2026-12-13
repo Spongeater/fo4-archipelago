@@ -258,8 +258,14 @@
         "name": "Home Plate"
       },
       "rule": {
-        "kind": "workshop_owned"
+        "kind": "workshop_owned",
+        "after": {
+          "quest": "Fallout4.esm:0x14191C",
+          "edid": "FFDiamondCity02",
+          "stage": 10
+        }
       },
+      "notes": "The workbench is the player's from the start (OwnedByPlayer); buying the house is FFDiamondCity02 stage 10 (key, door ownership).",
       "logic": {
         "region": "Diamond City",
         "requires": []

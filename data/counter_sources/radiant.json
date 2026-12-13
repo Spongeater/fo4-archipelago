@@ -3,14 +3,14 @@
   "sources": [
     {
       "counter": "radiant.minutemen",
-      "notes": "Stages 450 and 500 carry both Complete and Fail log entries; 500 (shutdown) is counted, so a failed radiant counts too. The First Step (MinRecruit00) and Returning the Favor (MinRecruit03) are quests of their own.",
+      "notes": "Stage 450 (turnInStage) is counted: stage 400 (success) sets it, and so does the failure stage in most of these quests, so a failed radiant usually counts too. Not 500: it is the shutdown stage and runs on every Stop(), also when a radiant started by entering a settlement stops itself at once (counted as a completion in 1.0.0). The First Step (MinRecruit00) and Returning the Favor (MinRecruit03) are quests of their own.",
       "quests": [
         {
           "edid": "MinRadiantOwned01",
           "form": "Fallout4.esm:0x0A1412",
           "name": "Defend <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -18,7 +18,7 @@
           "form": "Fallout4.esm:0x03DF95",
           "name": "Stop the Raiding at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -26,7 +26,7 @@
           "form": "Fallout4.esm:0x03E0C1",
           "name": "Kidnapped Trader at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -34,7 +34,7 @@
           "form": "Fallout4.esm:0x0E477F",
           "name": "Defend the artillery at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -42,7 +42,7 @@
           "form": "Fallout4.esm:0x160409",
           "name": "Defend <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -50,7 +50,7 @@
           "form": "Fallout4.esm:0x161D1D",
           "name": "<Alias=TroubleName> for <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -58,7 +58,7 @@
           "form": "Fallout4.esm:0x162F44",
           "name": "Power for <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -66,7 +66,7 @@
           "form": "Fallout4.esm:0x186A08",
           "name": "Defend <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -74,7 +74,7 @@
           "form": "Fallout4.esm:0x05E51F",
           "name": "Defend <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -82,7 +82,7 @@
           "form": "Fallout4.esm:0x109D73",
           "name": "Suspected Synth at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -90,7 +90,7 @@
           "form": "Fallout4.esm:0x1533A9",
           "name": "Defend <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -98,7 +98,7 @@
           "form": "Fallout4.esm:0x098136",
           "name": "Raider Troubles at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -106,7 +106,7 @@
           "form": "Fallout4.esm:0x099848",
           "name": "Kidnapping at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -114,7 +114,7 @@
           "form": "Fallout4.esm:0x157CA5",
           "name": "<Alias=ActualLocation>: Greenskins",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -122,7 +122,7 @@
           "form": "Fallout4.esm:0x15F03F",
           "name": "Clearing the Way for <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -130,7 +130,7 @@
           "form": "Fallout4.esm:0x15F040",
           "name": "Taking Point: <Alias=HostileWorkshopLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -138,7 +138,7 @@
           "form": "Fallout4.esm:0x186642",
           "name": "Ghoul Problem at <Alias=ActualLocation>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -146,7 +146,7 @@
           "form": "Fallout4.esm:0x157577",
           "name": "Rogue Courser at <Alias=Dungeon>",
           "stages": [
-            500
+            450
           ]
         },
         {
@@ -154,7 +154,7 @@
           "form": "Fallout4.esm:0x164167",
           "name": "Resettle Refugees at <Alias=HostileWorkshopLocation>",
           "stages": [
-            500
+            450
           ]
         }
       ]
@@ -268,6 +268,7 @@
     },
     {
       "counter": "radiant.institute",
+      "notes": "Appropriation (InstR03NEW) counts at 900 (success). Its 1000 is the shutdown stage and runs on every Stop(), also after the 500 abort and the 1500 failure.",
       "quests": [
         {
           "edid": "InstR01",
@@ -289,10 +290,7 @@
           "edid": "InstR03NEW",
           "form": "Fallout4.esm:0x0EDCEF",
           "name": "Appropriation",
-          "stages": [
-            900,
-            1000
-          ]
+          "stages": [900]
         },
         {
           "edid": "InstR04",

@@ -117,15 +117,18 @@ class GenTablesTest(unittest.TestCase):
         self.assertTrue(all(", 7, " in line for line in lines))
 
     def test_after_gate(self):
-        done = row("mq.a", {"kind": "quest_completed", "after": {"quest": "Fallout4.esm:0x01ED86", "completed": True}})
-        staged = row("mq.b", {"kind": "quest_completed", "after": {"quest": "Fallout4.esm:0x01CC2A", "stage": 10}})
+        done = row("mq.a", {"kind": "marker_discovered", "after": {"quest": "Fallout4.esm:0x01ED86", "completed": True}})
+        staged = row("mq.b", {"kind": "workshop_owned", "after": {"quest": "Fallout4.esm:0x01CC2A", "stage": 10}})
         text = gt.render_cpp([done, staged], REGISTRY, "")
         self.assertIn('"base", "Fallout4.esm", 0x01ED86, -1, "" },', text)
         self.assertIn('"base", "Fallout4.esm", 0x01CC2A, 10, "" },', text)
         for bad in ({"quest": "0x01"}, {"quest": "Fallout4.esm:0x01"},
                     {"quest": "Fallout4.esm:0x01", "completed": True, "stage": 5}):
             with self.assertRaises(ValueError):
-                gt.render_cpp([row("mq.a", {"kind": "quest_completed", "after": bad})], REGISTRY, "")
+                gt.render_cpp([row("mq.a", {"kind": "marker_discovered", "after": bad})], REGISTRY, "")
+        # A detector that does not apply rule.after would fire the check too early: refused.
+        with self.assertRaises(ValueError):
+            gt.render_cpp([row("mq.a", {"kind": "quest_completed", "after": {"quest": "Fallout4.esm:0x01", "stage": 1}})], REGISTRY, "")
 
     def test_stat_threshold_row(self):
         r = row("mq.a", {"kind": "stat_threshold", "count": 300, "stats": ["Animals Killed", "Creatures Killed"]}, form=None)

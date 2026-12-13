@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "dcc6579050ea";
+	inline constexpr std::string_view kDataHash = "9da19e6d25a8";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -175,7 +175,7 @@ namespace generated
 		{ "sq.vault_75", "Vault 75", 831, "quest_stage_done", "Fallout4.esm", 0x0FCB15, "DN143", -1, "base", "", 0x000000, 0, "800" },
 		{ "sq.vault_81", "Vault 81", 832, "quest_completed", "Fallout4.esm", 0x0B8464, "V81_00_Intro", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.out_of_the_fire", "Out of the Fire", 833, "quest_completed", "Fallout4.esm", 0x026340, "DN121", -1, "base", "", 0x000000, 0, "" },
-		{ "sq.returning_the_favor", "Returning the Favor", 834, "quest_stage_done", "Fallout4.esm", 0x106F05, "MinRecruit03", -1, "base", "", 0x000000, 0, "500" },
+		{ "sq.returning_the_favor", "Returning the Favor", 834, "quest_stage_done", "Fallout4.esm", 0x106F05, "MinRecruit03", -1, "base", "", 0x000000, 0, "450" },
 		{ "sq.sanctuary", "Sanctuary", 835, "quest_completed", "Fallout4.esm", 0x05DEE4, "Min01", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.troubled_waters", "Troubled Waters", 836, "quest_completed", "Fallout4.esm", 0x0482CD, "DN151", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.a_loose_end", "A Loose End", 837, "quest_stage_done", "Fallout4.esm", 0x0ADCE5, "BoSM04", -1, "base", "", 0x000000, 0, "105" },
@@ -958,7 +958,7 @@ namespace generated
 		{ "workshop.graygarden", "Graygarden Workshop", 518, "workshop_owned", "Fallout4.esm", 0x09B18F, "GraygardenWorkshopRef", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.greentop_nursery", "Greentop Nursery Workshop", 519, "workshop_owned", "Fallout4.esm", 0x09B1F1, "Farm06WorkshopRef", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.hangmans_alley", "Hangman's Alley Workshop", 520, "workshop_owned", "Fallout4.esm", 0x1F0711, "FensRaiderCampWorkshopRef", -1, "base", "", 0x000000, 0, "" },
-		{ "workshop.home_plate", "Home Plate Workshop", 521, "workshop_owned", "Fallout4.esm", 0x141DF5, "", -1, "base", "", 0x000000, 0, "" },
+		{ "workshop.home_plate", "Home Plate Workshop", 521, "workshop_owned", "Fallout4.esm", 0x141DF5, "", -1, "base", "Fallout4.esm", 0x14191C, 10, "" },
 		{ "workshop.jamaica_plain", "Jamaica Plain Workshop", 522, "workshop_owned", "Fallout4.esm", 0x1654CF, "JamaicaPlainWorkshopREF", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.kingsport_lighthouse", "Kingsport Lighthouse Workshop", 523, "workshop_owned", "Fallout4.esm", 0x1654B8, "KingsportLighthouseWorkshopREF", -1, "base", "", 0x000000, 0, "" },
 		{ "workshop.murkwater_construction_site", "Murkwater Construction Site Workshop", 524, "workshop_owned", "Fallout4.esm", 0x16D28E, "MurkwaterConstructionSiteWorkshopREF", -1, "base", "", 0x000000, 0, "" },
