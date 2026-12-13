@@ -123,6 +123,10 @@ var
   todo: TList;
 begin
   Result := 0;
+  // xEdit's script engine leaves unset variables "empty", not 0, and IntToStr/Format reject that.
+  moved := 0;
+  reverted := 0;
+  skipped := 0;
   esp := FindFile(TargetPlugin);
   if not Assigned(esp) then begin
     AddMessage('FO4AP: ' + TargetPlugin + ' is not loaded');
@@ -160,8 +164,8 @@ begin
   todo.Free;
 
   CleanMasters(esp);
-  AddMessage(Format('FO4AP: %d override(s) copied to DLC ESPs, %d field(s) set back to Fallout4.esm, %d skipped',
-    [moved, reverted, skipped]));
+  AddMessage('FO4AP: ' + IntToStr(moved) + ' override(s) copied to DLC ESPs, ' + IntToStr(reverted)
+    + ' field(s) set back to Fallout4.esm, ' + IntToStr(skipped) + ' skipped');
   AddMessage('FO4AP: masters of ' + TargetPlugin + ' now: ' + IntToStr(MasterCount(esp)) +
     ' (should be 1, Fallout4.esm). Save every changed plugin and copy them to the repo''s esp/ folder.');
 end;
