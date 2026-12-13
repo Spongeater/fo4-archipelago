@@ -2,6 +2,7 @@
 
 // No game headers here: tests/cpp builds this file on its own (see the FO4APTests target in xmake.lua).
 #include <algorithm>
+#include <format>
 #include <nlohmann/json.hpp>
 
 #include "generated/DeathLinkCauses.gen.h"
@@ -163,9 +164,17 @@ namespace deathlink::Causes
 	std::vector<Template> Parse(std::string_view a_json, std::vector<std::string>& a_problems)
 	{
 		std::vector<Template> out;
-		// parse(..., nullptr, false): no exceptions; a bad file gives a "discarded" value instead.
-		const auto doc = nlohmann::json::parse(a_json, nullptr, false);
-		if (doc.is_discarded() || !doc.is_object() || !doc.contains("causes") || !doc["causes"].is_array()) {
+		nlohmann::json doc;
+		try {
+			doc = nlohmann::json::parse(a_json);
+		} catch (const nlohmann::json::parse_error& e) {
+			// e.byte is the position of the error; turn it into a line number for people editing the file.
+			const auto upTo = a_json.substr(0, std::min<std::size_t>(e.byte, a_json.size()));
+			const auto line = std::ranges::count(upTo, '\n') + 1;
+			a_problems.push_back(std::format("not valid JSON near line {}: {}", line, e.what()));
+			return out;
+		}
+		if (!doc.is_object() || !doc.contains("causes") || !doc["causes"].is_array()) {
 			a_problems.emplace_back("expected {\"causes\": [\"...\", ...]}");
 			return out;
 		}

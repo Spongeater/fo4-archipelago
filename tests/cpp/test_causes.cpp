@@ -83,8 +83,8 @@ namespace
 		CHECK(problems.size() == 2);  // the unknown placeholder and the number
 
 		problems.clear();
-		CHECK(Causes::Parse("not json", problems).empty());
-		CHECK(problems.size() == 1);
+		CHECK(Causes::Parse("{\n\"causes\": [\n\"a\" \"b\"]}", problems).empty());
+		CHECK(problems.size() == 1 && problems[0].find("line 3") != std::string::npos);
 		problems.clear();
 		CHECK(Causes::Parse(R"({"other": []})", problems).empty());
 		CHECK(problems.size() == 1);
