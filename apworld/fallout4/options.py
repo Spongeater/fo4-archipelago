@@ -6,18 +6,26 @@ from Options import Choice, DefaultOnToggle, OptionError, OptionSet, PerGameComm
 IMPLEMENTED_GOALS = {"Base Game"}
 
 
+# Descriptions: the Options Creator and the website show each docstring as the option's help text, and every
+# line break shows as a break. So each paragraph is one line, and paragraphs are split by a blank line.
+# **bold** works in both.
+
+
 class Goals(OptionSet):
-    """Which endings must be reached to finish the seed. Pick at least one.
-    Base Game: the final quest of your base_game_faction (A New Dawn for the Brotherhood,
-    Nuclear Family for the Institute, The Nuclear Option for the Railroad and Minutemen).
-    DLC goals are not available yet."""
+    """Which endings you must reach to finish. Pick at least one.
+
+    **Base Game:** finish your faction's last quest (see Base Game Faction): A New Dawn for the Brotherhood of Steel, Nuclear Family for the Institute, The Nuclear Option for the Railroad and the Minutemen.
+
+    The DLC goals (Far Harbor, Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
     display_name = "Goals"
     valid_keys = {"Base Game", "Far Harbor", "Nuka-World", "Vault-Tec Workshop", "Automatron"}
     default = frozenset({"Base Game"})
 
 
 class BaseGameFaction(Choice):
-    """The faction whose ending you will play. Quests that only other factions get are left out."""
+    """The faction you side with for the base-game ending.
+
+    Quests that only the other factions get are left out, unless Other Faction Quests is on."""
     display_name = "Base Game Faction"
     option_brotherhood = 0
     option_institute = 1
@@ -27,34 +35,35 @@ class BaseGameFaction(Choice):
 
 
 class OtherFactionQuests(Toggle):
-    """Quests of the factions you did not pick that your playthrough can still complete (for example the
-    Brotherhood up to Show No Mercy, or the Railroad's Road to Freedom and Tradecraft) become checks.
-    Off: only your own faction's quests and the shared ones are checks. Quests your ending makes
-    impossible are never checks."""
+    """Adds the other factions' quests that you can still finish alongside your own, for example the Brotherhood up to Show No Mercy, or the Railroad's Road to Freedom and Tradecraft.
+
+    Quests that your ending makes impossible are never checks."""
     display_name = "Other Faction Quests"
 
 
 class SideQuests(DefaultOnToggle):
-    """Checks for completing side quests: the secondary quests (Kid in a Fridge, The Silver Shroud, ...) and
-    the factions' side quests. Faction side quests follow base_game_faction and other_faction_quests."""
+    """A check for finishing each side quest: the Commonwealth's own (Kid in a Fridge, The Silver Shroud, ...) and the factions' side quests.
+
+    Faction side quests follow Base Game Faction and Other Faction Quests."""
     display_name = "Side Quests"
 
 
 class MiscQuests(DefaultOnToggle):
-    """Checks for completing misc quests (Botany Class, Gun Run, Diamond City's Most Wanted, ...) and for picking
-    up each of the six Message in a Bottle notes."""
+    """A check for finishing each misc quest (Botany Class, Gun Run, Diamond City's Most Wanted, ...) and for picking up each of the six Message in a Bottle notes."""
     display_name = "Misc Quests"
 
 
 class CompanionQuests(DefaultOnToggle):
-    """Checks for completing the companion quests that start at high affinity: Benign Intervention (Cait),
-    Emergent Behavior (Curie), Long Road Ahead (MacCready) and Long Time Coming (Nick Valentine)."""
+    """A check for finishing each companion's personal quest: Benign Intervention (Cait), Emergent Behavior (Curie), Long Road Ahead (MacCready) and Long Time Coming (Nick Valentine).
+
+    These start once the companion likes you enough."""
     display_name = "Companion Quests"
 
 
 class MinutemenRadiants(DefaultOnToggle):
-    """Checks for completing Minutemen radiant quests (Taking Point, Ghoul Problem, Defend <settlement>, ...): Minutemen Radiant 1 to minutemen_radiant_count.
-    Completions count from when the mod is installed."""
+    """Checks for finishing repeatable Minutemen quests (Taking Point, Ghoul Problem, Defend (settlement), ...). Set how many with Minutemen Radiant Count.
+
+    Only quests finished with the mod installed count."""
     display_name = "Minutemen Radiant Quests"
 
 
@@ -67,8 +76,9 @@ class MinutemenRadiantCount(Range):
 
 
 class BrotherhoodRadiants(DefaultOnToggle):
-    """Checks for completing Brotherhood radiant quests (Cleansing the Commonwealth, Feeding the Troops, ...): Brotherhood Radiant 1 to brotherhood_radiant_count.
-    Completions count from when the mod is installed."""
+    """Checks for finishing repeatable Brotherhood of Steel quests (Cleansing the Commonwealth, Feeding the Troops, ...). Set how many with Brotherhood Radiant Count.
+
+    Only quests finished with the mod installed count."""
     display_name = "Brotherhood Radiant Quests"
 
 
@@ -81,8 +91,9 @@ class BrotherhoodRadiantCount(Range):
 
 
 class RailroadRadiants(DefaultOnToggle):
-    """Checks for completing Railroad radiant quests (Jackpot, Variable Removal, Weathervane, ...): Railroad Radiant 1 to railroad_radiant_count.
-    Completions count from when the mod is installed."""
+    """Checks for finishing repeatable Railroad quests (Jackpot, Variable Removal, Weathervane, ...). Set how many with Railroad Radiant Count.
+
+    Only quests finished with the mod installed count."""
     display_name = "Railroad Radiant Quests"
 
 
@@ -95,8 +106,9 @@ class RailroadRadiantCount(Range):
 
 
 class InstituteRadiants(DefaultOnToggle):
-    """Checks for completing Institute radiant quests (Pest Control, Hypothesis, Appropriation, ...): Institute Radiant 1 to institute_radiant_count.
-    Completions count from when the mod is installed."""
+    """Checks for finishing repeatable Institute quests (Pest Control, Hypothesis, Appropriation, ...). Set how many with Institute Radiant Count.
+
+    Only quests finished with the mod installed count."""
     display_name = "Institute Radiant Quests"
 
 
@@ -109,13 +121,14 @@ class InstituteRadiantCount(Range):
 
 
 class MiscRadiants(DefaultOnToggle):
-    """Checks for completing Misc radiant quests (the treasure hunts: Search for caps in <location>, Look for the stash of chems in <location>, ...): Misc Radiant 1 to misc_radiant_count.
-    Completions count from when the mod is installed."""
+    """Checks for finishing repeatable treasure hunts (Search for caps in (location), Look for the stash of chems in (location), ...). Set how many with Misc Radiant Count.
+
+    Only quests finished with the mod installed count."""
     display_name = "Misc Radiant Quests"
 
 
 class MiscRadiantCount(Range):
-    """How many Misc radiant-quest checks there are."""
+    """How many misc radiant-quest checks there are."""
     display_name = "Misc Radiant Count"
     range_start = 1
     range_end = 10
@@ -123,60 +136,72 @@ class MiscRadiantCount(Range):
 
 
 class Bobbleheads(DefaultOnToggle):
-    """Checks for picking up each of the 20 bobbleheads. Each bobblehead is also an item: picking one up no
-    longer gives its bonus; receiving its item gives the bonus and the bobblehead itself."""
+    """A check for picking up each of the 20 bobbleheads.
+
+    Each bobblehead is also an item. Picking one up no longer gives its bonus; receiving its item gives you the bonus and the bobblehead."""
     display_name = "Bobbleheads"
 
 
 class PerkMagazines(DefaultOnToggle):
-    """Checks for picking up each of the 119 perk magazines (including You're SPECIAL!). Where the game has
-    two copies of one issue, either copy counts. The 98 magazines that teach a perk are also items: picking one
-    up no longer gives its perk; receiving its item does. You're SPECIAL! and the magazines that unlock paints,
-    tattoos, workshop items, holotape games or Total Hack keep their effect on pickup."""
+    """A check for picking up each of the 119 perk magazines, including You're SPECIAL!. Where the game has two copies of an issue, either one counts.
+
+    The 98 magazines that teach a perk are also items. Picking one up no longer teaches the perk; receiving its item does.
+
+    You're SPECIAL! and the magazines that unlock paints, tattoos, workshop items, holotape games or Total Hack still work when picked up."""
     display_name = "Perk Magazines"
 
 
 class StoryItems(DefaultOnToggle):
-    """Story items that unlock main-quest progress become items: Kellogg's House Key and the Courser Chip.
-    Picking one up in the game sends a check, and the game only lets you keep it once the multiworld has sent
-    it to you. Kellogg's door can still be picked at Master level. Off: the items work as in the base game."""
+    """Items that quests need become Archipelago items.
+
+    **Main quest:** Kellogg's House Key, the Courser Chip, and the three Signal Interceptor parts (Relay Dish, Beam Emitter and Control Console Component).
+
+    **Side quests:** the Beryllium Agitator, Green Paint, the Silver Shroud Costume and the FLL3 Turbopump Bearings.
+
+    Finding one in the game sends a check, and the quest that needs it waits until the multiworld sends it to you. Kellogg's front door can still be picked at Master level.
+
+    Off: these items work as in the normal game."""
     display_name = "Story Items"
 
 
 class ProgressivePerks(DefaultOnToggle):
-    """Every slot on the perk chart (one per rank) is a check: spending a perk point there sends it, with the same
-    level and SPECIAL requirements as the real rank. The real ranks are items: one Progressive <Perk> per rank,
-    for example five Progressive Gunslinger. Each copy gives the next rank, even if you do not meet its
-    requirements yet. Off: the perk chart works as in the base game."""
+    """Every rank on the perk chart becomes a check: spending a point on it sends the check. The level and SPECIAL requirements are the same as the real rank's.
+
+    The real ranks are items: one **Progressive (perk)** per rank, for example five Progressive Gunslinger. Each one gives the next rank, even if you don't meet its requirements yet.
+
+    Off: the perk chart works as in the normal game."""
     display_name = "Progressive Perks"
 
 
 class Achievements(DefaultOnToggle):
-    """Checks named after base-game achievements: the level achievements (5, 10, 25, 50), the kill
-    achievements Masshole (300 people), Animal Control (300 creatures) and ...The Harder They Fall
-    (5 behemoths or Mirelurk Queens), Future Retro (play a holotape game), and the stat achievements
-    Armed and Dangerous (50 weapon mods), Fix-Er-Upper (100 armor mods), RobCo's Worst Nightmare
-    (50 terminals hacked), Scavver (1000 junk items), Wasteland D.I.Y. (100 objects built) and
-    What's Yours Is Mine (50 locks picked), Prankster's Return (reverse-pickpocket a live grenade)
-    and Lovable (maximum affinity with any companion, read from owning any companion perk).
-    Achievements that read Pip-Boy stats count what you did before the mod; ...The Harder They Fall
-    counts kills made with the mod installed."""
+    """Checks named after base-game achievements:
+
+    **Levels:** reaching level 5, 10, 25 and 50.
+
+    **Kills:** Masshole (300 people), Animal Control (300 creatures), ...The Harder They Fall (5 Behemoths or Mirelurk Queens).
+
+    **Stats:** Armed and Dangerous (50 weapon mods), Fix-Er-Upper (100 armor mods), RobCo's Worst Nightmare (50 terminals hacked), Scavver (1000 junk items), Wasteland D.I.Y. (100 objects built), What's Yours Is Mine (50 locks picked).
+
+    **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion).
+
+    Counts from the Pip-Boy include what you did before installing the mod. ...The Harder They Fall only counts kills made with the mod installed."""
     display_name = "Achievements"
 
 
 class Touchdown(Toggle):
-    """A check for the Touchdown! achievement. You have to die for it, so it is off by default."""
+    """A check for the Touchdown! achievement. You have to die to get it, so it is off by default."""
     display_name = "Touchdown!"
 
 
 class LegendaryKills(DefaultOnToggle):
-    """Checks for killing legendary enemies: one per kill, up to legendary_kill_count. Reads the Pip-Boy stat
-    Legendary Enemies Killed, so earlier kills count."""
+    """A check for each legendary enemy you kill, up to Legendary Kill Count.
+
+    Uses the Pip-Boy's Legendary Enemies Killed stat, so kills from before the mod count."""
     display_name = "Legendary Kills"
 
 
 class LegendaryKillCount(Range):
-    """How many legendary-kill checks there are (Legendary Kill 1 to this number)."""
+    """How many legendary-kill checks there are."""
     display_name = "Legendary Kill Count"
     range_start = 1
     range_end = 50
@@ -184,22 +209,29 @@ class LegendaryKillCount(Range):
 
 
 class LocationDiscovery(DefaultOnToggle):
-    """Checks for discovering locations: one per marked base-game location (245), sent when its map
-    marker becomes fast-travelable. Locations found before the mod count on the first load."""
+    """A check for discovering each of the 245 base-game locations with a map marker. It is sent when you can fast travel there.
+
+    Locations you found before the mod count the first time you load."""
     display_name = "Location Discovery"
 
 
 class Workshops(DefaultOnToggle):
-    """Checks for unlocking each base-game settlement workshop, sent when the workshop becomes yours.
-    Settlements unlocked before the mod count on the first load."""
+    """A check for each base-game settlement workshop, sent when the settlement becomes yours.
+
+    Settlements you unlocked before the mod count the first time you load."""
     display_name = "Workshops"
 
 
 class ClearedLocations(Choice):
-    """Checks for clearing locations of enemies. Locations cleared before the mod count on the first load.
-    Per Location: one check per marked location that can be cleared (161), named after it.
-    Counted: Locations Cleared 1 to cleared_location_count, from the Pip-Boy's Locations Cleared count.
-    Disabled: no cleared-location checks."""
+    """Checks for clearing locations of enemies.
+
+    **Per Location:** one check for each of the 161 locations that can be cleared, named after the location.
+
+    **Counted:** Locations Cleared 1 up to Cleared Location Count, using the Pip-Boy's Locations Cleared stat.
+
+    **Disabled:** no cleared-location checks.
+
+    Locations cleared before the mod count the first time you load."""
     display_name = "Cleared Locations"
     option_disabled = 0
     option_per_location = 1
@@ -208,7 +240,7 @@ class ClearedLocations(Choice):
 
 
 class ClearedLocationCount(Range):
-    """How many counted cleared-location checks there are (only used when cleared_locations is counted)."""
+    """How many cleared-location checks there are. Only used when Cleared Locations is Counted."""
     display_name = "Cleared Location Count"
     range_start = 1
     range_end = 100
@@ -216,44 +248,51 @@ class ClearedLocationCount(Range):
 
 
 class UniqueKills(DefaultOnToggle):
-    """Checks for killing specific named creatures. Currently Swan."""
+    """A check for killing specific named creatures. For now this is only Swan."""
     display_name = "Unique Kills"
 
 
 class Companions(DefaultOnToggle):
-    """Each of the 13 companions is a check (the first time they are your companion) and an item: receiving
-    "Companion: Piper" makes her your companion and brings her to you, even before her own quest gets there, or
-    gives 500 caps if she has been your companion before."""
+    """Each of the 13 companions is a check, sent the first time they follow you, and an item.
+
+    Receiving a companion's item, for example **Companion: Piper**, makes them your companion and brings them to you, even before their own quest gets that far. If they are already yours, you get 500 caps instead.
+
+    Unlocked companions can also be summoned from the mod's MCM page."""
     display_name = "Companions"
 
 
-class UniqueWeapons(DefaultOnToggle):
-    """All 44 base-game unique weapons are items: receiving one builds it in your inventory with its name and
-    legendary effect. Picking up a unique weapon in the game is also a check, except for the ones that depend on
-    a choice (Ashmaker, Lorenzo's Artifact Gun, Zeta Gun, Reba, Reba II, Survivor's Special, Zao's Sword).
-    Faction-only ones follow Base Game Faction and Other Faction Quests."""
-    display_name = "Unique Weapons"
-
-
-class AlienBlaster(Toggle):
-    """Picking up the Alien Blaster Pistol is a check. It comes from a random encounter, so it is off by default.
-    (The Alien Blaster is an item either way when Unique Weapons is on.)"""
-    display_name = "Alien Blaster Check"
-
-
 class CompanionMode(Choice):
-    """soft: companions can still be recruited the normal way; their items just recruit them early.
-    hard: a companion only stays with you once their item has arrived; anyone who joins without it leaves again."""
+    """How strictly companions are locked.
+
+    **Soft:** you can still recruit companions the normal way; their items just bring them early.
+
+    **Hard:** a companion only stays once their item has arrived. Anyone who joins without it leaves again."""
     display_name = "Companion Mode"
     option_soft = 0
     option_hard = 1
     default = 0
 
 
+class UniqueWeapons(DefaultOnToggle):
+    """All 44 base-game unique weapons become items: receiving one builds it in your inventory, with its name and legendary effect.
+
+    Picking up a unique weapon in the game is also a check, except for weapons that depend on a choice you make: Ashmaker, Lorenzo's Artifact Gun, Zeta Gun, Reba, Reba II, Survivor's Special and Zao's Sword.
+
+    Weapons that only one faction gives follow Base Game Faction and Other Faction Quests."""
+    display_name = "Unique Weapons"
+
+
+class AlienBlaster(Toggle):
+    """Picking up the Alien Blaster Pistol is a check. It comes from a random encounter, so it is off by default.
+
+    The Alien Blaster is an item either way when Unique Weapons is on."""
+    display_name = "Alien Blaster Check"
+
+
 class TrapPercentage(Range):
-    """Percentage of filler items replaced by traps: enemies that spawn behind you (Deathclaw, Raiders,
-    Synths, Super Mutants, ...; they scale with your level). Traps wait while you are in dialogue or
-    inside Vault 111, but can hit you in settlements."""
+    """What percentage of filler items are replaced by traps. A trap spawns enemies behind you (Deathclaws, Raiders, Synths, Super Mutants, ...) that scale with your level.
+
+    Traps wait while you are in a conversation or inside Vault 111, but they can still hit you in settlements."""
     display_name = "Trap Percentage"
     range_start = 0
     range_end = 100
@@ -261,9 +300,9 @@ class TrapPercentage(Range):
 
 
 class DisguiseTrapNames(DefaultOnToggle):
-    """A perk-chart slot that holds a trap shows the name of another real item from the receiving player's game
-    (for this game, for example, "Synth Trap" could show as "Plasma Grenade"), so you cannot tell traps apart
-    before spending the point. The slot's description always reads like filler."""
+    """A perk-chart rank that holds a trap shows the name of a real item from the receiving player's game instead (for example, "Synth Trap" might show as "Plasma Grenade"), so you can't spot traps before spending the point.
+
+    The rank's description always reads like a filler item."""
     display_name = "Disguise Trap Names"
 
 
