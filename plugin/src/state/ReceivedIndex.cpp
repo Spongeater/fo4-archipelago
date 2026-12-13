@@ -8,8 +8,8 @@ namespace state::ReceivedIndex
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("ITEM");
-		constexpr std::uint32_t kVersion = 1;  // u32 next index
+		constexpr auto          kRecord = SaveFormat::kItems.type;
+		constexpr std::uint32_t kVersion = SaveFormat::kItems.version;  // u32 next index
 
 		// Written on the game thread, read by the co-save callbacks: atomic makes that safe without a mutex.
 		std::atomic<std::uint32_t> g_next{ 0 };
@@ -38,7 +38,7 @@ namespace state::ReceivedIndex
 		}
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;

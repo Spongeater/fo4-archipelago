@@ -25,6 +25,7 @@ namespace net::Status
 			case State::kWaiting:    return "Connected, waiting for a save to load"sv;
 			case State::kRefused:    return "Refused by the server"sv;
 			case State::kWrongSeed:  return "Wrong save for this seed"sv;
+			case State::kNewerSave:  return "Save from a newer version of the mod"sv;
 			}
 			return "?"sv;
 		}

@@ -11,6 +11,7 @@
 #include "generated/Items.gen.h"
 #include "state/CheckQueue.h"
 #include "state/ReceivedIndex.h"
+#include "state/CoSave.h"
 #include "state/SlotBinding.h"
 #include "state/SlotItems.h"
 #include "state/StripSet.h"
@@ -361,6 +362,15 @@ namespace net::Client
 			// A save belongs to one seed and slot. Bind an unbound save; refuse a mismatch (debug mode: rebind).
 			bool VerifyBinding()
 			{
+				// A save from a newer DLL: its state was not loaded, so sending or delivering would start from nothing.
+				if (state::CoSave::Locked()) {
+					if (Status::Get() != Status::State::kNewerSave) {
+						REX::ERROR("AP: this save was made by a newer FO4 Archipelago ({}). Not sending checks or delivering items.", state::CoSave::LockReason());
+						Status::Set(Status::State::kNewerSave, "This save was made by a newer version of FO4 Archipelago. Update the mod.",
+							"Archipelago: this save was made by a newer version of the mod. Update it; nothing is sent or received.");
+					}
+					return false;
+				}
 				const state::SlotBinding::Binding now{ m_ap.get_seed(), m_ap.get_slot() };
 				const auto                        saved = state::SlotBinding::Get();
 				if (!saved) {

@@ -9,8 +9,8 @@ namespace state::CheckQueue
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("CHKS");
-		constexpr std::uint32_t kVersion = 1;  // u32 count, then per key a u16-length string
+		constexpr auto          kRecord = SaveFormat::kChecks.type;
+		constexpr std::uint32_t kVersion = SaveFormat::kChecks.version;  // u32 count, then per key a u16-length string
 
 		// Detectors run on the game thread, co-save and network on others: guard everything.
 		std::mutex                         g_lock;
@@ -86,7 +86,7 @@ namespace state::CheckQueue
 		REX::INFO("Co-save: saved {} checks", count);
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;

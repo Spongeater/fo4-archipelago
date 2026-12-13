@@ -78,12 +78,12 @@ target("FO4Archipelago", function()
     add_installfiles("mcm/(config.json)", { prefixdir = "MCM/Config/FO4Archipelago" })
 end)
 
--- Tests for the parts of the DLL that need no game (DeathLink cause templates).
+-- Tests for the parts of the DLL that need no game (DeathLink cause templates, co-save format).
 -- Not built by default:  xmake build FO4APTests && xmake run FO4APTests
 target("FO4APTests", function()
     set_kind("binary")
     set_default(false)
     add_packages("nlohmann_json")
-    add_files("plugin/src/deathlink/Causes.cpp", "tests/cpp/*.cpp")
+    add_files("plugin/src/deathlink/Causes.cpp", "plugin/src/state/SaveFormat.cpp", "tests/cpp/*.cpp")
     add_includedirs("plugin/src")
 end)

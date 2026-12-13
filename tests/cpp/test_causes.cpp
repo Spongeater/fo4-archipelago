@@ -1,28 +1,14 @@
-// Tests for the pure parts of the DLL. No game code: build and run with
-//     xmake build FO4APTests && xmake run FO4APTests
-// Exit code 0 = all passed.
+// DeathLink cause templates (plugin/src/deathlink/Causes.cpp).
 
+#include "check.h"
 #include "deathlink/Causes.h"
 #include "generated/DeathLinkCauses.gen.h"
 
 #include <algorithm>
-
-#include <cstdio>
 #include <set>
 
 namespace
 {
-	int g_failed = 0;
-
-	// CHECK(x): print the line and keep going when x is false (like an assert that does not stop the run).
-#define CHECK(x)                                                         \
-	do {                                                                 \
-		if (!(x)) {                                                      \
-			std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #x);     \
-			++g_failed;                                                  \
-		}                                                                \
-	} while (false)
-
 	using namespace deathlink;
 
 	void Placeholders()
@@ -164,7 +150,7 @@ namespace
 	}
 }
 
-int main()
+void RunCausesTests()
 {
 	Placeholders();
 	Fill();
@@ -176,6 +162,4 @@ int main()
 	ParseWhen();
 	Filters();
 	DefaultsAreValid();
-	std::printf(g_failed ? "%d check(s) failed\n" : "all checks passed\n", g_failed);
-	return g_failed ? 1 : 0;
 }

@@ -12,6 +12,7 @@ namespace net::Status
 		kWaiting,     // slot connected, waiting for a save to load
 		kRefused,     // the server refused the slot (wrong name, password, ...)
 		kWrongSeed,   // the loaded save belongs to another seed or slot
+		kNewerSave,   // the loaded save was made by a newer FO4 Archipelago (state/SaveFormat.h)
 	};
 
 	// Change the state. a_notice: shown on screen (HUD) when the state really changed; empty = no notice.

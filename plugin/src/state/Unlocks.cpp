@@ -10,10 +10,10 @@ namespace state::Unlocks
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("UNLK");
+		constexpr auto          kRecord = SaveFormat::kUnlocks.type;
 		// v1: u32 key count, keys; u32 option count, name/value pairs (u16-length strings).
 		// v2: v1, then u32 counter count, key/u32 pairs.
-		constexpr std::uint32_t kVersion = 2;
+		constexpr std::uint32_t kVersion = SaveFormat::kUnlocks.version;
 
 		std::mutex                                       g_lock;  // game thread and network thread
 		std::set<std::string, std::less<>>               g_keys;
@@ -97,7 +97,7 @@ namespace state::Unlocks
 		}
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;

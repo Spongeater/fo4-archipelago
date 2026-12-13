@@ -8,8 +8,8 @@ namespace state::SlotBinding
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("SLOT");
-		constexpr std::uint32_t kVersion = 1;  // seed string, slot string
+		constexpr auto          kRecord = SaveFormat::kSlot.type;
+		constexpr std::uint32_t kVersion = SaveFormat::kSlot.version;  // seed string, slot string
 
 		std::mutex             g_lock;
 		std::optional<Binding> g_binding;
@@ -45,7 +45,7 @@ namespace state::SlotBinding
 		}
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;

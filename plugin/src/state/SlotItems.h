@@ -1,5 +1,7 @@
 #pragma once
 
+#include "state/CoSave.h"
+
 #include <optional>
 #include <string>
 #include <vector>
@@ -23,5 +25,5 @@ namespace state::SlotItems
 	// Co-save hooks, called by state::CoSave.
 	void Revert();
 	void Save(const F4SE::SerializationInterface* a_intfc);
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length);
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length);
 }

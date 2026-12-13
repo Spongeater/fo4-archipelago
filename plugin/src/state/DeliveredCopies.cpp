@@ -9,8 +9,8 @@ namespace state::DeliveredCopies
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("COPY");
-		constexpr std::uint32_t kVersion = 1;  // u32 count, then per copy a u16-length key string and a u16 unique ID
+		constexpr auto          kRecord = SaveFormat::kCopies.type;
+		constexpr std::uint32_t kVersion = SaveFormat::kCopies.version;  // u32 count, then per copy a u16-length key string and a u16 unique ID
 
 		std::mutex                                          g_lock;
 		std::set<std::pair<std::string, std::uint16_t>, std::less<>> g_copies;
@@ -58,7 +58,7 @@ namespace state::DeliveredCopies
 		}
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;

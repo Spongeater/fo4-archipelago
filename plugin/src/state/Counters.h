@@ -1,5 +1,7 @@
 #pragma once
 
+#include "state/CoSave.h"
+
 // Named counters saved in the co-save (record CNTR), keyed by check key (e.g. kill counts).
 // Thread-safe.
 namespace state::Counters
@@ -10,5 +12,5 @@ namespace state::Counters
 	// Co-save hooks, called by state::CoSave. Revert also serves a new game.
 	void Revert();
 	void Save(const F4SE::SerializationInterface* a_intfc);
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length);
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length);
 }

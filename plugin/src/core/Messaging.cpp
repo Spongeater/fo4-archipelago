@@ -73,7 +73,12 @@ namespace core::Messaging
 				break;
 			case F4SEMsg::kPostLoadGame:
 				// data is a bool in the pointer: true if the load succeeded.
-				if (a_msg->data) {
+				if (a_msg->data && state::CoSave::Locked()) {
+					// Made by a newer DLL: leave the game alone so the kept records still match it. No detectors, no delivery.
+					REX::ERROR("Save is from a newer FO4 Archipelago; detectors and item delivery stay off for it");
+					net::Client::OnGameReady();  // the client reports the problem (status and notice)
+					deathlink::OnGameReady();
+				} else if (a_msg->data) {
 					REX::INFO("Save loaded with {} checks found, {} items received", state::CheckQueue::Size(), state::ReceivedIndex::Get());
 					detect::Registry::OnGameLoaded();
 					net::Client::OnGameReady();
@@ -86,6 +91,7 @@ namespace core::Messaging
 				break;
 			case F4SEMsg::kNewGame:
 				// A fresh character has no checks. F4SE may not call the co-save revert here.
+				state::CoSave::Unlock();
 				state::CheckQueue::Clear();
 				state::SlotBinding::Revert();
 				state::ReceivedIndex::Revert();

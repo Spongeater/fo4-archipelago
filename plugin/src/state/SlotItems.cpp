@@ -9,8 +9,8 @@ namespace state::SlotItems
 {
 	namespace
 	{
-		constexpr auto          kRecord = CoSave::FourCC("SCOU");
-		constexpr std::uint32_t kVersion = 1;  // u32 count, then per slot: key, item, player (u16-length strings), u32 flags
+		constexpr auto          kRecord = SaveFormat::kScouts.type;
+		constexpr std::uint32_t kVersion = SaveFormat::kScouts.version;  // u32 count, then per slot: key, item, player (u16-length strings), u32 flags
 
 		std::mutex                                    g_lock;
 		std::map<std::string, Entry, std::less<>> g_entries;  // key -> entry
@@ -64,7 +64,7 @@ namespace state::SlotItems
 		}
 	}
 
-	bool Load(const F4SE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
+	bool Load(const CoSave::Reader* a_intfc, std::uint32_t a_type, std::uint32_t a_version, std::uint32_t a_length)
 	{
 		if (a_type != kRecord) {
 			return false;
