@@ -48,7 +48,12 @@ namespace deliver
 			REX::WARN("Item {}: no NPC records found through {}, skipped", a_row.key, a_row.link);
 			return false;
 		}
-		m_caps = dataHandler->LookupForm<RE::TESBoundObject>(0x00000F, "Fallout4.esm"sv);  // Caps001
+		// Untyped lookup: LookupForm<T> needs the exact form type, and caps are a MISC, not a plain TESBoundObject.
+		if (auto* caps = dataHandler->LookupForm(0x00000F, "Fallout4.esm"sv); caps && caps->IsBoundObject()) {  // Caps001
+			m_caps = static_cast<RE::TESBoundObject*>(caps);
+		} else {
+			REX::ERROR("Companion: Caps001 (Fallout4.esm:0x00000F) not found; an owned companion's item gives nothing");
+		}
 		auto& stored = m_byKey.insert_or_assign(a_row.key, std::move(companion)).first->second;
 		for (const auto base : stored.bases) {
 			m_byBase[base] = &stored;

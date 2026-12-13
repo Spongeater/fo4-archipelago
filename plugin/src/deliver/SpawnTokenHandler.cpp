@@ -2,6 +2,7 @@
 
 #include "deliver/SpawnActorHandler.h"
 #include "generated/SpawnPools.gen.h"
+#include "net/Status.h"
 
 
 namespace deliver
@@ -158,6 +159,7 @@ namespace deliver
 		}
 		SpawnActorHandler::Enqueue(pick, 1);
 		REX::INFO("SpawnToken: {} used; spawning {} (0x{:08X})", it->second.name, pick->GetFullName(), pick->GetFormID());
+		net::Status::Notify(std::format("A {} is coming for you.", pick->GetFullName()));
 		return RE::BSEventNotifyControl::kContinue;
 	}
 }

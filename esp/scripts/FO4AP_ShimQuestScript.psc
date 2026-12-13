@@ -127,6 +127,7 @@ Function SpawnPending()
 			If a
 				a.StartCombat(player)
 			EndIf
+			FO4AP.Log("Trap: placed " + ref + " " + (ref.GetDistance(player) / 70.0) as int + " m from the player, enabled " + ref.IsEnabled())
 			n += 1
 		EndWhile
 		FO4AP.Log("Trap: spawned " + n + " x " + f)
