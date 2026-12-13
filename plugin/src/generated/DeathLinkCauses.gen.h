@@ -89,7 +89,659 @@ namespace generated
 )fo4ap"
 		R"fo4ap(    "\"Here. The 'Institute.' I'll find my son no matter where he is,\" said {slotname}, shortly before they were murdered by {killer}.",
 )fo4ap"
-		R"fo4ap(    "{slotname} died."
+		R"fo4ap(    "{slotname} died.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Please stand by.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has been dead for 210 years. Oh wait, no, that was just now.",
+)fo4ap"
+		R"fo4ap(    "{slotname} survived the Great War, 210 years in cryo, and the end of the world, but not this.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Vault Boy gives a reluctant thumbs up.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s Pip-Boy has been updated with one new status: deceased.",
+)fo4ap"
+		R"fo4ap(    "{slotname} spent their last moments in V.A.T.S. at a 95% hit chance. They missed.",
+)fo4ap"
+		R"fo4ap(    "{slotname} rolled a 95% in V.A.T.S. and still missed. Then they died. Classic.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died with three stimpaks, eleven bottles of Nuka-Cola and a fridge full of Fancy Lads Snack Cakes in their inventory.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was over-encumbered and could not run away. Should have dropped the desk fans.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died hauling 400 pounds of adhesive. Somewhere, a settlement goes unbuilt.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Somewhere, Preston Garvey is already marking another settlement on their map.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Another settlement needs a new General.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. The Minutemen will be there in a minute. Just not this one.",
+)fo4ap"
+		R"fo4ap(    "{slotname} quicksaved in the middle of a fall. Every reload ends the same way.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Mama Murphy saw this coming, but nobody asked.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Institute will make a synth replacement shortly. Nobody will notice.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Was it ever really them, or a synth all along?",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Diamond City Radio will play a sad song about it. Maybe.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s death will be reported in Publick Occurrences, page six, right under the ad for Nuka-Cola.",
+)fo4ap"
+		R"fo4ap(    "Ad Victoriam, {slotname}. The Brotherhood will need a new recruit.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Railroad has added them to the memorial wall. In chalk. Small letters.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Brotherhood of Steel, the Railroad, the Institute and the Minutemen all agree for once: oops.",
+)fo4ap"
+		R"fo4ap(    "{slotname} is dead. Their Nuka-Cola Quantum collection goes to the raiders.",
+)fo4ap"
+		R"fo4ap(    "{slotname} is dead. The deathclaw egg was not worth it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The mole rats under Sanctuary throw a small party.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has become one with the Glowing Sea.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. 1,000 rads later, they finally found peace.",
+)fo4ap"
+		R"fo4ap(    "{slotname} ate one too many irradiated Mutfruits.",
+)fo4ap"
+		R"fo4ap(    "{slotname} drank from a toilet one time too many.",
+)fo4ap"
+		R"fo4ap(    "{slotname} tried to fix the radio tower. The radio tower won.",
+)fo4ap"
+		R"fo4ap(    "{slotname} stepped on a bottlecap mine. It was not, in fact, a bottlecap.",
+)fo4ap"
+		R"fo4ap(    "{slotname} tried to disarm a mine with 3 Agility. It went about as well as expected.",
+)fo4ap"
+		R"fo4ap(    "{slotname} threw a grenade. The grenade threw them back.",
+)fo4ap"
+		R"fo4ap(    "{slotname} fired a Fat Man at point blank range. Bold. Fatal.",
+)fo4ap"
+		R"fo4ap(    "Somewhere in the Commonwealth, a radroach is bragging about killing {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Their settlers will notice in 3 to 5 business days.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s settlers have already split up their stuff.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Their settlement happiness dropped by 1%.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Somewhere, a kid in a fridge outlives them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. They were so close to finding Shaun. Actually, they weren't.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s son will grow up to be... well, the same, actually. Still dead though.",
+)fo4ap"
+		R"fo4ap(    "Tunnel Snakes rule. {slotname}, however, does not.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Patrolling the Commonwealth almost makes you wish for a nuclear winter.",
+)fo4ap"
+		R"fo4ap(    "{slotname} wasn't the Lone Wanderer, the Courier or the Vault Dweller. Turns out they weren't the Sole Survivor either.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died looking for a water chip. Wrong game, same result.",
+)fo4ap"
+		R"fo4ap(    "Not even Mr. House would have bet on {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. The Overseer would like a word.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} died while working on {trackedquest}. Guess that one stays in the Pip-Boy forever.",
+)fo4ap"
+		R"fo4ap(    "{slotname} never did finish {trackedquest}.",
+)fo4ap"
+		R"fo4ap(    "{trackedquest} will have to wait. {slotname} is dead.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died in {location}. Do not go to {location}.",
+)fo4ap"
+		R"fo4ap(    "{location} has claimed another victim: {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died in {location}. The local raiders thank them for the loot.",
+)fo4ap"
+		R"fo4ap(    "Here lies {slotname}, level {level}. Died in {location}. Unremarkable.",
+)fo4ap"
+		R"fo4ap(    "Level {level} and still not good enough. RIP {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} reached level {level} and still couldn't survive {location}.",
+)fo4ap"
+		R"fo4ap(    "Not even {perk} could save {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} invested in {perk}. It did not help.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Maybe they should've skipped {perk} and put the point into Endurance.",
+)fo4ap"
+		R"fo4ap(    "{playername}, better known as {slotname}, is dead.",
+)fo4ap"
+		R"fo4ap(    "{playername} was the Sole Survivor. Was.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was killed by {killer}. Their last words were 'wait, they have that much health?'",
+)fo4ap"
+		R"fo4ap(    "{killer} has killed {slotname}. {killer} has gained a level.",
+)fo4ap"
+		R"fo4ap(    "{killer} sends its regards to {slotname}'s next of kin.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died to {killer} at level {level}. Embarrassing.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was killed by {killer} in {location}. Avoid {location}.",
+)fo4ap"
+		R"fo4ap(    "Breaking news from {location}: {killer} has killed {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{companionname} watched {slotname} die and did absolutely nothing about it.",
+)fo4ap"
+		R"fo4ap(    "{companionname} disliked that.",
+)fo4ap"
+		R"fo4ap(    "{companionname} is already going through {slotname}'s pockets.",
+)fo4ap"
+		R"fo4ap(    "{companionname} will remember this. {slotname} won't.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. {companionname} wanders back to Sanctuary alone.",
+)fo4ap"
+		R"fo4ap(    "{companionname} tried to help {slotname}, but was busy standing in a doorway.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died with {weapon} in hand. Should've brought something bigger.", "when": {"weapon": "!none"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} brought {weapon} to a gunfight. It was not enough.", "when": {"weapon": "!none"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname}'s {weapon} has been passed down to whoever finds the body.", "when": {"weapon": "!none"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} tried to fistfight the Commonwealth. The Commonwealth won.", "when": {"weapon": "none"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died unarmed. Iron Fist rank 0 was a bold choice.", "when": {"weapon": "none"}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died inside a suit of power armor. The fusion core outlived them.", "when": {"powerarmor": "yes"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname}'s power armor has been repossessed by the Brotherhood of Steel.", "when": {"powerarmor": "yes"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Even a suit of power armor couldn't keep {slotname} alive. Impressive, honestly.", "when": {"powerarmor": "yes"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} left the power armor at home. Bold choice. Fatal choice.", "when": {"powerarmor": "no"}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by {killer}. To be fair, it was a deathclaw.", "when": {"killer": ["Deathclaw", "Legendary Deathclaw", "Albino Deathclaw", "Glowing Deathclaw", "Matriarch Deathclaw", "Alpha Deathclaw", "Savage Deathclaw", "Chameleon Deathclaw", "Mythic Deathclaw"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} went to Concord with a pipe pistol and met the deathclaw. It did not go well.", "when": {"killer": ["Deathclaw", "Legendary Deathclaw"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by a radroach. A radroach. Let that sink in.", "when": {"killer": ["Radroach", "Legendary Radroach"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by a bloatfly. The rest of the multiworld is not impressed.", "when": {"killer": ["Bloatfly", "Legendary Bloatfly"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by a mole rat. They will never live this down. Mostly because they're dead.", "when": {"killer": ["Mole Rat", "Legendary Mole Rat", "Diseased Mole Rat"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} heard the beeping too late. Super mutant suiciders don't do second chances.", "when": {"killer": ["Super Mutant Suicider", "Suicider"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} disturbed a Mirelurk Queen. She did not appreciate it.", "when": {"killer": ["Mirelurk Queen", "Mirelurk King", "Mirelurk Hunter"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} met an Assaultron. The Assaultron met {slotname}'s face with a laser.", "when": {"killer": ["Assaultron", "Assaultron Dominator", "Assaultron Invader", "Legendary Assaultron"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{killer} is just doing its job. That job was killing {slotname}.", "when": {"killer": ["Mr. Gutsy", "Mister Gutsy", "Sentry Bot", "Protectron", "Mr. Handy"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} found Swan. Swan found {slotname}.", "when": {"killer": "Swan"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} went to the Glowing Sea and met the locals. The locals glowed.", "when": {"killer": ["Glowing One", "Glowing Feral Ghoul", "Glowing Radscorpion", "Glowing Deathclaw"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by Kellogg. That's twice he's ruined this family.", "when": {"killer": "Kellogg"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was killed by a Yao Guai. Bear-ly a fight.", "when": {"killer": ["Yao Guai", "Legendary Yao Guai", "Albino Yao Guai"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} heard the Behemoth coming. They ran the wrong way.", "when": {"killer": ["Super Mutant Behemoth", "Behemoth", "Swan"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was stung to death by {killer}. Should've packed antidote.", "when": {"killer": ["Radscorpion", "Stingwing", "Bloodbug", "Legendary Radscorpion"]}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} has died in the Fog. The Island claims another.", "when": {"worldspace": "Far Harbor"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} has died in Far Harbor. Old Longfellow says he warned them.", "when": {"worldspace": "Far Harbor"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in the Fog. Atom has spoken, and Atom said no.", "when": {"worldspace": "Far Harbor"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Nuka-World. Gage is already looking for a new Overboss.", "when": {"worldspace": "Nuka-World"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Nuka-World. Please keep your hands and feet inside the ride at all times.", "when": {"worldspace": "Nuka-World"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Nuka-World. The raiders are already fighting over the throne.", "when": {"worldspace": "Nuka-World"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in the Commonwealth. It's a big place full of things that want you dead.", "when": {"worldspace": "Commonwealth"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died right back in Sanctuary. They didn't make it far.", "when": {"location": ["Sanctuary Hills", "Sanctuary"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Vault 111. They were safer frozen.", "when": {"location": "Vault 111"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Diamond City. Even the Great Green Jewel has a dark side.", "when": {"location": "Diamond City"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Goodneighbor. Everyone is welcome; not everyone leaves.", "when": {"location": "Goodneighbor"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died in Concord. It's always Concord.", "when": {"location": ["Concord", "Museum of Freedom"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} wandered into the Glowing Sea without a rad suit. Bold.", "when": {"location": "The Glowing Sea"}},
+)fo4ap"
+		R"fo4ap(	{"text": "{slotname} died in the Great War of 2077, dooming the Commonwealth before it ever existed.", "when": {"worldspace": "Sanctuary Hills"}},
+)fo4ap"
+		R"fo4ap(	{"text": "{slotname} became a ghoul after the Great War of 2077.", "when": {"worldspace": "Sanctuary Hills"}},
+)fo4ap"
+		R"fo4ap(	{"text": "{slotname} managed to die in the intro, fucking idiot.", "when": {"worldspace": "Sanctuary Hills"}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died before they even got to Diamond City.", "when": {"storyquest": ["War Never Changes", "Out of Time"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} found Shaun and then died anyway. What a waste of a trip.", "when": {"storyquest": ["Institutionalized", "Synth Retention", "Mass Fusion", "The Battle of Bunker Hill", "Mankind-Redefined", "Nuclear Family", "The Nuclear Option", "End of the Line", "Airship Down", "A New Beginning", "Pinned"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} has died after making it as far as '{storyquest}'. Close, but no Nuka-Cola.", "when": {"storyquest": ["!The Nuclear Option", "!A New Dawn", "!Nuclear Family"]}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "Codsworth will keep the house tidy for {slotname}. Forever.", "when": {"companionname": "Codsworth"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Codsworth has added '{slotname} died' to his list of chores. It's right after dusting.", "when": {"companionname": "Codsworth"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} has died. Preston Garvey says another settlement needs their help anyway.", "when": {"companionname": ["Preston Garvey", "Preston"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "Piper is already writing the headline: SOLE SURVIVOR, SOLE CASUALTY.", "when": {"companionname": "Piper"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Nick Valentine closes the case on {slotname}. Cause of death: bad decisions.", "when": {"companionname": ["Nick Valentine", "Nick"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "Dogmeat sits beside {slotname}'s body, waiting for a command that will never come.", "when": {"companionname": "Dogmeat"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Dogmeat found something! It's {slotname}. They're dead.", "when": {"companionname": "Dogmeat"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Strong says {slotname} is weak. Strong is not wrong.", "when": {"companionname": "Strong"}},
+)fo4ap"
+		R"fo4ap(    {"text": "MacCready is already checking {slotname}'s pockets for caps. He's not even sorry.", "when": {"companionname": ["MacCready", "Robert MacCready"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "Deacon says he saw this coming. He's lying. Probably.", "when": {"companionname": "Deacon"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Hancock raises a toast to {slotname}. Then drinks the whole bottle.", "when": {"companionname": ["Hancock", "John Hancock"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "Paladin Danse salutes {slotname}. Ad Victoriam.", "when": {"companionname": ["Paladin Danse", "Danse"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "X6-88 reports {slotname} as a failed asset.", "when": {"companionname": "X6-88"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Cait says {slotname} was a right eejit. She'll miss them anyway.", "when": {"companionname": "Cait"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Curie is very sorry, monsieur. She could not save {slotname}.", "when": {"companionname": "Curie", "sex": "male"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Curie is very sorry, madame. She could not save {slotname}.", "when": {"companionname": "Curie", "sex": "female"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Ada logs {slotname}'s death and recommends better armor plating next time.", "when": {"companionname": "Ada"}},
+)fo4ap"
+		R"fo4ap(    {"text": "Old Longfellow says the Island got {slotname}. He's had worse days. Not many.", "when": {"companionname": ["Old Longfellow", "Longfellow"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "Porter Gage is already looking for a new Overboss.", "when": {"companionname": ["Porter Gage", "Gage"]}},
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} died. That was not in logic.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. They swear it was in logic.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Somebody check the spoiler log.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. DeathLink was on. Everyone else, take it up with them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died, and they're taking you with them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Blame them, not yourself.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died while in BK mode. They were never getting out anyway.",
+)fo4ap"
+		R"fo4ap(    "{slotname} went BK, got bored, and walked into a deathclaw.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died waiting for their progression items.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died looking for a check that was never there.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was the filler item all along.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has been released. From life.",
+)fo4ap"
+		R"fo4ap(    "{slotname} would like to !release, but this is the next best thing.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Please do not hint for them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. This message is a trap item.",
+)fo4ap"
+		R"fo4ap(    "Trap received from {slotname}: Death.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. {randomslotname}, this one's on you somehow.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. {randomslotname} totally saw that and is not saying anything.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died, and they would like {randomslotname} to know it is their fault.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. {randomslotname} is now legally obligated to avenge them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. {randomslotname} should probably check on them later. Or never.",
+)fo4ap"
+		R"fo4ap(    "Breaking news from the multiworld: {slotname} has died. {randomslotname} declined to comment.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died in {worldspace}. Meanwhile, {randomslotname} is having a lovely time in {randomservergame}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} would rather be playing {randomservergame} right now.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died and is now considering switching to {randomservergame}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Maybe they'll do better in {randomservergame}. Doubtful.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died right after sending {lastitem} to {lastitemplayer}. At least it got there.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s final act was sending {lastitem} to {lastitemplayer}. Was it worth it?",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. {lastitemplayer}, enjoy your {lastitem}. It cost a life.",
+)fo4ap"
+		R"fo4ap(    "{slotname} found {lastitem} for {lastitemplayer} in {lastlocation}, then promptly died.",
+)fo4ap"
+		R"fo4ap(    "{lastlocation} was {slotname}'s last check. It was also their last anything.",
+)fo4ap"
+		R"fo4ap(    "{receivedfrom} sent {slotname} {receiveditem}. It did not help.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died holding {receiveditem}. Thanks for nothing, {receivedfrom}.",
+)fo4ap"
+		R"fo4ap(    "{receivedfrom}, your {receiveditem} was not enough to save {slotname}.",
+)fo4ap"
+		R"fo4ap(    "Somewhere, {worldfinder} found {worlditem} for {worlditemplayer}. Meanwhile, {slotname} died.",
+)fo4ap"
+		R"fo4ap(    "While {worldfinder} was busy finding {worlditem}, {slotname} was busy dying.",
+)fo4ap"
+		R"fo4ap(    "{worlditemplayer} got {worlditem}. {slotname} got a coffin.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "WASTED. {slotname} died in {worldspace}.",
+)fo4ap"
+		R"fo4ap(    "WASTED. {slotname} wakes up at the hospital. Just kidding, they're dead.",
+)fo4ap"
+		R"fo4ap(    "{slotname} got WASTED in {location}. The hospital bill is 5,000 caps.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has been WASTED. Their wanted level has been cleared.",
+)fo4ap"
+		R"fo4ap(    "Mission failed. {slotname} died.",
+)fo4ap"
+		R"fo4ap(    "Mission failed. {slotname} died. Retry from checkpoint?",
+)fo4ap"
+		R"fo4ap(    "BUSTED. By death itself. RIP {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} hit the ground like a ragdoll.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Somewhere in Los Santos, Lamar is roasting them for it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Lamar said they had a ye-ye ass haircut, and he was right.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Trevor thinks that was hilarious.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Franklin is already taking their car.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Somewhere, CJ is saying 'here we go again.'",
+)fo4ap"
+		R"fo4ap(    "{slotname} died like a Los Santos pedestrian.",
+)fo4ap"
+		R"fo4ap(	"{slotname} died like a Vice City pedestrian.",
+)fo4ap"
+		R"fo4ap(	"{slotname} died like a Liberty City pedestrian.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The painkillers ran out before the enemies did.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was dead. Not the 'take a painkiller and walk it off' kind of dead. The other kind.",
+)fo4ap"
+		R"fo4ap(    "{slotname} dove sideways in slow motion and landed directly in a grave.",
+)fo4ap"
+		R"fo4ap(    "The night was cold, the Commonwealth was colder, and {slotname} was coldest of all. Because they were dead.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "Mamma mia! {slotname} lost a life.",
+)fo4ap"
+		R"fo4ap(    "Thank you, {slotname}! But your son is in another vault!",
+)fo4ap"
+		R"fo4ap(    "{slotname} ran out of 1-Ups.",
+)fo4ap"
+		R"fo4ap(    "GAME OVER. {slotname} should've grabbed the Super Mushroom.",
+)fo4ap"
+		R"fo4ap(    "{slotname} took damage while small.",
+)fo4ap"
+		R"fo4ap(    "{slotname} fell off the stage. Lakitu didn't even bother filming it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} jumped into a bottomless pit. Again.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was squashed by a Thwomp. Wrong game, same physics.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Their princess is in another castle.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Even Luigi would have done better.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "It's dangerous to go alone. {slotname} should've brought {companionname}. Oh wait, they did.",
+)fo4ap"
+		R"fo4ap(    "Hey! Listen! {slotname} is dead!",
+)fo4ap"
+		R"fo4ap(    "{slotname} ran out of hearts. A fairy in a bottle would've been nice.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Should've bought the shield.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Master Sword was not in this game.",
+)fo4ap"
+		R"fo4ap(    "Game over. {slotname} forgot to save before entering {location}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was defeated. Ganon's laughter can be heard across {worldspace}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} sailed out into the Great Sea. It's actually Boston Harbor. They drowned anyway.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} is out of usable Pokémon! {slotname} blacked out!",
+)fo4ap"
+		R"fo4ap(    "{slotname} whited out and dropped half their caps in panic.",
+)fo4ap"
+		R"fo4ap(    "A wild {killer} appeared! {killer} used Take Down. It's super effective! {slotname} fainted!",
+)fo4ap"
+		R"fo4ap(    "{slotname} fainted! {companionname} was not very effective.",
+)fo4ap"
+		R"fo4ap(    "{slotname} tried to catch {killer}. {killer} caught them instead.",
+)fo4ap"
+		R"fo4ap(    "{slotname} used Splash. Nothing happened. Then they died.",
+)fo4ap"
+		R"fo4ap(    "{slotname} rushed back to the last Pokémon Center, which is a dumpster in {location}.",
+)fo4ap"
+		R"fo4ap(    "Professor Oak: {slotname}! There's a time and place for everything! But not now. Actually, never again.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "YOU DIED. {slotname} should've rolled.",
+)fo4ap"
+		R"fo4ap(    "YOU DIED. Try rolling, but hole.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Praise the sun? Not anymore.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has lost all their souls in {location}. Good luck getting them back.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. A bloodstain marks the spot in {location}.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s shade now haunts {location}. Bring caps to defeat it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Their shade wanders {worldspace} alone, angry and very confused.",
+)fo4ap"
+		R"fo4ap(    "{slotname} sat at a bonfire. It turned out to be a burning trash can.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} was slain by {killer}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} fell from a high place.",
+)fo4ap"
+		R"fo4ap(    "{slotname} tried to swim in lava. The Commonwealth doesn't even have lava.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Respawn point not set.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was blown up by a Creeper. Oh wait, no, it was a Super Mutant Suicider. Same thing.",
+)fo4ap"
+		R"fo4ap(    "{slotname} experienced kinetic energy.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s face was torn off by {killer}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was slain... They dropped all their coins.",
+)fo4ap"
+		R"fo4ap(    "{slotname} passed out in {location}. Harvey charged them 1,000g for the trouble.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was found unconscious in {location}. Some items were lost.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The crops will go unwatered. Pierre does not care.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was killed by {killer}. The factory must grow without them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The biters thank them for the snack.",
+)fo4ap"
+		R"fo4ap(    "{slotname} ran out of oxygen. Wrong game, same result.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was eaten by a Reaper Leviathan. Or a radroach. Either way.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was splattered by {killer}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} needed a medikit. Badly.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was the one who got ripped and torn this time.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Commonwealth keeps their items. Better luck next run.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has been reduced to atoms. Time for a new run.",
+)fo4ap"
+		R"fo4ap(    "{slotname} picked up 47 items and still died to {killer}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} tried to cast a spell. They blew themselves up. Classic Noita.",
+)fo4ap"
+		R"fo4ap(    "{slotname} polymorphed into a sheep, then into a corpse.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Death counter +1. Just breathe.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The strawberry wasn't worth it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Madeline understands.",
+)fo4ap"
+		R"fo4ap(    "{slotname} exploded into twelve little orbs.",
+)fo4ap"
+		R"fo4ap(    "{slotname} got hit with zero rings.",
+)fo4ap"
+		R"fo4ap(    "{slotname} has died. Energy depleted. They forgot to find an Energy Tank.",
+)fo4ap"
+		R"fo4ap(    "{slotname} was inhaled by Kirby. Not really, but they're dead anyway.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s heart was lost to the darkness.",
+)fo4ap"
+		R"fo4ap(    "{slotname}'s heart has been released to Kingdom Hearts.",
+)fo4ap"
+		R"fo4ap(    "Continue? {slotname} picked No.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Witness can't hurt anyone, so they must have alt-tabbed into {worldspace}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} solved every puzzle except the one about staying alive.",
+)fo4ap"
+		R"fo4ap(    "{slotname} should have read the manual.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Somewhere, a baby Mario is crying because of it.",
+)fo4ap"
+		R"fo4ap(    "{slotname} stayed determined. It didn't help.",
+)fo4ap"
+		R"fo4ap(    "But nobody came... to save {slotname}.",
+)fo4ap"
+		R"fo4ap(    "{slotname} rewound time and died again.",
+)fo4ap"
+		R"fo4ap(    "Oh dear, {slotname} is dead!",
+)fo4ap"
+		R"fo4ap(    "{slotname} got hurt and collapsed...",
+)fo4ap"
+		R"fo4ap(    "{slotname} was the onion soup. The kitchen is on fire.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The shark got them. The raft is safe though.",
+)fo4ap"
+		R"fo4ap(    "Nuclear launch detected. Oh, that's just {slotname}'s Fat Man misfiring.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Gandhi has denounced them.",
+)fo4ap"
+		R"fo4ap(    "{slotname} went for one more turn. It was their last turn.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. Their score has been reset to zero.",
+)fo4ap"
+		R"fo4ap(    "{slotname} died. The Messenger was too late with the scroll.",
+)fo4ap"
+		R"fo4ap(    "{slotname} rolled a die. It came up dead.",
+)fo4ap"
+		R"fo4ap(    "{slotname} made the wrong bet. The scales tipped. Leshy collects.",
+)fo4ap"
+		R"fo4ap(
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} blacked out! {randomslotname} is rushing them to the nearest Pokémon Center in {randomservergame}.", "when": {"randomservergame": ["Pokemon Red and Blue", "Pokemon Emerald", "Pokemon Crystal", "Pokemon FireRed and LeafGreen", "Pokemon Platinum"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} would trade them for a Magikarp right now.", "when": {"randomservergame": ["Pokemon Red and Blue", "Pokemon Emerald", "Pokemon Crystal", "Pokemon FireRed and LeafGreen", "Pokemon Platinum"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} pauses {randomservergame} for a moment of silence, then backflips anyway.", "when": {"randomservergame": ["Super Mario 64", "Super Mario World", "Super Mario Land 2", "Yoshi's Island", "Mario & Luigi Superstar Saga"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} lost a life too, and their mustache will never recover.", "when": {"randomservergame": ["Super Mario 64", "Super Mario World", "Super Mario Land 2", "Super Mario Sunshine", "Super Mario Galaxy", "Super Mario Odyssey"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} hopes there's a fairy bottle somewhere in {randomservergame}.", "when": {"randomservergame": ["A Link to the Past", "Ocarina of Time", "Links Awakening DX", "The Legend of Zelda", "The Wind Waker", "SMZ3"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} left a message on the ground: 'try rolling'.", "when": {"randomservergame": ["Dark Souls III", "Dark Souls II", "Elden Ring", "Dark Souls", "Dark Souls: Remastered"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} lays a delicate flower on their shade.", "when": {"randomservergame": ["Hollow Knight", "Hollow Knight Silksong", "Hollow Knight: Silksong", "Silksong"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} adds one to their own death counter in solidarity.", "when": {"randomservergame": ["Celeste (Open World)", "Celeste 64", "Celeste"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} was slain. {randomslotname} hopes their bed is closer than the one in {randomservergame}.", "when": {"randomservergame": ["Minecraft", "Terraria"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{randomslotname} didn't even notice {slotname} died. They're too busy watering crops.", "when": {"randomservergame": "Stardew Valley"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{randomslotname} has no time to mourn {slotname}. The factory must grow.", "when": {"randomservergame": ["Factorio", "Satisfactory", "shapez"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} is busy staring at a panel in {randomservergame} and has no idea.", "when": {"randomservergame": ["The Witness", "Lingo"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} is waiting for them on the other side, with a medikit.", "when": {"randomservergame": ["DOOM 1993", "DOOM II", "Heretic"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} lends them their heart. It's a Kingdom Hearts thing.", "when": {"randomservergame": ["Kingdom Hearts", "Kingdom Hearts 2"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} is underwater and also running low on oxygen.", "when": {"randomservergame": "Subnautica"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. The teleporter in {randomslotname}'s run is charged, but {slotname} isn't coming.", "when": {"randomservergame": "Risk of Rain 2"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} is reading the manual for answers.", "when": {"randomservergame": "TUNIC"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} hoped they would stay determined.", "when": {"randomservergame": "Undertale"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} heard the sad beeping from all the way in {randomservergame}.", "when": {"randomservergame": ["Mega Man 2", "Mega Man 3", "Super Metroid", "SMZ3"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} has already blown themselves up in {randomservergame} to keep them company.", "when": {"randomservergame": "Noita"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. Oh dear, they are dead! {randomslotname} will keep grinding without them.", "when": {"randomservergame": "Old School Runescape"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname}'s onions are burning, and so is the kitchen.", "when": {"randomservergame": "Overcooked! 2"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} lost their rings in sympathy.", "when": {"randomservergame": "Sonic Adventure 2 Battle"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} made the shark do it.", "when": {"randomservergame": "Raft"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} has denounced them on the world stage.", "when": {"randomservergame": "Civilization VI"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} rewinds time, but it's someone else's game.", "when": {"randomservergame": "Timespinner"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. Nuclear launch detected. {randomslotname} feels right at home.", "when": {"randomservergame": "Starcraft 2"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} says Leshy wants their teeth.", "when": {"randomservergame": "Inscryption"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} fumbled the beat in {randomservergame} out of respect.", "when": {"randomservergame": "Muse Dash"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} has already marked them as Fallout 4's 'first casualty'.", "when": {"randomservergame": "Fallout 4"}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} also got WASTED, just to keep things fair.", "when": {"randomservergame": ["Grand Theft Auto V", "GTA V", "GTA V Enhanced", "Grand Theft Auto: San Andreas", "Grand Theft Auto: Vice City", "Grand Theft Auto Vice City", "Grand Theft Auto San Andreas", "Grand Theft Auto III", "Grand Theft Auto 3", "Grand Theft Auto IV", "Grand Theft Auto IV Complete Edition", "Grand Theft Auto VI"]}},
+)fo4ap"
+		R"fo4ap(    {"text": "{slotname} died. {randomslotname} hopes they had more painkillers than that.", "when": {"randomservergame": "Max Payne"}}
 )fo4ap"
 		R"fo4ap(  ]
 )fo4ap"
