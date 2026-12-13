@@ -23,6 +23,6 @@ namespace net::Status
 	// Several lines for a message box: state, server, slot, checks, items, last error.
 	std::string Text();
 
-	// A HUD notice on the game thread (any thread may call).
+	// A HUD notice (any thread may call). Queued in ui::Notices until the HUD can show it.
 	void Notify(std::string a_text);
 }

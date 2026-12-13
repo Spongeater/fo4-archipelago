@@ -3,6 +3,7 @@
 #include "deliver/Inbox.h"
 #include "deliver/Registry.h"
 #include "state/ReceivedIndex.h"
+#include "ui/Notices.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -67,7 +68,7 @@ namespace deliver::Deliverer
 			const auto count = (a_row && a_row->count > 1) ? std::format(" x{}", a_row->count) : std::string{};
 			const auto text = a_item.own ? std::format("Received {}{} ({})", name, count, a_item.location) :
 			                               std::format("Received {}{} from {} ({})", name, count, a_item.sender, a_item.location);
-			RE::SendHUDMessage::ShowHUDMessage(text.c_str(), "", false, false);
+			ui::Notices::Push(text);
 		}
 
 		// Game task.
@@ -76,6 +77,7 @@ namespace deliver::Deliverer
 			if (!g_inGame) {
 				return;  // a load started after this task was posted
 			}
+			ui::Notices::Flush();  // every notice of the mod waits in ui::Notices for the HUD
 			Registry::Update();  // handlers finish accepted work (a storm waiting for the outdoors)
 			auto next = state::ReceivedIndex::Get();
 			if (!Inbox::Get(next)) {
@@ -165,6 +167,7 @@ namespace deliver::Deliverer
 	void Pause()
 	{
 		g_inGame = false;
+		ui::Notices::Clear();   // notices of the old game
 		Registry::OnPreLoad();  // pending spawns and storms of the old save must not appear in the next one
 	}
 

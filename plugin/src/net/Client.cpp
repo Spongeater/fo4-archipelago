@@ -330,6 +330,10 @@ namespace net::Client
 				};
 				if (a_item.player == m_ap.get_player_number()) {
 					m_lastSent = sent;
+					// Our own items get "Received ..." from the delivery; an item for someone else only shows here.
+					if (a_receiving != m_ap.get_player_number()) {
+						Status::Notify(std::format("Sent {} to {} ({})", sent.item, sent.player, sent.location));
+					}
 				}
 				m_worldSent = std::move(sent);
 			}

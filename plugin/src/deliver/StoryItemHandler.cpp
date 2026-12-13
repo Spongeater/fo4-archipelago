@@ -4,6 +4,7 @@
 #include "state/DeliveredCopies.h"
 #include "state/Pickups.h"
 #include "state/StripSet.h"
+#include "ui/Notices.h"
 
 namespace deliver
 {
@@ -63,7 +64,7 @@ namespace deliver
 			const auto after = player->GetInventoryObjectCount(story->object);
 			REX::INFO("Story: {} taken back until the multiworld sends it (held {} -> {})", story->name, before, after);
 			const auto text = std::format("{} goes to the multiworld", story->name);
-			RE::SendHUDMessage::ShowHUDMessage(text.c_str(), "", false, false);
+			ui::Notices::Push(text);
 		}
 	}
 

@@ -4,6 +4,7 @@
 #include "deliver/Inbox.h"
 #include "state/CheckQueue.h"
 #include "state/ReceivedIndex.h"
+#include "ui/Notices.h"
 
 #include <mutex>
 
@@ -90,11 +91,6 @@ namespace net::Status
 
 	void Notify(std::string a_text)
 	{
-		REX::INFO("Notice: {}", a_text);
-		if (auto* tasks = F4SE::GetTaskInterface()) {
-			tasks->AddTask([text = std::move(a_text)] {  // capture by move: the lambda owns its copy
-				RE::SendHUDMessage::ShowHUDMessage(text.c_str(), "", false, false);
-			});
-		}
+		ui::Notices::Push(std::move(a_text));  // shown by the delivery tick once the HUD can show it
 	}
 }
