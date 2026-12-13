@@ -1,6 +1,7 @@
 #include "papyrus/Natives.h"
 
 #include "core/Settings.h"
+#include "deathlink/DeathLink.h"
 #include "net/Client.h"
 #include "net/Status.h"
 #include "warn/Kickouts.h"
@@ -121,6 +122,7 @@ namespace papyrus::Natives
 		// the current Dogmeat slot (0 when empty).
 		void ReportCompanions(std::monostate, std::int32_t a_companion, std::int32_t a_dogmeat)
 		{
+			deathlink::SetCompanions(static_cast<std::uint32_t>(a_companion), static_cast<std::uint32_t>(a_dogmeat));
 			for (const auto base : { a_companion, a_dogmeat }) {
 				detect::CompanionActiveDetector::ReportCurrent(static_cast<std::uint32_t>(base));
 				deliver::RecruitCompanionHandler::ReportCurrent(static_cast<std::uint32_t>(base));
@@ -149,6 +151,7 @@ namespace papyrus::Natives
 		std::string GetStatusText(std::monostate)
 		{
 			auto text = net::Status::Text();
+			text += deathlink::StatusLine() + "\n";
 			text += core::Settings::GetConnection("password"sv).empty() ? "Password: none\n" : "Password: saved\n";
 			const auto companions = deliver::RecruitCompanionHandler::UnlockedNames();
 			text += "Companions you can summon: ";

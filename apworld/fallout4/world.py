@@ -123,4 +123,6 @@ class Fallout4World(World):
             "goal_keys": goal_keys,
             "disguise_trap_names": bool(self.options.disguise_trap_names.value),
             "companion_mode": self.options.companion_mode.current_key,  # "soft" or "hard"
+            "death_link": bool(self.options.death_link.value),
+            "death_link_amnesty": self.options.death_link_amnesty.value,  # send every Nth death
         }

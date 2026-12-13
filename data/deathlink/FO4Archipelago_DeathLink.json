@@ -1,0 +1,17 @@
+{
+  "_comment": "DeathLink cause messages: one is picked at random each time you die and DeathLink sends it. Edit freely; the game reads this file at startup (Data/F4SE/Plugins/FO4Archipelago_DeathLink.json). A message is only used when every placeholder in it can be filled at that moment. Placeholders: {slotname} your slot name; {level} your level; {killer} who killed you (none for falls, radiation or your own grenade); {location} the named place you are in; {worldspace} the world you are in (Commonwealth; none indoors); {randomslotname} another player in the multiworld and {randomservergame} their game (none in a solo game); {companionname} your companion, else Dogmeat (none without one). An unknown placeholder or a missing } leaves that message out (see the log). If no message fits, \"{slotname} died.\" is sent.",
+  "causes": [
+    "{slotname} was killed by {killer}.",
+    "{slotname} was killed by {killer} at {location}.",
+    "{slotname} lost a fight with {killer}.",
+    "{slotname} died at {location}.",
+    "{slotname} died somewhere in the {worldspace}.",
+    "{slotname} made it to level {level}, and no further.",
+    "{slotname} died at level {level}. War never changes.",
+    "{slotname} and {companionname} were not careful enough at {location}.",
+    "{companionname} watched {slotname} die. Affinity lost.",
+    "{slotname} blames {randomslotname} for this one.",
+    "{slotname} wishes they were playing {randomservergame} like {randomslotname}.",
+    "{slotname} died."
+  ]
+}

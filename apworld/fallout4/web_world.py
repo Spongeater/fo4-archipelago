@@ -21,6 +21,7 @@ OPTION_GROUPS = [
     OptionGroup("Items and Unlocks", [o.StoryItems, o.ProgressivePerks, o.Companions, o.CompanionMode,
                                       o.UniqueWeapons, o.AlienBlaster]),
     OptionGroup("Traps", [o.TrapPercentage, o.DisguiseTrapNames]),
+    OptionGroup("DeathLink", [o.Fallout4DeathLink, o.DeathLinkAmnesty]),
 ]
 
 

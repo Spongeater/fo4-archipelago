@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import Choice, DefaultOnToggle, OptionError, OptionSet, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, DefaultOnToggle, OptionError, OptionSet, PerGameCommonOptions, Range, Toggle
 
 # Goals that have content today. The others are registered now and rejected until their DLC phase.
 IMPLEMENTED_GOALS = {"Base Game"}
@@ -284,6 +284,22 @@ class DisguiseTrapNames(DefaultOnToggle):
     display_name = "Disguise Trap Names"
 
 
+class Fallout4DeathLink(DeathLink):
+    """When you die, everyone else in the multiworld with DeathLink on dies too, and when they die, so do you.
+
+    A death caused by someone else's DeathLink is never sent back. The message other players see is picked from FO4Archipelago_DeathLink.json, which you can edit."""
+
+
+class DeathLinkAmnesty(Range):
+    """Only every Nth death is shared. 1 shares every death; 3 shares your third, sixth, ninth death and so on.
+
+    Deaths caused by someone else's DeathLink don't count. The count starts over when you restart the game."""
+    display_name = "DeathLink Amnesty"
+    range_start = 1
+    range_end = 20
+    default = 1
+
+
 @dataclass
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
@@ -321,6 +337,8 @@ class Fallout4Options(PerGameCommonOptions):
     unique_weapons: UniqueWeapons
     alien_blaster: AlienBlaster
     disguise_trap_names: DisguiseTrapNames
+    death_link: Fallout4DeathLink
+    death_link_amnesty: DeathLinkAmnesty
 
 
 # Location category -> the option (field name above) that turns it on.

@@ -4,6 +4,7 @@
 
 #include "core/Paths.h"
 #include "core/Settings.h"
+#include "deathlink/DeathLink.h"
 #include "deliver/Inbox.h"
 #include "deliver/SlotNames.h"
 #include "generated/Checks.gen.h"
@@ -24,6 +25,7 @@
 #include <condition_variable>
 #include <deque>
 #include <mutex>
+#include <random>
 #include <thread>
 #include <unordered_map>
 
@@ -145,6 +147,7 @@ namespace net::Client
 				});
 				m_ap.set_items_received_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnItems(a_items); });
 				m_ap.set_location_info_handler([this](const std::list<APClient::NetworkItem>& a_items) { OnLocationInfo(a_items); });
+				m_ap.set_bounced_handler([this](const nlohmann::json& a_packet) { OnBounced(a_packet); });
 				m_ap.set_location_checked_handler([](const std::list<std::int64_t>& a_ids) {
 					REX::INFO("AP: server confirmed {} location(s) checked", a_ids.size());
 				});
@@ -205,6 +208,7 @@ namespace net::Client
 				} else if (!fresh.empty()) {
 					Send(fresh);
 				}
+				SendDeath();
 			}
 
 		private:
@@ -228,6 +232,62 @@ namespace net::Client
 					REX::WARN("AP: apworld data {} differs from this DLL's data {}; update one of them", hash, generated::kDataHash);
 				}
 				REX::INFO("AP: slot data: faction {}, goal checks {}", a_slotData.value("base_game_faction", std::string{ "?" }), m_goalKeys.size());
+
+				const bool deathLink = a_slotData.value("death_link", false);
+				deathlink::Configure(deathLink, a_slotData.value("death_link_amnesty", 1));
+				// The server only sends DeathLink bounces to clients that carry the tag.
+				m_ap.ConnectUpdate(false, 0, true, deathLink ? std::list<std::string>{ "DeathLink" } : std::list<std::string>{});
+			}
+
+			// A Bounce from another client. DeathLink: {"time", "source", "cause"} with the tag "DeathLink".
+			void OnBounced(const nlohmann::json& a_packet)
+			{
+				const auto tags = a_packet.value("tags", std::vector<std::string>{});
+				if (std::ranges::find(tags, "DeathLink") == tags.end() || !a_packet.contains("data") || !deathlink::Enabled()) {
+					return;
+				}
+				const auto& data = a_packet["data"];
+				const auto  source = data.value("source", std::string{});
+				if (source == m_ap.get_slot()) {
+					return;  // our own death coming back
+				}
+				if (!m_verified) {
+					REX::INFO("AP: DeathLink from {} ignored; this save is not verified", source);
+					return;
+				}
+				deathlink::OnIncoming(source, data.value("cause", std::string{}));
+			}
+
+			// Send the death the game side queued, with the values only the server knows added.
+			void SendDeath()
+			{
+				auto death = deathlink::TakeOutgoing();
+				if (!death) {
+					return;
+				}
+				if (!deathlink::Enabled() || std::chrono::steady_clock::now() - death->when > std::chrono::seconds(30)) {
+					REX::INFO("DeathLink: death not sent (DeathLink off, or it waited too long for the connection)");
+					return;
+				}
+				auto values = std::move(death->values);
+				values["slotname"] = m_ap.get_slot();
+				// {randomslotname} and {randomservergame} come from the same other player.
+				std::vector<const APClient::NetworkPlayer*> others;
+				for (const auto& player : m_ap.get_players()) {
+					if (player.slot != m_ap.get_player_number()) {
+						others.push_back(&player);
+					}
+				}
+				if (!others.empty()) {
+					const auto* other = others[std::uniform_int_distribution<std::size_t>(0, others.size() - 1)(m_rng)];
+					values["randomslotname"] = other->alias.empty() ? other->name : other->alias;
+					values["randomservergame"] = m_ap.get_player_game(other->slot);
+				}
+				const auto cause = deathlink::Causes::Choose(deathlink::Templates(), values, m_rng);
+				// "time" is Unix seconds with fractions, as other DeathLink clients send it.
+				const double now = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+				m_ap.Bounce({ { "time", now }, { "source", m_ap.get_slot() }, { "cause", cause } }, {}, {}, { "DeathLink" });
+				REX::INFO("DeathLink: sent \"{}\"", cause);
 			}
 
 			// The server sends items in order with an index; on connect it resends all of them from 0.
@@ -426,6 +486,7 @@ namespace net::Client
 			std::string                   m_blockedSeed;
 			bool                          m_verified{ false };
 			bool                          m_goalSent{ false };
+			std::mt19937                  m_rng{ std::random_device{}() };  // DeathLink cause and random player
 		};
 
 		void Run(std::stop_token a_stop)

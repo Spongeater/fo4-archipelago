@@ -243,6 +243,13 @@ class GenTablesTest(unittest.TestCase):
         self.assertEqual(late, {"LCharDeathclawLegendary", "LCharAssaultronLegendary", "LCharMrGutsyLegendary",
                                 "LCharFeralGhoulGlowingOneLegendary"})  # Lucas: none of these before level 20
 
+    def test_deathlink_causes(self):
+        text = gt.render_deathlink_cpp({"causes": ["{slotname} was killed by {killer}.", "{slotname} died."]})
+        self.assertIn('"{slotname} was killed by {killer}.",', text)
+        for bad in ({}, {"causes": []}, {"causes": ["{slotname} fell.", ""]}, {"causes": ["{slotname} fell."]}):
+            with self.assertRaises(ValueError):  # missing, empty, an empty entry, no plain fallback
+                gt.render_deathlink_cpp(bad)
+
     def test_kickouts(self):
         row = {"key": "kickout.brotherhood", "option": "base_game_faction", "value": "brotherhood",
                "global": "Fallout4.esm:0x0C9B0C", "edid": "PlayerBoS_KickedOut", "message": "Gone."}

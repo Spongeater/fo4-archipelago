@@ -5,6 +5,7 @@ from dataclasses import fields
 from Options import PerGameCommonOptions
 
 from ..options import Fallout4Options
+from .bases import Fallout4TestBase
 from ..web_world import OPTION_GROUPS
 
 
@@ -30,3 +31,19 @@ class TestOptionGroups(unittest.TestCase):
             # The website reads descriptions as Markdown, where <word> is an HTML tag and disappears.
             self.assertEqual(re.findall(r"<[^>\n]*>", doc), [], f"{name}: angle brackets in the description")
             self.assertTrue(getattr(option, "display_name", ""), f"{name}: no display name")
+
+
+class TestDeathLinkOffByDefault(Fallout4TestBase):
+    def test_slot_data(self):
+        data = self.world.fill_slot_data()
+        self.assertFalse(data["death_link"])
+        self.assertEqual(data["death_link_amnesty"], 1)
+
+
+class TestDeathLinkOn(Fallout4TestBase):
+    options = {"death_link": True, "death_link_amnesty": 3}
+
+    def test_slot_data(self):
+        data = self.world.fill_slot_data()
+        self.assertTrue(data["death_link"])
+        self.assertEqual(data["death_link_amnesty"], 3)

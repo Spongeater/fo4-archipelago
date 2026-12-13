@@ -69,10 +69,21 @@ target("FO4Archipelago", function()
     -- the INI next to the DLL (Data/F4SE/Plugins/).
     add_installfiles("esp/(*.esp)")
     add_installfiles("plugin/dist/(*.ini)", { prefixdir = "F4SE/Plugins" })
+    add_installfiles("data/deathlink/(FO4Archipelago_DeathLink.json)", { prefixdir = "F4SE/Plugins" })  -- editable DeathLink causes
     add_installfiles("plugin/dist/(FO4Archipelago/*.pem)", { prefixdir = "F4SE/Plugins" })
     -- Papyrus shim: compiled scripts to Data/Scripts/, sources to Data/Scripts/Source/User/ for the CK.
     add_installfiles("build/papyrus/(*.pex)", { prefixdir = "Scripts" })
     add_installfiles("esp/scripts/(*.psc)", { prefixdir = "Scripts/Source/User" })
     -- Mod Configuration Menu panel (needs the MCM mod; without it the file does nothing).
     add_installfiles("mcm/(config.json)", { prefixdir = "MCM/Config/FO4Archipelago" })
+end)
+
+-- Tests for the parts of the DLL that need no game (DeathLink cause templates).
+-- Not built by default:  xmake build FO4APTests && xmake run FO4APTests
+target("FO4APTests", function()
+    set_kind("binary")
+    set_default(false)
+    add_packages("nlohmann_json")
+    add_files("plugin/src/deathlink/Causes.cpp", "tests/cpp/*.cpp")
+    add_includedirs("plugin/src")
 end)

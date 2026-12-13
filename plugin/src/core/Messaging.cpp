@@ -3,6 +3,7 @@
 #include "warn/Kickouts.h"
 
 #include "core/GameInfo.h"
+#include "deathlink/DeathLink.h"
 #include "deliver/SlotNames.h"
 #include "deliver/Deliverer.h"
 #include "deliver/Registry.h"
@@ -61,11 +62,13 @@ namespace core::Messaging
 				deliver::Registry::OnDataReady();
 				deliver::SlotNames::OnDataReady();
 				deliver::Deliverer::Start();
+				deathlink::OnDataReady();
 				break;
 			case F4SEMsg::kPreLoadGame:
 				warn::Kickouts::OnPreLoad();
 				detect::Registry::OnPreLoad();
 				deliver::Deliverer::Pause();
+				deathlink::OnPreLoad();
 				net::Client::OnPreLoad();
 				break;
 			case F4SEMsg::kPostLoadGame:
@@ -74,6 +77,7 @@ namespace core::Messaging
 					REX::INFO("Save loaded with {} checks found, {} items received", state::CheckQueue::Size(), state::ReceivedIndex::Get());
 					detect::Registry::OnGameLoaded();
 					net::Client::OnGameReady();
+					deathlink::OnGameReady();
 					deliver::Deliverer::Resume();
 					deliver::SlotNames::ApplyLater();  // names from this save's co-save
 				} else {
@@ -92,6 +96,7 @@ namespace core::Messaging
 				warn::Kickouts::OnPreLoad();
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();
+				deathlink::OnGameReady();
 				deliver::Deliverer::Resume();
 				deliver::SlotNames::ApplyLater();
 				break;
@@ -107,6 +112,7 @@ namespace core::Messaging
 		// new game is ready again (kPostLoadGame / kNewGame resume everything).
 		detect::Registry::OnPreLoad();
 		deliver::Deliverer::Pause();
+		deathlink::OnPreLoad();
 		net::Client::OnPreLoad();
 	}
 

@@ -26,6 +26,14 @@ xmake
 
 Run these from PowerShell. From Git Bash, xmake did not find the Windows SDK headers (`string.h`), even with `--vs_sdkver`.
 
+Tests:
+
+```
+xmake build FO4APTests; xmake run FO4APTests     # DLL logic that needs no game (DeathLink causes)
+python -m unittest discover -s tools/tests       # data pipeline and ESP checks
+python tools/apworld.py test                     # apworld (needs refs/archipelago and its venv)
+```
+
 ## Install (Mod Organizer 2)
 
 Set the user environment variable `XSE_FO4_MODS_PATH` to your MO2 `mods` folder, then run the command below. Without it, CommonLibF4 falls back to `XSE_FO4_GAME_PATH` and installs straight into the game's `Data` folder, which bypasses MO2. A plain `xmake` build never installs.
