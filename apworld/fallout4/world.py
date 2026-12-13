@@ -100,7 +100,7 @@ class Fallout4World(World):
     def set_rules(self) -> None:
         hard = self.options.companion_mode.value == fo4_options.CompanionMode.option_hard
         logic = rules.Logic(self.player, {item.name for item in self.multiworld.itempool if item.player == self.player},
-                            hard, self.event_levels())
+                            hard, self.event_levels(), self.faction)
         for loc in self.active_locations():
             self.multiworld.get_location(loc["name"], self.player).access_rule = logic.full(loc["key"])
         for level in self.event_levels():

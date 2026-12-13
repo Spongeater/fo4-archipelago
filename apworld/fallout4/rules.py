@@ -8,6 +8,9 @@ Every location row carries (see tools/gen_tables.py, render_py):
 
 Requirement tokens:
     after:<key>      that location's full rule holds (its level and its own requires)
+    via:<key>        like after:, but only if the chosen faction can complete that row at all (exclusive_to /
+                     other_factions). For "a|b" lists of each faction's own way in: "via:mq.spoils_of_war" never
+                     holds in a Minutemen seed. (after: stays faction-blind: quest rows use it for ordering.)
     started:<key>    that location's requires hold (it can be started), whatever its level
     item:<name>      that item, when this world has it; otherwise the game hands it out as normal
     kelloggs_key     Kellogg's House Key, or 3 Progressive Locksmith (the third rank opens Master locks)
@@ -42,6 +45,16 @@ def always(state: CollectionState) -> bool:
     return True
 
 
+def never(state: CollectionState) -> bool:
+    return False
+
+
+def faction_can_complete(loc: dict, faction: str | None) -> bool:
+    """Whether a playthrough of this faction can complete the row at all (None: no faction known, assume yes)."""
+    return (faction is None or not loc["exclusive_to"] or faction in loc["exclusive_to"]
+            or faction in loc["other_factions"])
+
+
 def level_event(level: int) -> str:
     """Name of the event location and of its locked event item."""
     return f"Reached Level {level}"
@@ -56,8 +69,10 @@ class Logic:
     """Builds rules for one player. pool: the item names this world puts in the pool (an item:<name> gate
     whose item is not in the pool is met: the game gives that item out the normal way)."""
 
-    def __init__(self, player: int, pool: set[str], hard_companions: bool, levels: list[int]):
+    def __init__(self, player: int, pool: set[str], hard_companions: bool, levels: list[int],
+                 faction: str | None = None):
         self.player = player
+        self.faction = faction  # the base-game faction; via:<key> fails for rows it can never complete
         self.pool = pool
         self.hard = hard_companions
         self.levels = levels
@@ -116,6 +131,10 @@ class Logic:
             return lambda state: state.has_any(names, player)
         if prefix == "after":
             return lambda state: self.full(value)(state)  # looked up late: rules may name later rows
+        if prefix == "via":
+            if not faction_can_complete(BY_KEY[value], self.faction):
+                return never
+            return lambda state: self.full(value)(state)
         if prefix == "started":
             return lambda state: self.requires(value)(state)
         if prefix == "item":

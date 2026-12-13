@@ -71,7 +71,7 @@ REGIONS_FILE = Path("data/regions/regions.tsv")  # region names and levels (hand
 LEVELS_FILE = Path("data/logic/levels.json")      # level anchors: items the "Reached Level N" chain waits for
 # logic.requires entries: comma-free tokens, "a|b" = a or b. Prefixed tokens take a key or a name after the colon.
 REQUIRE_WORDS = {"kelloggs_key", "any_companion", "no_level", "relay_components"}
-REQUIRE_PREFIXES = {"after", "started", "item", "companion", "recruit"}
+REQUIRE_PREFIXES = {"after", "via", "started", "item", "companion", "recruit"}
 # Requirements accepted before their items exist; met automatically until then. Empty: every item exists.
 PENDING_REQUIREMENTS: set[str] = set()
 
@@ -580,7 +580,7 @@ def check_requires(row: dict, keys: set[str], item_names: set[str]) -> None:
                 continue
             if prefix not in REQUIRE_PREFIXES:
                 raise ValueError(f"{row['key']}: unknown requirement {token!r}")
-            if prefix in ("after", "started") and value not in keys:
+            if prefix in ("after", "via", "started") and value not in keys:
                 raise ValueError(f"{row['key']}: {token!r} names no location key")
             if prefix == "item" and value not in item_names and token not in PENDING_REQUIREMENTS:
                 raise ValueError(f"{row['key']}: {token!r} names no item")

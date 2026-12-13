@@ -16,7 +16,10 @@
       },
       "logic": {
         "region": "Sanctuary Hills",
-        "requires": []
+        "requires": [
+          "via:sq.returning_the_favor"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Abernathy Farm is accessible (as a settlement) after completing Returning the Favor."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -35,7 +38,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "via:mq.liberty_reprimed|via:mq.rockets_red_glare|via:mq.airship_down|via:mq.with_our_powers_combined"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): a Brotherhood build area by Liberty Reprimed; otherwise it cannot be used until the Prydwen is destroyed (Rockets' Red Glare, Airship Down or With Our Powers Combined)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -54,7 +60,11 @@
       },
       "logic": {
         "region": "East Boston",
-        "requires": []
+        "requires": [
+          "via:mq.the_battle_of_bunker_hill|after:misc.prep_school",
+          "via:mq.the_battle_of_bunker_hill|after:mq.institutionalized"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): unlocked by speaking to Kessler after The Battle of Bunker Hill, or, after refusing or being banished from the Institute (Institutionalized), once Prep School is done."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -73,7 +83,10 @@
       },
       "logic": {
         "region": "South Boston",
-        "requires": []
+        "requires": [
+          "via:mq.taking_independence"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the Castle's workshop is unlocked by advancing in Taking Independence."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -130,7 +143,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:sq.human_error"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the workshop opens by speaking to Jacob Orden after siding with Covenant, or by fighting the residents after siding against them (Human Error)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -206,7 +222,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "via:sq.troubled_waters"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): this settlement is only available after completing Troubled Waters."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -553,7 +572,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "via:mq.the_first_step"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the settlement can be modified after completing The First Step."
       },
       "exclusive_to": [],
       "dlc": "base"

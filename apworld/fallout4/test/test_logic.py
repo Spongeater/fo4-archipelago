@@ -196,3 +196,55 @@ class TestFactionChains(LogicTestBase):
         self.assertFalse(self.reach("A New Dawn"))
         self.collect_by_name("Beryllium Agitator")
         self.assertTrue(self.reach("A New Dawn"))
+
+
+class TestWikiLocationGates(LogicTestBase):
+    """Location gates from the wiki (tools/wiki_logic.py): places a quest or a key opens."""
+
+    def test_fort_hagen_interior_needs_kelloggs_key(self):
+        self.collect_all_but([KELLOGG_KEY, LOCKSMITH])
+        self.assertTrue(self.reach("Fort Hagen Discovered"))  # the outside is open
+        self.assertFalse(self.reach("Fort Hagen Cleared"))     # the doors in are locked (ESP, phase 6h)
+        self.collect_by_name(KELLOGG_KEY)
+        self.assertTrue(self.reach("Fort Hagen Cleared"))
+
+    def test_institute_needs_the_relay(self):
+        self.collect_all_but([RELAY_COMPONENTS[0]])
+        self.assertFalse(self.reach("The Institute Discovered"))
+        self.collect_by_name(RELAY_COMPONENTS[0])
+        self.assertTrue(self.reach("The Institute Discovered"))
+
+    def test_via_is_faction_aware(self):
+        from ..rules import Logic, never
+        minutemen = Logic(self.player, set(), False, [], "minutemen")
+        brotherhood = Logic(self.player, set(), False, [], "brotherhood")
+        self.assertIs(minutemen.token("via:mq.spoils_of_war"), never)       # Brotherhood-only quest
+        self.assertIsNot(brotherhood.token("via:mq.spoils_of_war"), never)  # its normal rule
+        self.assertIsNot(minutemen.token("via:mq.mass_fusion"), never)      # Minutemen can do it (other_factions)
+        self.assertIsNot(minutemen.token("after:mq.spoils_of_war"), never)  # after: stays faction-blind
+
+
+class TestWikiGatesPerFaction(LogicTestBase):
+    """Each faction keeps a way in to the per-faction gates (via: alternatives), with everything collected."""
+    gated = ["Boston Airport Workshop", "Mass Fusion Executive Suite Discovered", "Mass Fusion Building Cleared",
+             "Bunker Hill Workshop"]
+
+    def test_every_faction_reaches_them(self):
+        for faction in ("brotherhood", "institute", "railroad", "minutemen"):
+            with self.subTest(faction=faction):
+                self.world_setup()  # a fresh multiworld per faction
+                self.options = {"base_game_faction": faction}
+                self.world_setup()
+                self.collect_all_but([])
+                for name in self.gated:
+                    self.assertTrue(self.reach(name), f"{name} unreachable for {faction}")
+
+    def test_waypoint_echo_is_brotherhood_only(self):
+        self.options = {"base_game_faction": "minutemen"}
+        self.world_setup()
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("Waypoint Echo Discovered", names)
+        self.options = {"base_game_faction": "brotherhood"}
+        self.world_setup()
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Waypoint Echo Discovered", names)

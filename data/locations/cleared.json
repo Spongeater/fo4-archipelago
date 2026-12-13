@@ -802,7 +802,10 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "kelloggs_key"
+        ],
+        "notes": "Our ESP locks Fort Hagen's two outside doors with a Master lock that Kellogg's House Key opens (phase 6h)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -999,7 +1002,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.hunter_hunted"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the building cannot be accessed before Hunter/Hunted (the door is blocked by rubble until then)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1531,7 +1537,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "via:mq.mass_fusion|via:mq.spoils_of_war"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the main building is only accessible during Mass Fusion (Institute, Railroad; Minutemen can do it too) or Spoils of War (Brotherhood)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1626,7 +1635,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:cq.long_road_ahead"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): (quoting the official guide) areas cannot be accessed unless Long Road Ahead is active; the upper airlock needs Jacob's Password from that quest. Stricter than needed if clearing does not need those areas."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1987,7 +1999,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:sq.the_secret_of_cabot_house"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the interior can only be accessed during The Secret of Cabot House."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -2697,10 +2712,20 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "via:sq.boston_after_dark"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Ticonderoga is only accessible after completing Boston After Dark. Faction tags copied from that quest."
       },
-      "exclusive_to": [],
-      "dlc": "base"
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
     },
     {
       "key": "cleared.trinity_plaza",

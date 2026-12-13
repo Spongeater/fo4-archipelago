@@ -2303,7 +2303,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "via:mq.the_nuclear_option_brotherhood|via:mq.the_nuclear_option_minutemen|via:mq.the_nuclear_option_railroad|via:mq.nuclear_family"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): as of patch 1.9 the executive suite cannot be discovered until The Nuclear Option reaches its conclusion (each faction's ending)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -3961,7 +3964,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.the_molecular_level"
+        ],
+        "notes": "Reached only by the Molecular Relay at the end of The Molecular Level (wiki: the Institute sealed itself off from the surface)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -3979,7 +3985,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "after:mq.reunions"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the Prydwen moors at Boston Airport shortly after the Sole Survivor exits Fort Hagen during Reunions."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -4055,10 +4064,20 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "via:sq.boston_after_dark"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Ticonderoga and its map marker are only accessible after completing Boston After Dark. Faction tags copied from that quest."
       },
-      "exclusive_to": [],
-      "dlc": "base"
+      "exclusive_to": [
+        "railroad"
+      ],
+      "dlc": "base",
+      "other_factions": [
+        "brotherhood",
+        "institute",
+        "minutemen"
+      ]
     },
     {
       "key": "location.trinity_plaza",
@@ -4343,9 +4362,14 @@
       },
       "logic": {
         "region": "The Glowing Sea",
-        "requires": []
+        "requires": [
+          "via:mq.liberty_reprimed"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): only becomes active if the Sole Survivor is allied with the Brotherhood and helps reactivate Liberty Prime during Liberty Reprimed."
       },
-      "exclusive_to": [],
+      "exclusive_to": [
+        "brotherhood"
+      ],
       "dlc": "base"
     },
     {
