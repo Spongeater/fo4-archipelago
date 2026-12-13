@@ -24,7 +24,11 @@ namespace detect
 			REX::WARN("Check {}: workshop {}:0x{:06X} not found or not a placed reference, skipped", a_row.key, a_row.plugin, a_row.localId);
 			return false;
 		}
-		m_keysByFormID[workshop->GetFormID()].push_back(a_row.key);
+		QuestGate gate;
+		if (!QuestGate::Resolve(a_row, gate)) {
+			return false;
+		}
+		m_keysByFormID[workshop->GetFormID()].push_back({ a_row.key, gate });
 		return true;
 	}
 
@@ -44,7 +48,7 @@ namespace detect
 		}
 		for (const auto& [formID, keys] : self->m_keysByFormID) {
 			// std::ranges::any_of: true if the lambda is true for any key, like GDScript's Array.any().
-			if (std::ranges::any_of(keys, [](std::string_view a_key) { return !state::CheckQueue::Contains(a_key); })) {
+			if (std::ranges::any_of(keys, [](const Key& a_key) { return a_key.gate.Open() && !state::CheckQueue::Contains(a_key.key); })) {
 				out.push_back(formID);
 			}
 		}
@@ -62,9 +66,11 @@ namespace detect
 			REX::WARN("WorkshopOwned: shim reported 0x{:08X}, which is not on the list", a_formID);
 			return;
 		}
-		for (const auto key : it->second) {
-			REX::INFO("WorkshopOwned: 0x{:08X} owned by the player ({})", a_formID, key);
-			self->emit(key);
+		for (const auto& key : it->second) {
+			if (key.gate.Open()) {
+				REX::INFO("WorkshopOwned: 0x{:08X} owned by the player ({})", a_formID, key.key);
+				self->emit(key.key);
+			}
 		}
 	}
 }

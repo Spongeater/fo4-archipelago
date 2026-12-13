@@ -1,6 +1,7 @@
 #pragma once
 
 #include "detect/Detector.h"
+#include "detect/QuestGate.h"
 
 #include <atomic>
 #include <unordered_map>
@@ -11,6 +12,8 @@ namespace detect
 	// belongs to the player. Ownership is the script property WorkshopScript.OwnedByPlayer, which C++ cannot
 	// read, so the Papyrus shim polls it on the workshops this detector hands it and reports the owned ones.
 	// Polling also covers catch-up: settlements unlocked before the mod report on the first poll.
+	// rule.after (QuestGate) holds a workshop back until a quest stage: Home Plate's workbench is the player's
+	// from the start, and only counts once the house is bought.
 	// Same bridge rule as MarkerDiscoveredDetector: form IDs cross it, never object pointers.
 	class WorkshopOwnedDetector final : public Detector
 	{
@@ -30,7 +33,12 @@ namespace detect
 		static void                       ReportOwned(std::uint32_t a_formID);
 
 	private:
-		std::unordered_map<std::uint32_t, std::vector<std::string_view>> m_keysByFormID;  // filled at data ready, read-only afterwards
+		struct Key
+		{
+			std::string_view key;
+			QuestGate        gate;
+		};
+		std::unordered_map<std::uint32_t, std::vector<Key>> m_keysByFormID;  // filled at data ready, read-only afterwards
 		std::atomic<bool>                                                m_inGame{ false };
 
 		static inline std::atomic<WorkshopOwnedDetector*> s_instance{ nullptr };  // the one registered detector

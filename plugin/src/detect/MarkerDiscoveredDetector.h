@@ -1,6 +1,7 @@
 #pragma once
 
 #include "detect/Detector.h"
+#include "detect/QuestGate.h"
 
 #include <atomic>
 #include <unordered_map>
@@ -37,8 +38,7 @@ namespace detect
 		struct Key
 		{
 			std::string_view key;
-			RE::TESQuest*    gate;       // rule.after quest, or nullptr
-			std::int32_t     gateStage;  // -1: the quest must be completed; otherwise the stage it must reach
+			QuestGate        gate;  // rule.after; open when the row has none
 		};
 		struct Entry
 		{
@@ -46,7 +46,6 @@ namespace detect
 			std::vector<Key>   keys;
 		};
 
-		static bool GateOpen(const Key& a_key);
 		std::unordered_map<std::uint32_t, Entry> m_byFormID;  // filled at data ready, read-only afterwards
 		std::atomic<bool>                        m_inGame{ false };
 
