@@ -132,9 +132,9 @@ class Phase7RecordsTest(unittest.TestCase):
         self.assertEqual(data["EDID"], b"FO4AP_BothCompanions\0")
         self.assertEqual(struct.unpack("<f", data["FLTV"])[0], 0.0)             # off until the item arrives
 
-# Masters the ESP may have. Anything else (a Creation Club file, a patch) means xEdit added every loaded plugin on
-# save: run Clean Masters. Far Harbor and Nuka-World move to DLC-specific ESPs before the public release (phase 8).
-ALLOWED_MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
+# Masters the ESP may have. A DLC master means an Apply script copied a DLC's edit: run tools/xedit/FO4AP_SplitDLC.pas.
+# Anything else (a Creation Club file, a patch) means xEdit added every loaded plugin on save: run Clean Masters.
+ALLOWED_MASTERS = ["Fallout4.esm"]
 
 
 class MastersTest(unittest.TestCase):
