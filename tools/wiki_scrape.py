@@ -14,6 +14,10 @@ expected infobox is kept, so "Deliverer" ends on the weapon page and not on the 
                  (its issue table is built by the wiki from the issue pages, so these are also fetched
                  rendered: "tables" = rows of cells, with each issue's location and form ID)
     lists        fixed list pages (magazines, achievements, unique weapons)                        any page
+    far_harbor   every page linked from the wiki's Far Harbor lists (DLC_SOURCES): quests, places,
+                 settlements, weapons, apparel, perks, characters, achievements      any FO4 or FO4FH page
+                 (no rows exist yet, so the names come from the wiki; the list pages are cached in
+                 dlc_sources/)
 
 Use:  python tools/wiki_scrape.py [--refresh] [group ...]    (no group: all)
 Then: python tools/wiki_logic.py                            evidence report from the cache
@@ -87,6 +91,69 @@ def list_names(root: Path) -> dict[str, list[str]]:
     return {title: [] for title in LIST_PAGES}
 
 
+# DLC group -> (list page, section heading or None for the whole page, sub-headings kept or None for all).
+# The section is everything under that heading down to the next heading of the same level or higher.
+DLC_SOURCES: dict[str, list[tuple[str, str | None]]] = {
+    "far_harbor": [("Fallout 4 Quests", "''Far Harbor''"), ("Far Harbor Locations", None),
+                   ("Category:Far Harbor marked locations", None), ("Category:Far Harbor settlements", None),
+                   ("Category:Far Harbor achievements and trophies", None),
+                   ("Far Harbor (add-on)", "Characters"), ("Far Harbor (add-on)", "Locations"),
+                   ("Far Harbor (add-on)", "Apparel"), ("Far Harbor (add-on)", "Weapons"),
+                   ("Far Harbor (add-on)", "Ammunition"), ("Far Harbor (add-on)", "Quests"),
+                   ("Far Harbor (add-on)", "Perks"), ("Far Harbor (add-on)", "Achievements and Trophies")],
+}
+LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")  # [[Target#part|text]] -> Target
+
+
+def section(text: str, heading: str | None) -> str:
+    """The wikitext under a heading (any level), down to the next heading of that level or higher."""
+    if heading is None:
+        return text
+    m = re.search(r"^(=+)\s*" + re.escape(heading) + r"\s*\1\s*$", text, re.M)
+    if not m:
+        raise ValueError(f"no section {heading!r}")
+    level = len(m.group(1))
+    end = re.compile(r"^={1,%d}[^=].*?=+\s*$" % level, re.M).search(text, m.end())
+    return text[m.end():end.start() if end else len(text)]
+
+
+def category_page(title: str) -> dict:
+    """A category's member pages, written as a page of [[links]] so it reads like any list page."""
+    members: list[str] = []
+    params = {"action": "query", "list": "categorymembers", "cmtitle": title, "cmlimit": "500", "cmtype": "page",
+              "format": "json", "formatversion": "2"}
+    while True:
+        req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=60) as response:
+            answer = json.loads(response.read().decode("utf-8"))
+        time.sleep(DELAY_SECONDS)
+        members += [m["title"] for m in answer.get("query", {}).get("categorymembers", [])]
+        if "continue" not in answer:
+            break
+        params.update(answer["continue"])  # the API pages long lists; "continue" says where the next part starts
+    print(f"  {title}: {len(members)} pages")
+    return {"title": title, "text": "\n".join(f"[[{m}]]" for m in members)}
+
+
+def dlc_names(group: str) -> Callable[[Path], dict[str, list[str]]]:
+    """Every page linked from the DLC's list pages (fetched once into dlc_sources/)."""
+    def names(root: Path) -> dict[str, list[str]]:
+        (CACHE / "dlc_sources").mkdir(parents=True, exist_ok=True)
+        out: dict[str, list[str]] = {}
+        for title, heading in DLC_SOURCES[group]:
+            path = cache_file("dlc_sources", title)
+            if not path.exists():
+                page = category_page(title) if title.startswith("Category:") else fetch_all([title])[title]
+                path.write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
+            text = json.loads(path.read_text(encoding="utf-8"))["text"] or ""
+            for target in LINK.findall(section(text, heading)):
+                target = target.strip()
+                if target and not re.match(r"(?i)(file|image|category|wikipedia|nukapedia):", target):
+                    out.setdefault(target[0].upper() + target[1:], [])
+        return out
+    return names
+
+
 # group -> (names, title forms to try for a name, the infobox the page must have or None for any FO4 page)
 GROUPS: dict[str, tuple[Callable[[Path], dict[str, list[str]]], Callable[[str], list[str]], str | None]] = {
     "locations": (location_names, lambda n: [n, f"{n} (Fallout 4)", f"{n} (location)", f"{n} (settlement)"], "location"),
@@ -97,7 +164,10 @@ GROUPS: dict[str, tuple[Callable[[Path], dict[str, list[str]]], Callable[[str], 
                                               f"{n.replace(' and ', ' & ')} (Fallout 4)",
                                               f"{n.removeprefix('The ')} (Fallout 4)"], None),
     "lists": (list_names, lambda n: [n], ""),
+    "far_harbor": (dlc_names("far_harbor"), lambda n: [n], None),
 }
+# The infobox "games" field the pages of a group must list (default: the base game). DLC pages say FO4FH etc.
+GAMES = {"far_harbor": r"\bFO4(FH)?\b"}
 
 
 RENDERED = {"magazines"}  # groups whose pages are also fetched rendered, for tables the wiki builds itself
@@ -135,7 +205,7 @@ def wikitext_of(page: dict) -> str | None:
     return revisions[0]["slots"]["main"]["content"] if revisions else None
 
 
-def page_fits(text: str | None, infobox: str | None) -> bool:
+def page_fits(text: str | None, infobox: str | None, games: str = r"\bFO4\b") -> bool:
     """A Fallout 4 page with the expected infobox (None: any infobox that lists FO4; "": any page at all)."""
     if not text:
         return False
@@ -146,7 +216,7 @@ def page_fits(text: str | None, infobox: str | None) -> bool:
     if infobox and not re.search(r"\{\{\s*Infobox " + infobox + r"\b", text, re.I):
         return False
     m = re.search(r"\|\s*games\s*=([^\n|]*)", text)
-    return bool(m and re.search(r"\bFO4\b", m.group(1)))
+    return bool(m and re.search(games, m.group(1)))
 
 
 def fetch_all(titles: list[str]) -> dict[str, dict]:
@@ -171,6 +241,7 @@ def fetch_all(titles: list[str]) -> dict[str, dict]:
 def scrape(group: str, refresh: bool) -> list[str]:
     """Fetch one group; returns the names without a fitting page."""
     names_of, forms, infobox = GROUPS[group]
+    games = GAMES.get(group, r"\bFO4\b")
     names = names_of(ROOT)
     (CACHE / group).mkdir(parents=True, exist_ok=True)
     todo = [n for n in sorted(names) if refresh or not cache_file(group, n).exists()]
@@ -182,7 +253,7 @@ def scrape(group: str, refresh: bool) -> list[str]:
         got = fetch_all(sorted(set(asks.values())))
         nxt = {}
         for n, title in asks.items():
-            if page_fits(got[title]["text"], infobox):
+            if page_fits(got[title]["text"], infobox, games):
                 chosen[n] = got[title]
             elif len(pending[n]) > 1:
                 nxt[n] = pending[n][1:]
@@ -191,7 +262,7 @@ def scrape(group: str, refresh: bool) -> list[str]:
         pending = nxt
     for n, page in chosen.items():
         record = {"asked": n, "keys": names[n], "title": page["title"], "text": page["text"],
-                  "fo4": page_fits(page["text"], infobox)}
+                  "fo4": page_fits(page["text"], infobox, games)}
         if group in RENDERED and record["fo4"]:
             record["tables"] = rendered_tables(page["title"])
         cache_file(group, n).write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
