@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "868eae727933";
+	inline constexpr std::string_view kDataHash = "de202e0d9ffd";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -169,6 +169,7 @@ namespace generated
 		{ "sq.the_gilded_grasshopper", "The Gilded Grasshopper", 825, "quest_completed", "Fallout4.esm", 0x0229FD, "MS07b", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.the_marowski_heist", "The Marowski Heist", 826, "quest_completed", "Fallout4.esm", 0x0457C6, "MS13FindPhoto", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.the_memory_den", "The Memory Den", 827, "quest_completed", "Fallout4.esm", 0x108EC0, "FFGoodneighbor01", -1, "base", "", 0x000000, 0, "" },
+		{ "sq.the_memory_den", "The Memory Den", 827, "quest_completed", "Fallout4.esm", 0x01F25E, "MQ104", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.the_secret_of_cabot_house", "The Secret of Cabot House", 828, "quest_completed", "Fallout4.esm", 0x022A00, "MS09", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.the_silver_shroud", "The Silver Shroud", 829, "quest_stage_done", "Fallout4.esm", 0x027556, "MS04", -1, "base", "", 0x000000, 0, "1400" },
 		{ "sq.trouble_brewin", "Trouble Brewin'", 830, "quest_completed", "Fallout4.esm", 0x17D18C, "DialogueGoodneighborRufus", -1, "base", "", 0x000000, 0, "" },
@@ -196,6 +197,7 @@ namespace generated
 		{ "sq.building_a_better_crop", "Building a Better Crop", 850, "quest_completed", "Fallout4.esm", 0x0986C7, "InstM01", -1, "base", "", 0x000000, 0, "" },
 		{ "sq.plugging_a_leak", "Plugging a Leak", 851, "quest_completed", "Fallout4.esm", 0x0A8257, "InstM02", -1, "base", "", 0x000000, 0, "" },
 		{ "story.kelloggs_house_key", "Kellogg's House Key", 941, "item_acquired", "Fallout4.esm", 0x0F7EEC, "DmndKelloggKey", -1, "base", "", 0x000000, 0, "" },
+		{ "story.kelloggs_house_key", "Kellogg's House Key", 941, "quest_stage_done", "Fallout4.esm", 0x0229E6, "MQ105", -1, "base", "", 0x000000, 0, "300|310|1000" },
 		{ "story.courser_chip", "Courser Chip", 942, "item_acquired", "Fallout4.esm", 0x06D0E8, "MQ205_CourserChip", -1, "base", "", 0x000000, 0, "" },
 		{ "story.beryllium_agitator", "Beryllium Agitator", 1221, "item_acquired", "Fallout4.esm", 0x09A5D1, "BoS303BerylliumAgitator", -1, "base", "", 0x000000, 0, "" },
 		{ "story.green_paint", "Green Paint", 1222, "item_acquired", "Fallout4.esm", 0x01D95C, "FFDiamondCity01GreenDONTPLACE", -1, "base", "", 0x000000, 0, "" },

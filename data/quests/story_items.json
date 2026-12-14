@@ -21,7 +21,24 @@
         ]
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              300,
+              310,
+              1000
+            ]
+          },
+          "game": {
+            "edid": "MQ105",
+            "form": "Fallout4.esm:0x0229E6"
+          }
+        }
+      ],
+      "notes": "Getting a Clue (MQ105) skips the key step when the player already holds the key (the item arrived first) or picks the Master lock: stage 300 = has the key, 310 = in the house, 1000 = done. Any of them sends the check (8h bug list)."
     },
     {
       "key": "story.courser_chip",

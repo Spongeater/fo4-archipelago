@@ -986,6 +986,7 @@ sq.the_gilded_grasshopper	quest_completed	Fallout4.esm	0229FD	MS07b
 sq.the_lost_patrol	quest_completed	Fallout4.esm	0B1D79	BoSM01
 sq.the_marowski_heist	quest_completed	Fallout4.esm	0457C6	MS13FindPhoto
 sq.the_memory_den	quest_completed	Fallout4.esm	108EC0	FFGoodneighbor01
+sq.the_memory_den	quest_completed	Fallout4.esm	01F25E	MQ104
 sq.the_secret_of_cabot_house	quest_completed	Fallout4.esm	022A00	MS09
 sq.the_silver_shroud	quest_stage_done	Fallout4.esm	027556	MS04
 sq.to_the_mattresses	quest_stage_done	Fallout4.esm	13A33D	RRR08
@@ -998,6 +999,7 @@ story.courser_chip	item_acquired	Fallout4.esm	06D0E8	MQ205_CourserChip
 story.fll3_turbopump_bearings	item_acquired	Fallout4.esm	09139F	MS11Turbopump
 story.green_paint	item_acquired	Fallout4.esm	01D95C	FFDiamondCity01GreenDONTPLACE
 story.kelloggs_house_key	item_acquired	Fallout4.esm	0F7EEC	DmndKelloggKey
+story.kelloggs_house_key	quest_stage_done	Fallout4.esm	0229E6	MQ105
 story.relay_biometric_scanner	item_acquired	Fallout4.esm	154AD3	BiometricScanner
 story.relay_military_circuit_board	item_acquired	Fallout4.esm	154AD2	CircuitBoardMilitary
 story.relay_sensor_module	item_acquired	Fallout4.esm	1ACC8E	SensorModule
