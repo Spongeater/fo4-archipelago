@@ -1,0 +1,110 @@
+# Builds and publishes a GitHub release when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+# The tag must match xmake.lua's set_version and archipelago.json's world_version (tools/package.py refuses
+# otherwise). A tag with a dash (v1.1.0-beta1) becomes a pre-release; set_version must then be "1.1.0-beta1".
+#
+# "Run workflow" on the Actions tab does a dry run: same build, checks and tests, and the files are attached
+# to the run as an artifact instead of being released.
+#
+# GitHub's machines have no Creation Kit, so Papyrus is not compiled here: tools/papyrus.py uses the .pex
+# files committed in esp/scripts/compiled/, and tools/package.py refuses if they are older than the .psc files.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  AP_VERSION: '0.6.8'   # the Archipelago release the apworld is built and tested against (same as refs/archipelago)
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0   # the release notes need the earlier tags
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      # openssl3 and the other xmake packages take a long time to build; keep them between runs.
+      - name: Cache xmake packages
+        uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/.xmake/packages
+          key: xmake-packages-${{ hashFiles('xmake.lua', 'extern/commonlibf4/xmake.lua') }}
+
+      # Archipelago itself: the apworld tests run inside it and package.py uses it for the YAML template.
+      - name: Set up Archipelago ${{ env.AP_VERSION }}
+        run: |
+          git clone --depth 1 --branch "$AP_VERSION" https://github.com/ArchipelagoMW/Archipelago refs/archipelago
+          python -m venv refs/archipelago/.venv
+          cd refs/archipelago
+          .venv/Scripts/python.exe ModuleUpdate.py --yes
+
+      - name: Build the DLL
+        run: |
+          xmake f -m releasedbg -y
+          xmake build -y FO4Archipelago
+
+      - name: Tests
+        run: |
+          python -m unittest discover -s tools/tests
+          python tools/apworld.py test
+          xmake build -y FO4APTests
+          xmake run FO4APTests
+
+      - name: Package
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python tools/package.py --version "$GITHUB_REF_NAME"
+          else
+            python tools/package.py
+          fi
+
+      - name: Keep the files of a dry run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run
+          path: build/release/
+
+      - name: Write release notes
+        if: github.event_name == 'push'
+        run: |
+          prev=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          if [ -n "$prev" ]; then range="$prev..${GITHUB_REF_NAME}"; else range="${GITHUB_REF_NAME}"; fi
+          {
+            echo "Install **FO4Archipelago-${GITHUB_REF_NAME#v}.zip** with Mod Organizer 2 or Vortex, and put"
+            echo "**fallout4.apworld** in Archipelago's custom_worlds folder. **Fallout 4.yaml** is the options template."
+            echo
+            echo "## Changes since ${prev:-the first commit}"
+            echo
+            git log --no-merges --pretty='- %s (%h)' $range
+          } > notes.md
+
+      - name: Publish release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          flags=""
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" \
+            build/release/FO4Archipelago-*.zip build/release/fallout4.apworld "build/release/Fallout 4.yaml" \
+            --title "Fallout 4 Archipelago ${GITHUB_REF_NAME}" --notes-file notes.md $flags
