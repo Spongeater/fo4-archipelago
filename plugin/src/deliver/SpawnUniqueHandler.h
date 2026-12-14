@@ -14,7 +14,7 @@ namespace deliver
 	// player's inventory. Only Papyrus can attach mods to a reference, so delivery queues the request and the
 	// shim builds it on its next timer tick (within 5 s). Each delivery is counted (state::Unlocks, by the item
 	// key, which is also the weapon's check key), so the delivered copy never counts as picking it up
-	// (detect::ItemNamedDetector).
+	// (detect::ItemNamedDetector). Rows with ammunition (generated::kItemAmmo) also give their rounds at once.
 	class SpawnUniqueHandler final : public Handler
 	{
 	public:
@@ -38,6 +38,8 @@ namespace deliver
 			std::uint32_t              form;   // leveled list or weapon
 			std::vector<std::uint32_t> lists;  // mod FormLists
 			std::vector<std::uint32_t> mods;   // single mods
+			RE::TESBoundObject*        ammo{ nullptr };  // rounds given with it (none for melee and heavy weapons)
+			std::int32_t               ammoCount{ 0 };
 		};
 
 		std::unordered_map<std::string_view, Unique> m_byKey;

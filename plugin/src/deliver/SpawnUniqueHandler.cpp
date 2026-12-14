@@ -1,6 +1,7 @@
 #include "deliver/SpawnUniqueHandler.h"
 
 #include "state/Unlocks.h"
+#include "ui/Notices.h"
 
 namespace deliver
 {
@@ -34,6 +35,16 @@ namespace deliver
 			}
 			(m.kind == "list" ? unique.lists : unique.mods).push_back(mod->GetFormID());
 		}
+		for (const auto& a : generated::kItemAmmo) {
+			if (a.item != a_row.key) {
+				continue;
+			}
+			unique.ammo = dataHandler->LookupForm<RE::TESBoundObject>(a.localId, a.plugin);
+			unique.ammoCount = a.count;
+			if (!unique.ammo) {
+				REX::WARN("Item {}: ammo {}:0x{:06X} not found, the weapon comes without it", a_row.key, a.plugin, a.localId);
+			}
+		}
 		m_byKey.insert_or_assign(a_row.key, std::move(unique));
 		return true;
 	}
@@ -46,6 +57,16 @@ namespace deliver
 		}
 		const auto& u = it->second;
 		state::Unlocks::AddCount(a_row.key);  // the check counts copies beyond the delivered ones (ItemNamedDetector)
+		if (u.ammo && u.ammoCount > 0) {
+			// Deliver runs on the game thread, so the rounds go straight into the inventory, before the shim
+			// builds the weapon. AddObjectToContainer shows nothing on screen; say what came with it.
+			if (auto* player = RE::PlayerCharacter::GetSingleton()) {
+				player->AddObjectToContainer(u.ammo, nullptr, u.ammoCount, nullptr, RE::ITEM_REMOVE_REASON::kNone);
+				const auto ammoName = RE::TESFullName::GetFullName(*u.ammo);  // the game's name, e.g. "Fusion Cell"
+				ui::Notices::Push(std::format("{} came with {} {}", u.name, u.ammoCount, ammoName.empty() ? "rounds"sv : ammoName));
+				REX::INFO("Unique: {} came with {} x 0x{:08X}", u.name, u.ammoCount, u.ammo->GetFormID());
+			}
+		}
 		std::scoped_lock lock(m_lock);
 		m_pending.push_back(static_cast<std::int32_t>(u.form));
 		m_pending.push_back(static_cast<std::int32_t>(u.lists.size()));

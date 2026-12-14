@@ -189,6 +189,15 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             gt.check_unique([row("mq.a", {}, name="X"), row("mq.b", {}, name="X")], "location")
 
+    def test_unique_weapon_ammo(self):
+        gun = {"key": "weapon.x", "handler": {"kind": "spawn_unique", "form": "Fallout4.esm:0x000001",
+                                             "ammo": "Fallout4.esm:0x01F276", "ammo_count": 100}}
+        self.assertEqual(gt.ammo_to_cpp([gun]), '\t\t{ "weapon.x", "Fallout4.esm", 0x01F276, 100 },')
+        self.assertEqual(gt.ammo_to_cpp([{"key": "weapon.y", "handler": {"kind": "spawn_unique"}}]), "")
+        for bad in ({**gun["handler"], "ammo_count": 0}, {**gun["handler"], "kind": "add_form"}):
+            with self.assertRaises(ValueError):
+                gt.ammo_to_cpp([{"key": "weapon.x", "handler": bad}])
+
     def test_item_rows(self):
         item = {"key": "filler.caps", "name": "Caps", "kind": "item", "classification": "filler", "dlc": "base", "weight": 5,
                 "handler": {"kind": "add_form", "form": "Fallout4.esm:0x00000F", "count": 25}}

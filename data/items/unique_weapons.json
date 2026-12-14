@@ -1,5 +1,5 @@
 {
-  "_comment": "Unique weapons as items: the shim builds each like the game does, from its leveled list (or weapon record) with its mod list (CustomItemQuest's ModsFormlist) and mods (the vendor scripts' AttachMod lines; Ashmaker's incendiary mod from The Big Dig). handler.name is the in-game name the copy gets.",
+  "_comment": "Unique weapons as items: the shim builds each like the game does, from its leveled list (or weapon record) with its mod list (CustomItemQuest's ModsFormlist) and mods (the vendor scripts' AttachMod lines; Ashmaker's incendiary mod from The Big Dig). handler.name is the in-game name the copy gets. handler.ammo / ammo_count: rounds given with the weapon (100, user 8h); none for melee weapons, missile launchers, Fat Mans, the Junk Jet and Final Judgment (fusion cores).",
   "category": "unique_weapon",
   "rows": [
     {
@@ -26,7 +26,10 @@
         "form": "Fallout4.esm:0x0FF995",
         "edid": "AlienBlaster",
         "count": 1,
-        "name": "Alien Blaster"
+        "name": "Alien Blaster",
+        "ammo": "Fallout4.esm:0x1025AA",
+        "ammo_edid": "AmmoAlienBlaster",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -43,7 +46,10 @@
         "name": "Fahrenheit's Flaming Minigun",
         "mods": [
           "Fallout4.esm:0x1E7173"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F66C",
+        "ammo_edid": "Ammo5mm",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -91,7 +97,10 @@
         "form": "Fallout4.esm:0x188A6E",
         "edid": "LL_Broadsider",
         "count": 1,
-        "name": "Broadsider"
+        "name": "Broadsider",
+        "ammo": "Fallout4.esm:0x0FD11C",
+        "ammo_edid": "AmmoCannonBall",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -105,7 +114,10 @@
         "form": "Fallout4.esm:0x171B2B",
         "edid": "Cryolator",
         "count": 1,
-        "name": "Cryolator"
+        "name": "Cryolator",
+        "ammo": "Fallout4.esm:0x18ABE2",
+        "ammo_edid": "AmmoCryoCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -137,7 +149,10 @@
         "name": "Deliverer",
         "mods": [
           "Fallout4.esm:0x1CC2AA"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F276",
+        "ammo_edid": "Ammo10mm",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -152,7 +167,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_MS07cEddiesPeace",
         "count": 1,
         "name": "Eddie's Peace",
-        "mod_list": "Fallout4.esm:0x225AEA"
+        "mod_list": "Fallout4.esm:0x225AEA",
+        "ammo": "Fallout4.esm:0x09221C",
+        "ammo_edid": "Ammo44",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -173,7 +191,10 @@
           "Fallout4.esm:0x111F7C",
           "Fallout4.esm:0x1EC56D",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01DBB7",
+        "ammo_edid": "AmmoPlasmaCartridge",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -217,7 +238,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_DN109_ClintsGun",
         "count": 1,
         "name": "Good Intentions",
-        "mod_list": "Fallout4.esm:0x23E485"
+        "mod_list": "Fallout4.esm:0x23E485",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -266,7 +290,10 @@
           "Fallout4.esm:0x1483FB",
           "Fallout4.esm:0x1E81AB",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F673",
+        "ammo_edid": "AmmoShotgunShell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -281,7 +308,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_KelloggsGun",
         "count": 1,
         "name": "Kellogg's Pistol",
-        "mod_list": "Fallout4.esm:0x225AC0"
+        "mod_list": "Fallout4.esm:0x225AC0",
+        "ammo": "Fallout4.esm:0x09221C",
+        "ammo_edid": "Ammo44",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -310,7 +340,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_TerribleShotgun",
         "count": 1,
         "name": "Le Fusil Terribles",
-        "mod_list": "Fallout4.esm:0x225770"
+        "mod_list": "Fallout4.esm:0x225770",
+        "ammo": "Fallout4.esm:0x01F673",
+        "ammo_edid": "AmmoShotgunShell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -324,7 +357,10 @@
         "form": "Fallout4.esm:0x2266FB",
         "edid": "LL_GammaGun_MS09Push",
         "count": 1,
-        "name": "Gamma Gun"
+        "name": "Gamma Gun",
+        "ammo": "Fallout4.esm:0x0DF279",
+        "ammo_edid": "AmmoGammaCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -344,7 +380,10 @@
           "Fallout4.esm:0x1877E7",
           "Fallout4.esm:0x1F04B8",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -365,7 +404,10 @@
           "Fallout4.esm:0x14841E",
           "Fallout4.esm:0x1CC2AD",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -415,7 +457,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_UniversityPointLaserGun",
         "count": 1,
         "name": "Prototype UP77 \"Limitless Potential\"",
-        "mod_list": "Fallout4.esm:0x23E5EF"
+        "mod_list": "Fallout4.esm:0x23E5EF",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -429,7 +474,10 @@
         "form": "Fallout4.esm:0x1ABC92",
         "edid": "LL_DN083_Rifle_Reba",
         "count": 1,
-        "name": "Reba"
+        "name": "Reba",
+        "ammo": "Fallout4.esm:0x01F66B",
+        "ammo_edid": "Ammo308Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -444,7 +492,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_DN083_Rifle_Reba2",
         "count": 1,
         "name": "Reba II",
-        "mod_list": "Fallout4.esm:0x23E5EB"
+        "mod_list": "Fallout4.esm:0x23E5EB",
+        "ammo": "Fallout4.esm:0x01F66B",
+        "ammo_edid": "Ammo308Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -477,7 +528,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_BoS101LaserRifle",
         "count": 1,
         "name": "Righteous Authority",
-        "mod_list": "Fallout4.esm:0x225964"
+        "mod_list": "Fallout4.esm:0x225964",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -511,7 +565,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_BoSPlasmaRifle",
         "count": 1,
         "name": "Sentinel's Plasmacaster",
-        "mod_list": "Fallout4.esm:0x225968"
+        "mod_list": "Fallout4.esm:0x225968",
+        "ammo": "Fallout4.esm:0x01DBB7",
+        "ammo_edid": "AmmoPlasmaCartridge",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -539,7 +596,10 @@
         "form": "Fallout4.esm:0x1B28F7",
         "edid": "LL_SubmachineGun_SilverShroud",
         "count": 1,
-        "name": "Silver Submachine Gun"
+        "name": "Silver Submachine Gun",
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -561,7 +621,10 @@
           "Fallout4.esm:0x1B2900",
           "Fallout4.esm:0x1E73BD",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -576,7 +639,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_BoSM01BrandisGun",
         "count": 1,
         "name": "Survivor's Special",
-        "mod_list": "Fallout4.esm:0x225ABD"
+        "mod_list": "Fallout4.esm:0x225ABD",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -591,7 +657,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_TheGainer",
         "count": 1,
         "name": "The Gainer",
-        "mod_list": "Fallout4.esm:0x225AE8"
+        "mod_list": "Fallout4.esm:0x225AE8",
+        "ammo": "Fallout4.esm:0x09221C",
+        "ammo_edid": "Ammo44",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -613,7 +682,10 @@
           "Fallout4.esm:0x179B50",
           "Fallout4.esm:0x1E6D6B",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x18ABDF",
+        "ammo_edid": "Ammo2mmEC",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -636,7 +708,10 @@
           "Fallout4.esm:0x04F47F",
           "Fallout4.esm:0x1F04BD",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F66B",
+        "ammo_edid": "Ammo308Caliber",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -651,7 +726,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_DN053VirgilsRifle",
         "count": 1,
         "name": "Virgil's Rifle",
-        "mod_list": "Fallout4.esm:0x225ABB"
+        "mod_list": "Fallout4.esm:0x225ABB",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -673,7 +751,10 @@
           "Fallout4.esm:0x184C59",
           "Fallout4.esm:0x1E6D6B",
           "Fallout4.esm:0x218C55"
-        ]
+        ],
+        "ammo": "Fallout4.esm:0x01F276",
+        "ammo_edid": "Ammo10mm",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -688,7 +769,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_WazerWifle",
         "count": 1,
         "name": "Wazer Wifle",
-        "mod_list": "Fallout4.esm:0x225966"
+        "mod_list": "Fallout4.esm:0x225966",
+        "ammo": "Fallout4.esm:0x0C1897",
+        "ammo_edid": "AmmoFusionCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     },
@@ -716,7 +800,10 @@
         "form": "Fallout4.esm:0x2266FC",
         "edid": "LL_GammaGun_MS09JackRadiation",
         "count": 1,
-        "name": "Gamma Gun"
+        "name": "Gamma Gun",
+        "ammo": "Fallout4.esm:0x0DF279",
+        "ammo_edid": "AmmoGammaCell",
+        "ammo_count": 100
       },
       "dlc": "base"
     }
