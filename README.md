@@ -98,7 +98,7 @@ The server listens on `localhost:38281`. In `FO4Archipelago.ini`:
 ```
 [Archipelago]
 sServer=localhost:38281
-sSlot=Lucas
+sSlot=Nate
 ```
 
 `sSlot` must match `name:` in `tools/local/players/Fallout4.yaml`. For other Archipelago installs, `python tools/apworld.py build` writes `build/fallout4.apworld`.

@@ -21,11 +21,11 @@ namespace
 
 	void Fill()
 	{
-		const Causes::Values v{ { "slotname", "Lucas" }, { "killer", "Deathclaw" }, { "location", "" } };
-		CHECK(Causes::Fill("{slotname} was killed by {killer}.", v) == "Lucas was killed by Deathclaw.");
+		const Causes::Values v{ { "slotname", "Nate" }, { "killer", "Deathclaw" }, { "location", "" } };
+		CHECK(Causes::Fill("{slotname} was killed by {killer}.", v) == "Nate was killed by Deathclaw.");
 		CHECK(!Causes::Fill("{slotname} died at {location}.", v));    // empty value = cannot fill
 		CHECK(!Causes::Fill("{slotname} died with {companionname}.", v));  // missing value
-		CHECK(Causes::Fill("{slotname} and {slotname}", v) == "Lucas and Lucas");
+		CHECK(Causes::Fill("{slotname} and {slotname}", v) == "Nate and Nate");
 	}
 
 	void Problem()
@@ -39,17 +39,17 @@ namespace
 	void ChooseOnlyFillable()
 	{
 		std::mt19937             rng(1);
-		const Causes::Values     v{ { "slotname", "Lucas" }, { "level", "7" } };
+		const Causes::Values     v{ { "slotname", "Nate" }, { "level", "7" } };
 		std::vector<Causes::Template> templates{ { "{slotname} was killed by {killer}." }, { "{slotname} reached level {level}." } };
 		for (int i = 0; i < 50; ++i) {
-			CHECK(Causes::Choose(templates, v, rng) == "Lucas reached level 7.");  // the killer one never fits
+			CHECK(Causes::Choose(templates, v, rng) == "Nate reached level 7.");  // the killer one never fits
 		}
 	}
 
 	void ChooseFallback()
 	{
 		std::mt19937 rng(1);
-		CHECK(Causes::Choose({ { "{slotname} was killed by {killer}." } }, { { "slotname", "Lucas" } }, rng) == "Lucas died.");
+		CHECK(Causes::Choose({ { "{slotname} was killed by {killer}." } }, { { "slotname", "Nate" } }, rng) == "Nate died.");
 		CHECK(Causes::Choose({}, {}, rng) == "A Fallout 4 player died.");
 	}
 
