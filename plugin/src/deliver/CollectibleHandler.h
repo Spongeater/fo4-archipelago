@@ -56,8 +56,9 @@ namespace deliver
 			std::string_view                      why;     // "Strip" or "Collectible"
 			std::uint8_t                          from;    // rank when the fix was made, for logs
 			std::uint8_t                          target;
-			bool                                  removed{ false };  // RemovePerk already called (going down)
+			bool                                  removed{ false };  // RemovePerk called and the rank has not read 0 since
 			int                                   adds{ 0 };         // AddPerk calls so far
+			int                                   lastArg{ -1 };     // rank argument of the last AddPerk call, for logs
 			std::chrono::steady_clock::time_point nextAction;
 			std::chrono::steady_clock::time_point deadline;
 		};

@@ -102,38 +102,53 @@ namespace deliver
 				return;
 			}
 		}
-		m_fixes.push_back({ a_perk, a_name, a_why, a_from, a_target, false, 0, now, now + kFixTime });
+		m_fixes.push_back({ a_perk, a_name, a_why, a_from, a_target, false, 0, -1, now, now + kFixTime });
 	}
 
-	// One step towards the target rank. Going down: RemovePerk takes every rank (spike 6c-0), so remove,
-	// wait until the rank reads 0, then add back. Going up: AddPerk with "0-based index of the rank to reach"
-	// first; if that leaves it short, one rank per call passing the current rank. Logs which way worked.
+	// One step towards the target rank. Going down: RemovePerk takes every rank (spike 6c-0), so remove, wait
+	// until the rank reads 0, then add back. Going up: AddPerk(perk, target - 1) works from rank 0 (0-based
+	// index), but from rank 1 neither that nor AddPerk(perk, current rank) changed anything (8h: second issue of
+	// a magazine stuck at rank 1). So the calls alternate between the 0-based index and the 1-based rank, and
+	// after two misses the perk is removed and rebuilt from 0. Logs the argument that worked (needs an in-game test).
 	bool CollectibleHandler::StepPerkFix(RE::PlayerCharacter* a_player, PerkFix& a_fix)
 	{
 		const auto now = std::chrono::steady_clock::now();
 		const auto rank = Rank(a_player, a_fix.perk);
+		if (rank == 0) {
+			a_fix.removed = false;  // a removal has shown; a later overshoot may remove again
+		}
 		if (rank == a_fix.target) {
-			REX::INFO("{}: {}: perk rank {} -> {} ({} add call(s))", a_fix.why, a_fix.name, a_fix.from, rank, a_fix.adds);
+			REX::INFO("{}: {}: perk rank {} -> {} ({} add call(s), last AddPerk rank argument {})", a_fix.why, a_fix.name,
+				a_fix.from, rank, a_fix.adds, a_fix.lastArg);
 			return true;
 		}
 		if (now > a_fix.deadline) {
-			REX::ERROR("{}: {}: perk 0x{:08X} stuck at rank {} (wanted {}, removed {}, {} add call(s))",
-				a_fix.why, a_fix.name, a_fix.perk->GetFormID(), rank, a_fix.target, a_fix.removed, a_fix.adds);
+			REX::ERROR("{}: {}: perk 0x{:08X} stuck at rank {} (wanted {}, removed {}, {} add call(s), last argument {})",
+				a_fix.why, a_fix.name, a_fix.perk->GetFormID(), rank, a_fix.target, a_fix.removed, a_fix.adds, a_fix.lastArg);
 			return true;
 		}
 		if (now < a_fix.nextAction) {
 			return false;  // give the last call time to show
 		}
 		a_fix.nextAction = now + kFixStep;
-		if (rank > a_fix.target) {
+		if (rank > a_fix.target || (rank > 0 && a_fix.adds == 2)) {
+			// Too high, or two adds from a non-zero rank did nothing: remove, then rebuild from 0.
 			if (!a_fix.removed) {
 				a_player->RemovePerk(a_fix.perk);
 				a_fix.removed = true;
+				if (rank < a_fix.target) {
+					++a_fix.adds;  // count the removal as this step, so the next step adds again
+				}
 			}
 			return false;  // wait for the removal to show
 		}
-		// rank < target
-		a_player->AddPerk(a_fix.perk, static_cast<std::uint8_t>(a_fix.adds == 0 ? a_fix.target - 1 : rank));
+		if (a_fix.removed) {
+			return false;  // still waiting for a removal to show
+		}
+		// rank < target. Even calls: 0-based index; odd calls: 1-based rank.
+		const auto arg = static_cast<std::uint8_t>(a_fix.adds % 2 == 0 ? a_fix.target - 1 : a_fix.target);
+		a_player->AddPerk(a_fix.perk, arg);
+		a_fix.lastArg = arg;
 		++a_fix.adds;
 		return false;
 	}
