@@ -1,0 +1,206 @@
+{
+  "_comment": "Far Harbor settlement radiant quests completed: one check per completion, 1 to 10 (counter radiant.far_harbor, see data/counter_sources/far_harbor.json). Completions before the mod do not count.",
+  "category": "radiant_far_harbor",
+  "rows": [
+    {
+      "key": "radiant.far_harbor_01",
+      "name": "Far Harbor Radiant 1",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 1,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 1
+    },
+    {
+      "key": "radiant.far_harbor_02",
+      "name": "Far Harbor Radiant 2",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 2,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 2
+    },
+    {
+      "key": "radiant.far_harbor_03",
+      "name": "Far Harbor Radiant 3",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 3,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 3
+    },
+    {
+      "key": "radiant.far_harbor_04",
+      "name": "Far Harbor Radiant 4",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 4,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 4
+    },
+    {
+      "key": "radiant.far_harbor_05",
+      "name": "Far Harbor Radiant 5",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 5,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 5
+    },
+    {
+      "key": "radiant.far_harbor_06",
+      "name": "Far Harbor Radiant 6",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 6,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 6
+    },
+    {
+      "key": "radiant.far_harbor_07",
+      "name": "Far Harbor Radiant 7",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 7,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 7
+    },
+    {
+      "key": "radiant.far_harbor_08",
+      "name": "Far Harbor Radiant 8",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 8,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 8
+    },
+    {
+      "key": "radiant.far_harbor_09",
+      "name": "Far Harbor Radiant 9",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 9,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 9
+    },
+    {
+      "key": "radiant.far_harbor_10",
+      "name": "Far Harbor Radiant 10",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "counter_reached",
+        "count": 10,
+        "counter": "radiant.far_harbor"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "tier": 10
+    }
+  ]
+}

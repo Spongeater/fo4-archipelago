@@ -1264,7 +1264,17 @@
     "fh.the_heretic": 300029,
     "fh.brain_dead": 300030,
     "fh.search_and_destroy": 300031,
-    "fh.forbidden_knowledge": 300032
+    "fh.forbidden_knowledge": 300032,
+    "radiant.far_harbor_01": 300033,
+    "radiant.far_harbor_02": 300034,
+    "radiant.far_harbor_03": 300035,
+    "radiant.far_harbor_04": 300036,
+    "radiant.far_harbor_05": 300037,
+    "radiant.far_harbor_06": 300038,
+    "radiant.far_harbor_07": 300039,
+    "radiant.far_harbor_08": 300040,
+    "radiant.far_harbor_09": 300041,
+    "radiant.far_harbor_10": 300042
   },
   "items": {
     "filler.caps": 1,

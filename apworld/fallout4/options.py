@@ -142,6 +142,21 @@ class MiscRadiantCount(Range):
     default = 5
 
 
+class FarHarborRadiants(DefaultOnToggle):
+    """Checks for finishing Far Harbor's repeatable settlement quests (Condensers Down, Deadliest Catch, Super Mutants in the Fog, Trapper Attack). Set how many with Far Harbor Radiant Count.
+
+    Only when Far Harbor is in your seed (a goal or DLC Content)."""
+    display_name = "Far Harbor Radiant Quests"
+
+
+class FarHarborRadiantCount(Range):
+    """How many Far Harbor radiant-quest checks there are."""
+    display_name = "Far Harbor Radiant Count"
+    range_start = 1
+    range_end = 10
+    default = 5
+
+
 class Bobbleheads(DefaultOnToggle):
     """A check for picking up each of the 20 bobbleheads.
 
@@ -336,6 +351,8 @@ class Fallout4Options(PerGameCommonOptions):
     institute_radiant_count: InstituteRadiantCount
     misc_radiants: MiscRadiants
     misc_radiant_count: MiscRadiantCount
+    far_harbor_radiants: FarHarborRadiants
+    far_harbor_radiant_count: FarHarborRadiantCount
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     story_items: StoryItems
@@ -370,7 +387,8 @@ CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazine
                     "radiant_brotherhood": "brotherhood_radiants",
                     "radiant_railroad": "railroad_radiants",
                     "radiant_institute": "institute_radiants",
-                    "radiant_misc": "misc_radiants"}
+                    "radiant_misc": "misc_radiants",
+                    "radiant_far_harbor": "far_harbor_radiants"}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
 CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count",
@@ -378,7 +396,8 @@ CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_c
                    "radiant_brotherhood": "brotherhood_radiant_count",
                    "radiant_railroad": "railroad_radiant_count",
                    "radiant_institute": "institute_radiant_count",
-                   "radiant_misc": "misc_radiant_count"}
+                   "radiant_misc": "misc_radiant_count",
+                   "radiant_far_harbor": "far_harbor_radiant_count"}
 # Categories picked by a Choice instead of a Toggle: category -> (option field, the option value that turns it on).
 CATEGORY_CHOICES = {"location_cleared": ("cleared_locations", ClearedLocations.option_per_location),
                     "location_cleared_count": ("cleared_locations", ClearedLocations.option_counted)}

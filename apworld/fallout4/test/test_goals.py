@@ -129,3 +129,19 @@ class TestFarHarborContentOnly(Fallout4TestBase):
         self.assertIn("Walk in the Park", names)
         self.assertNotIn(FAR_HARBOR_GOAL, names)
         self.assertNotIn("fh.close_to_home", self.world.fill_slot_data()["goal_keys"])
+
+
+class TestFarHarborRadiants(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"], "far_harbor_radiant_count": 3}
+
+    def test_count(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertEqual(sorted(n for n in names if n.startswith("Far Harbor Radiant")),
+                         ["Far Harbor Radiant 1", "Far Harbor Radiant 2", "Far Harbor Radiant 3"])
+
+
+class TestNoFarHarborRadiantsWithoutTheDLC(Fallout4TestBase):
+    options = {"far_harbor_radiant_count": 10}  # the option is on, but Far Harbor is not in the seed
+
+    def test_none(self):
+        self.assertFalse([loc for loc in self.multiworld.get_locations(self.player) if loc.name.startswith("Far Harbor")])

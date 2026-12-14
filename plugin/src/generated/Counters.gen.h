@@ -18,6 +18,10 @@ namespace generated
 	};
 
 	inline constexpr auto kCounterSources = std::to_array<CounterSourceRow>({
+		{ "radiant.far_harbor", "DLCCoast.esm", 0x00EB4C, "DLC03WorkshopRadiantOwned01", "450" },
+		{ "radiant.far_harbor", "DLCCoast.esm", 0x00EB51, "DLC03WorkshopRadiantOwned02", "450" },
+		{ "radiant.far_harbor", "DLCCoast.esm", 0x039953, "DLC03WorkshopRadiantOwned03", "450" },
+		{ "radiant.far_harbor", "DLCCoast.esm", 0x040A86, "DLC03WorkshopRadiantOwned04", "450" },
 		{ "radiant.minutemen", "Fallout4.esm", 0x0A1412, "MinRadiantOwned01", "450" },
 		{ "radiant.minutemen", "Fallout4.esm", 0x03DF95, "MinRadiantOwned02", "450" },
 		{ "radiant.minutemen", "Fallout4.esm", 0x03E0C1, "MinRadiantOwned03ChangeLocOnly", "450" },

@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "364531ab9139";
+	inline constexpr std::string_view kDataHash = "1a56993cfafc";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1151,6 +1151,16 @@ namespace generated
 		{ "radiant.brotherhood_10", "Brotherhood Radiant 10", 895, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.brotherhood", "" },
 		{ "radiant.brotherhood_10", "Brotherhood Radiant 10", 895, "quest_stage_done", "Fallout4.esm", 0x02BF20, "BoS200", -1, "base", "", 0x000000, 0, "355", "brotherhood" },
 		{ "radiant.brotherhood_10", "Brotherhood Radiant 10", 895, "quest_stage_done", "Fallout4.esm", 0x02BF21, "BoS201", -1, "base", "", 0x000000, 0, "355", "brotherhood" },
+		{ "radiant.far_harbor_01", "Far Harbor Radiant 1", 300033, "counter_reached", "", 0x000000, "", 1, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_02", "Far Harbor Radiant 2", 300034, "counter_reached", "", 0x000000, "", 2, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_03", "Far Harbor Radiant 3", 300035, "counter_reached", "", 0x000000, "", 3, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_04", "Far Harbor Radiant 4", 300036, "counter_reached", "", 0x000000, "", 4, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_05", "Far Harbor Radiant 5", 300037, "counter_reached", "", 0x000000, "", 5, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_06", "Far Harbor Radiant 6", 300038, "counter_reached", "", 0x000000, "", 6, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_07", "Far Harbor Radiant 7", 300039, "counter_reached", "", 0x000000, "", 7, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_08", "Far Harbor Radiant 8", 300040, "counter_reached", "", 0x000000, "", 8, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_09", "Far Harbor Radiant 9", 300041, "counter_reached", "", 0x000000, "", 9, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
+		{ "radiant.far_harbor_10", "Far Harbor Radiant 10", 300042, "counter_reached", "", 0x000000, "", 10, "far_harbor", "", 0x000000, 0, "radiant.far_harbor", "" },
 		{ "radiant.institute_01", "Institute Radiant 1", 896, "counter_reached", "", 0x000000, "", 1, "base", "", 0x000000, 0, "radiant.institute", "" },
 		{ "radiant.institute_01", "Institute Radiant 1", 896, "check_sent", "", 0x000000, "", -1, "base", "", 0x000000, 0, "mq.banished_from_the_institute", "institute" },
 		{ "radiant.institute_02", "Institute Radiant 2", 897, "counter_reached", "", 0x000000, "", 2, "base", "", 0x000000, 0, "radiant.institute", "" },

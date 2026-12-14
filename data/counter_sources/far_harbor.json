@@ -1,0 +1,43 @@
+{
+  "_comment": "Far Harbor counter sources (phase 9d), same rules as radiant.json. Hand-curated; tools/validate_quests.py checks every quest.",
+  "sources": [
+    {
+      "counter": "radiant.far_harbor",
+      "notes": "Far Harbor's settlement radiants (DLC03WorkshopRadiantOwned01-04). Stage 450 is counted, as for the Minutemen's: success sets it and so does the failure in Condensers Down and Super Mutants in the Fog; 500 is the shutdown stage. Shipbreaker (Owned05) runs once and is a side quest. Unverified in-game.",
+      "quests": [
+        {
+          "edid": "DLC03WorkshopRadiantOwned01",
+          "form": "DLCCoast.esm:0x00EB4C",
+          "name": "Condensers Down at <Alias=ActualLocation>",
+          "stages": [
+            450
+          ]
+        },
+        {
+          "edid": "DLC03WorkshopRadiantOwned02",
+          "form": "DLCCoast.esm:0x00EB51",
+          "name": "<Alias=ActualLocation>: Super Mutants in the Fog",
+          "stages": [
+            450
+          ]
+        },
+        {
+          "edid": "DLC03WorkshopRadiantOwned03",
+          "form": "DLCCoast.esm:0x039953",
+          "name": "Trapper Attack on <Alias=ActualLocation>",
+          "stages": [
+            450
+          ]
+        },
+        {
+          "edid": "DLC03WorkshopRadiantOwned04",
+          "form": "DLCCoast.esm:0x040A86",
+          "name": "<Alias=ActualLocation>: Deadliest Catch",
+          "stages": [
+            450
+          ]
+        }
+      ]
+    }
+  ]
+}
