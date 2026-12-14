@@ -374,5 +374,65 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn(r'"mq.\"q\""', text)
 
 
+
+def pack(key, goal=None, faction_option=None, masters=None, esp=None, available=True):
+    return {"key": key, "name": key.title(), "goal": goal, "faction_option": faction_option,
+            "masters": masters or [f"{key}.esm"], "esp": esp, "available": available}
+
+
+PACKS = [pack("base", "Base Game", "base_game_faction", ["Fallout4.esm"], "FO4Archipelago.esp"),
+         pack("far_harbor", "Far Harbor", masters=["DLCCoast.esm"], esp="FO4Archipelago - Far Harbor.esp"),
+         pack("nuka_world", "Nuka-World", "nuka_world_faction", ["DLCNukaWorld.esm"], available=False)]
+
+
+class PacksTest(unittest.TestCase):
+    def test_committed_packs_match_id_blocks(self):
+        registry = json.loads((gt.ROOT / "data/ids.json").read_text(encoding="utf-8"))
+        packs = gt.read_packs(json.loads((gt.ROOT / gt.PACKS_FILE).read_text(encoding="utf-8")), registry)
+        self.assertEqual([p["key"] for p in packs][0], "base")
+        with self.assertRaises(ValueError):  # a pack without an ID block
+            gt.read_packs({"packs": packs + [pack("new_dlc")]}, registry)
+        with self.assertRaises(ValueError):  # base must come first
+            gt.read_packs({"packs": packs[1:] + packs[:1]}, registry)
+
+    def test_form_plugins(self):
+        r = {"game": {"form": "DLCCoast.esm:0x00ABCD"}, "handler": {"plugin": "Fallout4.esm", "note": "x:0x1"},
+             "alternatives": [{"game": {"form": "FO4Archipelago.esp:0x000F99"}}]}
+        self.assertEqual(gt.form_plugins(r), {"DLCCoast.esm", "Fallout4.esm", "FO4Archipelago.esp"})
+
+    def test_rows_use_their_own_pack(self):
+        gt.check_pack(row("fh.a", {"kind": "quest_completed"}, form="DLCCoast.esm:0x001234", dlc="far_harbor"), PACKS, "location")
+        gt.check_pack(row("fh.b", {"kind": "quest_completed"}, dlc="far_harbor"), PACKS, "location")  # base forms are fine
+        gt.check_pack(row("fh.c", {"kind": "quest_completed"}, form="FO4Archipelago - Far Harbor.esp:0x000800",
+                          dlc="far_harbor"), PACKS, "location")
+        with self.assertRaises(ValueError):  # a base row that needs Far Harbor
+            gt.check_pack(row("mq.x", {"kind": "quest_completed"}, form="dlccoast.esm:0x001234"), PACKS, "location")
+        with self.assertRaises(ValueError):  # another DLC's form
+            gt.check_pack(row("fh.d", {"kind": "quest_completed"}, form="DLCNukaWorld.esm:0x001234", dlc="far_harbor"),
+                          PACKS, "location")
+        with self.assertRaises(ValueError):
+            gt.check_pack(row("x.e", {"kind": "quest_completed"}, dlc="no_such_pack"), PACKS, "location")
+
+    def test_goal_rows(self):
+        base = [row("mq.end", {"kind": "quest_completed"}, goal_for=["brotherhood", "institute", "railroad", "minutemen"])]
+        fh_end = row("fh.end", {"kind": "quest_completed"}, dlc="far_harbor", goal_for=["all"])
+        gt.check_goal_rows(base + [fh_end], PACKS)
+        with self.assertRaises(ValueError):  # Far Harbor is available and has a goal, but no goal row
+            gt.check_goal_rows(base, PACKS)
+        with self.assertRaises(ValueError):  # base needs a row for every faction
+            gt.check_goal_rows([row("mq.end", {"kind": "quest_completed"}, goal_for=["brotherhood"]), fh_end], PACKS)
+        with self.assertRaises(ValueError):  # Far Harbor has no faction option
+            gt.check_goal_rows(base + [{**fh_end, "goal_for": ["harbor"]}], PACKS)
+        # Nuka-World is not available yet, so it needs no goal row; its rows may name its own factions
+        gt.check_goal_rows(base + [fh_end, row("nw.end", {"kind": "quest_completed"}, dlc="nuka_world", goal_for=["raiders"])], PACKS)
+
+    def test_outputs(self):
+        cpp = gt.render_packs_cpp(PACKS)
+        self.assertIn('{ "far_harbor", "Far_Harbor", "DLCCoast.esm" },', cpp)
+        py = gt.render_py([], [], {"locations": {}, "items": {}}, "abc", packs=PACKS)
+        self.assertIn("'key': 'nuka_world'", py)
+        self.assertNotIn("masters", py)
+
+
 if __name__ == "__main__":
     unittest.main()

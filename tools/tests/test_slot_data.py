@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gen_tables as gt  # noqa: E402
 
 # a_slotData.value("key", default)  and  a_slotData["key"].get<T>()
-VALUE_READ = re.compile(r'a_slotData\.value\("(\w+)",\s*(std::string\{[^}]*\}|true|false|-?\d+)\s*\)')
+VALUE_READ = re.compile(r'a_slotData\.value\("(\w+)",\s*(std::vector<std::string>\{[^}]*\}|std::string\{[^}]*\}|true|false|-?\d+)\s*\)')
 INDEX_READ = re.compile(r'a_slotData\["(\w+)"\]\.get<([^>]+>?)>')
 
 
@@ -25,6 +25,8 @@ def cpp_type(default: str) -> str:
         return "bool"
     if re.fullmatch(r"-?\d+", default):
         return "int"
+    if default.startswith("std::vector<std::string>"):  # a list default, e.g. std::vector<std::string>{ "base" }
+        return "list[str]"
     if default.startswith("std::string"):
         return "str"
     if default == "std::vector<std::string>":

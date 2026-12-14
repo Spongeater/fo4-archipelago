@@ -2,8 +2,12 @@ from dataclasses import dataclass
 
 from Options import Choice, DeathLink, DefaultOnToggle, OptionError, OptionSet, PerGameCommonOptions, Range, Toggle
 
-# Goals that have content today. The others are registered now and rejected until their DLC phase.
-IMPLEMENTED_GOALS = {"Base Game"}
+from .data.generated import PACKS
+
+# Content packs (data/packs.json). Every goal and DLC is registered from the start; one that has no content yet
+# (available false) is rejected when chosen.
+GOAL_PACKS = {p["goal"]: p for p in PACKS if p["goal"]}  # Goals value -> its pack
+DLC_PACKS = {p["name"]: p for p in PACKS if p["key"] != "base"}  # DLC Content value -> its pack
 
 
 # Descriptions: the Options Creator and the website show each docstring as the option's help text, and every
@@ -18,8 +22,19 @@ class Goals(OptionSet):
 
     The DLC goals (Far Harbor, Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
     display_name = "Goals"
-    valid_keys = {"Base Game", "Far Harbor", "Nuka-World", "Vault-Tec Workshop", "Automatron"}
+    valid_keys = set(GOAL_PACKS)
     default = frozenset({"Base Game"})
+
+
+class DLCContent(OptionSet):
+    """DLC whose quests, locations and items are in your seed, without making them a goal. A DLC you chose as a goal is always included, so you only need to list it here if it is not a goal.
+
+    Your game must have each DLC you include, or its checks cannot be found.
+
+    None are available yet."""
+    display_name = "DLC Content"
+    valid_keys = set(DLC_PACKS)
+    default = frozenset()
 
 
 class BaseGameFaction(Choice):
@@ -303,6 +318,7 @@ class DeathLinkAmnesty(Range):
 @dataclass
 class Fallout4Options(PerGameCommonOptions):
     goals: Goals
+    dlc_content: DLCContent
     base_game_faction: BaseGameFaction
     other_faction_quests: OtherFactionQuests
     side_quests: SideQuests
@@ -381,6 +397,15 @@ def validate(options: Fallout4Options, player_name: str) -> None:
     """Raise OptionError for settings this version cannot generate."""
     if not options.goals.value:
         raise OptionError(f"{player_name}: Fallout 4 needs at least one goal.")
-    missing = sorted(set(options.goals.value) - IMPLEMENTED_GOALS)
+    missing = sorted(goal for goal in options.goals.value if not GOAL_PACKS[goal]["available"])
     if missing:
-        raise OptionError(f"{player_name}: Fallout 4 goals not implemented yet: {', '.join(missing)}.")
+        raise OptionError(f"{player_name}: Fallout 4 goals not available yet: {', '.join(missing)}.")
+    missing = sorted(name for name in options.dlc_content.value if not DLC_PACKS[name]["available"])
+    if missing:
+        raise OptionError(f"{player_name}: Fallout 4 DLC content not available yet: {', '.join(missing)}.")
+
+
+def included_packs(options: Fallout4Options) -> frozenset[str]:
+    """Content pack keys in the seed: the base game, every chosen DLC, and the pack of every chosen goal."""
+    return frozenset({"base"} | {DLC_PACKS[name]["key"] for name in options.dlc_content.value}
+                     | {GOAL_PACKS[goal]["key"] for goal in options.goals.value})

@@ -7,7 +7,7 @@ from . import options as o
 # Categories in the launcher's Options Creator, on the website and in the generated YAML template. Options
 # not listed land in a generic "Game Options" group; test_options checks that every option is listed once.
 OPTION_GROUPS = [
-    OptionGroup("Goal and Factions", [o.Goals, o.BaseGameFaction, o.OtherFactionQuests]),
+    OptionGroup("Goal and Factions", [o.Goals, o.DLCContent, o.BaseGameFaction, o.OtherFactionQuests]),
     OptionGroup("Quests", [o.SideQuests, o.MiscQuests, o.CompanionQuests]),
     OptionGroup("Radiant Quests", [o.MinutemenRadiants, o.MinutemenRadiantCount,
                                    o.BrotherhoodRadiants, o.BrotherhoodRadiantCount,

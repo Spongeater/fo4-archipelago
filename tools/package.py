@@ -46,15 +46,10 @@ AP_PYTHON = AP / ".venv" / "Scripts" / "python.exe"
 OUT = ROOT / "build" / "release"
 ESP = Path("esp/FO4Archipelago.esp")
 ALLOWED_MASTERS = ["Fallout4.esm"]
-# Our ESP for each DLC -> the DLC master it goes with. Same list as tools/xedit/FO4AP_SplitDLC.pas (a test checks).
-DLC_PLUGINS = {
-    "FO4Archipelago - Far Harbor.esp": "DLCCoast.esm",
-    "FO4Archipelago - Nuka-World.esp": "DLCNukaWorld.esm",
-    "FO4Archipelago - Automatron.esp": "DLCRobot.esm",
-    "FO4Archipelago - Wasteland Workshop.esp": "DLCworkshop01.esm",
-    "FO4Archipelago - Contraptions Workshop.esp": "DLCworkshop02.esm",
-    "FO4Archipelago - Vault-Tec Workshop.esp": "DLCworkshop03.esm",
-}
+# Our ESP for each DLC -> the DLC master it goes with, from data/packs.json (the same list as
+# tools/xedit/FO4AP_SplitDLC.pas; a test checks).
+DLC_PLUGINS = {p["esp"]: p["masters"][0] for p in json.loads((ROOT / "data/packs.json").read_text(encoding="utf-8"))["packs"]
+               if p["key"] != "base" and p["esp"]}
 DLL_NAME = "FO4Archipelago.dll"
 BUILD_MODES = ("release", "releasedbg")  # debug builds are never packaged
 # What the DLL is built from: newer than the DLL = the DLL is stale.

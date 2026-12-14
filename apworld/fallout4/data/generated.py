@@ -12,7 +12,19 @@ LEVEL_ANCHORS = {10: ['kelloggs_key'], 25: ['item:Courser Chip'], 30: ['relay_co
 PENDING_REQUIREMENTS = []
 
 # Slot data the apworld must send: key -> type (data/slot_data.json)
-SLOT_DATA = {'data_hash': 'str', 'goals': 'list[str]', 'base_game_faction': 'str', 'goal_keys': 'list[str]', 'disguise_trap_names': 'bool', 'companion_mode': 'str', 'death_link': 'bool', 'death_link_amnesty': 'int'}
+SLOT_DATA = {'data_hash': 'str', 'goals': 'list[str]', 'content_packs': 'list[str]', 'base_game_faction': 'str', 'goal_keys': 'list[str]', 'disguise_trap_names': 'bool', 'companion_mode': 'str', 'death_link': 'bool', 'death_link_amnesty': 'int'}
+
+# Content packs (data/packs.json): goal = the Goals value that finishes it, available = may be chosen
+PACKS = [
+    {'key': 'base', 'name': 'Base Game', 'goal': 'Base Game', 'faction_option': 'base_game_faction', 'available': True},
+    {'key': 'automatron', 'name': 'Automatron', 'goal': 'Automatron', 'faction_option': None, 'available': False},
+    {'key': 'wasteland_workshop', 'name': 'Wasteland Workshop', 'goal': None, 'faction_option': None, 'available': False},
+    {'key': 'far_harbor', 'name': 'Far Harbor', 'goal': 'Far Harbor', 'faction_option': None, 'available': False},
+    {'key': 'contraptions_workshop', 'name': 'Contraptions Workshop', 'goal': None, 'faction_option': None, 'available': False},
+    {'key': 'vault_tec_workshop', 'name': 'Vault-Tec Workshop', 'goal': 'Vault-Tec Workshop', 'faction_option': None, 'available': False},
+    {'key': 'nuka_world', 'name': 'Nuka-World', 'goal': 'Nuka-World', 'faction_option': 'nuka_world_faction', 'available': False},
+    {'key': 'creation_club', 'name': 'Creation Club', 'goal': None, 'faction_option': None, 'available': False},
+]
 
 LOCATIONS = [
     {'key': 'cq.benign_intervention', 'name': 'Benign Intervention', 'id': 936, 'category': 'companion_quest', 'dlc': 'base', 'exclusive_to': [], 'other_factions': [], 'goal_for': [], 'tier': 0, 'region': 'The Glowing Sea', 'level': 40, 'glitchable': True, 'requires': ['companion:Cait']},

@@ -27,7 +27,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_PLUGIN = {"base": "Fallout4.esm"}  # dlc tag -> plugin that owns its records
+# Content packs (data/packs.json): dlc tag -> the plugins that own its records, and the packs players may choose.
+_PACKS = json.loads((ROOT / "data" / "packs.json").read_text(encoding="utf-8"))["packs"]
+PACK_MASTERS = {p["key"]: p["masters"] for p in _PACKS}
+AVAILABLE_PACKS = {p["key"] for p in _PACKS if p["available"]}
 QUEST_RULES = {"quest_completed", "quest_stage", "quest_stage_done"}  # rule kinds whose form is a QUST
 
 
@@ -152,9 +155,10 @@ def parse_form(form: str) -> tuple[str, str]:
 
 def validate_row(row: dict, dump: list[DumpQuest]) -> RowResult:
     game = row.get("game", {})
-    plugin = BASE_PLUGIN.get(row.get("dlc", "base"), "Fallout4.esm")
+    masters = PACK_MASTERS.get(row.get("dlc", "base"), ["Fallout4.esm"])
+    plugin = " or ".join(masters)  # for messages
     res = RowResult(row["key"], row["name"], "ok")
-    in_plugin = [q for q in dump if q.plugin.lower() == plugin.lower()]
+    in_plugin = [q for q in dump if q.plugin.lower() in {m.lower() for m in masters}]
 
     if game.get("form"):
         p, local = parse_form(game["form"])
@@ -315,7 +319,9 @@ def run(root: Path, write: bool) -> int:
                 r.messages.append(f"same record as {seen[r.quest.form]}")
             seen.setdefault(r.quest.form, r.key)
 
-    plugins = sorted({BASE_PLUGIN.get(r.get("dlc", "base"), "Fallout4.esm") for r in rows})
+    # Review every pack that has rows or may be chosen, so a DLC's missing quests show up while its list is written.
+    packs = {r.get("dlc", "base") for r in rows} | AVAILABLE_PACKS
+    plugins = sorted({m for pack in packs for m in PACK_MASTERS.get(pack, ["Fallout4.esm"])})
     listed = {r.quest.form for r in results if r.quest}
     listed |= {c.form for r in results for c in r.candidates}
     unlisted = [q for q in dump if q.plugin in plugins and q.form not in listed]

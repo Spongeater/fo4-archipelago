@@ -11,7 +11,11 @@ from .data.generated import DATA_HASH, LOCATIONS
 from .web_world import Fallout4WebWorld
 
 REGION = "Commonwealth"  # the origin; every other place connects to it with no rule (gates live on locations)
-GOAL_EVENTS = {"Base Game": "Base Game Ending"}  # goal -> event location name; DLC goals added later
+
+
+def goal_event(goal: str) -> str:
+    """The event location of a goal, e.g. "Far Harbor Ending"; it holds the item "Far Harbor Complete"."""
+    return f"{goal} Ending"
 
 
 class Fallout4World(World):
@@ -29,15 +33,27 @@ class Fallout4World(World):
 
     def generate_early(self) -> None:
         fo4_options.validate(self.options, self.player_name)
+        # Content pack keys in this seed ("base", "far_harbor", ...): only their locations and items are used.
+        self.packs = fo4_options.included_packs(self.options)
 
     @property
     def faction(self) -> str:
         return self.options.base_game_faction.current_key  # e.g. "brotherhood"
 
+    def goal_faction(self, pack: dict) -> str:
+        """The faction a pack's goal follows: its faction option's value, or "all" for a pack without one."""
+        if pack["faction_option"] is None:
+            return locations.ALL_FACTIONS
+        return getattr(self.options, pack["faction_option"]).current_key
+
+    def goal_locations(self, goal: str) -> list[dict]:
+        pack = fo4_options.GOAL_PACKS[goal]
+        return locations.goal_locations(pack["key"], self.goal_faction(pack))
+
     def active_locations(self) -> list[dict]:
         categories = fo4_options.enabled_categories(self.options, locations.ALWAYS_ON)
         return locations.locations_for(self.faction, categories, fo4_options.category_limits(self.options),
-                                       bool(self.options.other_faction_quests.value))
+                                       bool(self.options.other_faction_quests.value), self.packs)
 
     def create_regions(self) -> None:
         # Regions are places (hints and trackers show them). They hold no rules; see rules.py.
@@ -57,7 +73,7 @@ class Fallout4World(World):
                              location_type=locations.Fallout4Location, item_type=items.Fallout4Item)
         for goal in self.options.goals.value:
             # An event: no AP ID, holds a locked item that marks the goal as reached.
-            region.add_event(GOAL_EVENTS[goal], f"{goal} Complete",
+            region.add_event(goal_event(goal), f"{goal} Complete",
                              location_type=locations.Fallout4Location, item_type=items.Fallout4Item)
 
     def create_items(self) -> None:
@@ -65,19 +81,20 @@ class Fallout4World(World):
         # trap_percentage of the slots that are left are traps and the rest filler.
         active = self.active_locations()
         names = [items.LINKED[loc["key"]] for loc in active if loc["key"] in items.LINKED]
-        names += items.UNLOCKS
+        names += items.in_packs(items.UNLOCKS, self.packs)
         if self.options.unique_weapons.value:
-            names += items.UNIQUE_WEAPONS
+            names += items.in_packs(items.UNIQUE_WEAPONS, self.packs)
         if self.options.progressive_perks.value:
-            packs = {"base"}  # DLC packs join when their content arrives (phase 9)
+            # One copy per rank of the packs in the seed: a DLC can add ranks to a base-game perk.
             for name, copies in items.PROGRESSIVE_PERKS.items():
-                names += [name] * sum(n for pack, n in copies.items() if pack in packs)
+                names += [name] * sum(n for pack, n in copies.items() if pack in self.packs)
         free = len(active) - len(names)
         if free < 0:
             raise OptionError(f"{self.player_name}: {len(names)} required items but only {len(active)} locations; "
                               "turn on more location types or turn off Progressive Perks")
-        traps = round(free * self.options.trap_percentage.value / 100) if items.TRAPS else 0
-        names += [items.pick(self.random, items.TRAPS) for _ in range(traps)]
+        trap_weights = items.in_packs(items.TRAPS, self.packs)
+        traps = round(free * self.options.trap_percentage.value / 100) if trap_weights else 0
+        names += [items.pick(self.random, trap_weights) for _ in range(traps)]
         names += [self.get_filler_item_name() for _ in range(free - traps)]
         self.multiworld.itempool += [self.create_item(name) for name in names]
 
@@ -91,11 +108,12 @@ class Fallout4World(World):
         return item
 
     def get_filler_item_name(self) -> str:
-        return items.pick(self.random, items.FILLER)
+        return items.pick(self.random, items.in_packs(items.FILLER, self.packs))
 
     def event_levels(self) -> list[int]:
-        # Every base-game row counts, not only active ones: an after: gate can name a row that is not a location.
-        return rules.event_levels(loc["level"] for loc in LOCATIONS if loc["dlc"] == "base")
+        # Every row of the seed's packs counts, not only active ones: an after: gate can name a row that is not a
+        # location.
+        return rules.event_levels(loc["level"] for loc in LOCATIONS if loc["dlc"] in self.packs)
 
     def set_rules(self) -> None:
         hard = self.options.companion_mode.value == fo4_options.CompanionMode.option_hard
@@ -105,20 +123,21 @@ class Fallout4World(World):
             self.multiworld.get_location(loc["name"], self.player).access_rule = logic.full(loc["key"])
         for level in self.event_levels():
             self.multiworld.get_location(rules.level_event(level), self.player).access_rule = logic.level_event_rule(level)
-        goal_rules = [logic.full(loc["key"]) for loc in locations.goal_locations(self.faction)]
         for goal in self.options.goals.value:
-            if goal in GOAL_EVENTS:
-                self.multiworld.get_location(GOAL_EVENTS[goal], self.player).access_rule = \
-                    lambda state: all(rule(state) for rule in goal_rules)
+            goal_rules = [logic.full(loc["key"]) for loc in self.goal_locations(goal)]
+            # goal_rules=goal_rules: binds this goal's list now (a plain closure would see the last goal's).
+            self.multiworld.get_location(goal_event(goal), self.player).access_rule = \
+                lambda state, goal_rules=goal_rules: all(rule(state) for rule in goal_rules)
         needed = [f"{goal} Complete" for goal in self.options.goals.value]
         self.multiworld.completion_condition[self.player] = lambda state: state.has_all(needed, self.player)
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        # The DLL reads this. goal_keys: every listed check must fire before it reports the goal.
-        goal_keys = [loc["key"] for loc in locations.goal_locations(self.faction)]
+        # The DLL reads this. goal_keys: every listed check must fire before it reports the goal (all chosen goals).
+        goal_keys = [loc["key"] for goal in sorted(self.options.goals.value) for loc in self.goal_locations(goal)]
         return {
             "data_hash": DATA_HASH,
             "goals": sorted(self.options.goals.value),
+            "content_packs": sorted(self.packs),
             "base_game_faction": self.faction,
             "goal_keys": goal_keys,
             "disguise_trap_names": bool(self.options.disguise_trap_names.value),

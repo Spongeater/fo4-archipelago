@@ -8,4 +8,9 @@ namespace core::GameInfo
 
 	// Call at kGameDataReady, when TESDataHandler knows the load order.
 	void LogLoadedMasters();
+
+	// The content packs (data/packs.json keys, e.g. "far_harbor") among a_packs whose game plugins are not all
+	// loaded, as "Far Harbor (DLCCoast.esm)". Unknown keys are reported too. Any thread, after kGameDataReady:
+	// the load order does not change once the game data is loaded.
+	std::vector<std::string> MissingPacks(const std::vector<std::string>& a_packs);
 }

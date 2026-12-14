@@ -1,5 +1,12 @@
+import unittest
+from types import SimpleNamespace  # a plain object with the given attributes, like a GDScript Dictionary with dots
+from unittest.mock import patch
+
 from Options import OptionError
 
+from .. import items, locations
+from ..data.generated import PACKS
+from ..options import DLC_PACKS, GOAL_PACKS, included_packs
 from .bases import Fallout4TestBase
 
 
@@ -29,3 +36,59 @@ class TestUnimplementedGoalsRejected(Fallout4TestBase):
         self.options = {"goals": []}
         with self.assertRaises(OptionError):
             self.world_setup()
+
+    def test_unavailable_dlc_content_rejected(self):
+        self.options = {"dlc_content": ["Far Harbor"]}
+        with self.assertRaises(OptionError):
+            self.world_setup()
+
+
+class TestContentPacksDefault(Fallout4TestBase):
+    def test_base_only(self):
+        self.assertEqual(self.world.packs, frozenset({"base"}))
+        self.assertEqual(self.world.fill_slot_data()["content_packs"], ["base"])
+        self.assertEqual({loc["dlc"] for loc in self.world.active_locations()}, {"base"})
+
+
+class TestContentPackHelpers(unittest.TestCase):
+    """The pack rules on made-up rows, since no DLC has content yet."""
+
+    def test_every_pack_has_an_option_value(self):
+        self.assertEqual({p["key"] for p in PACKS}, {"base"} | {p["key"] for p in DLC_PACKS.values()})
+        self.assertIn("Far Harbor", GOAL_PACKS)
+        self.assertNotIn("Creation Club", GOAL_PACKS)  # content only, no goal
+        self.assertTrue(GOAL_PACKS["Base Game"]["available"])
+
+    def test_goal_adds_its_pack(self):
+        options = SimpleNamespace(dlc_content=SimpleNamespace(value={"Creation Club"}),
+                                  goals=SimpleNamespace(value={"Base Game", "Far Harbor"}))
+        self.assertEqual(included_packs(options), {"base", "creation_club", "far_harbor"})
+
+    def test_rows_filtered_by_pack(self):
+        rows = [loc("mq.a", "base", goal_for=["brotherhood"]), loc("fh.a", "far_harbor"),
+                loc("fh.end", "far_harbor", goal_for=["all"]), loc("nw.end", "nuka_world", goal_for=["raiders"])]
+        with patch.object(locations, "LOCATIONS", rows):
+            self.assertEqual(keys(locations.locations_for("brotherhood")), ["mq.a"])
+            self.assertEqual(keys(locations.locations_for("brotherhood", packs=frozenset({"base", "far_harbor"}))),
+                             ["mq.a", "fh.a", "fh.end"])
+            self.assertEqual(keys(locations.goal_locations("base", "brotherhood")), ["mq.a"])
+            self.assertEqual(keys(locations.goal_locations("base", "institute")), [])
+            self.assertEqual(keys(locations.goal_locations("far_harbor", "all")), ["fh.end"])
+            self.assertEqual(keys(locations.goal_locations("nuka_world", "raiders")), ["nw.end"])
+            self.assertEqual(keys(locations.goal_locations("nuka_world", "minutemen")), [])
+
+    def test_items_filtered_by_pack(self):
+        with patch.dict(items.PACK, {"Fake Far Harbor Filler": "far_harbor"}):
+            base = next(iter(items.FILLER))  # any base-game filler item
+            weights = {base: 2, "Fake Far Harbor Filler": 1}
+            self.assertEqual(items.in_packs(weights, frozenset({"base"})), {base: 2})
+            self.assertEqual(items.in_packs(list(weights), frozenset({"base", "far_harbor"})), list(weights))
+
+
+def loc(key: str, pack: str, goal_for=()) -> dict:
+    return {"key": key, "dlc": pack, "category": "main_quest", "exclusive_to": [], "other_factions": [], "tier": 0,
+            "goal_for": list(goal_for)}
+
+
+def keys(rows: list[dict]) -> list[str]:
+    return [r["key"] for r in rows]

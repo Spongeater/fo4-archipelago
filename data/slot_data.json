@@ -15,6 +15,11 @@
       "dll": false,
       "about": "the chosen goals, for trackers"
     },
+    "content_packs": {
+      "type": "list[str]",
+      "dll": true,
+      "about": "content pack keys in the seed (data/packs.json), always with \"base\"; the DLL warns when one's DLC is not loaded"
+    },
     "base_game_faction": {
       "type": "str",
       "dll": true,

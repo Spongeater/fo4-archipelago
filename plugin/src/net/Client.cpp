@@ -2,6 +2,7 @@
 
 #include "net/Status.h"
 
+#include "core/GameInfo.h"
 #include "core/Paths.h"
 #include "core/Settings.h"
 #include "deathlink/DeathLink.h"
@@ -16,6 +17,7 @@
 #include "state/SlotItems.h"
 #include "state/StripSet.h"
 #include "state/Unlocks.h"
+#include "ui/Notices.h"
 
 // apclientpp and its dependencies are heavy and pull in <windows.h>; only this file includes them.
 #include <apclient.hpp>
@@ -199,6 +201,7 @@ namespace net::Client
 					UpdateStripSet();
 					state::Unlocks::SetOption("companion_mode", m_companionMode);
 					state::Unlocks::SetOption("base_game_faction", m_faction);  // warn::Kickouts reads it, offline too
+					WarnMissingPacks();
 					ScoutSlots();
 					{
 						std::scoped_lock lock(g_lock);
@@ -227,6 +230,9 @@ namespace net::Client
 				m_disguiseTraps = a_slotData.value("disguise_trap_names", true);
 				m_companionMode = a_slotData.value("companion_mode", std::string{ "soft" });
 				m_faction = a_slotData.value("base_game_faction", std::string{});
+				// Seeds from 1.0.0 have no content_packs: they are base game only.
+				m_packs = a_slotData.value("content_packs", std::vector<std::string>{ "base" });
+				m_packsWarned = false;
 				m_blockedSeed.clear();
 				deliver::Inbox::Reset();  // the server now resends every item from index 0
 
@@ -244,6 +250,20 @@ namespace net::Client
 				deathlink::Configure(deathLink, a_slotData.value("death_link_amnesty", 1));
 				// The server only sends DeathLink bounces to clients that carry the tag.
 				m_ap.ConnectUpdate(false, 0, true, deathLink ? std::list<std::string>{ "DeathLink" } : std::list<std::string>{});
+			}
+
+			// A seed with DLC the game does not have still plays (decided for phase 9), but its checks cannot be
+			// found: say so once per connection.
+			void WarnMissingPacks()
+			{
+				if (m_packsWarned) {
+					return;
+				}
+				m_packsWarned = true;
+				for (const auto& pack : core::GameInfo::MissingPacks(m_packs)) {
+					REX::WARN("AP: this seed includes {}, which is not loaded; its checks cannot be found", pack);
+					ui::Notices::Push("Archipelago: this seed includes " + pack + ", which is not loaded. Its checks cannot be found.");
+				}
 			}
 
 			// A Bounce from another client. DeathLink: {"time", "source", "cause"} with the tag "DeathLink".
@@ -545,6 +565,8 @@ namespace net::Client
 			bool                          m_disguiseTraps{ true };  // slot data "disguise_trap_names"
 			std::string                   m_companionMode{ "soft" };  // slot data "companion_mode", saved at verification
 			std::string                   m_faction;                  // slot data "base_game_faction", saved at verification
+			std::vector<std::string>      m_packs{ "base" };          // slot data "content_packs"
+			bool                          m_packsWarned{ false };     // WarnMissingPacks ran for this connection
 			std::vector<std::string>      m_goalKeys;
 			std::string                   m_blockedSeed;
 			bool                          m_verified{ false };

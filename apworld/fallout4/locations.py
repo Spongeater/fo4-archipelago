@@ -13,6 +13,8 @@ class Fallout4Location(Location):
 
 
 ALWAYS_ON = {"main_quest"}  # categories with no option; every other category has a Toggle
+BASE_ONLY = frozenset({"base"})  # content packs (data/packs.json) when no DLC is chosen
+ALL_FACTIONS = "all"  # goal_for value: a goal row whatever the pack's faction option is
 
 
 def faction_allows(loc: dict, faction: str, other_faction_quests: bool) -> bool:
@@ -25,15 +27,18 @@ def faction_allows(loc: dict, faction: str, other_faction_quests: bool) -> bool:
 
 
 def locations_for(faction: str, categories: set[str] = ALWAYS_ON, limits: dict[str, int] | None = None,
-                  other_faction_quests: bool = False) -> list[dict]:
-    """Locations in the enabled categories that the chosen faction can complete (see faction_allows).
-    limits caps counted categories: category -> highest tier kept."""
+                  other_faction_quests: bool = False, packs: frozenset[str] = BASE_ONLY) -> list[dict]:
+    """Locations of the content packs in the seed, in the enabled categories, that the chosen faction can complete
+    (see faction_allows). limits caps counted categories: category -> highest tier kept."""
     limits = limits or {}
     return [loc for loc in LOCATIONS
-            if loc["category"] in categories and faction_allows(loc, faction, other_faction_quests)
+            if loc["dlc"] in packs and loc["category"] in categories
+            and faction_allows(loc, faction, other_faction_quests)
             and loc["tier"] <= limits.get(loc["category"], loc["tier"])]
 
 
-def goal_locations(faction: str) -> list[dict]:
-    """The quest(s) that end the base game for this faction."""
-    return [loc for loc in LOCATIONS if faction in loc["goal_for"]]
+def goal_locations(pack: str, faction: str) -> list[dict]:
+    """The quest(s) that end a content pack. faction: the value of the pack's faction option (base_game_faction
+    for the base game), or "all" for a pack without one."""
+    return [loc for loc in LOCATIONS
+            if loc["dlc"] == pack and (faction in loc["goal_for"] or ALL_FACTIONS in loc["goal_for"])]

@@ -32,6 +32,14 @@ def own_options() -> dict[str, type]:
     return {name: cls for name, cls in hints.items() if cls.__module__ == fo4_options.__name__}
 
 
+def available_values(cls: type) -> list[str]:
+    """The values of a list option that this version can generate."""
+    packs = {fo4_options.Goals: fo4_options.GOAL_PACKS, fo4_options.DLCContent: fo4_options.DLC_PACKS}.get(cls)
+    if packs is None:
+        raise AssertionError(f"{cls.__name__}: add it to available_values")
+    return sorted(value for value, pack in packs.items() if pack["available"])
+
+
 def random_options(rng: random.Random) -> dict:
     out = {}
     for name, cls in own_options().items():
@@ -42,7 +50,12 @@ def random_options(rng: random.Random) -> dict:
         elif issubclass(cls, Range):
             out[name] = rng.randint(cls.range_start, cls.range_end)
         elif issubclass(cls, OptionSet):
-            pass  # goals: only Base Game is implemented; the default
+            # Any mix of the values that may be chosen today (content packs with available false are rejected).
+            values = available_values(cls)
+            picked = [v for v in values if rng.random() < 0.5]
+            if cls is fo4_options.Goals and not picked:
+                picked = [rng.choice(values)]  # at least one goal
+            out[name] = picked
         else:
             raise AssertionError(f"{name}: add {cls.__name__} to random_options")
     return out

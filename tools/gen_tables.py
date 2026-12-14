@@ -25,6 +25,7 @@ import argparse
 import csv
 import functools
 import hashlib
+import re
 import json
 import sys
 from pathlib import Path
@@ -42,6 +43,11 @@ KICKOUTS_FILE = Path("data/logic/kickouts.json")
 KICKOUT_OPTIONS = {"base_game_faction": {"brotherhood", "institute", "railroad", "minutemen"},
                    "nuka_world_faction": {"raiders", "minutemen"}}
 OUT_PY = Path("apworld/fallout4/data/generated.py")
+PACKS_FILE = Path("data/packs.json")  # content packs: base game, each DLC, Creation Club
+OUT_PACKS_CPP = Path("plugin/src/generated/Packs.gen.h")
+PACK_FIELDS = ("key", "name", "goal", "faction_option", "masters", "esp", "available")
+ALL_FACTIONS = "all"  # goal_for value: the goal row counts whatever the pack's faction option says
+FORM_RE = re.compile(r"^(.+\.(?:esm|esp|esl)):0x[0-9A-Fa-f]+$", re.IGNORECASE)
 OUT_PERK_SLOTS = Path("tools/xedit/FO4AP_perk_slots.tsv")
 OUT_PLACEMENT_FORMS = Path("tools/xedit/FO4AP_placement_forms.tsv")
 OUT_LOCKS = Path("tools/xedit/FO4AP_locks.tsv")
@@ -566,6 +572,114 @@ namespace generated
 """
 
 
+def read_packs(doc: dict, registry: dict) -> list[dict]:
+    """data/packs.json, checked: every field present, base first, unique keys and goals, one ID block per pack."""
+    packs = doc.get("packs")
+    if not isinstance(packs, list) or not packs or packs[0].get("key") != "base":
+        raise ValueError(f"{PACKS_FILE}: needs a \"packs\" list that starts with the base game (key \"base\")")
+    for pack in packs:
+        missing = [f for f in PACK_FIELDS if f not in pack]
+        if missing:
+            raise ValueError(f"{PACKS_FILE}: {pack.get('key', '?')} lacks {missing}")
+        if not pack["masters"]:
+            raise ValueError(f"{PACKS_FILE}: {pack['key']} has no masters")
+        if pack["faction_option"] is not None and pack["faction_option"] not in KICKOUT_OPTIONS:
+            raise ValueError(f"{PACKS_FILE}: {pack['key']}: faction_option must be one of {sorted(KICKOUT_OPTIONS)}")
+    for field in ("key", "name"):
+        values = [p[field] for p in packs]
+        if len(values) != len(set(values)):
+            raise ValueError(f"{PACKS_FILE}: duplicate pack {field}s")
+    goals = [p["goal"] for p in packs if p["goal"]]
+    if len(goals) != len(set(goals)):
+        raise ValueError(f"{PACKS_FILE}: duplicate goals")
+    keys, blocks = [p["key"] for p in packs], registry.get("blocks", {})
+    if set(keys) != set(blocks):
+        raise ValueError(f"{PACKS_FILE}: packs {sorted(keys)} differ from the ID blocks in ids.json {sorted(blocks)}")
+    return packs
+
+
+def form_plugins(value) -> set[str]:
+    """Every plugin a row's forms name: "Plugin.esm:0x123" strings and "plugin" fields, at any depth."""
+    if isinstance(value, dict):
+        out = {value["plugin"]} if isinstance(value.get("plugin"), str) else set()
+        for v in value.values():
+            out |= form_plugins(v)
+        return out
+    if isinstance(value, list):
+        return set().union(*(form_plugins(v) for v in value)) if value else set()
+    if isinstance(value, str):
+        match = FORM_RE.match(value)
+        return {match.group(1)} if match else set()
+    return set()
+
+
+def check_pack(row: dict, packs: list[dict], what: str) -> None:
+    """A row's dlc must be a known pack, and its forms may come from the base game or its own pack only (a base
+    row that needs Far Harbor's forms would break every game without Far Harbor)."""
+    pack = row.get("dlc", "base")
+    keys = [p["key"] for p in packs]
+    if pack not in keys:
+        raise ValueError(f"{row['key']}: {what} dlc {pack!r} is not a content pack ({', '.join(keys)}; {PACKS_FILE})")
+    owner = {}
+    for p in packs:
+        for plugin in p["masters"] + ([p["esp"]] if p["esp"] else []):
+            owner[plugin.lower()] = p["key"]
+    for plugin in sorted(form_plugins(row)):
+        other = owner.get(plugin.lower())
+        if other not in (None, "base", pack):
+            raise ValueError(f"{row['key']}: {what} of pack {pack!r} uses {plugin}, which belongs to pack {other!r}; "
+                             f"set \"dlc\": \"{other}\"")
+
+
+def check_goal_rows(locations: list[dict], packs: list[dict]) -> None:
+    """goal_for names values of the row's pack's faction option, or "all". A pack that is available and has a goal
+    needs a goal row for every faction value (or one for "all")."""
+    by_key = {p["key"]: p for p in packs}
+    for row in locations:
+        values = row.get("goal_for", [])
+        if not values:
+            continue
+        pack = by_key[row.get("dlc", "base")]
+        allowed = {ALL_FACTIONS} | KICKOUT_OPTIONS.get(pack["faction_option"], set())
+        if not pack["goal"] or set(values) - allowed:
+            raise ValueError(f"{row['key']}: goal_for {values} is not valid for pack {pack['key']!r} "
+                             f"(goal {pack['goal']!r}; allowed {sorted(allowed)})")
+    for pack in packs:
+        if not (pack["available"] and pack["goal"]):
+            continue
+        covered = {v for row in locations if row.get("dlc", "base") == pack["key"] for v in row.get("goal_for", [])}
+        needed = KICKOUT_OPTIONS.get(pack["faction_option"], {ALL_FACTIONS})
+        if ALL_FACTIONS not in covered and not needed <= covered:
+            raise ValueError(f"pack {pack['key']!r}: no goal row for {sorted(needed - covered)}")
+
+
+def render_packs_cpp(packs: list[dict]) -> str:
+    lines = [f"\t\t{{ {cpp_str(p['key'])}, {cpp_str(p['name'])}, {cpp_str('|'.join(p['masters']))} }},"
+             for p in packs]
+    body = "\n".join(lines)
+    return f"""// GENERATED by tools/gen_tables.py from {PACKS_FILE.as_posix()}. Do not edit by hand.
+#pragma once
+
+#include <array>
+#include <string_view>
+
+namespace generated
+{{
+	// A content pack (base game, a DLC, Creation Club). Slot data "content_packs" lists the keys in the seed.
+	struct PackRow
+	{{
+		std::string_view key;      // the rows' "dlc" value, e.g. "far_harbor"
+		std::string_view name;     // for players, e.g. "Far Harbor"
+		std::string_view masters;  // game plugins the pack needs, '|'-separated
+	}};
+
+	inline constexpr auto kPacks = std::to_array<PackRow>({{
+{body}
+	}});
+}}
+"""
+
+
 def render_kickouts_cpp(rows: list[dict]) -> str:
     lines = []
     for row in rows:
@@ -689,7 +803,7 @@ def read_slot_data(doc: dict) -> dict[str, str]:
 
 def render_py(locations: list[dict], items: list[dict], registry: dict, digest: str,
               regions: dict[str, int] | None = None, levels: dict[int, list[str]] | None = None,
-              slot_data: dict[str, str] | None = None) -> str:
+              slot_data: dict[str, str] | None = None, packs: list[dict] | None = None) -> str:
     regions = regions or {"Commonwealth": 1}
     locs = []
     for r in locations:
@@ -718,7 +832,12 @@ def render_py(locations: list[dict], items: list[dict], registry: dict, digest: 
              "# Requirements met automatically until their items exist (later in phase 6h)",
              f"PENDING_REQUIREMENTS = {sorted(PENDING_REQUIREMENTS)!r}", "",
              "# Slot data the apworld must send: key -> type (data/slot_data.json)",
-             f"SLOT_DATA = {slot_data or {}!r}", "", "LOCATIONS = ["]
+             f"SLOT_DATA = {slot_data or {}!r}", "",
+             "# Content packs (data/packs.json): goal = the Goals value that finishes it, available = may be chosen",
+             "PACKS = ["]
+    lines += [f"    {({k: p[k] for k in ('key', 'name', 'goal', 'faction_option', 'available')})!r},"
+              for p in (packs or [])]
+    lines += ["]", "", "LOCATIONS = ["]
     lines += [f"    {loc!r}," for loc in locs]
     lines += ["]", "", "ITEMS = ["]
     lines += [f"    {it!r}," for it in its]
@@ -883,6 +1002,11 @@ def render_mcm(base: dict, items: list[dict]) -> str:
 def render_all(root: Path) -> dict[Path, str]:
     locations, items, registry = load(root)
     ranks = datafiles.perk_rank_rows(root)
+    packs = read_packs(json.loads((root / PACKS_FILE).read_text(encoding="utf-8")), registry)
+    for what, rows in (("location", locations), ("item", items), ("perk rank", ranks)):
+        for r in rows:
+            check_pack(r, packs, what)
+    check_goal_rows(locations, packs)
     check_unique(locations, "location")
     check_unique(items, "item")
     check_unique(ranks, "perk rank")
@@ -910,7 +1034,8 @@ def render_all(root: Path) -> dict[Path, str]:
             OUT_SPAWN_POOLS_CPP: render_spawn_pools_cpp(pools),
             OUT_KICKOUTS_CPP: render_kickouts_cpp(json.loads((root / KICKOUTS_FILE).read_text(encoding="utf-8"))["kickouts"]),
             OUT_PY: render_py(locations, items, registry, digest, regions, levels,
-                              read_slot_data(json.loads((root / SLOT_DATA_FILE).read_text(encoding="utf-8")))),
+                              read_slot_data(json.loads((root / SLOT_DATA_FILE).read_text(encoding="utf-8"))), packs),
+            OUT_PACKS_CPP: render_packs_cpp(packs),
             OUT_PERK_SLOTS: render_perk_slots(ranks),
             OUT_PLACEMENT_FORMS: render_placement_forms(locations),
             OUT_LOCKS: render_locks(json.loads((root / LOCKS_FILE).read_text(encoding="utf-8"))["areas"]),

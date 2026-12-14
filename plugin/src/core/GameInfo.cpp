@@ -1,5 +1,7 @@
 #include "core/GameInfo.h"
 
+#include "generated/Packs.gen.h"
+
 namespace core::GameInfo
 {
 	namespace
@@ -59,5 +61,30 @@ namespace core::GameInfo
 				REX::INFO("Plugin {} ({}): not loaded", plugin.file, plugin.label);
 			}
 		}
+	}
+
+	std::vector<std::string> MissingPacks(const std::vector<std::string>& a_packs)
+	{
+		std::vector<std::string> out;
+		auto*                    dataHandler = RE::TESDataHandler::GetSingleton();
+		for (const auto& key : a_packs) {
+			const auto pack = std::ranges::find(generated::kPacks, std::string_view{ key }, &generated::PackRow::key);
+			if (pack == generated::kPacks.end()) {
+				out.push_back(key + " (unknown to this version of the mod)");
+				continue;
+			}
+			std::string missing;
+			// masters is "a.esm|b.esl": std::views::split walks the parts, like GDScript's String.split("|").
+			for (const auto part : std::views::split(pack->masters, '|')) {
+				const std::string_view file{ part.begin(), part.end() };
+				if (!dataHandler || !dataHandler->LookupLoadedModByName(file)) {
+					missing += (missing.empty() ? "" : ", ") + std::string{ file };
+				}
+			}
+			if (!missing.empty()) {
+				out.push_back(std::format("{} ({})", pack->name, missing));
+			}
+		}
+		return out;
 	}
 }
