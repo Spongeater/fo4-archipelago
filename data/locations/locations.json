@@ -3972,7 +3972,39 @@
         "notes": "wiki (fallout.wiki, 2026-12-13): the Prydwen moors at Boston Airport shortly after the Sole Survivor exits Fort Hagen during Reunions."
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "location.the_shamrock_taphouse",
@@ -4351,7 +4383,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "location.weatherby_savings_and_loan",

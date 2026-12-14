@@ -25,6 +25,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -50,6 +61,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -75,6 +97,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -100,6 +133,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -125,6 +169,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -150,6 +205,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -175,6 +241,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -200,6 +277,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -225,6 +313,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -250,6 +349,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     }
   ]

@@ -25,6 +25,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -50,6 +82,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -75,6 +139,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -100,6 +196,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -125,6 +253,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -150,6 +310,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -175,6 +367,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -200,6 +424,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -225,6 +481,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -250,6 +538,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     }
   ]

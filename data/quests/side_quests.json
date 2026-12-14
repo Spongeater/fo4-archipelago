@@ -885,6 +885,36 @@
             "edid": "BoSM04",
             "form": "Fallout4.esm:0x0ADCE5"
           }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
         }
       ],
       "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 254 sits next to 255, so 105. Stage unverified in-game."
@@ -927,6 +957,36 @@
             "edid": "BoSM02",
             "form": "Fallout4.esm:0x04402C"
           }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
         }
       ],
       "notes": "Run-once but no stage is flagged Complete Quest, and the completed flag may never be set (The Combat Zone stops without it). Fail stage 499 sits next to 500, so 430. Stage unverified in-game."
@@ -956,6 +1016,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -1240,6 +1332,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1267,6 +1370,17 @@
         "brotherhood",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1293,6 +1407,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     }
   ]

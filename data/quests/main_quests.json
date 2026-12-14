@@ -508,6 +508,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -535,6 +567,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -562,6 +626,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -589,6 +685,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -617,6 +745,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -644,6 +804,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -671,6 +863,38 @@
         "institute",
         "railroad",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -694,7 +918,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.outside_the_wire",
@@ -717,7 +973,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.liberty_reprimed",
@@ -740,7 +1028,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.blind_betrayal",
@@ -762,7 +1082,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.tactical_thinking",
@@ -784,7 +1136,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.spoils_of_war",
@@ -808,7 +1192,39 @@
         "brotherhood"
       ],
       "dlc": "base",
-      "notes": "Brotherhood counterpart of Mass Fusion; a different quest record. Can be done earlier."
+      "notes": "Brotherhood counterpart of Mass Fusion; a different quest record. Can be done earlier.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.ad_victoriam",
@@ -830,7 +1246,39 @@
       "exclusive_to": [
         "brotherhood"
       ],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.the_nuclear_option_brotherhood",
@@ -853,7 +1301,39 @@
         "brotherhood"
       ],
       "dlc": "base",
-      "notes": "Separate quest record per faction."
+      "notes": "Separate quest record per faction.",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
+      ]
     },
     {
       "key": "mq.a_new_dawn",
@@ -879,6 +1359,38 @@
       "notes": "Symbolic ending after The Nuclear Option.",
       "goal_for": [
         "brotherhood"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        }
       ]
     },
     {
@@ -982,6 +1494,17 @@
       "other_factions": [
         "brotherhood",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1010,6 +1533,17 @@
       "other_factions": [
         "brotherhood",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1037,6 +1571,17 @@
       "other_factions": [
         "brotherhood",
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1064,6 +1609,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1090,6 +1646,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1116,6 +1683,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1382,6 +1960,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1407,6 +1996,17 @@
       "dlc": "base",
       "other_factions": [
         "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1432,6 +2032,17 @@
       "dlc": "base",
       "goal_for": [
         "institute"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        }
       ]
     }
   ]
