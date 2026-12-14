@@ -1,121 +1,56 @@
 # Fallout 4 Archipelago
 
-Archipelago multiworld integration for Fallout 4 (runtime 1.11.240). Plan: `docs/roadmap.md`. Rules: `CLAUDE.md`.
+A mod that brings Fallout 4 into [Archipelago](https://archipelago.gg), the multiworld randomizer. Quests,
+bobbleheads, perk magazines, locations and more send checks to the other players' games, and items from their
+games arrive in yours: perk ranks, companions, unique weapons, story items, supplies and traps.
 
-## Layout
+**[Download the latest release](https://github.com/Spongeater/fo4-archipelago/releases/latest)**
 
-| Folder | Contents |
-| --- | --- |
-| `plugin/` | F4SE DLL (CommonLibF4). `src/core` entry point and listeners, `detect`, `state`, `net`, `deliver`, `generated`. `dist/` holds the shipped INI. |
-| `esp/` | `FO4Archipelago.esp` and, later, Papyrus shim sources. |
-| `data/` | Shared JSON (checks, ID registry). |
-| `tools/` | Generators and FO4Edit scripts. |
-| `apworld/` | Archipelago world. |
-| `extern/commonlibf4` | Submodule, pinned to 7c8c6f8. |
-| `refs/` | Read-only reference clones (not committed). |
+## What you need
 
-## Build
+- Fallout 4 on runtime **1.11.240** (the current Steam version). The DLC are not needed.
+- [F4SE](https://f4se.silverlock.org) 0.7.9 or later.
+- [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
+- [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
+- [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.7 or later, to make your options and
+  generate games.
 
-Requirements: Visual Studio 2026 with the C++ desktop workload (MSVC 14.51), xmake 3.x, git.
+## Quick start
 
-```
-git submodule update --init --recursive
-xmake f -p windows -m releasedbg --vs_sdkver=10.0.28000.0   # once; -m debug for more log output
-xmake
-```
+1. Install F4SE, Address Library and MCM.
+2. Install `FO4Archipelago-<version>.zip` from the release with Mod Organizer 2 or Vortex, and enable its ESPs.
+3. Double-click `fallout4.apworld` to add Fallout 4 to Archipelago.
+4. Make your options with the Archipelago Launcher's Options Creator, or edit `Fallout 4.yaml` from the release.
+5. Start a **new game** through F4SE. In the pause menu, open **Mod Config > Archipelago > Connection**, enter
+   the server address, your slot name and the password, then press **Connect**.
 
-Run these from PowerShell. From Git Bash, xmake did not find the Windows SDK headers (`string.h`), even with `--vs_sdkver`.
+Items start arriving once you leave Vault 111.
 
-Tests:
+The full [setup guide](apworld/fallout4/docs/setup_en.md) has recommended mods, a known conflict and
+troubleshooting. The [game page](apworld/fallout4/docs/en_Fallout%204.md) explains what counts as a check, what
+items you can receive and what the goal is.
 
-```
-xmake build FO4APTests; xmake run FO4APTests     # DLL logic that needs no game (DeathLink causes, co-save format)
-python -m unittest discover -s tools/tests       # data pipeline and ESP checks
-python tools/apworld.py test                     # apworld (needs refs/archipelago and its venv)
-```
+## Good to know
 
-The apworld tests include a sweep of random option combinations (24 per run). To search harder, set `FO4_SWEEP` first, for example `$env:FO4_SWEEP=300` in PowerShell.
+- A save belongs to one seed and slot. Start a new game for each seed.
+- The goal is your chosen faction's ending. DLC goals are not available yet.
+- DeathLink is supported, with an option to share only every Nth death.
+- The mod replaces the game's `FollowersScript`, so mods that also replace it (such as Everyone's Best Friend)
+  conflict with it.
 
-## Install (Mod Organizer 2)
+## Reporting a bug
 
-Set the user environment variable `XSE_FO4_MODS_PATH` to your MO2 `mods` folder, then run the command below. Without it, CommonLibF4 falls back to `XSE_FO4_GAME_PATH` and installs straight into the game's `Data` folder, which bypasses MO2. A plain `xmake` build never installs.
+Open an [issue](https://github.com/Spongeater/fo4-archipelago/issues) and attach your log:
+`Documents/My Games/Fallout4/F4SE/FO4Archipelago.log`. It lists every check sent, every item received and every
+problem the mod ran into.
 
-```
-xmake install
-```
+## Building from source
 
-This creates or updates the mod `FO4Archipelago` with:
+See [docs/development.md](docs/development.md).
 
-```
-FO4Archipelago.esp
-F4SE/Plugins/FO4Archipelago.dll (+ .pdb)
-F4SE/Plugins/FO4Archipelago.ini
-```
+## License and credits
 
-Enable it in MO2 and launch through F4SE. Requires F4SE and Address Library for 1.11.240.
-
-## Papyrus shim
-
-Sources: `esp/scripts/*.psc`. The build compiles changed scripts with the Creation Kit's compiler into
-`build/papyrus/` (`python tools/papyrus.py --all` forces all). It needs `XSE_FO4_GAME_PATH` set to the Fallout 4
-folder and the vanilla sources unzipped to `Data/Scripts/Source/Base`; without them the step is skipped.
-`xmake install` copies the `.pex` files to `Scripts/` and the sources to `Scripts/Source/User/`, where the
-Creation Kit finds them when it is started through MO2.
-
-## Release
-
-```
-xmake
-python tools/package.py          # build/release/: FO4Archipelago-<version>.zip, fallout4.apworld, Fallout 4.yaml
-python tools/package.py --dev    # a test build: problems are warnings and the zip is marked -dev
-```
-
-`package.py` refuses when the generated files are stale, the DLL is older than its sources or was built from
-other data than the apworld, a Papyrus script has no newer `.pex`, the ESP has a master other than
-`Fallout4.esm`, or the working tree has uncommitted changes. The zip has the layout of the `Data` folder and the
-same files as `xmake install`. The YAML template comes from Archipelago's own generator.
-
-## Files at runtime
-
-| File | Path |
-| --- | --- |
-| Settings | `Data/F4SE/Plugins/FO4Archipelago.ini`. MO2 may shadow it with a copy in `overwrite/F4SE/Plugins/`; the log prints the path, size and timestamp of the file it read. |
-| Log | `Documents/My Games/Fallout4/F4SE/FO4Archipelago.log` |
-
-## Local Archipelago server (testing)
-
-Needs the Archipelago checkout in `refs/archipelago` (release 0.6.8) with its venv in `refs/archipelago/.venv`.
-
-```
-python tools/apworld.py test      # links apworld/fallout4 into refs/archipelago/worlds and runs its tests
-cd refs/archipelago
-.venv\Scripts\python Generate.py --player_files_path ..\..\tools\local\players
-.venv\Scripts\python MultiServer.py output\AP_<seed>.zip
-```
-
-The server listens on `localhost:38281`. In `FO4Archipelago.ini`:
-
-```
-[Archipelago]
-sServer=localhost:38281
-sSlot=Nate
-```
-
-`sSlot` must match `name:` in `tools/local/players/Fallout4.yaml`. For other Archipelago installs, `python tools/apworld.py build` writes `build/fallout4.apworld`.
-
-## Network files
-
-| File | Path |
-| --- | --- |
-| CA certificates for `wss://` | `Data/F4SE/Plugins/FO4Archipelago/cacert.pem` (curl's CA extract, Mozilla data, MPL 2.0) |
-| Client ID | `Documents/My Games/Fallout4/F4SE/FO4Archipelago.uuid` |
-| Data package cache | `%LOCALAPPDATA%/Archipelago/Cache` (shared with Archipelago's own client) |
-
-## License
-
-GPL-3.0 (`LICENSE`). Credits and third-party licenses: `CREDITS.md`. Player docs: `apworld/fallout4/docs/`
-(the setup guide and game page Archipelago's website shows; `tools/package.py` also builds the release README
-from them).
+GPL-3.0, see [LICENSE](LICENSE). Credits and third-party licenses are in [CREDITS.md](CREDITS.md).
 
 ## AI Disclosure
 

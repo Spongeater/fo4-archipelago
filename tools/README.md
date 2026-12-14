@@ -2,7 +2,7 @@
 
 Generators (JSON to C++ header and apworld tables) and FO4Edit scripts (phase 1+).
 
-`package.py` builds a release into `build/release/` (see the main README, Release).
+`package.py` builds a release into `build/release/` (see docs/development.md, Release).
 
 `wiki_scrape.py` fetches Fallout wiki (fallout.wiki) pages for our rows through the wiki's MediaWiki API (50 pages
 per request, 1 request per second) into `data/dump/wiki/api/<group>/` (git-ignored). Groups: locations, weapons,

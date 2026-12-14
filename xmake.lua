@@ -1,5 +1,5 @@
 -- Fallout 4 Archipelago: F4SE plugin build.
--- Build:   xmake            (release with debug info by default, see README)
+-- Build:   xmake            (release with debug info by default, see docs/development.md)
 -- Install: xmake install    (copies DLL, ESP and INI into $XSE_FO4_MODS_PATH/FO4Archipelago)
 
 set_xmakever("3.0.0")
