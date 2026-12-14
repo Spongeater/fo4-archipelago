@@ -1,5 +1,6 @@
 #include "core/Messaging.h"
 
+#include "warn/GoalRisks.h"
 #include "warn/Kickouts.h"
 
 #include "core/GameInfo.h"
@@ -66,6 +67,7 @@ namespace core::Messaging
 				break;
 			case F4SEMsg::kPreLoadGame:
 				warn::Kickouts::OnPreLoad();
+				warn::GoalRisks::OnPreLoad();
 				detect::Registry::OnPreLoad();
 				deliver::Deliverer::Pause();
 				deathlink::OnPreLoad();
@@ -100,6 +102,7 @@ namespace core::Messaging
 				state::Unlocks::Revert();
 				REX::INFO("New game: checks, seed binding, received items and counters cleared");
 				warn::Kickouts::OnPreLoad();
+				warn::GoalRisks::OnPreLoad();
 				detect::Registry::OnGameLoaded();
 				net::Client::OnGameReady();
 				deathlink::OnGameReady();

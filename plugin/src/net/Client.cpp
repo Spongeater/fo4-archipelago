@@ -201,6 +201,7 @@ namespace net::Client
 					UpdateStripSet();
 					state::Unlocks::SetOption("companion_mode", m_companionMode);
 					state::Unlocks::SetOption("base_game_faction", m_faction);  // warn::Kickouts reads it, offline too
+					state::Unlocks::SetOption("goals", m_goals);  // warn::GoalRisks reads it, offline too
 					WarnMissingPacks();
 					ScoutSlots();
 					{
@@ -230,6 +231,12 @@ namespace net::Client
 				m_disguiseTraps = a_slotData.value("disguise_trap_names", true);
 				m_companionMode = a_slotData.value("companion_mode", std::string{ "soft" });
 				m_faction = a_slotData.value("base_game_faction", std::string{});
+				m_goals.clear();
+				if (a_slotData.contains("goals")) {
+					for (const auto& goal : a_slotData["goals"].get<std::vector<std::string>>()) {
+						m_goals += (m_goals.empty() ? "" : "|") + goal;
+					}
+				}
 				// Seeds from 1.0.0 have no content_packs: they are base game only.
 				m_packs = a_slotData.value("content_packs", std::vector<std::string>{ "base" });
 				m_packsWarned = false;
@@ -566,6 +573,7 @@ namespace net::Client
 			std::string                   m_companionMode{ "soft" };  // slot data "companion_mode", saved at verification
 			std::string                   m_faction;                  // slot data "base_game_faction", saved at verification
 			std::vector<std::string>      m_packs{ "base" };          // slot data "content_packs"
+			std::string                   m_goals;                    // slot data "goals", '|'-joined, saved at verification
 			bool                          m_packsWarned{ false };     // WarnMissingPacks ran for this connection
 			std::vector<std::string>      m_goalKeys;
 			std::string                   m_blockedSeed;

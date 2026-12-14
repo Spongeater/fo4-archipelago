@@ -1,0 +1,9 @@
+{
+  "_comment": "Things a player can do that may make a chosen goal impossible on this save, without a kick-out global. When the seed's goals include \"goal\", the quest reaches one of the stages, and the check \"unless_check\" has not been sent yet, the DLL shows the message once per loaded save. Nothing is undone. The quest's form must belong to the goal's content pack or the base game.",
+  "risks": [
+    { "key": "risk.acadia_brotherhood", "goal": "Far Harbor", "quest": "DLCCoast.esm:0x013F39", "edid": "DLC03Acadia_BoS", "stages": [500], "unless_check": "fh.close_to_home",
+      "message": "The Brotherhood of Steel has wiped out Acadia before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." },
+    { "key": "risk.acadia_institute", "goal": "Far Harbor", "quest": "DLCCoast.esm:0x013F3A", "edid": "DLC03Acadia_Institute", "stages": [500], "unless_check": "fh.close_to_home",
+      "message": "The Institute has taken Acadia's synths before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." }
+  ]
+}

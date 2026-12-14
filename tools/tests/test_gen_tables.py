@@ -434,5 +434,20 @@ class PacksTest(unittest.TestCase):
         self.assertNotIn("masters", py)
 
 
+class GoalRisksTest(unittest.TestCase):
+    RISK = {"key": "risk.x", "goal": "Far Harbor", "quest": "DLCCoast.esm:0x013F39", "edid": "Q", "stages": [500],
+            "unless_check": "fh.end", "message": "M"}
+
+    def test_render(self):
+        cpp = gt.render_goal_risks_cpp([self.RISK], PACKS, {"fh.end"})
+        self.assertIn('{ "risk.x", "Far Harbor", "DLCCoast.esm", 0x013F39, "Q", "500", "fh.end", "M" },', cpp)
+
+    def test_errors(self):
+        for bad in ({"goal": "Nope"}, {"unless_check": "no.such"}, {"stages": []},
+                    {"quest": "DLCNukaWorld.esm:0x000001"}):  # another DLC's quest
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                gt.render_goal_risks_cpp([{**self.RISK, **bad}], PACKS, {"fh.end"})
+
+
 if __name__ == "__main__":
     unittest.main()

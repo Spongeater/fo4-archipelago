@@ -13,6 +13,7 @@
 #include "detect/CounterReachedDetector.h"
 #include "detect/MarkerDiscoveredDetector.h"
 #include "detect/QuestStageDoneDetector.h"
+#include "warn/GoalRisks.h"
 #include "detect/StatThresholdDetector.h"
 #include "detect/WorkshopOwnedDetector.h"
 
@@ -81,13 +82,17 @@ namespace papyrus::Natives
 		// FO4AP.GetQuestStagesToWatch(): flat pairs (quest form ID, stage, ...) the DLL wants IsStageDone checked for.
 		std::vector<std::int32_t> GetQuestStagesToWatch(std::monostate)
 		{
-			return detect::QuestStageDoneDetector::PendingPairs();
+			auto pairs = detect::QuestStageDoneDetector::PendingPairs();
+			const auto risks = warn::GoalRisks::PendingPairs();  // goal-risk notices watch stages the same way
+			pairs.insert(pairs.end(), risks.begin(), risks.end());
+			return pairs;
 		}
 
 		// FO4AP.QuestStageDone(int aiQuestFormID, int aiStage): the shim saw IsStageDone turn true.
 		void QuestStageDone(std::monostate, std::int32_t a_questFormID, std::int32_t a_stage)
 		{
 			detect::QuestStageDoneDetector::ReportStageDone(static_cast<std::uint32_t>(a_questFormID), a_stage);
+			warn::GoalRisks::ReportStageDone(static_cast<std::uint32_t>(a_questFormID), a_stage);
 		}
 
 		// FO4AP.GetCountedQuests(): form IDs of the quests whose completions feed counters (radiant quests).
@@ -209,10 +214,11 @@ namespace papyrus::Natives
 			core::Settings::SetDebugMode(a_on);
 		}
 
-		// A notice to show in a message box now (a faction kick-out), or "" for none.
+		// A notice to show in a message box now (a faction kick-out or a goal risk), or "" for none.
 		std::string TakeNotice(std::monostate)
 		{
-			return warn::Kickouts::Check();
+			auto text = warn::Kickouts::Check();
+			return text.empty() ? warn::GoalRisks::TakeNotice() : text;
 		}
 
 		bool Bind(RE::BSScript::IVirtualMachine* a_vm)

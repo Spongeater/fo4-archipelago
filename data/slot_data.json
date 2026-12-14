@@ -12,8 +12,8 @@
     },
     "goals": {
       "type": "list[str]",
-      "dll": false,
-      "about": "the chosen goals, for trackers"
+      "dll": true,
+      "about": "the chosen goals (trackers; the DLL's goal-risk notices)"
     },
     "content_packs": {
       "type": "list[str]",
