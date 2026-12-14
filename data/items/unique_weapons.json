@@ -1,5 +1,5 @@
 {
-  "_comment": "Unique weapons as items: the shim builds each like the game does, from its leveled list (or weapon record) with its mod list (CustomItemQuest's ModsFormlist) and mods (the vendor scripts' AttachMod lines; Ashmaker's incendiary mod from The Big Dig). handler.name is the in-game name the copy gets. handler.ammo / ammo_count: rounds given with the weapon (100, user 8h); none for melee weapons, missile launchers, Fat Mans, the Junk Jet and Final Judgment (fusion cores).",
+  "_comment": "Unique weapons as items: the shim builds each like the game does, from its leveled list (or weapon record) with its mod list (CustomItemQuest's ModsFormlist) and mods (the vendor scripts' AttachMod lines; Ashmaker's incendiary mod from The Big Dig). handler.name is the in-game name the copy gets. handler.ammo / ammo_count: rounds given with the weapon (100, user 8h; Final Judgment 5 fusion cores); none for melee weapons, missile launchers, Fat Mans and the Junk Jet.",
   "category": "unique_weapon",
   "rows": [
     {
@@ -209,7 +209,10 @@
         "edid": "CustomItem_DoNotPlaceDirectly_BoSElderMaxonsGatling",
         "count": 1,
         "name": "Final Judgment",
-        "mod_list": "Fallout4.esm:0x225ABF"
+        "mod_list": "Fallout4.esm:0x225ABF",
+        "ammo": "Fallout4.esm:0x075FE4",
+        "ammo_edid": "AmmoFusionCore",
+        "ammo_count": 5
       },
       "dlc": "base"
     },

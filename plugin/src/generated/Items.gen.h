@@ -803,6 +803,7 @@ namespace generated
 		{ "weapon.deliverer", "Fallout4.esm", 0x01F276, 100 },
 		{ "weapon.eddies_peace", "Fallout4.esm", 0x09221C, 100 },
 		{ "weapon.experiment_18_a", "Fallout4.esm", 0x01DBB7, 100 },
+		{ "weapon.final_judgment", "Fallout4.esm", 0x075FE4, 5 },
 		{ "weapon.good_intentions", "Fallout4.esm", 0x0C1897, 100 },
 		{ "weapon.justice", "Fallout4.esm", 0x01F673, 100 },
 		{ "weapon.kelloggs_pistol", "Fallout4.esm", 0x09221C, 100 },
