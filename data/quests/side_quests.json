@@ -625,7 +625,18 @@
       },
       "exclusive_to": [],
       "dlc": "base",
-      "notes": "Dies when Unlikely Valentine (MQ104) is completed first (user)."
+      "notes": "Dies when Unlikely Valentine (MQ104) is completed first (user): the game leaves it unfinished, so MQ104's completion also sends it (8h bug list).",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_completed"
+          },
+          "game": {
+            "edid": "MQ104",
+            "form": "Fallout4.esm:0x01F25E"
+          }
+        }
+      ]
     },
     {
       "key": "sq.the_secret_of_cabot_house",
