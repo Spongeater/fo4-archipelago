@@ -441,7 +441,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.where_you_belong"
         ]
@@ -504,7 +504,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.where_you_belong"
         ]
@@ -579,7 +579,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.the_arrival",
           "after:mq.hunter_hunted"
@@ -655,7 +655,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.where_you_belong"
         ]
@@ -730,7 +730,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.data_recovery"
         ]
@@ -829,7 +829,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -838,7 +838,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1000) sends it too. Unverified in-game."
     },
     {
       "key": "fh.ablutions",
@@ -880,7 +880,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -889,7 +889,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1000) sends it too. Unverified in-game."
     },
     {
       "key": "fh.the_trial_of_brother_devin",
@@ -932,7 +932,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -941,7 +941,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1000) sends it too. Unverified in-game."
     },
     {
       "key": "fh.witch_hunt",
@@ -983,7 +983,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -992,7 +992,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1000) sends it too. Unverified in-game."
     },
     {
       "key": "fh.the_heretic",
@@ -1034,7 +1034,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -1043,7 +1043,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1000) sends it too. Unverified in-game."
     },
     {
       "key": "fh.brain_dead",
@@ -1086,7 +1086,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.where_you_belong",
           "after:mq.semper_invicta"
@@ -1187,7 +1187,7 @@
         ]
       },
       "logic": {
-        "region": "The Island",
+        "region": "Acadia",
         "requires": [
           "after:fh.where_you_belong",
           "after:mq.institutionalized"

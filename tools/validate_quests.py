@@ -189,7 +189,8 @@ def validate_row(row: dict, dump: list[DumpQuest]) -> RowResult:
     if game.get("form") and parse_form(game["form"]) != (q.plugin, q.local_id):
         res.status = "error"
         res.messages.append(f"form mismatch: list {game['form']}, game {q.form}")
-    if q.name and row["name"] and normalize_name(q.name) != normalize_name(row["name"]):  # alternatives have no name
+    # alternatives have no name; a part_of row is one stage of a listed quest and has a name of its own
+    if q.name and row["name"] and not row.get("part_of") and normalize_name(q.name) != normalize_name(row["name"]):
         res.messages.append(f"name differs: list '{row['name']}', game '{q.name}'")
     if not q.name:
         res.messages.append("record has no display name (hidden quest)")
@@ -310,10 +311,16 @@ def run(root: Path, write: bool) -> int:
     results = [validate_row(r, dump) for r in rows]
     by_key = {r.key: r for r in results}
 
-    # Two rows on one record is always a mistake.
+    # Two rows on one record is a mistake, unless the second says it is part_of the first (one stage of a
+    # quest that is a check too, like each of DiMA's memories in Best Left Forgotten).
+    part_of = {row["key"]: row["part_of"] for row in rows if row.get("part_of")}
+    for key, parent in part_of.items():
+        if parent not in by_key or not by_key[key].quest or by_key[parent].quest is None or by_key[parent].quest.form != by_key[key].quest.form:
+            by_key[key].status = "error"
+            by_key[key].messages.append(f"part_of {parent!r} is not a listed row on the same record")
     seen: dict[str, str] = {}
     for r in results:
-        if r.quest and r.key not in alt_keys:
+        if r.quest and r.key not in alt_keys and r.key not in part_of:
             if r.quest.form in seen:
                 r.status = "error"
                 r.messages.append(f"same record as {seen[r.quest.form]}")

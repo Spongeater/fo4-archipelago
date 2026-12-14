@@ -145,3 +145,25 @@ class TestNoFarHarborRadiantsWithoutTheDLC(Fallout4TestBase):
 
     def test_none(self):
         self.assertFalse([loc for loc in self.multiworld.get_locations(self.player) if loc.name.startswith("Far Harbor")])
+
+
+class TestFarHarborLocations(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"], "cleared_locations": "per_location"}
+
+    def test_location_types(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        for name in ("Acadia Discovered", "Dalton Farm Workshop", "Rayburn Point Cleared",
+                     "Islander's Almanac: Recipe Roundup", "Push Back the Fog (3 Far Harbor Workshops)",
+                     "DiMA's Memory 4 (0Z-7A4K)", "DiMA's Memory 5 (0Y-8K7D)"):
+            self.assertIn(name, names)
+
+
+class TestFarHarborLocationsFollowToggles(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"], "workshops": False, "location_discovery": False, "perk_magazines": False}
+
+    def test_toggled_off(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("Dalton Farm Workshop", names)
+        self.assertNotIn("Acadia Discovered", names)
+        self.assertNotIn("Islander's Almanac: Recipe Roundup", names)
+        self.assertIn("DiMA's Memory 1 (0V-9AX0)", names)  # part of the main quest: always on

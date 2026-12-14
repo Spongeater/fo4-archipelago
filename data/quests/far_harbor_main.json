@@ -17,7 +17,7 @@
         ]
       },
       "logic": {
-        "region": "Commonwealth",
+        "region": "The Island",
         "requires": [
           "after:mq.getting_a_clue"
         ]
@@ -87,7 +87,7 @@
         "kind": "quest_stage_done",
         "stages": [
           2000,
-          1500
+          1000
         ]
       },
       "logic": {
@@ -98,7 +98,7 @@
       },
       "exclusive_to": [],
       "dlc": "far_harbor",
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. 1500: the Nucleus was blown up and the memory objectives fail. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. 1000: the Nucleus was blown up and the memory objectives fail (wiki stage table). Unverified in-game."
     },
     {
       "key": "fh.the_way_life_should_be",
@@ -214,7 +214,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -340,7 +340,7 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              1500
+              1000
             ]
           },
           "game": {
@@ -367,7 +367,7 @@
         ]
       },
       "logic": {
-        "region": "Commonwealth",
+        "region": "The Island",
         "requires": [
           "after:fh.best_left_forgotten"
         ]
@@ -378,6 +378,261 @@
         "all"
       ],
       "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Far Harbor ending on every branch. 600 (the Nakanos are dead) counts too, so the goal cannot become impossible (decided 2026-12-14). Unverified in-game."
+    },
+    {
+      "key": "fh.dima_memory_1",
+      "name": "DiMA's Memory 1 (0V-9AX0)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "part_of": "fh.best_left_forgotten",
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          150
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Best Left Forgotten: memory 1 retrieved in the Nucleus terminal. Stage 150 assumed (the wiki lists stage 100 as starting it; the next memory's stages follow). Memories 4 and 5 are optional. The Nucleus nuked sends it. Unverified in-game."
+    },
+    {
+      "key": "fh.dima_memory_2",
+      "name": "DiMA's Memory 2 (0J-2NN8)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "part_of": "fh.best_left_forgotten",
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          250
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_1"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Best Left Forgotten: memory 2 retrieved in the Nucleus terminal. Stage 250 assumed (the wiki lists stage 200 as starting it; the next memory's stages follow). Memories 4 and 5 are optional. The Nucleus nuked sends it. Unverified in-game."
+    },
+    {
+      "key": "fh.dima_memory_3",
+      "name": "DiMA's Memory 3 (0H-3X0P)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "part_of": "fh.best_left_forgotten",
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          350
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_2"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Best Left Forgotten: memory 3 retrieved in the Nucleus terminal. Stage 350 assumed (the wiki lists stage 300 as starting it; the next memory's stages follow). Memories 4 and 5 are optional. The Nucleus nuked sends it. Unverified in-game."
+    },
+    {
+      "key": "fh.dima_memory_4",
+      "name": "DiMA's Memory 4 (0Z-7A4K)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "part_of": "fh.best_left_forgotten",
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          450
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_3"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Best Left Forgotten: memory 4 retrieved in the Nucleus terminal. Stage 450 assumed (the wiki lists stage 400 as starting it; the next memory's stages follow). Memories 4 and 5 are optional. The Nucleus nuked sends it. Unverified in-game."
+    },
+    {
+      "key": "fh.dima_memory_5",
+      "name": "DiMA's Memory 5 (0Y-8K7D)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "part_of": "fh.best_left_forgotten",
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          550
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_4"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Best Left Forgotten: memory 5 retrieved in the Nucleus terminal. Stage 550 assumed (the wiki lists stage 500 as starting it; the next memory's stages follow). Memories 4 and 5 are optional. The Nucleus nuked sends it. Unverified in-game."
     }
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "_comment": "Far Harbor achievements (phase 9d) that have a detectable condition. They fire when enough of the named checks have fired (rule checks_count), whether or not those checks are in the seed; only detections made with the mod count. Left out: Hooked and Just Add Saltwater (no stat to read), and the quest achievements (the quests are checks).",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.push_back_the_fog",
+      "name": "Push Back the Fog (3 Far Harbor Workshops)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "checks_count",
+        "count": 3,
+        "checks": [
+          "workshop.fh_longfellows_cabin",
+          "workshop.fh_dalton_farm",
+          "workshop.fh_national_park_visitors_center",
+          "workshop.fh_echo_lake_lumber"
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park",
+          "via:fh.blood_tide",
+          "after:fh.rite_of_passage"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "ach.new_england_vacationer",
+      "name": "New England Vacationer (Discover 20 Far Harbor Locations)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "checks_count",
+        "count": 20,
+        "checks": [
+          "location.fh_acadia",
+          "location.fh_aldersea_day_spa",
+          "location.fh_beaver_creek_lanes",
+          "location.fh_brineys_bait_and_tackle",
+          "location.fh_brookes_head_lighthouse",
+          "location.fh_children_of_atom_shrine",
+          "location.fh_cliffs_edge_hotel",
+          "location.fh_dalton_farm",
+          "location.fh_cranberry_island_bog",
+          "location.fh_cranberry_island_docks",
+          "location.fh_cranberry_island_supply_shed",
+          "location.fh_eagles_cove_tannery",
+          "location.fh_echo_lake_lumber",
+          "location.fh_eden_meadows_cinemas",
+          "location.fh_far_harbor",
+          "location.fh_fringe_cove_docks",
+          "location.fh_glowing_grove",
+          "location.fh_haddock_cove",
+          "location.fh_harbor_grand_hotel",
+          "location.fh_horizon_flight_1207",
+          "location.fh_huntress_island",
+          "location.fh_kitteredge_pass",
+          "location.fh_longfellows_cabin",
+          "location.fh_ms_azalea",
+          "location.fh_national_park_campground",
+          "location.fh_national_park_hq",
+          "location.fh_national_park_visitors_center",
+          "location.fh_northwood_ridge_quarry",
+          "location.fh_oceanarium",
+          "location.fh_old_pond_house",
+          "location.fh_pine_crest_cavern",
+          "location.fh_radiant_crest_shrine",
+          "location.fh_rayburn_point",
+          "location.fh_rock_point_camp",
+          "location.fh_ruined_church",
+          "location.fh_ruined_radio_tower",
+          "location.fh_southwest_harbor",
+          "location.fh_the_nucleus",
+          "location.fh_vim_pop_factory",
+          "location.fh_waves_crest_orphanage",
+          "location.fh_wind_farm_maintenance",
+          "location.fh_zephyr_ridge_camp"
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home",
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "ach.the_islanders_almanac",
+      "name": "The Islander's Almanac (All 5 Issues)",
+      "kind": "location",
+      "game": {},
+      "rule": {
+        "kind": "checks_count",
+        "count": 5,
+        "checks": [
+          "magazine.islanders_almanac_01",
+          "magazine.islanders_almanac_02",
+          "magazine.islanders_almanac_03",
+          "magazine.islanders_almanac_04",
+          "magazine.islanders_almanac_05"
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:magazine.islanders_almanac_01",
+          "after:magazine.islanders_almanac_02",
+          "after:magazine.islanders_almanac_03",
+          "after:magazine.islanders_almanac_04",
+          "after:magazine.islanders_almanac_05"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

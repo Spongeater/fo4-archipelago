@@ -1,0 +1,447 @@
+{
+  "_comment": "Far Harbor locations cleared (phase 9d): every DLCCoast location record with LocTypeClearable; each has a marker in far_harbor_locations.json.",
+  "category": "location_cleared",
+  "rows": [
+    {
+      "key": "cleared.fh_aldersea_day_spa",
+      "name": "Aldersea Day Spa Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AlderseaDaySpaLocation",
+        "form": "DLCCoast.esm:0x016667",
+        "name": "Aldersea Day Spa"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_beaver_creek_lanes",
+      "name": "Beaver Creek Lanes Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03BeaverCreekLanesLocation",
+        "form": "DLCCoast.esm:0x00F042",
+        "name": "Beaver Creek Lanes"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_brookes_head_lighthouse",
+      "name": "Brooke's Head Lighthouse Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03BrookesHeadLighthouseLocation",
+        "form": "DLCCoast.esm:0x00ED4B",
+        "name": "Brooke's Head Lighthouse"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_eagles_cove_tannery",
+      "name": "Eagle's Cove Tannery Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03EaglesCoveTanneryLocation",
+        "form": "DLCCoast.esm:0x0140E0",
+        "name": "Eagles Cove Tannery"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_eden_meadows_cinemas",
+      "name": "Eden Meadows Cinemas Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03EdenMeadowsCinemasLocation",
+        "form": "DLCCoast.esm:0x004C7C",
+        "name": "Eden Meadows Cinemas"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_fringe_cove_docks",
+      "name": "Fringe Cove Docks Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FringeCoveDocksLocation",
+        "form": "DLCCoast.esm:0x011A83",
+        "name": "Fringe Cove Docks"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_haddock_cove",
+      "name": "Haddock Cove Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03HaddockCoveLocation",
+        "form": "DLCCoast.esm:0x0316B7",
+        "name": "Haddock Cove"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_harbor_grand_hotel",
+      "name": "Harbor Grand Hotel Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03HarborGrandHotelLocation",
+        "form": "DLCCoast.esm:0x0217D4",
+        "name": ""
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_horizon_flight_1207",
+      "name": "Horizon Flight 1207 Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03HorizonFlight1207Location",
+        "form": "DLCCoast.esm:0x00F044",
+        "name": "Horizon Flight 1207"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_kitteredge_pass",
+      "name": "Kitteredge Pass Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03KitteredgePassLocation",
+        "form": "DLCCoast.esm:0x0258E0",
+        "name": "Kitteredge Pass"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_ms_azalea",
+      "name": "MS Azalea Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MSAzaleaLocation",
+        "form": "DLCCoast.esm:0x00AF72",
+        "name": "MS Azalea"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_national_park_campground",
+      "name": "National Park Campground Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NationalParkCampgroundLocation",
+        "form": "DLCCoast.esm:0x0247BE",
+        "name": "National Park Campground"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_national_park_hq",
+      "name": "National Park HQ Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NationalParkHQLocation",
+        "form": "DLCCoast.esm:0x01049F",
+        "name": "National Park Headquarters"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_northwood_ridge_quarry",
+      "name": "Northwood Ridge Quarry Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NorthwoodRidgeQuarryLocation",
+        "form": "DLCCoast.esm:0x020648",
+        "name": "Northwood Ridge Quarry"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_pine_crest_cavern",
+      "name": "Pine Crest Cavern Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03PineCrestCavernLocation",
+        "form": "DLCCoast.esm:0x0258DF",
+        "name": "Pine Crest Cavern"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_rayburn_point",
+      "name": "Rayburn Point Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03RayburnPointLocation",
+        "form": "DLCCoast.esm:0x053FD5",
+        "name": "Rayburn Point"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_southwest_harbor",
+      "name": "Southwest Harbor Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03SouthwestHarborLocation",
+        "form": "DLCCoast.esm:0x0399C8",
+        "name": "Southwest Harbor"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_vim_pop_factory",
+      "name": "Vim! Pop Factory Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03VimPopFactoryLocation",
+        "form": "DLCCoast.esm:0x00F043",
+        "name": "Vim! Pop Factory"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_waves_crest_orphanage",
+      "name": "Waves Crest Orphanage Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03POI45Location",
+        "form": "DLCCoast.esm:0x0567BC",
+        "name": "Waves Crest Orphanage"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_wind_farm_maintenance",
+      "name": "Wind Farm Maintenance Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03WindFarmBuildingInteriorLocation",
+        "form": "DLCCoast.esm:0x040AF9",
+        "name": "Far Harbor Wind Farm"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "cleared.fh_zephyr_ridge_camp",
+      "name": "Zephyr Ridge Camp Cleared",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_ZephyrRidgeLocation",
+        "form": "DLCCoast.esm:0x054230",
+        "name": "Zephyr Ridge Camp"
+      },
+      "rule": {
+        "kind": "location_cleared"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

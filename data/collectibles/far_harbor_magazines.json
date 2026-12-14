@@ -1,0 +1,111 @@
+{
+  "_comment": "The five Islander's Almanac issues (phase 9d). Issue titles and places from the wiki (Category:Islander's Almanac), matched to forms 01-05 in issue order. Pickup checks only; the items come in 9e.",
+  "category": "perk_magazine",
+  "rows": [
+    {
+      "key": "magazine.islanders_almanac_01",
+      "name": "Islander's Almanac: Pincer Dodge",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_PerkMagIslandersAlmanac01",
+        "form": "DLCCoast.esm:0x04EF8B",
+        "name": "Islander's Almanac"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_02",
+      "name": "Islander's Almanac: Precision Hunting",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_PerkMagIslandersAlmanac02",
+        "form": "DLCCoast.esm:0x04EF8D",
+        "name": "Islander's Almanac"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_03",
+      "name": "Islander's Almanac: Far Harbor Sightseer's Guide",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_PerkMagIslandersAlmanac03",
+        "form": "DLCCoast.esm:0x04EF8F",
+        "name": "Islander's Almanac"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_04",
+      "name": "Islander's Almanac: Children of Atom Expose",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_PerkMagIslandersAlmanac04",
+        "form": "DLCCoast.esm:0x04EF92",
+        "name": "Islander's Almanac"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Acadia",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_05",
+      "name": "Islander's Almanac: Recipe Roundup",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_PerkMagIslandersAlmanac05",
+        "form": "DLCCoast.esm:0x04EF94",
+        "name": "Islander's Almanac"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

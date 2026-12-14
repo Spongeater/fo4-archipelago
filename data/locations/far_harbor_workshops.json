@@ -1,0 +1,94 @@
+{
+  "_comment": "Far Harbor workshops (phase 9d): the four settlements. The five DLC03VRWorkshopRef0N workbenches are DiMA's memory simulations, not settlements.",
+  "category": "workshop",
+  "rows": [
+    {
+      "key": "workshop.fh_longfellows_cabin",
+      "name": "Longfellow's Cabin Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03LongfellowsCabinWorkshopRef",
+        "form": "DLCCoast.esm:0x02064C",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ],
+        "notes": "wiki (fallout.wiki, Push Back the Fog): Unlocked by following Old Longfellow to Acadia (Walk in the Park)."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "workshop.fh_dalton_farm",
+      "name": "Dalton Farm Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03DaltonFarmWorkshopRef",
+        "form": "DLCCoast.esm:0x038EA8",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "via:fh.blood_tide"
+        ],
+        "notes": "wiki (fallout.wiki, Push Back the Fog): Unlocked during Blood Tide (kill the Fog Crawler at Dalton Farm)."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "workshop.fh_national_park_visitors_center",
+      "name": "National Park Visitor's Center Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NationalParkVisitorsCenterWorkshopRef",
+        "form": "DLCCoast.esm:0x00AB20",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.rite_of_passage"
+        ],
+        "notes": "wiki (fallout.wiki, Push Back the Fog): Unlocked by talking to Uncle Ken during The Changing Tide."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "workshop.fh_echo_lake_lumber",
+      "name": "Echo Lake Lumber Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03EchoLakeLumberWorkshopRef",
+        "form": "DLCCoast.esm:0x01C6AA",
+        "name": ""
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "via:fh.turn_back_the_fog"
+        ],
+        "notes": "wiki (fallout.wiki, Push Back the Fog): Unlocked by finishing Turn Back the Fog."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

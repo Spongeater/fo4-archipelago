@@ -2,6 +2,7 @@
 
 #include "detect/ItemNamedDetector.h"
 #include "detect/CheckSentDetector.h"
+#include "detect/ChecksCountDetector.h"
 #include "detect/CompanionActiveDetector.h"
 #include "detect/ActorKilledDetector.h"
 #include "detect/CounterReachedDetector.h"
@@ -46,6 +47,7 @@ namespace detect
 		list.push_back(std::make_unique<CompanionActiveDetector>(a_emit));
 		list.push_back(std::make_unique<ItemNamedDetector>(a_emit));
 		list.push_back(std::make_unique<CheckSentDetector>(a_emit));
+		list.push_back(std::make_unique<ChecksCountDetector>(a_emit));
 		return list;
 	}
 }

@@ -115,6 +115,13 @@ class ValidateQuestsTest(unittest.TestCase):
         self.write_list([{**a, "alternatives": [bad]}, row("mq.b", "Out of Time", "MQ102")])
         self.assertEqual(vq.run(self.root, write=False), 1)  # stage 999 is not on MQ102
 
+    def test_part_of_may_share_its_parents_record(self):
+        part = {**row("mq.b", "Memory 1", "MQ102"), "part_of": "mq.a"}
+        self.write_list([row("mq.a", "Out of Time", "MQ102"), part])
+        self.assertEqual(vq.run(self.root, write=False), 0)  # a named stage of a listed quest: fine
+        self.write_list([row("mq.a", "War Never Changes", "MQ101"), part])
+        self.assertEqual(vq.run(self.root, write=False), 1)  # its parent is on another record
+
 
 if __name__ == "__main__":
     unittest.main()

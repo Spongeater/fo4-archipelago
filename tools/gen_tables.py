@@ -68,9 +68,9 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
               "location_cleared": None, "quest_stage_done": None,
               "counter_reached": "count", "perk_owned": None, "companion_active": None,
-              "item_named": None, "check_sent": None}
+              "item_named": None, "check_sent": None, "checks_count": "count"}
 # rule kinds that do not point at a game form
-NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached", "check_sent"}
+NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached", "check_sent", "checks_count"}
 # rule.unless_faction: the trigger does not fire while the seed's base_game_faction is one of these (a faction's
 # own checks are never killed when that faction is the goal). Only these detectors apply it.
 UNLESS_KINDS = {"quest_stage_done", "check_sent"}
@@ -173,6 +173,7 @@ def rule_text(row: dict) -> str:
     when their sum reaches rule.count). quest_stage_done: its stages joined by '|' (any one fires the row).
     counter_reached: the counter's key (the row fires when that counter reaches rule.count).
     check_sent: the key of the check whose sending fires this row (rule.check).
+    checks_count: the keys of rule.checks joined by '|' (the row fires once rule.count of them have fired).
     item_named: the in-game name of the item copy that fires it (a unique weapon's own name).
     Empty for other rule kinds."""
     rule = row["rule"]
@@ -180,6 +181,11 @@ def rule_text(row: dict) -> str:
         if not rule.get("check"):
             raise ValueError(f"{row['key']}: check_sent needs rule.check (a location key)")
         return rule["check"]
+    if rule["kind"] == "checks_count":
+        checks = rule.get("checks") or []
+        if not checks or not 0 < int(rule.get("count", 0)) <= len(checks):
+            raise ValueError(f"{row['key']}: checks_count needs rule.checks and 0 < rule.count <= len(checks)")
+        return "|".join(checks)
     if rule["kind"] == "item_named":
         if not rule.get("name"):
             raise ValueError(f"{row['key']}: item_named needs rule.name (the item's in-game name)")
@@ -223,6 +229,10 @@ def check_triggers(row: dict, keys: set[str]) -> None:
     for merged, _ in trigger_variants(row):
         if merged["rule"]["kind"] == "check_sent" and (merged["rule"].get("check") not in keys or merged["rule"]["check"] == row["key"]):
             raise ValueError(f"{row['key']}: check_sent names {merged['rule'].get('check')!r}, not another location key")
+        if merged["rule"]["kind"] == "checks_count":
+            bad = [k for k in merged["rule"].get("checks") or [] if k not in keys or k == row["key"]]
+            if bad:
+                raise ValueError(f"{row['key']}: checks_count names {bad}, not other location keys")
 
 
 AFTER_KINDS = {"marker_discovered", "workshop_owned"}  # detectors that apply rule.after (detect/QuestGate)
@@ -276,7 +286,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys; else empty
 		std::string_view unlessFaction;  // '|'-separated base_game_faction values that block this trigger; empty = none
 	}};
 

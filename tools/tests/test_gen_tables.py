@@ -120,6 +120,17 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('"quest_stage", "Fallout4.esm", 0x022A02, "MS11", 1300', lines[1])
         self.assertTrue(all(", 7, " in line for line in lines))
 
+    def test_checks_count(self):
+        r = row("ach.x", {"kind": "checks_count", "count": 2, "checks": ["ws.a", "ws.b", "ws.c"]}, form=None)
+        text = gt.render_cpp([r], {"locations": {"ach.x": 5}}, "")
+        self.assertIn('"checks_count", "", 0x000000, "MQ101", 2, "base", "", 0x000000, 0, "ws.a|ws.b|ws.c", "" },', text)
+        gt.check_triggers(r, {"ach.x", "ws.a", "ws.b", "ws.c"})
+        with self.assertRaises(ValueError):  # a named check that is not a location
+            gt.check_triggers(r, {"ach.x", "ws.a", "ws.b"})
+        for bad in ({"count": 4}, {"count": 0}, {"checks": []}):  # count must fit the list
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                gt.render_cpp([row("ach.x", {**r["rule"], **bad}, form=None)], {"locations": {"ach.x": 5}}, "")
+
     def test_check_sent_and_unless_faction(self):
         banished = row("mq.banished", {"kind": "quest_completed"})
         r = row("mq.synth", {"kind": "quest_completed"})

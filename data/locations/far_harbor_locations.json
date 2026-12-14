@@ -1,0 +1,892 @@
+{
+  "_comment": "Far Harbor map markers (phase 9d), from tools/dlc_research.py's marker list. Left out: 0x040DD5 (Far Harbor Ruins appears only after Far Harbor is destroyed); 0x049D0F (fake Nakano marker); 0x03FEE5 (travel marker to the island); 0x03FEE3 (travel marker to the Commonwealth); 0x04678C (Nucleus kick-out marker); 0x00AFE3 (named Far Harbor (Atom's Spring), a duplicate); 0x04855F (DiMA's Cache: a quest-only dig site).",
+  "category": "location",
+  "rows": [
+    {
+      "key": "location.fh_acadia",
+      "name": "Acadia Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaMapMarker",
+        "form": "DLCCoast.esm:0x006128",
+        "name": "Acadia"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "Acadia",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_aldersea_day_spa",
+      "name": "Aldersea Day Spa Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AlderseaDaySpaMapMarker",
+        "form": "DLCCoast.esm:0x01F97F",
+        "name": "Aldersea Day Spa"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_beaver_creek_lanes",
+      "name": "Beaver Creek Lanes Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x016E3A",
+        "name": "Beaver Creek Lanes"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_brineys_bait_and_tackle",
+      "name": "Briney's Bait and Tackle Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_BrineysBaitAndTackleMapMarker",
+        "form": "DLCCoast.esm:0x05689A",
+        "name": "Briney's Bait and Tackle"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_brookes_head_lighthouse",
+      "name": "Brooke's Head Lighthouse Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03BrookesHeadLighthouseMapMarker",
+        "form": "DLCCoast.esm:0x00ECE5",
+        "name": "Brooke's Head Lighthouse"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_children_of_atom_shrine",
+      "name": "Children of Atom Shrine Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x04F8E2",
+        "name": "Children of Atom Shrine"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_cliffs_edge_hotel",
+      "name": "Cliff's Edge Hotel Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "CliffsEdgeHotelMapMarker",
+        "form": "DLCCoast.esm:0x016E37",
+        "name": "Cliff's Edge Hotel"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_dalton_farm",
+      "name": "Dalton Farm Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03DaltonFarmMapMarkerRef",
+        "form": "DLCCoast.esm:0x038EB0",
+        "name": "Coastal Pier"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "The marker record is named 'Coastal Pier'; the place is Dalton Farm."
+    },
+    {
+      "key": "location.fh_cranberry_island_bog",
+      "name": "Cranberry Island Bog Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03POI04MapMarkerRef",
+        "form": "DLCCoast.esm:0x04FE1B",
+        "name": "Cranberry Island Bog"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_cranberry_island_docks",
+      "name": "Cranberry Island Docks Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x04F140",
+        "name": "Cranberry Island Docks"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_cranberry_island_supply_shed",
+      "name": "Cranberry Island Supply Shed Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x04FE1D",
+        "name": "Cranberry Island Supply Shed"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_eagles_cove_tannery",
+      "name": "Eagle's Cove Tannery Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x01536C",
+        "name": "Eagle's Cove Tannery"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_echo_lake_lumber",
+      "name": "Echo Lake Lumber Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03EchoLakeLumberMapMarker",
+        "form": "DLCCoast.esm:0x01FC9A",
+        "name": "Echo Lake Lumber"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_eden_meadows_cinemas",
+      "name": "Eden Meadows Cinemas Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "EdenMeadowsCinemasMapMarkerRef",
+        "form": "DLCCoast.esm:0x0049FB",
+        "name": "Eden Meadows Cinemas"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_far_harbor",
+      "name": "Far Harbor Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "FarHarborMapMarkerREF",
+        "form": "DLCCoast.esm:0x005C7A",
+        "name": "Far Harbor"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_fringe_cove_docks",
+      "name": "Fringe Cove Docks Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x011A81",
+        "name": "Fringe Cove Docks"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_glowing_grove",
+      "name": "Glowing Grove Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03POI38MapMarkerRef",
+        "form": "DLCCoast.esm:0x05691B",
+        "name": "Glowing Grove"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_haddock_cove",
+      "name": "Haddock Cove Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x01FD17",
+        "name": "Haddock Cove"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_harbor_grand_hotel",
+      "name": "Harbor Grand Hotel Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03HarborGrandHotelMapMarker",
+        "form": "DLCCoast.esm:0x02F40D",
+        "name": "Harbor Grand Hotel"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_horizon_flight_1207",
+      "name": "Horizon Flight 1207 Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x016E34",
+        "name": "Horizon Flight 1207"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_huntress_island",
+      "name": "Huntress Island Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "HuntressIslandMapMarkerRef",
+        "form": "DLCCoast.esm:0x0567C0",
+        "name": "Huntress Island"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_kitteredge_pass",
+      "name": "Kitteredge Pass Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x0258E3",
+        "name": "Kitteredge Pass"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_longfellows_cabin",
+      "name": "Longfellow's Cabin Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_LongfellowsCabinMapMarker",
+        "form": "DLCCoast.esm:0x04FD24",
+        "name": "Longfellow's Cabin"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_ms_azalea",
+      "name": "MS Azalea Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x0347D1",
+        "name": "MS Azalea"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_nakano_residence",
+      "name": "Nakano Residence Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NakanoResidenceMapMarkerREF",
+        "form": "DLCCoast.esm:0x0034F6",
+        "name": "Nakano Residence"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:mq.getting_a_clue"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_national_park_campground",
+      "name": "National Park Campground Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03NationalParkCampgroundMapMarker",
+        "form": "DLCCoast.esm:0x0247BF",
+        "name": "National Park Campground"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_national_park_hq",
+      "name": "National Park HQ Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "NationalParkHQMapMarker",
+        "form": "DLCCoast.esm:0x01046E",
+        "name": "National Park HQ"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_national_park_visitors_center",
+      "name": "National Park Visitor's Center Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x009351",
+        "name": "National Park Visitor's Center"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_northwood_ridge_quarry",
+      "name": "Northwood Ridge Quarry Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x024F71",
+        "name": "Northwood Ridge Quarry"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_oceanarium",
+      "name": "Oceanarium Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "OceanariumMapMarkerRef",
+        "form": "DLCCoast.esm:0x04FFA6",
+        "name": "Oceanarium"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_old_pond_house",
+      "name": "Old Pond House Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "OldPondHouseMapMarkerRef",
+        "form": "DLCCoast.esm:0x04FFA8",
+        "name": "Old Pond House"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_pine_crest_cavern",
+      "name": "Pine Crest Cavern Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x0258E7",
+        "name": "Pine Crest Cavern"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_radiant_crest_shrine",
+      "name": "Radiant Crest Shrine Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03POI39MapMarkerRef",
+        "form": "DLCCoast.esm:0x056918",
+        "name": "Radiant Crest Shrine"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_rayburn_point",
+      "name": "Rayburn Point Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "RayburnPointMapMarkerRef",
+        "form": "DLCCoast.esm:0x04D6B8",
+        "name": "Rayburn Point"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_rock_point_camp",
+      "name": "Rock Point Camp Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x05422B",
+        "name": "Rock Point Camp"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_ruined_church",
+      "name": "Ruined Church Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03POIRuinedChurchMapMarkerRef",
+        "form": "DLCCoast.esm:0x05689F",
+        "name": "Ruined Church"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_ruined_radio_tower",
+      "name": "Ruined Radio Tower Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x05422A",
+        "name": "Ruined Radio Tower"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_southwest_harbor",
+      "name": "Southwest Harbor Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "SouthWestHarborMapMarkerRef",
+        "form": "DLCCoast.esm:0x0399CA",
+        "name": "Southwest Harbor"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_the_nucleus",
+      "name": "The Nucleus Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "TheNucleusMapMarker",
+        "form": "DLCCoast.esm:0x00448D",
+        "name": "The Nucleus"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_vim_pop_factory",
+      "name": "Vim! Pop Factory Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03VimPopHQMapMarker",
+        "form": "DLCCoast.esm:0x016E3D",
+        "name": "Vim! Pop Factory"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_waves_crest_orphanage",
+      "name": "Waves Crest Orphanage Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x0567BE",
+        "name": "Waves Crest Orphanage"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_wind_farm_maintenance",
+      "name": "Wind Farm Maintenance Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x02F40B",
+        "name": "Wind Farm Maintenance"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "location.fh_zephyr_ridge_camp",
+      "name": "Zephyr Ridge Camp Discovered",
+      "kind": "location",
+      "game": {
+        "form": "DLCCoast.esm:0x054254",
+        "name": "Zephyr Ridge Camp"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}
