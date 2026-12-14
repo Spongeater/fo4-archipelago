@@ -1,0 +1,8 @@
+{
+  "sources_sha256": "43cfedd79f66fdea07a81d3b29441c3cbc2affee6d17bcb8444155d505de0a1b",
+  "scripts": [
+    "FO4AP.pex",
+    "FO4AP_ShimQuestScript.pex",
+    "FollowersScript.pex"
+  ]
+}

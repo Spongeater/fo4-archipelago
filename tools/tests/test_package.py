@@ -101,6 +101,31 @@ class ChecksTest(unittest.TestCase):
         self.assertEqual(pk.read_version(ROOT), pk.apworld_version(ROOT), "xmake.lua and archipelago.json versions differ")
         self.assertRegex(pk.data_hash(ROOT), r"^[0-9a-f]{12}$")
 
+    def test_tag_version(self):
+        self.assertEqual(pk.tag_version("v1.0.0"), "1.0.0")
+        self.assertEqual(pk.tag_version("1.0.0-beta1"), "1.0.0-beta1")
+
+    def test_committed_pex(self):
+        # Publish after a compile, then restore on a machine without the compiler (the release workflow).
+        with tempfile.TemporaryDirectory() as tmp:
+            src, out, committed, ci = (Path(tmp, n) for n in ("psc", "out", "committed", "ci"))
+            src.mkdir()
+            out.mkdir()
+            (src / "A.psc").write_bytes(b"Scriptname A\r\n")
+            self.assertFalse(pk.papyrus.publish(src, out, committed))  # A.pex not compiled yet
+            (out / "A.pex").write_text("compiled")
+            self.assertTrue(pk.papyrus.publish(src, out, committed))
+            self.assertEqual(pk.papyrus.committed_is_current(src, committed), [])
+            (src / "A.psc").write_bytes(b"Scriptname A\n")  # line endings alone do not count as a change
+            self.assertEqual(pk.papyrus.restore(src, ci, committed), [])
+            self.assertEqual((ci / "A.pex").read_text(), "compiled")
+            (src / "A.psc").write_bytes(b"Scriptname A\nEvent OnInit()\n")
+            self.assertTrue(pk.papyrus.committed_is_current(src, committed))
+            (src / "A.psc").write_bytes(b"Scriptname A\n")
+            (src / "B.psc").write_text("Scriptname B")  # a new script nobody compiled
+            self.assertTrue(pk.papyrus.restore(src, Path(tmp, "ci2"), committed))
+            self.assertFalse(Path(tmp, "ci2").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

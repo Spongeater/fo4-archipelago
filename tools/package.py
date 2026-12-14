@@ -3,6 +3,8 @@
 Usage (from the repo root, after `xmake` has built the DLL and scripts):
     python tools/package.py          # refuses if anything is stale or not releasable
     python tools/package.py --dev    # same checks, but problems are warnings; files are marked -dev
+    python tools/package.py --version v1.0.0   # also refuse unless that is the version (the release workflow
+                                               # passes the git tag; a leading "v" is ignored)
 
 Refuses when:
 - generated files are stale (tools/gen_tables.py --check);
@@ -11,7 +13,9 @@ Refuses when:
 - FO4Archipelago.esp has a master other than Fallout4.esm, or a DLC ESP has other masters than Fallout4.esm, its
   DLC and FO4Archipelago.esp (tools/xedit/FO4AP_SplitDLC.pas moves DLC references into the DLC ESPs);
 - the git working tree has uncommitted changes (a release must match a commit);
-- the DLL version (xmake.lua) and the apworld version (archipelago.json) differ.
+- the DLL version (xmake.lua) and the apworld version (archipelago.json) differ, or differ from --version;
+- the committed .pex files (esp/scripts/compiled/, used by the release workflow, which cannot compile Papyrus)
+  were not compiled from the current .psc files (tools/papyrus.py).
 
 The zip is a FOMOD installer: Core/ has the layout of the game's Data folder and is always installed; each DLC ESP
 in DLC/ is installed only when its DLC is active (Mod Organizer 2 and Vortex do this by themselves). The file list mirrors
@@ -35,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from plugin_file import Plugin  # noqa: E402
+import papyrus  # noqa: E402
 
 AP = ROOT / "refs" / "archipelago"
 AP_PYTHON = AP / ".venv" / "Scripts" / "python.exe"
@@ -223,7 +228,12 @@ def fomod_config(dlc_esps: list[str]) -> str:
 """
 
 
-def run_checks(root: Path, problems: Problems) -> Path | None:
+def tag_version(tag: str) -> str:
+    """"v1.0.0" -> "1.0.0" (git tags carry a v, xmake.lua does not)."""
+    return tag[1:] if tag[:1] in ("v", "V") else tag
+
+
+def run_checks(root: Path, problems: Problems, expected_version: str | None = None) -> Path | None:
     if subprocess.run([sys.executable, str(root / "tools/gen_tables.py"), "--check"], cwd=root).returncode != 0:
         problems.add("generated files are stale: run tools/gen_tables.py (or xmake) and commit the result")
 
@@ -239,6 +249,8 @@ def run_checks(root: Path, problems: Problems) -> Path | None:
 
     for text in stale_scripts(root / "esp/scripts", root / "build/papyrus"):
         problems.add(f"Papyrus: {text} (run xmake with the Creation Kit compiler installed)")
+    for text in papyrus.committed_is_current(root / "esp/scripts", root / "esp/scripts/compiled"):
+        problems.add(f"Papyrus: {text} (run tools/papyrus.py with the compiler, then commit esp/scripts/compiled/)")
 
     for esp in sorted((root / "esp").glob("*.esp")):
         for text in esp_problems(esp.name, Plugin(esp).masters):
@@ -246,6 +258,9 @@ def run_checks(root: Path, problems: Problems) -> Path | None:
 
     if read_version(root) != apworld_version(root):
         problems.add(f"versions differ: xmake.lua {read_version(root)}, archipelago.json {apworld_version(root)}")
+    if expected_version is not None and tag_version(expected_version) != read_version(root):
+        problems.add(f"--version {expected_version} does not match xmake.lua's {read_version(root)}: "
+                     "bump set_version and archipelago.json's world_version, or tag the right version")
 
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout.strip()
     if dirty:
@@ -293,10 +308,11 @@ def write_yaml_template(out_dir: Path, root: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dev", action="store_true", help="warn instead of refusing; mark the files -dev")
+    parser.add_argument("--version", help="the version this release must be, e.g. the git tag v1.0.0")
     args = parser.parse_args()
 
     problems = Problems(args.dev)
-    dll = run_checks(ROOT, problems)
+    dll = run_checks(ROOT, problems, args.version)
     if problems.items and not args.dev:
         print(f"\nNot packaged: {len(problems.items)} problem(s). Fix them, or use --dev for a test build.")
         return 1
