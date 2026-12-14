@@ -240,8 +240,17 @@ Function SpawnUniques()
 		EndWhile
 		If item
 			item.Enable()
+			string name = item.GetDisplayName()
+			Form base = item.GetBaseObject() ; read before AddItem: the reference goes into the inventory
+			int before = player.GetItemCount(base)
 			player.AddItem(item, 1, true) ; silent: the DLL shows its own "Received" message
-			FO4AP.Log("Unique: built " + item.GetDisplayName())
+			int after = player.GetItemCount(base)
+			If after > before
+				FO4AP.Log("Unique: built " + name + " (" + after + " of its base weapon held)")
+			Else
+				; 8h: Good Intentions was reported missing although it was built; log so the next case shows why.
+				FO4AP.Log("Unique: built " + name + " but it is not in the inventory (held " + before + " -> " + after + ", base " + base + ")")
+			EndIf
 		Else
 			FO4AP.Log("Unique: could not place form " + u[i])
 		EndIf
