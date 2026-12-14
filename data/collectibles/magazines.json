@@ -92,7 +92,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:mq.road_to_freedom"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Railroad HQ."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -168,7 +171,10 @@
       },
       "logic": {
         "region": "The Institute",
-        "requires": []
+        "requires": [
+          "after:mq.the_molecular_level"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the Institute."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -469,7 +475,10 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "kelloggs_key"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Fort Hagen top floor; our ESP locks Fort Hagen (Kellogg's key)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -583,7 +592,11 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.fire_support",
+          "perk:Locksmith:2"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Cambridge Police Station, Expert-locked safe, available only after the Brotherhood reinforcements arrive (Fire Support)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -621,7 +634,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:sq.boston_after_dark"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Ticonderoga, available only after Boston After Dark."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1058,7 +1074,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.hunter_hunted"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Greenetech Genetics, closed until Hunter/Hunted."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1115,7 +1134,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:sq.the_secret_of_cabot_house"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Parsons State Insane Asylum, Lorenzo's quarters (The Secret of Cabot House)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1172,7 +1194,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:cq.long_road_ahead"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Med-Tek Research lowest floor, Prevent room (Long Road Ahead)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1305,7 +1330,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "via:mq.mass_fusion|via:mq.spoils_of_war"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Mass Fusion Building ninth floor, only accessible during Mass Fusion or Spoils of War."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1533,7 +1561,11 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "started:mq.getting_a_clue",
+          "kelloggs_key"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Fort Hagen Command Center, Kellogg's chamber."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -1913,7 +1945,11 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "started:mq.getting_a_clue",
+          "kelloggs_key"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Fort Hagen Command Center."
       },
       "exclusive_to": [],
       "dlc": "base"

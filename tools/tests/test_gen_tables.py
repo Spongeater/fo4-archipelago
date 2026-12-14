@@ -62,13 +62,17 @@ class GenTablesTest(unittest.TestCase):
 
     def test_logic_requires_checked(self):
         r = row("mq.a", {"kind": "quest_completed"})
-        ok = ["after:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "recruit:Piper", "any_companion", "no_level"]
+        ok = ["after:mq.b", "via:mq.b", "started:mq.b|kelloggs_key", "item:Caps", "companion:Piper", "recruit:Piper",
+              "any_companion", "no_level", "perk:Locksmith:3"]
+        names = {"Caps", "Companion: Piper", "Progressive Locksmith", "Progressive Hacker"}
         r["logic"] = {"region": "Commonwealth", "requires": ok}
-        gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
-        for bad in ("after:mq.zzz", "item:Nothing", "companion:Nobody", "wish", "maybe:x", "no_level|kelloggs_key"):
+        gt.check_requires(r, {"mq.a", "mq.b"}, names, {"Progressive Locksmith"})
+        for bad in ("after:mq.zzz", "via:mq.zzz", "item:Nothing", "companion:Nobody", "wish", "maybe:x",
+                    "no_level|kelloggs_key", "perk:Nothing:1", "perk:Locksmith", "perk:Locksmith:0",
+                    "perk:Hacker:1"):  # the last: Hacker is not a progression item here
             r["logic"]["requires"] = [bad]
             with self.assertRaises(ValueError, msg=bad):
-                gt.check_requires(r, {"mq.a", "mq.b"}, {"Caps", "Companion: Piper"})
+                gt.check_requires(r, {"mq.a", "mq.b"}, names, {"Progressive Locksmith"})
 
     def test_level_row_needs_no_form(self):
         text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")

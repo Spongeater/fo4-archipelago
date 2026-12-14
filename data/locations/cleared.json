@@ -35,7 +35,10 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "started:mq.call_to_arms"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the rocket control room and engine core are only accessible after starting Call to Arms. Strict: unknown whether clearing needs them."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -843,7 +846,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "started:mq.show_no_mercy"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the lower levels are blocked until Show No Mercy starts. Strict: unknown whether clearing needs them (in-game test could loosen it)."
       },
       "exclusive_to": [],
       "dlc": "base"

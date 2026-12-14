@@ -43,8 +43,10 @@
       "logic": {
         "region": "Goodneighbor",
         "requires": [
-          "companion:Curie"
-        ]
+          "companion:Curie",
+          "after:mq.dangerous_minds"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): needs Dangerous Minds completed."
       },
       "exclusive_to": [],
       "dlc": "base",
@@ -91,8 +93,10 @@
       "logic": {
         "region": "South Boston",
         "requires": [
-          "companion:Nick Valentine"
-        ]
+          "companion:Nick Valentine",
+          "after:mq.dangerous_minds"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): triggers after Dangerous Minds (and enough affinity)."
       },
       "exclusive_to": [],
       "dlc": "base",

@@ -524,7 +524,10 @@
       },
       "logic": {
         "region": "East Boston",
-        "requires": []
+        "requires": [
+          "after:misc.traffic_jam"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Traffic Jam."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -542,7 +545,10 @@
       },
       "logic": {
         "region": "Goodneighbor",
-        "requires": []
+        "requires": [
+          "after:sq.the_big_dig"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: The Big Dig."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -596,7 +602,10 @@
       },
       "logic": {
         "region": "Vault 81",
-        "requires": []
+        "requires": [
+          "after:sq.vault_81"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Vault 81."
       },
       "exclusive_to": [],
       "dlc": "base"

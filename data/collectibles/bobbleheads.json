@@ -16,7 +16,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "via:mq.mass_fusion|via:mq.spoils_of_war"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Mass Fusion Building, only accessible during Mass Fusion or Spoils of War."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -73,7 +76,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "started:sq.the_secret_of_cabot_house"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Parsons State Insane Asylum; The Secret of Cabot House must have started."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -187,7 +193,11 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "started:mq.getting_a_clue",
+          "kelloggs_key"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Fort Hagen Command Center; its elevator opens once Getting a Clue starts. Our ESP locks Fort Hagen (Kellogg's key)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -244,7 +254,10 @@
       },
       "logic": {
         "region": "Vault 81",
-        "requires": []
+        "requires": [
+          "started:sq.hole_in_the_wall"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Vault 81 part not accessible until Hole in the Wall starts."
       },
       "exclusive_to": [],
       "dlc": "base"

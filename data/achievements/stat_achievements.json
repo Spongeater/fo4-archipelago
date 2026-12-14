@@ -130,7 +130,10 @@
       },
       "logic": {
         "region": "Commonwealth",
-        "requires": []
+        "requires": [
+          "perk:Pickpocket:2"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): the grenade or mine only explodes with Pickpocket rank 2."
       },
       "exclusive_to": [],
       "dlc": "base",

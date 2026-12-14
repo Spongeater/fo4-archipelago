@@ -136,7 +136,7 @@
       "key": "perk.pickpocket",
       "name": "Progressive Pickpocket",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x04D88A",
@@ -461,7 +461,7 @@
       "key": "perk.local_leader",
       "name": "Progressive Local Leader",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x04D88D",
@@ -565,7 +565,7 @@
       "key": "perk.hacker",
       "name": "Progressive Hacker",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x052403",

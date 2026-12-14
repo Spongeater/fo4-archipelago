@@ -11,6 +11,10 @@ Requirement tokens:
     via:<key>        like after:, but only if the chosen faction can complete that row at all (exclusive_to /
                      other_factions). For "a|b" lists of each faction's own way in: "via:mq.spoils_of_war" never
                      holds in a Minutemen seed. (after: stays faction-blind: quest rows use it for ordering.)
+                     In a row this faction only has as an excluded other-faction check, via: acts like after:
+                     (AP still wants every location reachable).
+    perk:<Perk>:<n>  n copies of "Progressive <Perk>" (perk rank n), when this world has that item: locks
+                     (Locksmith 1/2/3 = Advanced/Expert/Master), terminals (Hacker), Local Leader, Pickpocket
     started:<key>    that location's requires hold (it can be started), whatever its level
     item:<name>      that item, when this world has it; otherwise the game hands it out as normal
     kelloggs_key     Kellogg's House Key, or 3 Progressive Locksmith (the third rank opens Master locks)
@@ -36,6 +40,7 @@ GLITCH_ITEM = "Glitched Logic"  # Universal Tracker collects it to show glitched
 KELLOGG_KEY = "Kellogg's House Key"
 LOCKSMITH = "Progressive Locksmith"
 LOCKSMITH_MASTER_RANK = 3
+PERK_PREFIX = "Progressive "
 COMPANION_PREFIX = "Companion: "
 RELAY_COMPONENTS = ("Relay Dish Component", "Beam Emitter Component", "Control Console Component")
 BY_KEY = {loc["key"]: loc for loc in LOCATIONS}
@@ -91,6 +96,13 @@ class Logic:
         rules = [self.has(name) for name in names]
         return lambda state: all(rule(state) for rule in rules)
 
+    def perk_rank(self, perk: str, rank: int) -> Rule:
+        name = PERK_PREFIX + perk
+        if name not in self.pool:
+            return always  # Progressive Perks off: perks are taken the normal way
+        player = self.player
+        return lambda state: state.has(name, player, rank)  # state.has(name, player, count)
+
     def kellogg(self) -> Rule:
         if KELLOGG_KEY not in self.pool:
             return always  # the game gives out the key itself
@@ -116,7 +128,8 @@ class Logic:
         return lambda state: previous(state) and anchors(state)
 
     # --- requirements ----------------------------------------------------------------------------------------
-    def token(self, token: str) -> Rule:
+    def token(self, token: str, blind: bool = False) -> Rule:
+        """blind: the row is an excluded other-faction check here, so via: ignores the faction."""
         if token in PENDING_REQUIREMENTS:
             return always  # its item arrives later in phase 6h
         prefix, _, value = token.partition(":")
@@ -132,13 +145,16 @@ class Logic:
         if prefix == "after":
             return lambda state: self.full(value)(state)  # looked up late: rules may name later rows
         if prefix == "via":
-            if not faction_can_complete(BY_KEY[value], self.faction):
+            if not blind and not faction_can_complete(BY_KEY[value], self.faction):
                 return never
             return lambda state: self.full(value)(state)
         if prefix == "started":
             return lambda state: self.requires(value)(state)
         if prefix == "item":
             return self.has(value)
+        if prefix == "perk":
+            perk, _, rank = value.rpartition(":")
+            return self.perk_rank(perk, int(rank))
         if prefix == "companion":
             return self.has(COMPANION_PREFIX + value) if self.hard else always
         if prefix == "recruit":
@@ -149,22 +165,24 @@ class Logic:
             return lambda state: item(state) or state.has(GLITCH_ITEM, player)
         raise ValueError(f"unknown requirement {token!r}")
 
-    def entry(self, entry: str) -> Rule:
+    def entry(self, entry: str, blind: bool = False) -> Rule:
         """One requires entry: "a|b|c" holds if any alternative does."""
-        rules = [self.token(t) for t in entry.split("|")]
+        rules = [self.token(t, blind) for t in entry.split("|")]
         if len(rules) == 1:
             return rules[0]
         return lambda state: any(rule(state) for rule in rules)
 
-    def all_of(self, entries: list[str]) -> Rule:
-        rules = [self.entry(e) for e in entries]
+    def all_of(self, entries: list[str], blind: bool = False) -> Rule:
+        rules = [self.entry(e, blind) for e in entries]
         if not rules:
             return always
         return lambda state: all(rule(state) for rule in rules)
 
     def requires(self, key: str) -> Rule:
         if key not in self._requires:  # memoised: each row's rule is built once
-            self._requires[key] = self.all_of(BY_KEY[key]["requires"])
+            loc = BY_KEY[key]
+            blind = self.faction is not None and bool(loc["exclusive_to"]) and self.faction not in loc["exclusive_to"]
+            self._requires[key] = self.all_of(loc["requires"], blind)
         return self._requires[key]
 
     def full(self, key: str) -> Rule:

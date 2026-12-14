@@ -248,3 +248,63 @@ class TestWikiGatesPerFaction(LogicTestBase):
         self.world_setup()
         names = {loc.name for loc in self.multiworld.get_locations(self.player)}
         self.assertIn("Waypoint Echo Discovered", names)
+
+
+class TestPerkGates(LogicTestBase):
+    """perk:<Perk>:<rank> gates (locks, terminals, Pickpocket) from the wiki."""
+
+    def test_master_lock_needs_three_locksmith(self):
+        self.collect_all_but([LOCKSMITH])
+        self.assertFalse(self.reach("Cryolator"))  # Vault 111 display case, Master lock
+        self.collect(self.get_items_by_name(LOCKSMITH)[:2])
+        self.assertFalse(self.reach("Cryolator"))
+        self.collect(self.get_items_by_name(LOCKSMITH)[2:3])
+        self.assertTrue(self.reach("Cryolator"))
+
+    def test_advanced_lock_or_terminal(self):
+        self.collect_all_but([LOCKSMITH, "Progressive Hacker"])
+        self.assertFalse(self.reach("Grognak's Axe"))
+        self.collect(self.get_items_by_name("Progressive Hacker")[:1])  # the Advanced terminal opens the case too
+        self.assertTrue(self.reach("Grognak's Axe"))
+
+    def test_pickpocket_rank_two(self):
+        name = next(loc["name"] for loc in LOCATIONS if loc["key"] == "ach.pranksters_return")
+        self.collect_all_but(["Progressive Pickpocket"])
+        self.collect(self.get_items_by_name("Progressive Pickpocket")[:1])
+        self.assertFalse(self.reach(name))
+        self.collect(self.get_items_by_name("Progressive Pickpocket")[1:2])
+        self.assertTrue(self.reach(name))
+
+    def test_perk_items_gated_on_are_progression(self):
+        from BaseClasses import ItemClassification
+        for perk in ("Locksmith", "Hacker", "Local Leader", "Pickpocket"):
+            item = self.world.create_item(f"Progressive {perk}")
+            self.assertTrue(item.classification & ItemClassification.progression, perk)
+
+
+class TestPerkGatesWithoutPerkItems(LogicTestBase):
+    options = {"progressive_perks": False}
+
+    def test_lock_gate_is_open(self):
+        self.collect_all_but([])  # no Locksmith items exist: the player takes the perk the normal way
+        self.assertTrue(self.reach("Cryolator"))
+
+
+class TestOtherFactionWeaponStaysReachable(LogicTestBase):
+    """An excluded other-faction row with via: gates is still reachable (via: acts like after: there)."""
+    options = {"base_game_faction": "brotherhood", "other_faction_quests": True}
+
+    def test_final_judgment(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Final Judgment", names)  # Institute/Railroad/Minutemen weapon, excluded here
+        self.collect_all_but([])
+        self.assertTrue(self.reach("Final Judgment"))
+
+
+class TestWikiQuestOrder(LogicTestBase):
+    options = {"base_game_faction": "institute"}
+
+    def test_plugging_a_leak_after_mankind_redefined(self):
+        from ..rules import BY_KEY
+        self.assertEqual(BY_KEY["sq.plugging_a_leak"]["requires"], ["after:mq.mankind_redefined"])
+        self.assertIn("after:sq.emogene_takes_a_lover", BY_KEY["sq.the_secret_of_cabot_house"]["requires"])

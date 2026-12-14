@@ -98,7 +98,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:sq.last_voyage_of_the_u_s_s_constitution"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): rewarded by Ironsides during Last Voyage of the U.S.S. Constitution (siding with him)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -118,7 +121,10 @@
       },
       "logic": {
         "region": "Sanctuary Hills",
-        "requires": []
+        "requires": [
+          "perk:Locksmith:3"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Vault 111 overseer's room, display case behind a Master lock."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -138,7 +144,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "after:mq.blind_betrayal"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Proctor Teagan after reaching the rank of Paladin, which Blind Betrayal grants."
       },
       "exclusive_to": [
         "brotherhood"
@@ -165,7 +174,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:mq.tradecraft"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): rewarded by Deacon during Tradecraft."
       },
       "exclusive_to": [
         "railroad"
@@ -192,7 +204,10 @@
       },
       "logic": {
         "region": "South Boston",
-        "requires": []
+        "requires": [
+          "after:cq.long_time_coming"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): dropped by Eddie Winter (Long Time Coming)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -212,7 +227,10 @@
       },
       "logic": {
         "region": "The Institute",
-        "requires": []
+        "requires": [
+          "after:mq.institutionalized"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by the Synth Requisition Officer in the Institute."
       },
       "exclusive_to": [
         "institute"
@@ -239,7 +257,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "via:mq.airship_down|via:mq.precipice_of_war|via:mq.rockets_red_glare"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): looted from Elder Maxson, killed during Airship Down, Precipice of War or Rockets' Red Glare."
       },
       "exclusive_to": [
         "institute",
@@ -266,7 +287,10 @@
       },
       "logic": {
         "region": "North Commonwealth",
-        "requires": []
+        "requires": [
+          "after:sq.order_up"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Trudy only after Order Up is resolved without her dying."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -306,7 +330,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "perk:Locksmith:1|perk:Hacker:1"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Hubris Comics display case: Advanced lock, or an Advanced terminal."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -326,7 +353,10 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "started:mq.call_to_arms"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): ArcJet Systems rocket control room, only accessible after starting Call to Arms (the Manta Man random encounter is not logic)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -366,7 +396,10 @@
       },
       "logic": {
         "region": "Western Commonwealth",
-        "requires": []
+        "requires": [
+          "after:mq.reunions"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): on Kellogg, killed in Fort Hagen during Reunions."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -486,7 +519,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:sq.pickmans_gift|perk:Locksmith:3"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): Master-locked wall safe; Pickman hands over its key (Pickman's Gift)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -506,7 +542,10 @@
       },
       "logic": {
         "region": "South Boston",
-        "requires": []
+        "requires": [
+          "perk:Locksmith:3"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): University Credit Union: Novice terminal, then a Master-locked safe with the button."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -526,7 +565,10 @@
       },
       "logic": {
         "region": "Commonwealth",
-        "requires": []
+        "requires": [
+          "perk:Local Leader:2"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Smiling Larry once recruited to a weapons emporium (needs a level 3 weapons store, Local Leader 2, and 30 linked settlers)."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -546,7 +588,10 @@
       },
       "logic": {
         "region": "Cambridge",
-        "requires": []
+        "requires": [
+          "after:mq.call_to_arms"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): reward from Paladin Danse for Call to Arms."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -586,7 +631,10 @@
       },
       "logic": {
         "region": "Boston Airport",
-        "requires": []
+        "requires": [
+          "after:mq.a_new_dawn"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Proctor Teagan after A New Dawn."
       },
       "exclusive_to": [
         "brotherhood"
@@ -613,7 +661,10 @@
       },
       "logic": {
         "region": "Goodneighbor",
-        "requires": []
+        "requires": [
+          "after:sq.the_silver_shroud"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): rewarded by Kent Connolly during The Silver Shroud."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -673,7 +724,10 @@
       },
       "logic": {
         "region": "South Boston",
-        "requires": []
+        "requires": [
+          "after:mq.old_guns"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Ronnie Shaw after Old Guns."
       },
       "exclusive_to": [
         "minutemen"
@@ -700,7 +754,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:mq.road_to_freedom"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): sold by Tinker Tom in Railroad HQ (reached in Road to Freedom)."
       },
       "exclusive_to": [
         "railroad"
@@ -774,7 +831,10 @@
       },
       "logic": {
         "region": "The Institute",
-        "requires": []
+        "requires": [
+          "after:mq.nuclear_family"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): after three unmarked quests for Shaun once the main quest ends (Institute ending)."
       },
       "exclusive_to": [
         "institute"

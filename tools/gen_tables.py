@@ -71,7 +71,7 @@ REGIONS_FILE = Path("data/regions/regions.tsv")  # region names and levels (hand
 LEVELS_FILE = Path("data/logic/levels.json")      # level anchors: items the "Reached Level N" chain waits for
 # logic.requires entries: comma-free tokens, "a|b" = a or b. Prefixed tokens take a key or a name after the colon.
 REQUIRE_WORDS = {"kelloggs_key", "any_companion", "no_level", "relay_components"}
-REQUIRE_PREFIXES = {"after", "via", "started", "item", "companion", "recruit"}
+REQUIRE_PREFIXES = {"after", "via", "started", "item", "companion", "recruit", "perk"}
 # Requirements accepted before their items exist; met automatically until then. Empty: every item exists.
 PENDING_REQUIREMENTS: set[str] = set()
 
@@ -567,7 +567,8 @@ def read_levels(root: Path) -> dict[int, list[str]]:
     return {int(level): list(tokens) for level, tokens in doc["anchors"].items()}
 
 
-def check_requires(row: dict, keys: set[str], item_names: set[str]) -> None:
+def check_requires(row: dict, keys: set[str], item_names: set[str], progression_names: set[str] = frozenset()) -> None:
+    """progression_names: items classed progression (a perk: gate must name one, or fill would ignore it)."""
     for entry in row["logic"].get("requires", []):
         alternatives = entry.split("|")
         if "no_level" in alternatives and len(alternatives) > 1:
@@ -584,6 +585,12 @@ def check_requires(row: dict, keys: set[str], item_names: set[str]) -> None:
                 raise ValueError(f"{row['key']}: {token!r} names no location key")
             if prefix == "item" and value not in item_names and token not in PENDING_REQUIREMENTS:
                 raise ValueError(f"{row['key']}: {token!r} names no item")
+            if prefix == "perk":  # perk:<Perk>:<rank>, e.g. perk:Locksmith:3
+                perk, _, rank = value.rpartition(":")
+                if f"Progressive {perk}" not in item_names or not rank.isdigit() or int(rank) < 1:
+                    raise ValueError(f"{row['key']}: {token!r} needs perk:<Perk>:<rank> with a Progressive <Perk> item")
+                if f"Progressive {perk}" not in progression_names:
+                    raise ValueError(f"{row['key']}: {token!r}: Progressive {perk} must be classification progression")
             if prefix in ("companion", "recruit") and f"Companion: {value}" not in item_names:
                 raise ValueError(f"{row['key']}: {token!r} names no companion item")
 
@@ -823,9 +830,10 @@ def render_all(root: Path) -> dict[Path, str]:
         check_link(r, by_key)
     regions, levels = read_regions(root), read_levels(root)
     item_names = {r["name"] for r in items}
+    progression_names = {r["name"] for r in items if r.get("classification") == "progression"}
     for r in locations:
         if r.get("logic"):
-            check_requires(r, set(by_key), item_names)
+            check_requires(r, set(by_key), item_names, progression_names)
             level_gate(r, regions)
     for level, tokens in levels.items():
         check_requires({"key": f"{LEVELS_FILE} level {level}", "logic": {"requires": tokens}}, set(by_key), item_names)

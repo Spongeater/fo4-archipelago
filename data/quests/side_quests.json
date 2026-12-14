@@ -72,7 +72,10 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:sq.hole_in_the_wall"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Hole in the Wall."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -111,7 +114,10 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:sq.special_delivery"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Special Delivery."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -129,7 +135,10 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:sq.vault_81"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Vault 81."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -168,7 +177,10 @@
       },
       "logic": {
         "region": "Goodneighbor",
-        "requires": []
+        "requires": [
+          "after:sq.vault_81"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Vault 81."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -449,7 +461,10 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:sq.vault_81"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Vault 81."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -585,7 +600,10 @@
       },
       "logic": {
         "region": "Diamond City",
-        "requires": []
+        "requires": [
+          "after:sq.diamond_city_blues"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Diamond City Blues."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -622,7 +640,10 @@
       },
       "logic": {
         "region": "Boston",
-        "requires": []
+        "requires": [
+          "after:sq.emogene_takes_a_lover"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Emogene Takes a Lover."
       },
       "exclusive_to": [],
       "dlc": "base"
@@ -970,8 +991,10 @@
       "logic": {
         "region": "East Boston",
         "requires": [
-          "after:mq.the_molecular_level"
-        ]
+          "after:mq.the_molecular_level",
+          "after:sq.boston_after_dark"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quests: Boston After Dark, The Molecular Level."
       },
       "exclusive_to": [
         "railroad"
@@ -997,8 +1020,10 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "after:mq.tradecraft"
-        ]
+          "after:mq.tradecraft",
+          "after:mq.underground_undercover|after:mq.banished_from_the_institute"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Underground Undercover or Banished from the Institute."
       },
       "exclusive_to": [
         "railroad"
@@ -1019,8 +1044,10 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "after:mq.tradecraft"
-        ]
+          "after:mq.tradecraft",
+          "after:sq.boston_after_dark"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: Boston After Dark."
       },
       "exclusive_to": [
         "railroad"
@@ -1073,8 +1100,10 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "after:mq.tradecraft"
-        ]
+          "after:mq.tradecraft",
+          "after:sq.butchers_bill_2"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quests: Boston After Dark, Butcher's Bill 2."
       },
       "exclusive_to": [
         "railroad"
@@ -1100,8 +1129,11 @@
       "logic": {
         "region": "Cambridge",
         "requires": [
-          "after:mq.tradecraft"
-        ]
+          "after:mq.tradecraft",
+          "after:sq.boston_after_dark",
+          "after:mq.the_molecular_level"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quests: Boston After Dark, The Molecular Level."
       },
       "exclusive_to": [
         "railroad"
@@ -1130,8 +1162,10 @@
       "logic": {
         "region": "Boston",
         "requires": [
-          "after:mq.tradecraft"
-        ]
+          "after:mq.tradecraft",
+          "after:mq.the_nuclear_option_railroad"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): previous quest: The Nuclear Option (Railroad)."
       },
       "exclusive_to": [
         "railroad"
@@ -1238,8 +1272,9 @@
       "logic": {
         "region": "The Institute",
         "requires": [
-          "after:mq.institutionalized"
-        ]
+          "after:mq.mankind_redefined"
+        ],
+        "notes": "wiki (fallout.wiki, 2026-12-13): obtaining this quest requires completing Mankind - Redefined (was: after Institutionalized, too early)."
       },
       "exclusive_to": [
         "institute"
