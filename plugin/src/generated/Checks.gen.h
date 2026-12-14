@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "1e399c5bba7f";
+	inline constexpr std::string_view kDataHash = "93f0dff627a1";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1303,6 +1303,14 @@ namespace generated
 		{ "radiant.railroad_08", "Railroad Radiant 8", 933, "counter_reached", "", 0x000000, "", 8, "base", "", 0x000000, 0, "radiant.railroad", "" },
 		{ "radiant.railroad_09", "Railroad Radiant 9", 934, "counter_reached", "", 0x000000, "", 9, "base", "", 0x000000, 0, "radiant.railroad", "" },
 		{ "radiant.railroad_10", "Railroad Radiant 10", 935, "counter_reached", "", 0x000000, "", 10, "base", "", 0x000000, 0, "radiant.railroad", "" },
+		{ "perk.action_boy.3", "Action Boy/Action Girl Rank 3", 300140, "perk_owned", "FO4Archipelago.esp", 0x00B0F0, "FO4AP_Slot_ActionBoy3", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.action_boy.3", "Action Boy/Action Girl Rank 3", 300140, "perk_owned", "FO4Archipelago.esp", 0x00B0F1, "FO4AP_Slot_ActionGirl3", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.critical_banker.4", "Critical Banker Rank 4", 300141, "perk_owned", "FO4Archipelago.esp", 0x00B0F2, "FO4AP_Slot_CriticalBanker4", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.lone_wanderer.4", "Lone Wanderer Rank 4", 300142, "perk_owned", "FO4Archipelago.esp", 0x00B0F3, "FO4AP_Slot_LoneWanderer4", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.strong_back.5", "Strong Back Rank 5", 300143, "perk_owned", "FO4Archipelago.esp", 0x00B0F4, "FO4AP_Slot_StrongBack5", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.rad_resistant.4", "Rad Resistant Rank 4", 300144, "perk_owned", "FO4Archipelago.esp", 0x00B0F5, "FO4AP_Slot_RadResistant4", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.scrapper.3", "Scrapper Rank 3", 300145, "perk_owned", "FO4Archipelago.esp", 0x00B0F6, "FO4AP_Slot_Scrapper3", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "perk.night_person.3", "Night Person Rank 3", 300146, "perk_owned", "FO4Archipelago.esp", 0x00B0F7, "FO4AP_Slot_NightPerson3", -1, "far_harbor", "", 0x000000, 0, "", "" },
 		{ "perk.iron_fist.1", "Iron Fist Rank 1", 948, "perk_owned", "FO4Archipelago.esp", 0x00B006, "FO4AP_Slot_IronFist1", -1, "base", "", 0x000000, 0, "", "" },
 		{ "perk.iron_fist.2", "Iron Fist Rank 2", 949, "perk_owned", "FO4Archipelago.esp", 0x00B007, "FO4AP_Slot_IronFist2", -1, "base", "", 0x000000, 0, "", "" },
 		{ "perk.iron_fist.3", "Iron Fist Rank 3", 950, "perk_owned", "FO4Archipelago.esp", 0x00B008, "FO4AP_Slot_IronFist3", -1, "base", "", 0x000000, 0, "", "" },

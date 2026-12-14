@@ -353,10 +353,10 @@ class GenTablesTest(unittest.TestCase):
 
         out = gt.with_copies([item], [rank(1), rank(2), rank(3, "far_harbor")])
         self.assertEqual(out[0]["copies"], {"base": 2, "far_harbor": 1})
-        slots = gt.render_perk_slots([rank(2), rank(1), rank(3)])
+        slots = gt.render_perk_slots([rank(2), rank(1), rank(3)], PACKS)
         # Sorted by rank; each slot names the next one, and the last wraps to rank 1 (the chart's ring).
-        self.assertIn(TAB.join(["00B001", "FO4AP_Slot_Gunslinger1", "Fallout4.esm", "04A001", "1", "Gunslinger01", "00B002", "3", "04A001"]), slots)
-        self.assertIn(TAB.join(["00B003", "FO4AP_Slot_Gunslinger3", "Fallout4.esm", "04A003", "3", "Gunslinger03", "00B001", "3", "04A001"]), slots)
+        self.assertIn(TAB.join(["00B001", "FO4AP_Slot_Gunslinger1", "Fallout4.esm", "04A001", "1", "Gunslinger01", "00B002", "3", "04A001", "FO4Archipelago.esp", "0"]), slots)
+        self.assertIn(TAB.join(["00B003", "FO4AP_Slot_Gunslinger3", "Fallout4.esm", "04A003", "3", "Gunslinger03", "00B001", "3", "04A001", "FO4Archipelago.esp", "0"]), slots)
         self.assertLess(slots.index("FO4AP_Slot_Gunslinger1"), slots.index("FO4AP_Slot_Gunslinger2"))
         table = gt.render_items_cpp([], REGISTRY, [rank(2), rank(1)])
         self.assertIn('{ "perk.gunslinger.1", "perk.gunslinger", 1, "Fallout4.esm", 0x04A001, "Gunslinger01", "", 0x000000, "base" },', table)
@@ -365,7 +365,24 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # a rank of an unknown perk
             gt.with_copies([item], [{**rank(1), "perk": "perk.none"}])
         with self.assertRaises(ValueError):  # placeholders live in our own ESP
-            gt.render_perk_slots([{**rank(1), "game": {"edid": "X", "form": "Fallout4.esm:0x00B001"}}])
+            gt.render_perk_slots([{**rank(1), "game": {"edid": "X", "form": "Fallout4.esm:0x00B001"}}], PACKS)
+
+    def test_dlc_ranks_get_a_chain_in_their_esp(self):
+        def rank(n, dlc="base"):
+            return {"key": f"perk.scrapper.{n}", "perk": "perk.scrapper", "rank": n, "dlc": dlc,
+                    "game": {"edid": f"FO4AP_Slot_Scrapper{n}", "form": f"FO4Archipelago.esp:0x00B09{n}"},
+                    "real": {"edid": f"Scrapper0{n}", "form": f"{'DLCCoast.esm' if dlc != 'base' else 'Fallout4.esm'}:0x0000{n}0"}}
+
+        slots = gt.render_perk_slots([rank(1), rank(2), rank(3, "far_harbor")], PACKS).splitlines()
+        fh = "FO4Archipelago - Far Harbor.esp"
+        # The base ring stays as it is without the DLC: rank 2 wraps to rank 1, two ranks.
+        self.assertIn(TAB.join(["00B092", "FO4AP_Slot_Scrapper2", "Fallout4.esm", "000020", "2", "Scrapper02", "00B091", "2", "000010", "FO4Archipelago.esp", "0"]), slots)
+        # The DLC ESP's chain: rank 2 now leads to the DLC rank, which wraps to rank 1; three ranks; only rank 3 is new.
+        self.assertIn(TAB.join(["00B092", "FO4AP_Slot_Scrapper2", "Fallout4.esm", "000020", "2", "Scrapper02", "00B093", "3", "000010", fh, "0"]), slots)
+        self.assertIn(TAB.join(["00B093", "FO4AP_Slot_Scrapper3", "DLCCoast.esm", "000030", "3", "Scrapper03", "00B091", "3", "000010", fh, "1"]), slots)
+        self.assertEqual(len(slots), 2 + 2 + 3)  # header, base ring, DLC chain
+        with self.assertRaises(ValueError):  # a DLC rank that does not continue the base ranks
+            gt.render_perk_slots([rank(1), {**rank(3, "far_harbor"), "rank": 4}], PACKS)
 
     def test_gendered_perk_has_two_chains(self):
         def rank(n):
@@ -375,9 +392,9 @@ class GenTablesTest(unittest.TestCase):
                     "real": {"edid": f"LadyKiller0{n}", "form": f"Fallout4.esm:0x019AA{n}",
                              "female": {"edid": f"BlackWidow0{n}", "form": f"Fallout4.esm:0x04A0D{n}"}}}
 
-        slots = gt.render_perk_slots([rank(1), rank(2)])
-        self.assertIn(TAB.join(["00B070", "FO4AP_Slot_LadyKiller1", "Fallout4.esm", "019AA1", "1", "LadyKiller01", "00B072", "2", "019AA1"]), slots)
-        self.assertIn(TAB.join(["00B073", "FO4AP_Slot_BlackWidow2", "Fallout4.esm", "04A0D2", "2", "BlackWidow02", "00B071", "2", "04A0D1"]), slots)
+        slots = gt.render_perk_slots([rank(1), rank(2)], PACKS)
+        self.assertIn(TAB.join(["00B070", "FO4AP_Slot_LadyKiller1", "Fallout4.esm", "019AA1", "1", "LadyKiller01", "00B072", "2", "019AA1", "FO4Archipelago.esp", "0"]), slots)
+        self.assertIn(TAB.join(["00B073", "FO4AP_Slot_BlackWidow2", "Fallout4.esm", "04A0D2", "2", "BlackWidow02", "00B071", "2", "04A0D1", "FO4Archipelago.esp", "0"]), slots)
         table = gt.render_items_cpp([], REGISTRY, [rank(1)])
         self.assertIn('"LadyKiller01", "Fallout4.esm", 0x04A0D1, "base" },', table)
 

@@ -223,3 +223,21 @@ class TestFarHarborReachableRailroad(FarHarborReachableBase):
 
 class TestFarHarborReachableMinutemen(FarHarborReachableBase):
     options = {**FarHarborReachableBase.options, "base_game_faction": "minutemen"}
+
+
+class TestFarHarborPerkRanks(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"]}
+
+    def test_extra_rank_slot_and_copy(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Strong Back Rank 5", names)
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        self.assertEqual(pool.count("Progressive Strong Back"), 5)  # 4 base ranks + Far Harbor's
+
+
+class TestNoFarHarborPerkRanksWithoutTheDLC(Fallout4TestBase):
+    def test_base_ranks_only(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("Strong Back Rank 5", names)
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        self.assertEqual(pool.count("Progressive Strong Back"), 4)

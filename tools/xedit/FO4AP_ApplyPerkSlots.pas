@@ -17,10 +17,18 @@
        DLL grants it.
   Taking a placeholder sends the slot's check (perk_owned); the real rank arrives with a Progressive item.
 
+  DLC ranks (phase 9g): lines whose target_esp is a DLC's ESP ("FO4Archipelago - Far Harbor.esp") describe the
+  whole chain of a perk that DLC extends. For new = 1 (the DLC's own ranks) the placeholder is still created in
+  FO4Archipelago.esp, but with Playable = False, so without the DLC nothing on the chart changes; the real rank
+  is hidden in the DLC ESP. For every line of such a chain the DLC ESP overrides the placeholder: Playable = True,
+  Next Perk and rank count of the longer chain. The DLC ESP must be loaded (ESL, masters Fallout4.esm, the DLC
+  and FO4Archipelago.esp). Copying a DLC rank may add the DLC as a master of FO4Archipelago.esp: run
+  FO4AP_SplitDLC afterwards as always, it removes unused masters.
+
   Running it again skips what is already there. A reserved form ID taken by a different record stops that slot.
 
   Use: FO4Edit, load all plugins including FO4Archipelago.esp, right-click anywhere > Apply Script >
-  FO4AP_ApplyPerkSlots, then save FO4Archipelago.esp and copy it to the repo's esp/ folder (xmake install
+  FO4AP_ApplyPerkSlots, then FO4AP_SplitDLC, then save FO4Archipelago.esp and the DLC ESPs and copy them to the repo's esp/ folder (xmake install
   copies the repo's ESP over the one in Data). Re-run FO4AP_ExportObjects afterwards so validate_forms.py
   sees the placeholders.
 }
@@ -60,21 +68,75 @@ begin
     Result := RecordByFormID(f, (MasterCount(f) shl 24) or localID, True);
 end;
 
-// The override of a record in FO4Archipelago.esp, copied from the winning copy if not there yet.
-function OverrideInEsp(rec: IInterface): IInterface;
+// The override of a record in plugin f, copied from the winning copy if not there yet. When rec itself is in f
+// (a placeholder of ours), rec is returned.
+function OverrideIn(f, rec: IInterface): IInterface;
 var
   win: IInterface;
   i: integer;
 begin
+  rec := MasterOrSelf(rec);
+  if SameText(GetFileName(GetFile(rec)), GetFileName(f)) then begin
+    Result := rec;
+    Exit;
+  end;
   for i := 0 to Pred(OverrideCount(rec)) do
-    if SameText(GetFileName(GetFile(OverrideByIndex(rec, i))), TargetPlugin) then begin
+    if SameText(GetFileName(GetFile(OverrideByIndex(rec, i))), GetFileName(f)) then begin
       Result := OverrideByIndex(rec, i);
       Exit;
     end;
   win := WinningOverride(rec);
-  AddMasterIfMissing(esp, GetFileName(GetFile(rec)));
-  AddMasterIfMissing(esp, GetFileName(GetFile(win)));
-  Result := wbCopyElementToFile(win, esp, False, True);
+  AddMasterIfMissing(f, GetFileName(GetFile(rec)));
+  AddMasterIfMissing(f, GetFileName(GetFile(win)));
+  Result := wbCopyElementToFile(win, f, False, True);
+end;
+
+function OverrideInEsp(rec: IInterface): IInterface;
+begin
+  Result := OverrideIn(esp, rec);
+end;
+
+// Next Perk and rank count of a slot (in whichever plugin slot belongs to).
+procedure LinkSlot(slot, next: IInterface; chainLength: string);
+begin
+  if chainLength = '1' then begin
+    if ElementExists(slot, 'NNAM') then begin
+      RemoveElement(slot, 'NNAM');  // one rank: nothing comes next (DLC may have linked the real one onward)
+      Inc(linked);
+    end;
+  end
+  else if GetElementNativeValues(slot, 'NNAM') <> GetLoadOrderFormID(next) then begin
+    if not ElementExists(slot, 'NNAM') then
+      Add(slot, 'NNAM', True);
+    SetElementNativeValues(slot, 'NNAM', GetLoadOrderFormID(next));
+    Inc(linked);
+  end;
+  if GetElementEditValues(slot, 'DATA\Num Ranks') <> chainLength then
+    SetElementEditValues(slot, 'DATA\Num Ranks', chainLength);
+end;
+
+// Clip names use the form ID in lower-case hex without leading zeros (PerkClip_4a09f.swf).
+procedure SetClip(slot: IInterface; clipID: string);
+begin
+  if GetElementEditValues(slot, 'FNAM') = '' then begin
+    if not ElementExists(slot, 'FNAM') then
+      Add(slot, 'FNAM', True);
+    SetElementEditValues(slot, 'FNAM', clipFolder + 'PerkClip_' + LowerCase(IntToHex(StrToInt('$' + clipID), 1)) + '.swf');
+    Inc(animated);
+  end;
+end;
+
+// A line's target ESP (column 10; lines without it are the base game's) and whether it is a DLC's own rank.
+function LineTarget(fields: TStringList): string;
+begin
+  Result := TargetPlugin;
+  if fields.Count > 9 then
+    Result := fields[9];
+end;
+
+function LineIsNew(fields: TStringList): boolean;
+begin
+  Result := (fields.Count > 10) and (fields[10] = '1');
 end;
 
 // Step 1: the placeholder for one slot, created from the real rank if missing.
@@ -135,7 +197,7 @@ function Initialize: integer;
 var
   lines, fields: TStringList;
   i: integer;
-  real, slot, next, hiddenRec: IInterface;
+  real, slot, next, hiddenRec, target: IInterface;
 begin
   Result := 0;
   esp := FindFile(TargetPlugin);
@@ -158,8 +220,21 @@ begin
   // Pass 1: create every slot and hide every real rank.
   for i := 0 to Pred(lines.Count) do begin
     if (lines[i] = '') or (Copy(lines[i], 1, 1) = '#') then Continue;
-    // slot_local_id, slot_edid, real_plugin, real_local_id, rank, real_edid, next_slot_local_id
+    // slot_local_id, slot_edid, real_plugin, real_local_id, rank, real_edid, next_slot_local_id, ..., target_esp, new
     fields.DelimitedText := lines[i];
+    if not SameText(LineTarget(fields), TargetPlugin) and not LineIsNew(fields) then Continue;  // base rank in a DLC chain
+    target := esp;
+    if LineIsNew(fields) then begin
+      target := FindFile(LineTarget(fields));
+      if not Assigned(target) then begin
+        AddMessage('FO4AP: load ' + LineTarget(fields) + ' for ' + fields[1] + '; slot skipped');
+        Inc(problems);
+        Continue;
+      end;
+      AddMasterIfMissing(target, 'Fallout4.esm');
+      AddMasterIfMissing(target, fields[2]);
+      AddMasterIfMissing(target, TargetPlugin);
+    end;
     real := PluginRecord(fields[2], StrToInt('$' + fields[3]));
     if not Assigned(real) or (Signature(real) <> 'PERK') or (EditorID(real) <> fields[5]) then begin
       AddMessage('FO4AP: ' + fields[2] + ':' + fields[3] + ' is not PERK ' + fields[5] + '; slot skipped');
@@ -168,7 +243,12 @@ begin
     end;
     slot := EnsureSlot(StrToInt('$' + fields[0]), fields[1], real);
     if not Assigned(slot) then Continue;
-    hiddenRec := OverrideInEsp(real);
+    if LineIsNew(fields) and (GetElementEditValues(slot, 'DATA\Playable') <> 'False') then begin
+      SetElementEditValues(slot, 'DATA\Playable', 'False');  // off unless the DLC ESP switches it on
+      LinkSlot(slot, PluginRecord(TargetPlugin, StrToInt('$' + fields[6])), fields[7]);
+      SetClip(slot, fields[8]);
+    end;
+    hiddenRec := OverrideIn(target, real);
     if GetElementEditValues(hiddenRec, 'DATA\Playable') <> 'False' then begin
       SetElementEditValues(hiddenRec, 'DATA\Playable', 'False');
       AddMessage('FO4AP: ' + EditorID(hiddenRec) + ' taken off the chart (Playable = False)');
@@ -184,32 +264,23 @@ begin
     slot := PluginRecord(TargetPlugin, StrToInt('$' + fields[0]));
     next := PluginRecord(TargetPlugin, StrToInt('$' + fields[6]));
     if not Assigned(slot) or not Assigned(next) then Continue;
-    if fields[7] = '1' then begin
-      if ElementExists(slot, 'NNAM') then begin
-        RemoveElement(slot, 'NNAM');  // one rank: nothing comes next (DLC may have linked the real one onward)
-        Inc(linked);
-      end;
-    end
-    else if GetElementNativeValues(slot, 'NNAM') <> GetLoadOrderFormID(next) then begin
-      if not ElementExists(slot, 'NNAM') then
-        Add(slot, 'NNAM', True);
-      SetElementNativeValues(slot, 'NNAM', GetLoadOrderFormID(next));
-      Inc(linked);
+    SetClip(slot, fields[8]);
+    if SameText(LineTarget(fields), TargetPlugin) then begin
+      LinkSlot(slot, next, fields[7]);
+      Continue;
     end;
-    if GetElementEditValues(slot, 'DATA\Num Ranks') <> fields[7] then
-      SetElementEditValues(slot, 'DATA\Num Ranks', fields[7]);
-    // Clip names use the form ID in lower-case hex without leading zeros (PerkClip_4a09f.swf).
-    if GetElementEditValues(slot, 'FNAM') = '' then begin
-      if not ElementExists(slot, 'FNAM') then
-        Add(slot, 'FNAM', True);
-      SetElementEditValues(slot, 'FNAM', clipFolder + 'PerkClip_' + LowerCase(IntToHex(StrToInt('$' + fields[8]), 1)) + '.swf');
-      Inc(animated);
-    end;
+    // A DLC chain: the DLC ESP's override of the slot turns it on and links the longer chain.
+    target := FindFile(LineTarget(fields));
+    if not Assigned(target) then Continue;  // reported in pass 1
+    slot := OverrideIn(target, slot);
+    if GetElementEditValues(slot, 'DATA\Playable') <> 'True' then
+      SetElementEditValues(slot, 'DATA\Playable', 'True');
+    LinkSlot(slot, next, fields[7]);
   end;
 
   AddMessage('FO4AP: ' + IntToStr(created) + ' slot(s) created, ' + IntToStr(linked) + ' linked, ' +
     IntToStr(hidden) + ' real rank(s) hidden, ' + IntToStr(animated) + ' animation(s) set, ' + IntToStr(problems) +
-    ' problem(s). Save ' + TargetPlugin + ' and copy it to the repo''s esp/ folder.');
+    ' problem(s). Run FO4AP_SplitDLC, then save ' + TargetPlugin + ' and the DLC ESPs and copy them to the repo''s esp/ folder.');
   fields.Free;
   lines.Free;
 end;

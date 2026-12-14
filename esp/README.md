@@ -15,3 +15,12 @@ The Apply scripts copy the winning version of a record, which can carry a DLC's 
 Perk pointing at a DLC rank). **After running any Apply script, run `FO4AP_SplitDLC`**: it moves those references
 into the DLC ESPs and puts `Fallout4.esm`'s values back. Running it when there is nothing to move changes nothing.
 `python -m unittest tools.tests.test_esp_story` and `tools/package.py` both refuse DLC masters on the main ESP.
+
+### DLC perk ranks
+
+A DLC that adds ranks to vanilla perks (Far Harbor: Action Boy/Girl 3, Critical Banker 4, Lone Wanderer 4,
+Strong Back 5, Rad Resistant 4, Scrapper 3, Night Person 3) gets slot placeholders in `FO4Archipelago.esp` like
+the base ranks, but with Playable = False: without the DLC the chart is unchanged. The DLC's ESP turns them on,
+links them into the perk's chain, raises the rank counts and hides the real DLC ranks. `FO4AP_ApplyPerkSlots`
+does all of it from `FO4AP_perk_slots.tsv` (lines whose target is the DLC ESP); load the DLC ESP before running it,
+then run `FO4AP_SplitDLC`.

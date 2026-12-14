@@ -1,0 +1,206 @@
+{
+  "_comment": "Far Harbor's perk ranks (phase 9g): the eight ranks DLCCoast.esm adds to vanilla perks, as slots like data/perks/ranks.json. The placeholders are created in FO4Archipelago.esp (reserved block 0x00B000-0x00B3FF) with Playable = False, so the chart is unchanged without the DLC; FO4Archipelago - Far Harbor.esp turns them on, links them into their perk's chain and hides the real ranks (tools/xedit/FO4AP_ApplyPerkSlots.pas). Levels from the DLCCoast records.",
+  "category": "perk_rank",
+  "rows": [
+    {
+      "key": "perk.action_boy.3",
+      "name": "Action Boy/Action Girl Rank 3",
+      "kind": "location",
+      "perk": "perk.action_boy",
+      "rank": 3,
+      "slot": "AGI 5",
+      "level": 38,
+      "game": {
+        "edid": "FO4AP_Slot_ActionBoy3",
+        "form": "FO4Archipelago.esp:0x00B0F0",
+        "also": [
+          {
+            "edid": "FO4AP_Slot_ActionGirl3",
+            "form": "FO4Archipelago.esp:0x00B0F1"
+          }
+        ]
+      },
+      "real": {
+        "edid": "DLC03_ActionBoy03",
+        "form": "DLCCoast.esm:0x034E7F",
+        "name": "Action Boy",
+        "female": {
+          "edid": "DLC03_ActionGirl03",
+          "form": "DLCCoast.esm:0x034E80",
+          "name": "Action Girl"
+        }
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.critical_banker.4",
+      "name": "Critical Banker Rank 4",
+      "kind": "location",
+      "perk": "perk.critical_banker",
+      "rank": 4,
+      "slot": "LCK 7",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_CriticalBanker4",
+        "form": "FO4Archipelago.esp:0x00B0F2"
+      },
+      "real": {
+        "edid": "DLC03_CriticalBanker04",
+        "form": "DLCCoast.esm:0x034E81",
+        "name": "Critical Banker"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.lone_wanderer.4",
+      "name": "Lone Wanderer Rank 4",
+      "kind": "location",
+      "perk": "perk.lone_wanderer",
+      "rank": 4,
+      "slot": "CHR 3",
+      "level": 50,
+      "game": {
+        "edid": "FO4AP_Slot_LoneWanderer4",
+        "form": "FO4Archipelago.esp:0x00B0F3"
+      },
+      "real": {
+        "edid": "DLC03_LoneWanderer04",
+        "form": "DLCCoast.esm:0x0365F8",
+        "name": "Lone Wanderer"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.strong_back.5",
+      "name": "Strong Back Rank 5",
+      "kind": "location",
+      "perk": "perk.strong_back",
+      "rank": 5,
+      "slot": "STR 6",
+      "level": 40,
+      "game": {
+        "edid": "FO4AP_Slot_StrongBack5",
+        "form": "FO4Archipelago.esp:0x00B0F4"
+      },
+      "real": {
+        "edid": "DLC03_StrongBack05",
+        "form": "DLCCoast.esm:0x0423A3",
+        "name": "Strong Back"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.rad_resistant.4",
+      "name": "Rad Resistant Rank 4",
+      "kind": "location",
+      "perk": "perk.rad_resistant",
+      "rank": 4,
+      "slot": "END 6",
+      "level": 35,
+      "game": {
+        "edid": "FO4AP_Slot_RadResistant4",
+        "form": "FO4Archipelago.esp:0x00B0F5"
+      },
+      "real": {
+        "edid": "DLC03_RadResistant04",
+        "form": "DLCCoast.esm:0x0423A4",
+        "name": "Rad Resistant"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.scrapper.3",
+      "name": "Scrapper Rank 3",
+      "kind": "location",
+      "perk": "perk.scrapper",
+      "rank": 3,
+      "slot": "INT 5",
+      "level": 40,
+      "game": {
+        "edid": "FO4AP_Slot_Scrapper3",
+        "form": "FO4Archipelago.esp:0x00B0F6"
+      },
+      "real": {
+        "edid": "DLC03_Scrapper03",
+        "form": "DLCCoast.esm:0x0423A5",
+        "name": "Scrapper"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "perk.night_person.3",
+      "name": "Night Person Rank 3",
+      "kind": "location",
+      "perk": "perk.night_person",
+      "rank": 3,
+      "slot": "PER 6",
+      "level": 37,
+      "game": {
+        "edid": "FO4AP_Slot_NightPerson3",
+        "form": "FO4Archipelago.esp:0x00B0F7"
+      },
+      "real": {
+        "edid": "DLC03_NightPerson03",
+        "form": "DLCCoast.esm:0x043222",
+        "name": "Night Person"
+      },
+      "rule": {
+        "kind": "perk_owned"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

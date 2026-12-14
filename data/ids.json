@@ -1371,7 +1371,14 @@
     "weapon.fencebuster": 300136,
     "weapon.skippers_last_stand": 300137,
     "weapon.the_harvester": 300138,
-    "weapon.decembers_child": 300139
+    "weapon.decembers_child": 300139,
+    "perk.action_boy.3": 300140,
+    "perk.critical_banker.4": 300141,
+    "perk.lone_wanderer.4": 300142,
+    "perk.strong_back.5": 300143,
+    "perk.rad_resistant.4": 300144,
+    "perk.scrapper.3": 300145,
+    "perk.night_person.3": 300146
   },
   "items": {
     "filler.caps": 1,

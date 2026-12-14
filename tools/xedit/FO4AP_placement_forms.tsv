@@ -912,6 +912,8 @@ perk.action_boy.1	perk_owned	FO4Archipelago.esp	00B0BD	FO4AP_Slot_ActionBoy1
 perk.action_boy.1	perk_owned	FO4Archipelago.esp	00B0BE	FO4AP_Slot_ActionGirl1
 perk.action_boy.2	perk_owned	FO4Archipelago.esp	00B0BF	FO4AP_Slot_ActionBoy2
 perk.action_boy.2	perk_owned	FO4Archipelago.esp	00B0C0	FO4AP_Slot_ActionGirl2
+perk.action_boy.3	perk_owned	FO4Archipelago.esp	00B0F0	FO4AP_Slot_ActionBoy3
+perk.action_boy.3	perk_owned	FO4Archipelago.esp	00B0F1	FO4AP_Slot_ActionGirl3
 perk.adamantium_skeleton.1	perk_owned	FO4Archipelago.esp	00B061	FO4AP_Slot_AdamantiumSkeleton1
 perk.adamantium_skeleton.2	perk_owned	FO4Archipelago.esp	00B062	FO4AP_Slot_AdamantiumSkeleton2
 perk.adamantium_skeleton.3	perk_owned	FO4Archipelago.esp	00B063	FO4AP_Slot_AdamantiumSkeleton3
@@ -974,6 +976,7 @@ perk.concentrated_fire.3	perk_owned	FO4Archipelago.esp	00B04C	FO4AP_Slot_Concent
 perk.critical_banker.1	perk_owned	FO4Archipelago.esp	00B0E3	FO4AP_Slot_CriticalBanker1
 perk.critical_banker.2	perk_owned	FO4Archipelago.esp	00B0E4	FO4AP_Slot_CriticalBanker2
 perk.critical_banker.3	perk_owned	FO4Archipelago.esp	00B0E5	FO4AP_Slot_CriticalBanker3
+perk.critical_banker.4	perk_owned	FO4Archipelago.esp	00B0F2	FO4AP_Slot_CriticalBanker4
 perk.demolition_expert.1	perk_owned	FO4Archipelago.esp	00B03A	FO4AP_Slot_DemolitionExpert1
 perk.demolition_expert.2	perk_owned	FO4Archipelago.esp	00B03B	FO4AP_Slot_DemolitionExpert2
 perk.demolition_expert.3	perk_owned	FO4Archipelago.esp	00B03C	FO4AP_Slot_DemolitionExpert3
@@ -1048,6 +1051,7 @@ perk.locksmith.4	perk_owned	FO4Archipelago.esp	00B039	FO4AP_Slot_Locksmith4
 perk.lone_wanderer.1	perk_owned	FO4Archipelago.esp	00B076	FO4AP_Slot_LoneWanderer1
 perk.lone_wanderer.2	perk_owned	FO4Archipelago.esp	00B077	FO4AP_Slot_LoneWanderer2
 perk.lone_wanderer.3	perk_owned	FO4Archipelago.esp	00B078	FO4AP_Slot_LoneWanderer3
+perk.lone_wanderer.4	perk_owned	FO4Archipelago.esp	00B0F3	FO4AP_Slot_LoneWanderer4
 perk.medic.1	perk_owned	FO4Archipelago.esp	00B091	FO4AP_Slot_Medic1
 perk.medic.2	perk_owned	FO4Archipelago.esp	00B092	FO4AP_Slot_Medic2
 perk.medic.3	perk_owned	FO4Archipelago.esp	00B093	FO4AP_Slot_Medic3
@@ -1066,6 +1070,7 @@ perk.nerd_rage.2	perk_owned	FO4Archipelago.esp	00B0AE	FO4AP_Slot_NerdRage2
 perk.nerd_rage.3	perk_owned	FO4Archipelago.esp	00B0AF	FO4AP_Slot_NerdRage3
 perk.night_person.1	perk_owned	FO4Archipelago.esp	00B03E	FO4AP_Slot_NightPerson1
 perk.night_person.2	perk_owned	FO4Archipelago.esp	00B03F	FO4AP_Slot_NightPerson2
+perk.night_person.3	perk_owned	FO4Archipelago.esp	00B0F7	FO4AP_Slot_NightPerson3
 perk.ninja.1	perk_owned	FO4Archipelago.esp	00B0C4	FO4AP_Slot_Ninja1
 perk.ninja.2	perk_owned	FO4Archipelago.esp	00B0C5	FO4AP_Slot_Ninja2
 perk.ninja.3	perk_owned	FO4Archipelago.esp	00B0C6	FO4AP_Slot_Ninja3
@@ -1092,6 +1097,7 @@ perk.quick_hands.2	perk_owned	FO4Archipelago.esp	00B0C8	FO4AP_Slot_QuickHands2
 perk.rad_resistant.1	perk_owned	FO4Archipelago.esp	00B05E	FO4AP_Slot_RadResistant1
 perk.rad_resistant.2	perk_owned	FO4Archipelago.esp	00B05F	FO4AP_Slot_RadResistant2
 perk.rad_resistant.3	perk_owned	FO4Archipelago.esp	00B060	FO4AP_Slot_RadResistant3
+perk.rad_resistant.4	perk_owned	FO4Archipelago.esp	00B0F5	FO4AP_Slot_RadResistant4
 perk.refractor.1	perk_owned	FO4Archipelago.esp	00B040	FO4AP_Slot_Refractor1
 perk.refractor.2	perk_owned	FO4Archipelago.esp	00B041	FO4AP_Slot_Refractor2
 perk.refractor.3	perk_owned	FO4Archipelago.esp	00B042	FO4AP_Slot_Refractor3
@@ -1117,6 +1123,7 @@ perk.science.3	perk_owned	FO4Archipelago.esp	00B0A1	FO4AP_Slot_Science3
 perk.science.4	perk_owned	FO4Archipelago.esp	00B0A2	FO4AP_Slot_Science4
 perk.scrapper.1	perk_owned	FO4Archipelago.esp	00B09D	FO4AP_Slot_Scrapper1
 perk.scrapper.2	perk_owned	FO4Archipelago.esp	00B09E	FO4AP_Slot_Scrapper2
+perk.scrapper.3	perk_owned	FO4Archipelago.esp	00B0F6	FO4AP_Slot_Scrapper3
 perk.scrounger.1	perk_owned	FO4Archipelago.esp	00B0D2	FO4AP_Slot_Scrounger1
 perk.scrounger.2	perk_owned	FO4Archipelago.esp	00B0D3	FO4AP_Slot_Scrounger2
 perk.scrounger.3	perk_owned	FO4Archipelago.esp	00B0D4	FO4AP_Slot_Scrounger3
@@ -1138,6 +1145,7 @@ perk.strong_back.1	perk_owned	FO4Archipelago.esp	00B01C	FO4AP_Slot_StrongBack1
 perk.strong_back.2	perk_owned	FO4Archipelago.esp	00B01D	FO4AP_Slot_StrongBack2
 perk.strong_back.3	perk_owned	FO4Archipelago.esp	00B01E	FO4AP_Slot_StrongBack3
 perk.strong_back.4	perk_owned	FO4Archipelago.esp	00B01F	FO4AP_Slot_StrongBack4
+perk.strong_back.5	perk_owned	FO4Archipelago.esp	00B0F4	FO4AP_Slot_StrongBack5
 perk.toughness.1	perk_owned	FO4Archipelago.esp	00B04D	FO4AP_Slot_Toughness1
 perk.toughness.2	perk_owned	FO4Archipelago.esp	00B04E	FO4AP_Slot_Toughness2
 perk.toughness.3	perk_owned	FO4Archipelago.esp	00B04F	FO4AP_Slot_Toughness3

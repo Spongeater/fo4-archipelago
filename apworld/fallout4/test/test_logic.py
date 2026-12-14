@@ -59,7 +59,7 @@ class TestLevelChain(LogicTestBase):
         self.assertFalse(self.reach(level_event(25)))
 
     def test_level_check_uses_the_chain(self):
-        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10)
+        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10 and loc["dlc"] == "base")
         self.assertFalse(self.reach(level_10))
         self.collect_by_name(KELLOGG_KEY)
         self.assertTrue(self.reach(level_10))
@@ -79,9 +79,9 @@ class TestGlitchedLogic(LogicTestBase):
         self.assertTrue(self.reach(first_in("The Glowing Sea")))
         self.assertFalse(self.reach(level_event(10)))  # the events themselves are not glitched
         self.assertFalse(self.reach("Getting a Clue"))  # story gates still need their items
-        perk = next(loc["name"] for loc in LOCATIONS if loc["category"] == "perk_rank" and loc["level"] >= 10)
+        perk = next(loc["name"] for loc in LOCATIONS if loc["category"] == "perk_rank" and loc["level"] >= 10 and loc["dlc"] == "base")
         self.assertFalse(self.reach(perk))  # a perk slot cannot be taken below its level
-        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10)
+        level_10 = next(loc["name"] for loc in LOCATIONS if loc["category"] == "achievement" and loc["level"] == 10 and loc["dlc"] == "base")
         self.assertFalse(self.reach(level_10))
 
 
