@@ -113,18 +113,32 @@ class ChecksTest(unittest.TestCase):
             out.mkdir()
             (src / "A.psc").write_bytes(b"Scriptname A\r\n")
             self.assertFalse(pk.papyrus.publish(src, out, committed))  # A.pex not compiled yet
-            (out / "A.pex").write_text("compiled")
+            pex = pk.papyrus.PEX_MAGIC + bytes(12) + b"\x00\x00" + b"\x05\x00FO4AP\x05\x00build" + b"compiled"
+            (out / "A.pex").write_bytes(pex)  # a header that is already scrubbed, so the copy is identical
             self.assertTrue(pk.papyrus.publish(src, out, committed))
             self.assertEqual(pk.papyrus.committed_is_current(src, committed), [])
             (src / "A.psc").write_bytes(b"Scriptname A\n")  # line endings alone do not count as a change
             self.assertEqual(pk.papyrus.restore(src, ci, committed), [])
-            self.assertEqual((ci / "A.pex").read_text(), "compiled")
+            self.assertEqual((ci / "A.pex").read_bytes(), pex)
             (src / "A.psc").write_bytes(b"Scriptname A\nEvent OnInit()\n")
             self.assertTrue(pk.papyrus.committed_is_current(src, committed))
             (src / "A.psc").write_bytes(b"Scriptname A\n")
             (src / "B.psc").write_text("Scriptname B")  # a new script nobody compiled
             self.assertTrue(pk.papyrus.restore(src, Path(tmp, "ci2"), committed))
             self.assertFalse(Path(tmp, "ci2").exists())
+
+    def test_pex_header_scrubbed(self):
+        def wstr(t):
+            return len(t).to_bytes(2, "little") + t
+        header = pk.papyrus.PEX_MAGIC + bytes([3, 9, 2, 0]) + bytes(8)
+        rest = b"\x01\x02body"
+        data = header + wstr(b"C:\\x\\A.psc") + wstr(b"SomeUser") + wstr(b"SOME-PC") + rest
+        clean = pk.papyrus.scrub_header(data)
+        self.assertNotIn(b"SomeUser", clean)
+        self.assertNotIn(b"SOME-PC", clean)
+        self.assertEqual(clean, header + wstr(b"C:\\x\\A.psc") + wstr(b"FO4AP") + wstr(b"build") + rest)
+        with self.assertRaises(ValueError):
+            pk.papyrus.scrub_header(b"nope" + data[4:])
 
 
 if __name__ == "__main__":

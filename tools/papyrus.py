@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +34,36 @@ OUT = ROOT / "build" / "papyrus"
 FLAGS = "Institute_Papyrus_Flags.flg"
 COMPILED = SOURCES / "compiled"
 MANIFEST = COMPILED / "manifest.json"
+
+
+# The compiler writes the Windows user and computer name into every .pex header. They are debug info only, and the
+# files are committed and shipped, so they are replaced with these.
+PEX_USER = "FO4AP"
+PEX_MACHINE = "build"
+PEX_MAGIC = b"\xde\xc0\x57\xfa"  # 0xFA57C0DE, little-endian (Fallout 4)
+
+
+def scrub_header(data: bytes, user: str = PEX_USER, machine: str = PEX_MACHINE) -> bytes:
+    """Replace the user and computer name in a .pex header. Layout: magic (4), version (2), game (2), compile
+    time (8), then three strings (u16 length + bytes): source file, user, computer. Everything after is unchanged."""
+    if data[:4] != PEX_MAGIC:
+        raise ValueError("not a Fallout 4 .pex file")
+    (n,) = struct.unpack_from("<H", data, 16)  # "<H": little-endian unsigned 16-bit, like a GDScript decode_u16
+    start = 18 + n  # just past the source file name: the user name starts here
+    end = start
+    for _ in range(2):  # user, then computer
+        (n,) = struct.unpack_from("<H", data, end)
+        end += 2 + n
+    names = b"".join(struct.pack("<H", len(t)) + t.encode("ascii") for t in (user, machine))
+    return data[:start] + names + data[end:]
+
+
+def scrub_folder(folder: Path) -> None:
+    for pex in folder.glob("*.pex"):
+        data = pex.read_bytes()
+        clean = scrub_header(data)
+        if clean != data:
+            pex.write_bytes(clean)
 
 
 def sources_hash(src: Path = SOURCES) -> str:
@@ -70,6 +101,7 @@ def publish(src: Path = SOURCES, out: Path = OUT, compiled: Path = COMPILED) -> 
         old.unlink()  # a deleted script must not linger
     for p in scripts:
         shutil.copy2(out / (p.stem + ".pex"), compiled / (p.stem + ".pex"))
+    scrub_folder(compiled)
     manifest = {"sources_sha256": sources_hash(src), "scripts": [p.stem + ".pex" for p in scripts]}
     (compiled / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     return True
@@ -130,6 +162,7 @@ def main() -> int:
             print(result.stdout + result.stderr)
         else:
             print(f"papyrus: compiled {psc.name}")
+    scrub_folder(OUT)
     if failed:
         return 1
     if publish():
