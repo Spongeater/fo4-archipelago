@@ -60,8 +60,12 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
               "location_cleared": None, "quest_stage_done": None,
               "counter_reached": "count", "perk_owned": None, "companion_active": None,
-              "item_named": None}
-NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached"}  # rule kinds that do not point at a game form
+              "item_named": None, "check_sent": None}
+# rule kinds that do not point at a game form
+NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached", "check_sent"}
+# rule.unless_faction: the trigger does not fire while the seed's base_game_faction is one of these (a faction's
+# own checks are never killed when that faction is the goal). Only these detectors apply it.
+UNLESS_KINDS = {"quest_stage_done", "check_sent"}
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "token_item", "spawn_token", "set_global", "progressive_perk",
                  "recruit_companion", "spawn_unique"}  # kinds the DLL has a delivery handler for
@@ -142,7 +146,8 @@ def _cpp_row(row: dict, game: dict, registry: dict) -> str:
     return (f"\t\t{{ {cpp_str(row['key'])}, {cpp_str(row['name'])}, {ap_id(registry, 'locations', row['key'])}, "
             f"{cpp_str(rule['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, "
             f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))}, "
-            f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage}, {cpp_str(rule_text(row))} }},")
+            f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage}, {cpp_str(rule_text(row))}, "
+            f"{cpp_str(unless_faction(row))} }},")
 
 
 @functools.cache  # read the file once, like a GDScript static var filled on first use
@@ -159,9 +164,14 @@ def rule_text(row: dict) -> str:
     """The rule's text parameter. stat_threshold: its Pip-Boy stat labels joined by '|' (the row fires
     when their sum reaches rule.count). quest_stage_done: its stages joined by '|' (any one fires the row).
     counter_reached: the counter's key (the row fires when that counter reaches rule.count).
+    check_sent: the key of the check whose sending fires this row (rule.check).
     item_named: the in-game name of the item copy that fires it (a unique weapon's own name).
     Empty for other rule kinds."""
     rule = row["rule"]
+    if rule["kind"] == "check_sent":
+        if not rule.get("check"):
+            raise ValueError(f"{row['key']}: check_sent needs rule.check (a location key)")
+        return rule["check"]
     if rule["kind"] == "item_named":
         if not rule.get("name"):
             raise ValueError(f"{row['key']}: item_named needs rule.name (the item's in-game name)")
@@ -185,6 +195,26 @@ def rule_text(row: dict) -> str:
     if unknown:
         raise ValueError(f"{row['key']}: unknown Pip-Boy stat(s) {unknown}; see {STATS_FILE}")
     return "|".join(stats)
+
+
+def unless_faction(row: dict) -> str:
+    """rule.unless_faction joined by '|' (empty: no condition). See UNLESS_KINDS."""
+    factions = row["rule"].get("unless_faction") or []
+    if not factions:
+        return ""
+    if row["rule"]["kind"] not in UNLESS_KINDS:
+        raise ValueError(f"{row['key']}: rule.unless_faction is ignored by {row['rule']['kind']} (only {sorted(UNLESS_KINDS)})")
+    unknown = sorted(set(factions) - KICKOUT_OPTIONS["base_game_faction"])
+    if unknown:
+        raise ValueError(f"{row['key']}: rule.unless_faction names unknown faction(s) {unknown}")
+    return "|".join(factions)
+
+
+def check_triggers(row: dict, keys: set[str]) -> None:
+    """A check_sent trigger must name another existing location."""
+    for merged, _ in trigger_variants(row):
+        if merged["rule"]["kind"] == "check_sent" and (merged["rule"].get("check") not in keys or merged["rule"]["check"] == row["key"]):
+            raise ValueError(f"{row['key']}: check_sent names {merged['rule'].get('check')!r}, not another location key")
 
 
 AFTER_KINDS = {"marker_discovered", "workshop_owned"}  # detectors that apply rule.after (detect/QuestGate)
@@ -238,7 +268,8 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key; else empty
+		std::string_view unlessFaction;  // '|'-separated base_game_faction values that block this trigger; empty = none
 	}};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
@@ -828,6 +859,8 @@ def render_all(root: Path) -> dict[Path, str]:
     by_key = {r["key"]: r for r in locations}
     for r in items:
         check_link(r, by_key)
+    for r in locations:
+        check_triggers(r, set(by_key))
     regions, levels = read_regions(root), read_levels(root)
     item_names = {r["name"] for r in items}
     progression_names = {r["name"] for r in items if r.get("classification") == "progression"}

@@ -27,8 +27,8 @@ class GenTablesTest(unittest.TestCase):
     def test_cpp_row_fields(self):
         text = gt.render_cpp([row("mq.a", {"kind": "quest_completed"}),
                               row("mq.b", {"kind": "quest_stage", "stage": 1100})], REGISTRY, "abc")
-        self.assertIn('{ "mq.a", "Mq.A", 1, "quest_completed", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "" },', text)
-        self.assertIn('{ "mq.b", "Mq.B", 2, "quest_stage", "Fallout4.esm", 0x01ED86, "MQ101", 1100, "base", "", 0x000000, 0, "" },', text)
+        self.assertIn('{ "mq.a", "Mq.A", 1, "quest_completed", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "", "" },', text)
+        self.assertIn('{ "mq.b", "Mq.B", 2, "quest_stage", "Fallout4.esm", 0x01ED86, "MQ101", 1100, "base", "", 0x000000, 0, "", "" },', text)
         self.assertIn('kDataHash = "abc"', text)
 
     def test_py_tables(self):
@@ -76,25 +76,25 @@ class GenTablesTest(unittest.TestCase):
 
     def test_level_row_needs_no_form(self):
         text = gt.render_cpp([row("mq.a", {"kind": "level_reached", "level": 25}, form=None)], REGISTRY, "")
-        self.assertIn('{ "mq.a", "Mq.A", 1, "level_reached", "", 0x000000, "MQ101", 25, "base", "", 0x000000, 0, "" },', text)
+        self.assertIn('{ "mq.a", "Mq.A", 1, "level_reached", "", 0x000000, "MQ101", 25, "base", "", 0x000000, 0, "", "" },', text)
 
     def test_also_forms_share_key_and_id(self):
         r = row("mq.a", {"kind": "item_acquired"})
         r["game"]["also"] = [{"edid": "Copy", "form": "Fallout4.esm:0x000ABC"}]
         lines = gt.render_cpp([r], REGISTRY, "").splitlines()
-        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "" },', lines)
-        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x000ABC, "Copy", -1, "base", "", 0x000000, 0, "" },', lines)
+        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "", "" },', lines)
+        self.assertIn('\t\t{ "mq.a", "Mq.A", 1, "item_acquired", "Fallout4.esm", 0x000ABC, "Copy", -1, "base", "", 0x000000, 0, "", "" },', lines)
 
     def test_quest_stage_done_stages_in_text(self):
         text = gt.render_cpp([row("mq.a", {"kind": "quest_stage_done", "stages": [500, 1100]})], REGISTRY, "")
-        self.assertIn('"quest_stage_done", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "500|1100" }', text)
+        self.assertIn('"quest_stage_done", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "500|1100", "" }', text)
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "quest_stage_done"})], REGISTRY, "")
 
     def test_counter_reached_names_a_known_counter(self):
         text = gt.render_cpp([row("mq.a", {"kind": "counter_reached", "count": 3, "counter": "radiant.minutemen"}, form=None)],
                              REGISTRY, "")
-        self.assertIn('"counter_reached", "", 0x000000, "MQ101", 3, "base", "", 0x000000, 0, "radiant.minutemen" }', text)
+        self.assertIn('"counter_reached", "", 0x000000, "MQ101", 3, "base", "", 0x000000, 0, "radiant.minutemen", "" }', text)
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "counter_reached", "count": 3, "counter": "nope"}, form=None)], REGISTRY, "")
 
@@ -120,12 +120,35 @@ class GenTablesTest(unittest.TestCase):
         self.assertIn('"quest_stage", "Fallout4.esm", 0x022A02, "MS11", 1300', lines[1])
         self.assertTrue(all(", 7, " in line for line in lines))
 
+    def test_check_sent_and_unless_faction(self):
+        banished = row("mq.banished", {"kind": "quest_completed"})
+        r = row("mq.synth", {"kind": "quest_completed"})
+        r["alternatives"] = [{"rule": {"kind": "check_sent", "check": "mq.banished", "unless_faction": ["institute"]}},
+                             {"rule": {"kind": "quest_stage_done", "stages": [355], "unless_faction": ["brotherhood", "railroad"]},
+                              "game": {"edid": "BoS200", "form": "Fallout4.esm:0x02BF20"}}]
+        lines = gt.location_to_cpp(r, {"locations": {"mq.synth": 7}}).splitlines()
+        self.assertTrue(lines[0].endswith('"", "" },'))  # the row's own trigger: no condition
+        self.assertIn('"check_sent", "", 0x000000, "", -1, "base", "", 0x000000, 0, "mq.banished", "institute" },', lines[1])
+        self.assertIn('"355", "brotherhood|railroad" },', lines[2])
+        gt.check_triggers(r, {"mq.banished", "mq.synth"})
+        for bad in ("mq.nothing", "mq.synth"):  # unknown, or itself
+            r["alternatives"][0]["rule"]["check"] = bad
+            with self.assertRaises(ValueError):
+                gt.check_triggers(r, {"mq.banished", "mq.synth"})
+        with self.assertRaises(ValueError):  # check_sent needs a check
+            gt.render_cpp([row("mq.a", {"kind": "check_sent"}, form=None)], REGISTRY, "")
+        with self.assertRaises(ValueError):  # unknown faction
+            gt.render_cpp([row("mq.a", {"kind": "quest_stage_done", "stages": [1], "unless_faction": ["enclave"]})], REGISTRY, "")
+        with self.assertRaises(ValueError):  # a detector that does not apply it
+            gt.render_cpp([row("mq.a", {"kind": "quest_completed", "unless_faction": ["institute"]})], REGISTRY, "")
+        gt.render_cpp([banished], {"locations": {"mq.banished": 3}}, "")
+
     def test_after_gate(self):
         done = row("mq.a", {"kind": "marker_discovered", "after": {"quest": "Fallout4.esm:0x01ED86", "completed": True}})
         staged = row("mq.b", {"kind": "workshop_owned", "after": {"quest": "Fallout4.esm:0x01CC2A", "stage": 10}})
         text = gt.render_cpp([done, staged], REGISTRY, "")
-        self.assertIn('"base", "Fallout4.esm", 0x01ED86, -1, "" },', text)
-        self.assertIn('"base", "Fallout4.esm", 0x01CC2A, 10, "" },', text)
+        self.assertIn('"base", "Fallout4.esm", 0x01ED86, -1, "", "" },', text)
+        self.assertIn('"base", "Fallout4.esm", 0x01CC2A, 10, "", "" },', text)
         for bad in ({"quest": "0x01"}, {"quest": "Fallout4.esm:0x01"},
                     {"quest": "Fallout4.esm:0x01", "completed": True, "stage": 5}):
             with self.assertRaises(ValueError):
@@ -137,7 +160,7 @@ class GenTablesTest(unittest.TestCase):
     def test_stat_threshold_row(self):
         r = row("mq.a", {"kind": "stat_threshold", "count": 300, "stats": ["Animals Killed", "Creatures Killed"]}, form=None)
         text = gt.render_cpp([r], REGISTRY, "")
-        self.assertIn('"stat_threshold", "", 0x000000, "MQ101", 300, "base", "", 0x000000, 0, "Animals Killed|Creatures Killed" },', text)
+        self.assertIn('"stat_threshold", "", 0x000000, "MQ101", 300, "base", "", 0x000000, 0, "Animals Killed|Creatures Killed", "" },', text)
         for bad in ({"kind": "stat_threshold", "count": 5}, {"kind": "stat_threshold", "count": 5, "stats": ["Kills Of Doom"]}):
             with self.assertRaises(ValueError):
                 gt.render_cpp([row("mq.a", bad, form=None)], REGISTRY, "")
