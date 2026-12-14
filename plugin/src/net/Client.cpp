@@ -38,6 +38,9 @@ namespace net::Client
 		constexpr int  kItemsHandling = 7;  // every item comes from the server, including our own world's
 		constexpr auto kPollInterval = std::chrono::milliseconds(50);
 		constexpr auto kCertStore = "Data/F4SE/Plugins/FO4Archipelago/cacert.pem";
+		// The Archipelago version this client is built for, sent on Connect. apclientpp's default is its own
+		// (0.6.6), so it is set here. Raise it with each Archipelago release the mod is tested on.
+		const APClient::Version kApVersion{ 0, 6, 8 };
 
 		// State shared between the game side and the network thread. Everything here is behind g_lock.
 		std::mutex              g_lock;
@@ -134,7 +137,7 @@ namespace net::Client
 				});
 				m_ap.set_room_info_handler([this] {
 					REX::INFO("AP: room info received, connecting as slot {}", m_settings.slot);
-					m_ap.ConnectSlot(m_settings.slot, m_settings.password, kItemsHandling);
+					m_ap.ConnectSlot(m_settings.slot, m_settings.password, kItemsHandling, {}, kApVersion);
 				});
 				m_ap.set_slot_connected_handler([this](const nlohmann::json& a_slotData) { OnSlotConnected(a_slotData); });
 				m_ap.set_slot_refused_handler([](const std::list<std::string>& a_errors) {
