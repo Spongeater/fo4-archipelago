@@ -1,0 +1,383 @@
+{
+  "_comment": "Hand-curated Far Harbor main quests (phase 9c), checked against the wiki and the DLCCoast dump (tools/dlc_research.py). Each branch ending carries the triggers that send it once another branch made it impossible. Close to Home is the Far Harbor goal (goal_for all).",
+  "category": "main_quest",
+  "rows": [
+    {
+      "key": "fh.far_from_home",
+      "name": "Far From Home",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ01",
+        "form": "DLCCoast.esm:0x001B3F"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": [
+          "after:mq.getting_a_clue"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Starts from Valentine's Detective Agency radio; the Nakano Residence is in the Commonwealth. Unverified in-game."
+    },
+    {
+      "key": "fh.walk_in_the_park",
+      "name": "Walk in the Park",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ02",
+        "form": "DLCCoast.esm:0x001B40"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          700,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Unverified in-game."
+    },
+    {
+      "key": "fh.where_you_belong",
+      "name": "Where You Belong",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ03",
+        "form": "DLCCoast.esm:0x001B41"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1000
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Unverified in-game."
+    },
+    {
+      "key": "fh.best_left_forgotten",
+      "name": "Best Left Forgotten",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ04",
+        "form": "DLCCoast.esm:0x001B42"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          2000,
+          1500
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. 1500: the Nucleus was blown up and the memory objectives fail. Unverified in-game."
+    },
+    {
+      "key": "fh.the_way_life_should_be",
+      "name": "The Way Life Should Be",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ05",
+        "form": "DLCCoast.esm:0x001B43"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          125,
+          725,
+          1000,
+          8990,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.best_left_forgotten"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending. Far Harbor destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.cleansing_the_land",
+      "name": "Cleansing the Land",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06",
+        "form": "DLCCoast.esm:0x001B44"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          250,
+          530,
+          535,
+          540,
+          555,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.best_left_forgotten"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending. 250: the Nucleus nuked; 530-555: Far Harbor destroyed (assumed from the stage layout); 750 fail (the peaceful ending). Unverified in-game."
+    },
+    {
+      "key": "fh.reformation",
+      "name": "Reformation",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06a",
+        "form": "DLCCoast.esm:0x02127F"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          300,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.best_left_forgotten"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              700
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Peace branch. Impossible once the Nucleus is nuked, Far Harbor destroyed, Acadia attacked, or DiMA's secret is told (The Way Life Should Be 700). Unverified in-game."
+    },
+    {
+      "key": "fh.visions_in_the_fog",
+      "name": "Visions in the Fog",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AtomM01",
+        "form": "DLCCoast.esm:0x00AFB1"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          150,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Joining the Children of Atom; impossible once the Nucleus is nuked. Unverified in-game."
+    },
+    {
+      "key": "fh.close_to_home",
+      "name": "Close to Home",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQPostQuest",
+        "form": "DLCCoast.esm:0x004F2C"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          600
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": [
+          "after:fh.best_left_forgotten"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "goal_for": [
+        "all"
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Far Harbor ending on every branch. 600 (the Nakanos are dead) counts too, so the goal cannot become impossible (decided 2026-12-14). Unverified in-game."
+    }
+  ]
+}

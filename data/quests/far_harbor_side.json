@@ -1,0 +1,1255 @@
+{
+  "_comment": "Hand-curated Far Harbor side quests (phase 9c), checked against the wiki and the DLCCoast dump (tools/dlc_research.py). Quests of a place that a branch ending destroys (Far Harbor, Acadia, the Nucleus) carry triggers that send them when that happens. The settlement radiants (Condensers Down, Deadliest Catch, Super Mutants in the Fog, Trapper Attack) are not here.",
+  "category": "side_quest",
+  "rows": [
+    {
+      "key": "fh.living_on_the_edge",
+      "name": "Living on the Edge",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborM02",
+        "form": "DLCCoast.esm:0x04E77A"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          700,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.rite_of_passage",
+      "name": "Rite of Passage",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborM01",
+        "form": "DLCCoast.esm:0x00A992"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.living_on_the_edge"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_changing_tide",
+      "name": "The Changing Tide",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborM03",
+        "form": "DLCCoast.esm:0x04E779"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1100,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.rite_of_passage"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.hull_breach",
+      "name": "Hull Breach",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborFF03a",
+        "form": "DLCCoast.esm:0x00A990"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          250,
+          300,
+          400,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.living_on_the_edge"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Hull Breach 2 and 3 are separate records (repeats); only the first is a check. Unverified in-game."
+    },
+    {
+      "key": "fh.the_great_hunt",
+      "name": "The Great Hunt",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborS03",
+        "form": "DLCCoast.esm:0x02399F"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.hull_breach",
+          "after:fh.the_changing_tide"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_hold_out",
+      "name": "The Hold Out",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborS01",
+        "form": "DLCCoast.esm:0x00A991"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.the_changing_tide"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.turn_back_the_fog",
+      "name": "Turn Back the Fog",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborS02",
+        "form": "DLCCoast.esm:0x00AEC3"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          400,
+          500,
+          9000
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.the_changing_tide"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.blood_tide",
+      "name": "Blood Tide",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborFF01",
+        "form": "DLCCoast.esm:0x023ACB"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          400,
+          500
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.safe_passage",
+      "name": "Safe Passage",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03FarHarborFF02",
+        "form": "DLCCoast.esm:0x023ACA"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          400,
+          500
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.shipbreaker",
+      "name": "Shipbreaker",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03WorkshopRadiantOwned05",
+        "form": "DLCCoast.esm:0x040A87"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          450
+        ]
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.acadian_ideals",
+      "name": "Acadian Ideals",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaQuestPointers",
+        "form": "DLCCoast.esm:0x0456D3"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          100,
+          500
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_arrival",
+      "name": "The Arrival",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaM01",
+        "form": "DLCCoast.esm:0x01536F"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600,
+          700
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.hunting_the_hunter",
+      "name": "Hunting the Hunter",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaM02",
+        "form": "DLCCoast.esm:0x04049B"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          600
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.the_arrival",
+          "after:mq.hunter_hunted"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.data_recovery",
+      "name": "Data Recovery",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaM03",
+        "form": "DLCCoast.esm:0x04B1F6"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          400,
+          500
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_price_of_memory",
+      "name": "The Price of Memory",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaM04",
+        "form": "DLCCoast.esm:0x04B95A"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1000,
+          1500
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.data_recovery"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.what_atom_requires",
+      "name": "What Atom Requires",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03CoA_QuestPointers",
+        "form": "DLCCoast.esm:0x0500E4"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.ablutions",
+      "name": "Ablutions",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03CoA_FFNucleus03",
+        "form": "DLCCoast.esm:0x02B500"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          50,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_trial_of_brother_devin",
+      "name": "The Trial of Brother Devin",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03CoA_FFNucleus01",
+        "form": "DLCCoast.esm:0x01055C"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          200,
+          150,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.witch_hunt",
+      "name": "Witch Hunt",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03CoA_FFNucleus02",
+        "form": "DLCCoast.esm:0x02C8B3"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          750
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.the_heretic",
+      "name": "The Heretic",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AtomM02",
+        "form": "DLCCoast.esm:0x01B0AF"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          700,
+          800
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1500
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Nucleus nuked (Cleansing the Land 250, Best Left Forgotten 1500) sends it too. Unverified in-game."
+    },
+    {
+      "key": "fh.brain_dead",
+      "name": "Brain Dead",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_V118_Quest",
+        "form": "DLCCoast.esm:0x036763"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1000,
+          980
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Vault 118. Brain Dead, Part 2 is a separate record; not a check. Unverified in-game."
+    },
+    {
+      "key": "fh.search_and_destroy",
+      "name": "Search and Destroy",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03Acadia_BoS",
+        "form": "DLCCoast.esm:0x013F39"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          1000
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong",
+          "after:mq.semper_invicta"
+        ]
+      },
+      "exclusive_to": [
+        "brotherhood"
+      ],
+      "dlc": "far_harbor",
+      "other_factions": [
+        "institute",
+        "railroad",
+        "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS200",
+            "form": "Fallout4.esm:0x02BF20"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              355
+            ],
+            "unless_faction": [
+              "brotherhood"
+            ]
+          },
+          "game": {
+            "edid": "BoS201",
+            "form": "Fallout4.esm:0x02BF21"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Tell Lancer Captain Kells about Acadia. Brotherhood-only like their side quests; sent when the Brotherhood is lost (BoS200/201 stage 355) or Acadia is attacked another way. Wiping out Acadia before the main quest ends can make the Far Harbor main quest impossible (wiki). Unverified in-game."
+    },
+    {
+      "key": "fh.forbidden_knowledge",
+      "name": "Forbidden Knowledge",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03Acadia_Institute",
+        "form": "DLCCoast.esm:0x013F3A"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500,
+          1000
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.where_you_belong",
+          "after:mq.institutionalized"
+        ]
+      },
+      "exclusive_to": [
+        "institute"
+      ],
+      "dlc": "far_harbor",
+      "other_factions": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "check_sent",
+            "check": "mq.banished_from_the_institute",
+            "unless_faction": [
+              "institute"
+            ]
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Tell the Institute about Acadia. Institute-only like its side quests; sent when banished or Acadia is attacked another way. Wiping out Acadia before the main quest ends can make the Far Harbor main quest impossible (wiki). Unverified in-game."
+    }
+  ]
+}

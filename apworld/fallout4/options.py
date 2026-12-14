@@ -20,7 +20,9 @@ class Goals(OptionSet):
 
     **Base Game:** finish your faction's last quest (see Base Game Faction): A New Dawn for the Brotherhood of Steel, Nuclear Family for the Institute, The Nuclear Option for the Railroad and the Minutemen.
 
-    The DLC goals (Far Harbor, Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
+    **Far Harbor:** finish Close to Home, the end of every Far Harbor main quest branch. It also counts if Close to Home fails because the Nakanos are dead. Choosing it includes Far Harbor's content.
+
+    The other DLC goals (Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
     display_name = "Goals"
     valid_keys = set(GOAL_PACKS)
     default = frozenset({"Base Game"})
@@ -31,7 +33,7 @@ class DLCContent(OptionSet):
 
     Your game must have each DLC you include, or its checks cannot be found.
 
-    None are available yet."""
+    Available now: Far Harbor."""
     display_name = "DLC Content"
     valid_keys = set(DLC_PACKS)
     default = frozenset()

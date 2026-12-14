@@ -28,7 +28,7 @@ class TestUnimplementedGoalsRejected(Fallout4TestBase):
     run_default_tests = False
 
     def test_dlc_goal_rejected(self):
-        self.options = {"goals": ["Base Game", "Far Harbor"]}
+        self.options = {"goals": ["Base Game", "Nuka-World"]}
         with self.assertRaises(OptionError):
             self.world_setup()
 
@@ -38,7 +38,7 @@ class TestUnimplementedGoalsRejected(Fallout4TestBase):
             self.world_setup()
 
     def test_unavailable_dlc_content_rejected(self):
-        self.options = {"dlc_content": ["Far Harbor"]}
+        self.options = {"dlc_content": ["Nuka-World"]}
         with self.assertRaises(OptionError):
             self.world_setup()
 
@@ -92,3 +92,40 @@ def loc(key: str, pack: str, goal_for=()) -> dict:
 
 def keys(rows: list[dict]) -> list[str]:
     return [r["key"] for r in rows]
+
+
+FAR_HARBOR_GOAL = "Far Harbor Ending"
+
+
+class TestFarHarborGoal(Fallout4TestBase):
+    options = {"goals": ["Base Game", "Far Harbor"]}
+
+    def test_far_harbor_included(self):
+        self.assertEqual(self.world.packs, frozenset({"base", "far_harbor"}))
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Close to Home", names)
+        self.assertIn("Blood Tide", names)
+        self.assertIn("Search and Destroy", names)  # the default faction is the Brotherhood
+        self.assertNotIn("Forbidden Knowledge", names)  # Institute only, unless Other Faction Quests
+
+    def test_goal_event_and_slot_data(self):
+        event = self.multiworld.get_location(FAR_HARBOR_GOAL, self.player)
+        self.assertEqual(event.item.name, "Far Harbor Complete")
+        data = self.world.fill_slot_data()
+        self.assertIn("fh.close_to_home", data["goal_keys"])
+        self.assertEqual(data["content_packs"], ["base", "far_harbor"])
+
+    def test_goal_needs_close_to_home(self):
+        self.collect_all_but([])
+        self.assertTrue(self.multiworld.get_location(FAR_HARBOR_GOAL, self.player).can_reach(self.multiworld.state))
+        self.assertBeatable(True)
+
+
+class TestFarHarborContentOnly(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"]}
+
+    def test_checks_without_goal(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Walk in the Park", names)
+        self.assertNotIn(FAR_HARBOR_GOAL, names)
+        self.assertNotIn("fh.close_to_home", self.world.fill_slot_data()["goal_keys"])
