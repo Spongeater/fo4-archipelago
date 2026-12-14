@@ -511,9 +511,7 @@
       },
       "logic": {
         "region": "The Island",
-        "requires": [
-          "after:mq.getting_a_clue"
-        ]
+        "requires": []
       },
       "exclusive_to": [],
       "dlc": "far_harbor"

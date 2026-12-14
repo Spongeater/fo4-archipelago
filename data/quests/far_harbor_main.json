@@ -18,13 +18,11 @@
       },
       "logic": {
         "region": "The Island",
-        "requires": [
-          "after:mq.getting_a_clue"
-        ]
+        "requires": []
       },
       "exclusive_to": [],
       "dlc": "far_harbor",
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Starts from Valentine's Detective Agency radio; the Nakano Residence is in the Commonwealth. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Starts from the Valentine's Detective Agency radio after Getting a Clue, or by finding the Nakano Residence (wiki: Getting a Clue is not needed). Unverified in-game."
     },
     {
       "key": "fh.walk_in_the_park",
@@ -369,7 +367,7 @@
       "logic": {
         "region": "The Island",
         "requires": [
-          "after:fh.best_left_forgotten"
+          "after:fh.the_way_life_should_be|after:fh.cleansing_the_land|after:fh.reformation"
         ]
       },
       "exclusive_to": [],

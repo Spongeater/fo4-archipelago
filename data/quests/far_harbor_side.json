@@ -585,7 +585,11 @@
           "after:mq.hunter_hunted"
         ]
       },
-      "exclusive_to": [],
+      "exclusive_to": [
+        "brotherhood",
+        "railroad",
+        "minutemen"
+      ],
       "dlc": "far_harbor",
       "alternatives": [
         {
@@ -635,9 +639,30 @@
             "edid": "DLC03AcadiaQuestPointers",
             "form": "DLCCoast.esm:0x0456D3"
           }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              600,
+              700
+            ],
+            "unless_faction": [
+              "brotherhood",
+              "railroad",
+              "minutemen"
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaM01",
+            "form": "DLCCoast.esm:0x01536F"
+          }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Acadia attacked or emptied (The Way Life Should Be 800, Search and Destroy or Forbidden Knowledge done, Acadian Ideals 500) sends it too. Unverified in-game. Wiki: Dejen only starts it when The Arrival ends while the player is not allied with the Institute, so in an Institute seed it follows Other Faction Quests and is sent when The Arrival ends.",
+      "other_factions": [
+        "institute"
+      ]
     },
     {
       "key": "fh.data_recovery",

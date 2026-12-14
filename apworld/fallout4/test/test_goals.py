@@ -187,3 +187,39 @@ class TestNoFarHarborItemsWithoutTheDLC(Fallout4TestBase):
         from ..items import PACK
         pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
         self.assertFalse([name for name in pool if PACK.get(name) == "far_harbor"])
+
+
+class FarHarborReachableBase(Fallout4TestBase):
+    """With every item, every Far Harbor check of the seed can be reached: no requires chain is broken."""
+    run_default_tests = False
+    options = {"goals": ["Base Game", "Far Harbor"], "other_faction_quests": True,
+               "cleared_locations": "per_location", "far_harbor_radiant_count": 10}
+
+    def test_all_reachable(self):
+        if type(self) is FarHarborReachableBase:
+            return
+        from ..locations import LOCATIONS
+        BY_NAME = {loc["name"]: loc for loc in LOCATIONS}
+        self.collect_all_but([])
+        state = self.multiworld.state
+        unreachable = [loc.name for loc in self.multiworld.get_locations(self.player)
+                       if loc.address is not None and BY_NAME.get(loc.name, {}).get("dlc") == "far_harbor"
+                       and not loc.can_reach(state)]
+        self.assertEqual(unreachable, [])
+        self.assertBeatable(True)
+
+
+class TestFarHarborReachableBrotherhood(FarHarborReachableBase):
+    options = {**FarHarborReachableBase.options, "base_game_faction": "brotherhood"}
+
+
+class TestFarHarborReachableInstitute(FarHarborReachableBase):
+    options = {**FarHarborReachableBase.options, "base_game_faction": "institute"}
+
+
+class TestFarHarborReachableRailroad(FarHarborReachableBase):
+    options = {**FarHarborReachableBase.options, "base_game_faction": "railroad"}
+
+
+class TestFarHarborReachableMinutemen(FarHarborReachableBase):
+    options = {**FarHarborReachableBase.options, "base_game_faction": "minutemen"}

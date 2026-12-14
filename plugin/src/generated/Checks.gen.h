@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "8fe5ebee6f6a";
+	inline constexpr std::string_view kDataHash = "1e399c5bba7f";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -106,6 +106,7 @@ namespace generated
 		{ "fh.hunting_the_hunter", "Hunting the Hunter", 300022, "quest_stage_done", "DLCCoast.esm", 0x013F39, "DLC03Acadia_BoS", -1, "far_harbor", "", 0x000000, 0, "500", "" },
 		{ "fh.hunting_the_hunter", "Hunting the Hunter", 300022, "quest_stage_done", "DLCCoast.esm", 0x013F3A, "DLC03Acadia_Institute", -1, "far_harbor", "", 0x000000, 0, "500", "" },
 		{ "fh.hunting_the_hunter", "Hunting the Hunter", 300022, "quest_stage_done", "DLCCoast.esm", 0x0456D3, "DLC03AcadiaQuestPointers", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "fh.hunting_the_hunter", "Hunting the Hunter", 300022, "quest_stage_done", "DLCCoast.esm", 0x01536F, "DLC03AcadiaM01", -1, "far_harbor", "", 0x000000, 0, "600|700", "brotherhood|railroad|minutemen" },
 		{ "fh.data_recovery", "Data Recovery", 300023, "quest_stage_done", "DLCCoast.esm", 0x04B1F6, "DLC03AcadiaM03", -1, "far_harbor", "", 0x000000, 0, "400|500", "" },
 		{ "fh.data_recovery", "Data Recovery", 300023, "quest_stage_done", "DLCCoast.esm", 0x001B43, "DLC03MQ05", -1, "far_harbor", "", 0x000000, 0, "800", "" },
 		{ "fh.data_recovery", "Data Recovery", 300023, "quest_stage_done", "DLCCoast.esm", 0x013F39, "DLC03Acadia_BoS", -1, "far_harbor", "", 0x000000, 0, "500", "" },
