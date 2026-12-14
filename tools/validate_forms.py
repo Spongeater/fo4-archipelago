@@ -50,6 +50,13 @@ HANDLER_SIGNATURES = {"add_form": {"MISC", "ALCH", "WEAP", "BOOK", "AMMO", "ARMO
 # Records this project creates itself (perk globals, by FO4AP_ApplyPerkGates.pas): missing from an older
 # export is a warning, not an error.
 OWN_PLUGIN = "fo4archipelago.esp"
+# The mod's own plugins: the main ESP and its per-DLC split ESPs ("FO4Archipelago - Far Harbor.esp", ...),
+# which carry the overrides of records a DLC also edits (8h DLC split).
+def is_own_plugin(name: str) -> bool:
+    name = name.lower()
+    return name == OWN_PLUGIN or (name.startswith("fo4archipelago - ") and name.endswith(".esp"))
+
+
 # Category -> keyword its records are expected to carry. Also used to find unlisted records.
 CATEGORY_KEYWORD = {"bobblehead": "BobbleheadKeyword", "perk_magazine": "PerkMagKeyword"}
 
@@ -186,7 +193,7 @@ def check_real_rank(key: str, real: dict, by_edid: dict[str, list[DumpObject]]) 
     rec = matches[0]
     if form_key(real.get("form", "")) != form_key(rec.form):
         return Result(key, "error", f"{rec.edid} is {rec.form}, row says {real.get('form')}", rec)
-    if "Playable=True" not in rec.data and rec.winning.lower() != OWN_PLUGIN:
+    if "Playable=True" not in rec.data and not is_own_plugin(rec.winning):
         return Result(key, "error", f"{rec.edid} is not playable (not on the perk chart)", rec)
     if real.get("name") is not None and real["name"] != rec.name:
         return Result(key, "warn", f"in-game name is now {rec.name!r}, list says {real['name']!r}", rec)

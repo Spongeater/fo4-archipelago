@@ -118,6 +118,17 @@ class ValidatePerkSlotsTest(unittest.TestCase):
         moved = self.slot("Gunslinger01", "Fallout4.esm:0x04A09F", slot_form="FO4Archipelago.esp:0x00B002")
         self.assertEqual(self.statuses(moved, by_edid), ["ok", "error"])
 
+    def test_hidden_by_a_dlc_split_esp(self):
+        # Perks a DLC also edits are hidden by the split ESP, which then wins (8h).
+        hidden = vc.DumpObject("PERK", "Fallout4.esm", "1D2494", "MysteriousStranger03", "Mysterious Stranger", [],
+                               "Trait=False; Level=41; Num Ranks=4; Playable=False; Hidden=False", "FO4Archipelago - Nuka-World.esp")
+        other = vc.DumpObject("PERK", "Fallout4.esm", "1D2494", "MysteriousStranger03", "Mysterious Stranger", [],
+                              "Trait=False; Level=41; Num Ranks=4; Playable=False; Hidden=False", "SomeOtherMod.esp")
+        row = self.slot("MysteriousStranger03", "Fallout4.esm:0x1D2494")
+        row["real"]["name"] = "Mysterious Stranger"
+        self.assertEqual(self.statuses(row, {"mysteriousstranger03": [hidden]})[0], "ok")
+        self.assertEqual(self.statuses(row, {"mysteriousstranger03": [other]})[0], "error")
+
 
 if __name__ == "__main__":
     unittest.main()
