@@ -1,0 +1,648 @@
+{
+  "_comment": "Far Harbor unique weapons as checks (phase 9e): picking up a copy with the weapon's name. Lucky Eddy (only when Acadia is destroyed) is an item only. Rows whose source can disappear carry triggers that send them then.",
+  "category": "unique_weapon",
+  "rows": [
+    {
+      "key": "weapon.admirals_friend",
+      "name": "Admiral's Friend",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_HarpoonGun",
+        "form": "DLCCoast.esm:0x05158B",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Admiral's Friend"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Allen Lee in Far Harbor."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.the_fish_catcher",
+      "name": "The Fish Catcher",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_PoleHook",
+        "form": "DLCCoast.esm:0x05158D",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "The Fish Catcher"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Allen Lee in Far Harbor."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.butchers_hook",
+      "name": "Butcher's Hook",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_MeatHook",
+        "form": "DLCCoast.esm:0x05158C",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Butcher's Hook"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Erickson at Horizon Flight 1207."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.kiloton_radium_rifle",
+      "name": "Kiloton Radium Rifle",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_RadiumRifle",
+        "form": "DLCCoast.esm:0x05158E",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Kiloton Radium Rifle"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.visions_in_the_fog"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Brother Kane in the Nucleus after joining the Children of Atom."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.old_reliable",
+      "name": "Old Reliable",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_LeverGun",
+        "form": "DLCCoast.esm:0x05158F",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Old Reliable"
+      },
+      "logic": {
+        "region": "Acadia",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Dejen in Acadia."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.sergeant_ash",
+      "name": "Sergeant Ash",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_Flamer",
+        "form": "DLCCoast.esm:0x051599",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Sergeant Ash"
+      },
+      "logic": {
+        "region": "Acadia",
+        "requires": [
+          "after:fh.walk_in_the_park"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Sold by Dejen in Acadia."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_BoS",
+            "form": "DLCCoast.esm:0x013F39"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              500
+            ]
+          },
+          "game": {
+            "edid": "DLC03AcadiaQuestPointers",
+            "form": "DLCCoast.esm:0x0456D3"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.atoms_judgement",
+      "name": "Atom's Judgement",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_AtomsJudgement",
+        "form": "DLCCoast.esm:0x03A388",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Atom's Judgement"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.the_heretic"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Reward for The Heretic (Grand Zealot Richter)."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              800
+            ]
+          },
+          "game": {
+            "edid": "DLC03AtomM02",
+            "form": "DLCCoast.esm:0x01B0AF"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.bloodletter",
+      "name": "Bloodletter",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_BloodLetter",
+        "form": "DLCCoast.esm:0x034E7B",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Bloodletter"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.blood_tide"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Reward from Cassie Dalton for Blood Tide."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.defenders_harpoon_gun",
+      "name": "Defender's Harpoon Gun",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_DefenderHarpoonGun",
+        "form": "DLCCoast.esm:0x032507",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Defender's Harpoon Gun"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.hull_breach"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Reward from the Mariner for Hull Breach 3 (DLC03FarHarborFF03c 0x02039A, a repeat of Hull Breach)."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.the_striker",
+      "name": "The Striker",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_TheStriker",
+        "form": "DLCCoast.esm:0x031702",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "The Striker"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Upstairs office of Beaver Creek Lanes."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.radical_conversion",
+      "name": "Radical Conversion",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_RadicalConversion",
+        "form": "DLCCoast.esm:0x045673",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Radical Conversion"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.ablutions"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Reward for Ablutions."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              250
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              1000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ04",
+            "form": "DLCCoast.esm:0x001B42"
+          }
+        },
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              750
+            ]
+          },
+          "game": {
+            "edid": "DLC03CoA_FFNucleus03",
+            "form": "DLCCoast.esm:0x02B500"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.fencebuster",
+      "name": "Fencebuster",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_Vault118Bat",
+        "form": "DLCCoast.esm:0x04923C",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Fencebuster"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "started:fh.brain_dead"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Vault 118 atrium, during Brain Dead."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.skippers_last_stand",
+      "name": "Skipper's Last Stand",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_SkippersLastStand",
+        "form": "DLCCoast.esm:0x04E752",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "Skipper's Last Stand"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.shipbreaker"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Old Longfellow's reward for Shipbreaker."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              530,
+              535,
+              540,
+              555
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06",
+            "form": "DLCCoast.esm:0x001B44"
+          }
+        }
+      ],
+      "notes": "Sent when its source is gone: Far Harbor destroyed, the Nucleus nuked, Acadia attacked, or its quest failed. Unverified in-game."
+    },
+    {
+      "key": "weapon.the_harvester",
+      "name": "The Harvester",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_TheHarvester",
+        "form": "DLCCoast.esm:0x04FA7E",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "The Harvester"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.far_from_home"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): Red steamer trunk on the top floor of Echo Lake Lumber."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.decembers_child",
+      "name": "December's Child",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_LL_M4_Weapon",
+        "form": "DLCCoast.esm:0x014459",
+        "name": ""
+      },
+      "rule": {
+        "kind": "item_named",
+        "name": "December's Child"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_1"
+        ],
+        "notes": "wiki (fallout.wiki, Far Harbor weapon pages): DiMA's secret medical lab in the Vim! Pop Factory (memory 1 points there). Its list has no mod list: the copy AP gives may lack the legendary effect (needs an in-game test)."
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

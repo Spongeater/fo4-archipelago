@@ -300,6 +300,19 @@
               "companion.x6_88"
             ]
           }
+        },
+        {
+          "text": "Summon Old Longfellow",
+          "type": "button",
+          "help": "Recruits Old Longfellow and brings them to you, if unlocked: their item arrived, or (soft companion mode) the game has made them available.",
+          "action": {
+            "type": "CallFunction",
+            "form": "FO4Archipelago.esp|F99",
+            "function": "MCM_Summon",
+            "params": [
+              "companion.old_longfellow"
+            ]
+          }
         }
       ]
     },

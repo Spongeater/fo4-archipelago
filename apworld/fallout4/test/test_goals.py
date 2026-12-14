@@ -167,3 +167,23 @@ class TestFarHarborLocationsFollowToggles(Fallout4TestBase):
         self.assertNotIn("Acadia Discovered", names)
         self.assertNotIn("Islander's Almanac: Recipe Roundup", names)
         self.assertIn("DiMA's Memory 1 (0V-9AX0)", names)  # part of the main quest: always on
+
+
+class TestFarHarborItems(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"]}
+
+    def test_items_in_pool(self):
+        pool = {item.name for item in self.multiworld.itempool if item.player == self.player}
+        for name in ("Lucky Eddy", "Old Reliable", "Companion: Old Longfellow", "Islander's Almanac: Pincer Dodge"):
+            self.assertIn(name, pool)
+        locations = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Old Reliable", locations)
+        self.assertIn("Companion: Old Longfellow", locations)
+        self.assertNotIn("Lucky Eddy", locations)  # only on the destroy-Acadia path: an item only
+
+
+class TestNoFarHarborItemsWithoutTheDLC(Fallout4TestBase):
+    def test_none(self):
+        from ..items import PACK
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        self.assertFalse([name for name in pool if PACK.get(name) == "far_harbor"])

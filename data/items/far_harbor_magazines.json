@@ -1,0 +1,86 @@
+{
+  "_comment": "The Islander's Almanac issues as items (phase 9e): each teaches its own perk (the record's Teaches field). Picking one up sends its check and the perk is taken back; receiving the item gives it.",
+  "category": "perk_magazine",
+  "rows": [
+    {
+      "key": "magazine.islanders_almanac_01",
+      "name": "Islander's Almanac: Pincer Dodge",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.islanders_almanac_01",
+      "handler": {
+        "kind": "collectible",
+        "form": "DLCCoast.esm:0x04EF8B",
+        "edid": "DLC03_PerkMagIslandersAlmanac01",
+        "count": 0,
+        "perk": "DLCCoast.esm:0x050B32",
+        "perk_edid": "DLC03_PerkMagIslanders01"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_02",
+      "name": "Islander's Almanac: Precision Hunting",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.islanders_almanac_02",
+      "handler": {
+        "kind": "collectible",
+        "form": "DLCCoast.esm:0x04EF8D",
+        "edid": "DLC03_PerkMagIslandersAlmanac02",
+        "count": 0,
+        "perk": "DLCCoast.esm:0x050B33",
+        "perk_edid": "DLC03_PerkMagIslanders02"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_03",
+      "name": "Islander's Almanac: Far Harbor Sightseer's Guide",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.islanders_almanac_03",
+      "handler": {
+        "kind": "collectible",
+        "form": "DLCCoast.esm:0x04EF8F",
+        "edid": "DLC03_PerkMagIslandersAlmanac03",
+        "count": 0,
+        "perk": "DLCCoast.esm:0x050B34",
+        "perk_edid": "DLC03_PerkMagIslanders03"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_04",
+      "name": "Islander's Almanac: Children of Atom Expose",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.islanders_almanac_04",
+      "handler": {
+        "kind": "collectible",
+        "form": "DLCCoast.esm:0x04EF92",
+        "edid": "DLC03_PerkMagIslandersAlmanac04",
+        "count": 0,
+        "perk": "DLCCoast.esm:0x050B35",
+        "perk_edid": "DLC03_PerkMagIslanders04"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "magazine.islanders_almanac_05",
+      "name": "Islander's Almanac: Recipe Roundup",
+      "kind": "item",
+      "classification": "useful",
+      "link": "magazine.islanders_almanac_05",
+      "handler": {
+        "kind": "collectible",
+        "form": "DLCCoast.esm:0x04EF94",
+        "edid": "DLC03_PerkMagIslandersAlmanac05",
+        "count": 0,
+        "perk": "DLCCoast.esm:0x050B36",
+        "perk_edid": "DLC03_PerkMagIslanders05"
+      },
+      "dlc": "far_harbor"
+    }
+  ]
+}

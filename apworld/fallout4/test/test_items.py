@@ -1,4 +1,4 @@
-from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PROGRESSIVE_PERKS, TRAPS, UNIQUE_WEAPONS, UNLOCKS
+from ..items import CLASSIFICATION, COMPANIONS, FILLER, LINKED, PACK, PROGRESSIVE_PERKS, TRAPS, UNIQUE_WEAPONS, UNLOCKS
 from .bases import Fallout4TestBase
 
 
@@ -67,12 +67,13 @@ class TestItemTables(Fallout4TestBase):
 
     def test_ammo_filler(self):
         # Every playable ammo type in four stack sizes, except mini nukes, missiles and fusion cores (8h).
-        ammo = [name for name in FILLER if name.rsplit(" x", 1)[-1] in ("50", "100", "200", "500")]
+        ammo = [name for name in FILLER if name.rsplit(" x", 1)[-1] in ("50", "100", "200", "500") and PACK[name] == "base"]
         self.assertEqual(len(ammo), 19 * 4)
         self.assertIn("10mm Round x500", FILLER)
         self.assertFalse([name for name in ammo if name.startswith(("Mini Nuke", "Missile", "Fusion Core"))])
         # About a third of filler weight, so a long seed hands out some.
-        self.assertTrue(0.25 < sum(FILLER[name] for name in ammo) / sum(FILLER.values()) < 0.35)
+        base = [name for name in FILLER if PACK[name] == "base"]
+        self.assertTrue(0.25 < sum(FILLER[name] for name in ammo) / sum(FILLER[name] for name in base) < 0.35)
 
 
 class TestNoCollectibles(Fallout4TestBase):
@@ -152,7 +153,7 @@ class TestCompanionsSoft(Fallout4TestBase):
     def test_locations_items_and_classification(self):
         names = {loc["name"] for loc in self.world.active_locations()}
         self.assertIn("Companion: Piper", names)
-        self.assertEqual(len(COMPANIONS), 13)
+        self.assertEqual(len([c for c in COMPANIONS if PACK[c] == "base"]), 13)
         piper = [item for item in self.multiworld.itempool if item.player == self.player and item.name == "Companion: Piper"]
         self.assertEqual(len(piper), 1)
         self.assertTrue(piper[0].advancement)  # her check waits for her item in both modes (rules.py, recruit:)
@@ -180,8 +181,10 @@ class TestUniqueWeapons(Fallout4TestBase):
     def test_items_and_checks(self):
         from ..items import UNIQUE_WEAPONS
         names = pool(self)
-        self.assertEqual(len(UNIQUE_WEAPONS), 44)
-        self.assertTrue(all(names.count(w) == 1 for w in UNIQUE_WEAPONS))
+        base = [w for w in UNIQUE_WEAPONS if PACK[w] == "base"]
+        self.assertEqual(len(base), 44)
+        self.assertTrue(all(names.count(w) == 1 for w in base))
+        self.assertNotIn("Lucky Eddy", names)  # Far Harbor's: not in a base-only seed
         locs = {loc["name"] for loc in self.world.active_locations()}
         self.assertIn("Kellogg's Pistol", locs)
         self.assertNotIn("Ashmaker", locs)              # choice-dependent: item only

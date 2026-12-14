@@ -338,7 +338,8 @@ class GenTablesTest(unittest.TestCase):
         config = json.loads((gt.ROOT / gt.OUT_MCM).read_text(encoding="utf-8"))
         params = [e["action"]["params"][0] for page in config["pages"] for e in page["content"]
                   if e.get("action", {}).get("function") == "MCM_Summon"]
-        rows = json.loads((gt.ROOT / "data/items/companions.json").read_text(encoding="utf-8"))["rows"]
+        rows = [r for name in ("companions.json", "far_harbor_companions.json")  # base first, then each DLC's
+                for r in json.loads((gt.ROOT / "data/items" / name).read_text(encoding="utf-8"))["rows"]]
         self.assertEqual(params, [r["key"] for r in rows])
 
     def test_progressive_copies_slots_and_rank_table(self):

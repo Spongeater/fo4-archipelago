@@ -1,0 +1,28 @@
+{
+  "_comment": "Far Harbor companion check (phase 9e): Old Longfellow is your current companion. He joins at the Last Plank after Walk in the Park.",
+  "category": "companion",
+  "rows": [
+    {
+      "key": "companion.old_longfellow",
+      "name": "Companion: Old Longfellow",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03_CompanionOldLongfellow",
+        "form": "DLCCoast.esm:0x006E5B",
+        "name": "Old Longfellow"
+      },
+      "rule": {
+        "kind": "companion_active"
+      },
+      "logic": {
+        "region": "Far Harbor",
+        "requires": [
+          "after:fh.walk_in_the_park",
+          "recruit:Old Longfellow"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor"
+    }
+  ]
+}

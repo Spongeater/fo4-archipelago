@@ -1,0 +1,20 @@
+{
+  "_comment": "Far Harbor companion item (phase 9e): Old Longfellow, recruited like the base game's companions.",
+  "category": "companion",
+  "rows": [
+    {
+      "key": "companion.old_longfellow",
+      "name": "Companion: Old Longfellow",
+      "kind": "item",
+      "classification": "useful",
+      "link": "companion.old_longfellow",
+      "handler": {
+        "kind": "recruit_companion",
+        "form": "DLCCoast.esm:0x006E5B",
+        "edid": "DLC03_CompanionOldLongfellow",
+        "count": 1
+      },
+      "dlc": "far_harbor"
+    }
+  ]
+}

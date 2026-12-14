@@ -1,0 +1,275 @@
+{
+  "_comment": "Far Harbor unique weapons as items (phase 9e), built like the base game's: the leveled list with its DLC03_CustomItemMods_/CustomAspirationMods_ mod list. 100 rounds with a gun (The Striker: 5 Modified Bowling Balls); none for melee.",
+  "category": "unique_weapon",
+  "rows": [
+    {
+      "key": "weapon.admirals_friend",
+      "name": "Admiral's Friend",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x05158B",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_HarpoonGun",
+        "count": 1,
+        "name": "Admiral's Friend",
+        "mod_list": "DLCCoast.esm:0x051590",
+        "ammo": "DLCCoast.esm:0x010B80",
+        "ammo_edid": "DLC03_AmmoHarpoon",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.the_fish_catcher",
+      "name": "The Fish Catcher",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x05158D",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_PoleHook",
+        "count": 1,
+        "name": "The Fish Catcher",
+        "mod_list": "DLCCoast.esm:0x051597"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.butchers_hook",
+      "name": "Butcher's Hook",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x05158C",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_MeatHook",
+        "count": 1,
+        "name": "Butcher's Hook",
+        "mod_list": "DLCCoast.esm:0x051596"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.kiloton_radium_rifle",
+      "name": "Kiloton Radium Rifle",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x05158E",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_RadiumRifle",
+        "count": 1,
+        "name": "Kiloton Radium Rifle",
+        "mod_list": "DLCCoast.esm:0x051598",
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.old_reliable",
+      "name": "Old Reliable",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x05158F",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_LeverGun",
+        "count": 1,
+        "name": "Old Reliable",
+        "mod_list": "DLCCoast.esm:0x051591",
+        "ammo": "DLCCoast.esm:0x02C8B1",
+        "ammo_edid": "DLC03_Ammo4570",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.sergeant_ash",
+      "name": "Sergeant Ash",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x051599",
+        "edid": "DLC03_CustomAspiration_DoNotPlaceDirectly_Flamer",
+        "count": 1,
+        "name": "Sergeant Ash",
+        "mod_list": "DLCCoast.esm:0x05159A",
+        "ammo": "Fallout4.esm:0x0CAC78",
+        "ammo_edid": "AmmoFlamerFuel",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.atoms_judgement",
+      "name": "Atom's Judgement",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x03A388",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_AtomsJudgement",
+        "count": 1,
+        "name": "Atom's Judgement",
+        "mod_list": "DLCCoast.esm:0x03A389"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.bloodletter",
+      "name": "Bloodletter",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x034E7B",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_BloodLetter",
+        "count": 1,
+        "name": "Bloodletter",
+        "mod_list": "DLCCoast.esm:0x056A19"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.defenders_harpoon_gun",
+      "name": "Defender's Harpoon Gun",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x032507",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_DefenderHarpoonGun",
+        "count": 1,
+        "name": "Defender's Harpoon Gun",
+        "mod_list": "DLCCoast.esm:0x032508",
+        "ammo": "DLCCoast.esm:0x010B80",
+        "ammo_edid": "DLC03_AmmoHarpoon",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.the_striker",
+      "name": "The Striker",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x031702",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_TheStriker",
+        "count": 1,
+        "name": "The Striker",
+        "mod_list": "DLCCoast.esm:0x031700",
+        "ammo": "DLCCoast.esm:0x02740E",
+        "ammo_edid": "DLC03AmmoFatManBowlingBall",
+        "ammo_count": 5
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.radical_conversion",
+      "name": "Radical Conversion",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x045673",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_RadicalConversion",
+        "count": 1,
+        "name": "Radical Conversion",
+        "mod_list": "DLCCoast.esm:0x045674",
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.lucky_eddy",
+      "name": "Lucky Eddy",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x045675",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_LuckyEddy",
+        "count": 1,
+        "name": "Lucky Eddy",
+        "mod_list": "DLCCoast.esm:0x045676",
+        "ammo": "DLCCoast.esm:0x02C8B1",
+        "ammo_edid": "DLC03_Ammo4570",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.fencebuster",
+      "name": "Fencebuster",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x04923C",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_Vault118Bat",
+        "count": 1,
+        "name": "Fencebuster",
+        "mod_list": "DLCCoast.esm:0x04923D"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.skippers_last_stand",
+      "name": "Skipper's Last Stand",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x04E752",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_SkippersLastStand",
+        "count": 1,
+        "name": "Skipper's Last Stand",
+        "mod_list": "DLCCoast.esm:0x04E753",
+        "ammo": "DLCCoast.esm:0x010B80",
+        "ammo_edid": "DLC03_AmmoHarpoon",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.the_harvester",
+      "name": "The Harvester",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x04FA7E",
+        "edid": "DLC03_CustomItem_DoNotPlaceDirectly_TheHarvester",
+        "count": 1,
+        "name": "The Harvester",
+        "mod_list": "DLCCoast.esm:0x04FA7F"
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "weapon.decembers_child",
+      "name": "December's Child",
+      "kind": "item",
+      "classification": "useful",
+      "handler": {
+        "kind": "spawn_unique",
+        "form": "DLCCoast.esm:0x014459",
+        "edid": "DLC03_LL_M4_Weapon",
+        "count": 1,
+        "name": "December's Child",
+        "ammo": "Fallout4.esm:0x01F66A",
+        "ammo_edid": "Ammo45Caliber",
+        "ammo_count": 100
+      },
+      "dlc": "far_harbor"
+    }
+  ]
+}

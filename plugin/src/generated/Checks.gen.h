@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "a5982e3bb74e";
+	inline constexpr std::string_view kDataHash = "8fe5ebee6f6a";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1557,6 +1557,43 @@ namespace generated
 		{ "companion.maccready", "Companion: MacCready", 1182, "companion_active", "Fallout4.esm", 0x02740E, "CompanionMacCready", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.strong", "Companion: Strong", 1183, "companion_active", "Fallout4.esm", 0x027682, "CompanionStrong", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.x6_88", "Companion: X6-88", 1184, "companion_active", "Fallout4.esm", 0x0BBEE6, "CompanionX6-88", -1, "base", "", 0x000000, 0, "", "" },
+		{ "companion.old_longfellow", "Companion: Old Longfellow", 300124, "companion_active", "DLCCoast.esm", 0x006E5B, "DLC03_CompanionOldLongfellow", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "weapon.admirals_friend", "Admiral's Friend", 300125, "item_named", "DLCCoast.esm", 0x05158B, "DLC03_CustomAspiration_DoNotPlaceDirectly_HarpoonGun", -1, "far_harbor", "", 0x000000, 0, "Admiral's Friend", "" },
+		{ "weapon.admirals_friend", "Admiral's Friend", 300125, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "530|535|540|555", "" },
+		{ "weapon.the_fish_catcher", "The Fish Catcher", 300126, "item_named", "DLCCoast.esm", 0x05158D, "DLC03_CustomAspiration_DoNotPlaceDirectly_PoleHook", -1, "far_harbor", "", 0x000000, 0, "The Fish Catcher", "" },
+		{ "weapon.the_fish_catcher", "The Fish Catcher", 300126, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "530|535|540|555", "" },
+		{ "weapon.butchers_hook", "Butcher's Hook", 300127, "item_named", "DLCCoast.esm", 0x05158C, "DLC03_CustomAspiration_DoNotPlaceDirectly_MeatHook", -1, "far_harbor", "", 0x000000, 0, "Butcher's Hook", "" },
+		{ "weapon.kiloton_radium_rifle", "Kiloton Radium Rifle", 300128, "item_named", "DLCCoast.esm", 0x05158E, "DLC03_CustomAspiration_DoNotPlaceDirectly_RadiumRifle", -1, "far_harbor", "", 0x000000, 0, "Kiloton Radium Rifle", "" },
+		{ "weapon.kiloton_radium_rifle", "Kiloton Radium Rifle", 300128, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "250", "" },
+		{ "weapon.kiloton_radium_rifle", "Kiloton Radium Rifle", 300128, "quest_stage_done", "DLCCoast.esm", 0x001B42, "DLC03MQ04", -1, "far_harbor", "", 0x000000, 0, "1000", "" },
+		{ "weapon.old_reliable", "Old Reliable", 300129, "item_named", "DLCCoast.esm", 0x05158F, "DLC03_CustomAspiration_DoNotPlaceDirectly_LeverGun", -1, "far_harbor", "", 0x000000, 0, "Old Reliable", "" },
+		{ "weapon.old_reliable", "Old Reliable", 300129, "quest_stage_done", "DLCCoast.esm", 0x001B43, "DLC03MQ05", -1, "far_harbor", "", 0x000000, 0, "800", "" },
+		{ "weapon.old_reliable", "Old Reliable", 300129, "quest_stage_done", "DLCCoast.esm", 0x013F39, "DLC03Acadia_BoS", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.old_reliable", "Old Reliable", 300129, "quest_stage_done", "DLCCoast.esm", 0x013F3A, "DLC03Acadia_Institute", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.old_reliable", "Old Reliable", 300129, "quest_stage_done", "DLCCoast.esm", 0x0456D3, "DLC03AcadiaQuestPointers", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.sergeant_ash", "Sergeant Ash", 300130, "item_named", "DLCCoast.esm", 0x051599, "DLC03_CustomAspiration_DoNotPlaceDirectly_Flamer", -1, "far_harbor", "", 0x000000, 0, "Sergeant Ash", "" },
+		{ "weapon.sergeant_ash", "Sergeant Ash", 300130, "quest_stage_done", "DLCCoast.esm", 0x001B43, "DLC03MQ05", -1, "far_harbor", "", 0x000000, 0, "800", "" },
+		{ "weapon.sergeant_ash", "Sergeant Ash", 300130, "quest_stage_done", "DLCCoast.esm", 0x013F39, "DLC03Acadia_BoS", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.sergeant_ash", "Sergeant Ash", 300130, "quest_stage_done", "DLCCoast.esm", 0x013F3A, "DLC03Acadia_Institute", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.sergeant_ash", "Sergeant Ash", 300130, "quest_stage_done", "DLCCoast.esm", 0x0456D3, "DLC03AcadiaQuestPointers", -1, "far_harbor", "", 0x000000, 0, "500", "" },
+		{ "weapon.atoms_judgement", "Atom's Judgement", 300131, "item_named", "DLCCoast.esm", 0x03A388, "DLC03_CustomItem_DoNotPlaceDirectly_AtomsJudgement", -1, "far_harbor", "", 0x000000, 0, "Atom's Judgement", "" },
+		{ "weapon.atoms_judgement", "Atom's Judgement", 300131, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "250", "" },
+		{ "weapon.atoms_judgement", "Atom's Judgement", 300131, "quest_stage_done", "DLCCoast.esm", 0x001B42, "DLC03MQ04", -1, "far_harbor", "", 0x000000, 0, "1000", "" },
+		{ "weapon.atoms_judgement", "Atom's Judgement", 300131, "quest_stage_done", "DLCCoast.esm", 0x01B0AF, "DLC03AtomM02", -1, "far_harbor", "", 0x000000, 0, "800", "" },
+		{ "weapon.bloodletter", "Bloodletter", 300132, "item_named", "DLCCoast.esm", 0x034E7B, "DLC03_CustomItem_DoNotPlaceDirectly_BloodLetter", -1, "far_harbor", "", 0x000000, 0, "Bloodletter", "" },
+		{ "weapon.bloodletter", "Bloodletter", 300132, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "530|535|540|555", "" },
+		{ "weapon.defenders_harpoon_gun", "Defender's Harpoon Gun", 300133, "item_named", "DLCCoast.esm", 0x032507, "DLC03_CustomItem_DoNotPlaceDirectly_DefenderHarpoonGun", -1, "far_harbor", "", 0x000000, 0, "Defender's Harpoon Gun", "" },
+		{ "weapon.defenders_harpoon_gun", "Defender's Harpoon Gun", 300133, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "530|535|540|555", "" },
+		{ "weapon.the_striker", "The Striker", 300134, "item_named", "DLCCoast.esm", 0x031702, "DLC03_CustomItem_DoNotPlaceDirectly_TheStriker", -1, "far_harbor", "", 0x000000, 0, "The Striker", "" },
+		{ "weapon.radical_conversion", "Radical Conversion", 300135, "item_named", "DLCCoast.esm", 0x045673, "DLC03_CustomItem_DoNotPlaceDirectly_RadicalConversion", -1, "far_harbor", "", 0x000000, 0, "Radical Conversion", "" },
+		{ "weapon.radical_conversion", "Radical Conversion", 300135, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "250", "" },
+		{ "weapon.radical_conversion", "Radical Conversion", 300135, "quest_stage_done", "DLCCoast.esm", 0x001B42, "DLC03MQ04", -1, "far_harbor", "", 0x000000, 0, "1000", "" },
+		{ "weapon.radical_conversion", "Radical Conversion", 300135, "quest_stage_done", "DLCCoast.esm", 0x02B500, "DLC03CoA_FFNucleus03", -1, "far_harbor", "", 0x000000, 0, "750", "" },
+		{ "weapon.fencebuster", "Fencebuster", 300136, "item_named", "DLCCoast.esm", 0x04923C, "DLC03_CustomItem_DoNotPlaceDirectly_Vault118Bat", -1, "far_harbor", "", 0x000000, 0, "Fencebuster", "" },
+		{ "weapon.skippers_last_stand", "Skipper's Last Stand", 300137, "item_named", "DLCCoast.esm", 0x04E752, "DLC03_CustomItem_DoNotPlaceDirectly_SkippersLastStand", -1, "far_harbor", "", 0x000000, 0, "Skipper's Last Stand", "" },
+		{ "weapon.skippers_last_stand", "Skipper's Last Stand", 300137, "quest_stage_done", "DLCCoast.esm", 0x001B44, "DLC03MQ06", -1, "far_harbor", "", 0x000000, 0, "530|535|540|555", "" },
+		{ "weapon.the_harvester", "The Harvester", 300138, "item_named", "DLCCoast.esm", 0x04FA7E, "DLC03_CustomItem_DoNotPlaceDirectly_TheHarvester", -1, "far_harbor", "", 0x000000, 0, "The Harvester", "" },
+		{ "weapon.decembers_child", "December's Child", 300139, "item_named", "DLCCoast.esm", 0x014459, "DLC03_LL_M4_Weapon", -1, "far_harbor", "", 0x000000, 0, "December's Child", "" },
 		{ "weapon.2076_world_series_baseball_bat", "2076 World Series Baseball Bat", 1185, "item_named", "Fallout4.esm", 0x226438, "DN070WorldSeriesBaseballBat", -1, "base", "", 0x000000, 0, "2076 World Series Baseball Bat", "" },
 		{ "weapon.alien_blaster_pistol", "Alien Blaster Pistol", 1186, "item_named", "Fallout4.esm", 0x0FF995, "AlienBlaster", -1, "base", "", 0x000000, 0, "Alien Blaster", "" },
 		{ "weapon.big_boy", "Big Boy", 1187, "item_named", "Fallout4.esm", 0x21A53E, "Aspiration_Weapon_DC_Fatman", -1, "base", "", 0x000000, 0, "Big Boy", "" },

@@ -1,0 +1,118 @@
+{
+  "_comment": "Filler: Far Harbor ammunition, .45-70 in the usual stacks and harpoons in smaller ones (each weighs 0.2). Modified Bowling Balls are left out, like mini nukes.",
+  "category": "ammo",
+  "rows": [
+    {
+      "key": "filler.ammo_45_70_50",
+      "name": ".45-70 Round x50",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 2,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x02C8B1",
+        "edid": "DLC03_Ammo4570",
+        "count": 50
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_45_70_100",
+      "name": ".45-70 Round x100",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x02C8B1",
+        "edid": "DLC03_Ammo4570",
+        "count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_45_70_200",
+      "name": ".45-70 Round x200",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x02C8B1",
+        "edid": "DLC03_Ammo4570",
+        "count": 200
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_45_70_500",
+      "name": ".45-70 Round x500",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x02C8B1",
+        "edid": "DLC03_Ammo4570",
+        "count": 500
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_harpoon_25",
+      "name": "Harpoon x25",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 2,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x010B80",
+        "edid": "DLC03_AmmoHarpoon",
+        "count": 25
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_harpoon_50",
+      "name": "Harpoon x50",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x010B80",
+        "edid": "DLC03_AmmoHarpoon",
+        "count": 50
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_harpoon_100",
+      "name": "Harpoon x100",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x010B80",
+        "edid": "DLC03_AmmoHarpoon",
+        "count": 100
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "filler.ammo_harpoon_200",
+      "name": "Harpoon x200",
+      "kind": "item",
+      "classification": "filler",
+      "weight": 1,
+      "handler": {
+        "kind": "add_form",
+        "form": "DLCCoast.esm:0x010B80",
+        "edid": "DLC03_AmmoHarpoon",
+        "count": 200
+      },
+      "dlc": "far_harbor"
+    }
+  ]
+}
