@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "f1d07ef2d7b3";
+	inline constexpr std::string_view kDataHash = "7fb86255ec35";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -1358,6 +1358,8 @@ namespace generated
 		{ "companion.curie", "Companion: Curie", 1178, "companion_active", "Fallout4.esm", 0x027686, "CompanionCurie", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.curie", "Companion: Curie", 1178, "companion_active", "Fallout4.esm", 0x1846CB, "EncCurieRobot", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.paladin_danse", "Companion: Paladin Danse", 1179, "companion_active", "Fallout4.esm", 0x027683, "BoSPaladinDanse", -1, "base", "", 0x000000, 0, "", "" },
+		{ "companion.paladin_danse", "Companion: Paladin Danse", 1179, "quest_stage_done", "Fallout4.esm", 0x02BF20, "BoS200", -1, "base", "", 0x000000, 0, "355", "brotherhood" },
+		{ "companion.paladin_danse", "Companion: Paladin Danse", 1179, "quest_stage_done", "Fallout4.esm", 0x02BF21, "BoS201", -1, "base", "", 0x000000, 0, "355", "brotherhood" },
 		{ "companion.deacon", "Companion: Deacon", 1180, "companion_active", "Fallout4.esm", 0x045AC9, "CompanionDeacon", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.hancock", "Companion: Hancock", 1181, "companion_active", "Fallout4.esm", 0x022613, "Hancock", -1, "base", "", 0x000000, 0, "", "" },
 		{ "companion.maccready", "Companion: MacCready", 1182, "companion_active", "Fallout4.esm", 0x02740E, "CompanionMacCready", -1, "base", "", 0x000000, 0, "", "" },

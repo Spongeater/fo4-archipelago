@@ -210,6 +210,8 @@ companion.hancock	companion_active	Fallout4.esm	022613	Hancock
 companion.maccready	companion_active	Fallout4.esm	02740E	CompanionMacCready
 companion.nick_valentine	companion_active	Fallout4.esm	002F24	CompanionNickValentine
 companion.paladin_danse	companion_active	Fallout4.esm	027683	BoSPaladinDanse
+companion.paladin_danse	quest_stage_done	Fallout4.esm	02BF20	BoS200
+companion.paladin_danse	quest_stage_done	Fallout4.esm	02BF21	BoS201
 companion.piper	companion_active	Fallout4.esm	002F1E	CompanionPiper
 companion.preston_garvey	companion_active	Fallout4.esm	019FD9	PrestonGarvey
 companion.strong	companion_active	Fallout4.esm	027682	CompanionStrong
