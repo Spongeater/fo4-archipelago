@@ -137,6 +137,8 @@ def check_item(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
     matches = by_edid.get(edid.lower(), [])
     if not matches and form.lower().startswith(OWN_PLUGIN + ":"):
         return Result(key, "warn", f"{edid} not in the export yet (created by an xEdit script; re-export after running it)")
+    if not matches and edid.lower().startswith("ammo") and handler.get("kind") == "add_form":
+        return Result(key, "warn", f"{edid} not in the export (AMMO was added to FO4AP_ExportObjects in 8h; re-export)")
     if len(matches) != 1:
         return Result(key, "error", f"{len(matches)} records with editor ID {edid!r}")
     rec = matches[0]
@@ -147,6 +149,19 @@ def check_item(row: dict, by_edid: dict[str, list[DumpObject]]) -> Result:
         return Result(key, "error", f"{edid} is a {rec.signature}, {handler.get('kind')} needs {' or '.join(sorted(wanted))}", rec)
     if handler.get("perk"):
         return check_perk(key, handler, rec, by_edid)
+    if handler.get("ammo"):
+        return check_ammo(key, handler, rec, by_edid)
+    return Result(key, "ok", "", rec)
+
+
+def check_ammo(key: str, handler: dict, rec: DumpObject, by_edid: dict[str, list[DumpObject]]) -> Result:
+    """A unique weapon's handler.ammo must be the AMMO record handler.ammo_edid names."""
+    edid = handler.get("ammo_edid", "")
+    ammo = [o for o in by_edid.get(edid.lower(), []) if o.signature == "AMMO"]
+    if not ammo:
+        return Result(key, "warn", f"AMMO {edid!r} not in the export (AMMO was added to FO4AP_ExportObjects in 8h; re-export)", rec)
+    if form_key(handler["ammo"]) != form_key(ammo[0].form):
+        return Result(key, "error", f"{edid} is {ammo[0].form}, row says {handler['ammo']}", rec)
     return Result(key, "ok", "", rec)
 
 

@@ -65,7 +65,11 @@ namespace deliver::Deliverer
 		void ShowHUD(const generated::ItemRow* a_row, const Inbox::Inbound& a_item)
 		{
 			const auto name = a_row ? std::string(a_row->name) : a_item.itemName;
-			const auto count = (a_row && a_row->count > 1) ? std::format(" x{}", a_row->count) : std::string{};
+			// " x3" after the name, unless the name already ends with it (ammo filler: "10mm Round x50").
+			auto count = (a_row && a_row->count > 1) ? std::format(" x{}", a_row->count) : std::string{};
+			if (name.ends_with(count)) {
+				count.clear();
+			}
 			const auto text = a_item.own ? std::format("Received {}{} ({})", name, count, a_item.location) :
 			                               std::format("Received {}{} from {} ({})", name, count, a_item.sender, a_item.location);
 			ui::Notices::Push(text);

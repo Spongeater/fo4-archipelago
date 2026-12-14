@@ -7,7 +7,7 @@
       "name": "Caps",
       "kind": "item",
       "classification": "filler",
-      "weight": 20,
+      "weight": 40,
       "handler": { "kind": "add_form", "form": "Fallout4.esm:0x00000F", "edid": "Caps001", "count": 25 },
       "dlc": "base"
     }

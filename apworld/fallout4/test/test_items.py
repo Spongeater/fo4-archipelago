@@ -65,6 +65,15 @@ class TestItemTables(Fallout4TestBase):
         self.assertEqual(CLASSIFICATION["Deathclaw Trap"].name, "trap")
         self.assertEqual(CLASSIFICATION["Luck Bobblehead"].name, "useful")
 
+    def test_ammo_filler(self):
+        # Every playable ammo type in four stack sizes, except mini nukes, missiles and fusion cores (8h).
+        ammo = [name for name in FILLER if name.rsplit(" x", 1)[-1] in ("50", "100", "200", "500")]
+        self.assertEqual(len(ammo), 19 * 4)
+        self.assertIn("10mm Round x500", FILLER)
+        self.assertFalse([name for name in ammo if name.startswith(("Mini Nuke", "Missile", "Fusion Core"))])
+        # About a third of filler weight, so a long seed hands out some.
+        self.assertTrue(0.25 < sum(FILLER[name] for name in ammo) / sum(FILLER.values()) < 0.35)
+
 
 class TestNoCollectibles(Fallout4TestBase):
     options = {"bobbleheads": False, "perk_magazines": False, "story_items": False, "progressive_perks": False,
