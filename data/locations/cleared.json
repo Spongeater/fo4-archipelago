@@ -1,5 +1,5 @@
 {
-  "_comment": "Locations cleared: one per marked base-game location (data/locations/locations.json) that has a clearable location record (LCTN with LocTypeClearable) of its own, matched by world map marker or name. Fires when the location's cleared or everCleared flag is set. Left out: places that start friendly (Diamond City, Home Plate, Bunker Hill, Covenant, Abernathy Farm, Finch Farm, Graygarden, The Slog, Warwick Homestead, The Prydwen, Yangtze); Park Street Station and The Gwinnett Restaurant, whose records belong to Vault 114 and Gwinnett Brewery; marked locations without a clearable record of their own. 'also' lists extra records under the same marker.",
+  "_comment": "Locations cleared: one per marked base-game location (data/locations/locations.json) that has a clearable location record (LCTN with LocTypeClearable) of its own, matched by world map marker or name. Fires when the location's cleared or everCleared flag is set. Left out: NH&M Freight Depot (can be neither discovered nor cleared in play); places that start friendly (Diamond City, Home Plate, Bunker Hill, Covenant, Abernathy Farm, Finch Farm, Graygarden, The Slog, Warwick Homestead, The Prydwen, Yangtze); Park Street Station and The Gwinnett Restaurant, whose records belong to Vault 114 and Gwinnett Brewery; marked locations without a clearable record of their own. 'also' lists extra records under the same marker.",
   "category": "location_cleared",
   "rows": [
     {
@@ -1872,25 +1872,6 @@
       },
       "logic": {
         "region": "Quincy",
-        "requires": []
-      },
-      "exclusive_to": [],
-      "dlc": "base"
-    },
-    {
-      "key": "cleared.nhandm_freight_depot",
-      "name": "NH&M Freight Depot Cleared",
-      "kind": "location",
-      "game": {
-        "edid": "NHMFreightDepotLocation",
-        "form": "Fallout4.esm:0x072215",
-        "name": "NH&M Freight Depot"
-      },
-      "rule": {
-        "kind": "location_cleared"
-      },
-      "logic": {
-        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],

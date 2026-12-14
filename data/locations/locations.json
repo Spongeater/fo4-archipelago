@@ -1,5 +1,5 @@
 {
-  "_comment": "Location discovery: base-game marked locations from the Fallout wiki category pages (\"Fallout 4 marked locations\"), each matched to its map marker. Added beyond the wiki list: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge, and the two Glowing Sea caves (North/South is a guess). Excluded on purpose: Cambridge Crater (shows only after an ending), Vault 75, Mercer Safehouse and the generic Relay Tower (not marked locations); regions without a marker; DLC entries (phase 9). Markers confirmed by tools/validate_forms.py.",
+  "_comment": "Location discovery: base-game marked locations from the Fallout wiki category pages (\"Fallout 4 marked locations\"), each matched to its map marker. Added beyond the wiki list: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge, and the two Glowing Sea caves (North/South is a guess). Excluded on purpose: Cambridge Crater (shows only after an ending), NH&M Freight Depot (can be neither discovered nor cleared in play), Vault 75, Mercer Safehouse and the generic Relay Tower (not marked locations); regions without a marker; DLC entries (phase 9). Markers confirmed by tools/validate_forms.py.",
   "category": "location",
   "rows": [
     {
@@ -2681,25 +2681,6 @@
       },
       "logic": {
         "region": "Quincy",
-        "requires": []
-      },
-      "exclusive_to": [],
-      "dlc": "base"
-    },
-    {
-      "key": "location.nhandm_freight_depot",
-      "name": "NH&M Freight Depot Discovered",
-      "kind": "location",
-      "game": {
-        "edid": "NHMFreightDepotMapMarkerRef",
-        "form": "Fallout4.esm:0x02BCE7",
-        "name": "NH&M Freight Depot"
-      },
-      "rule": {
-        "kind": "marker_discovered"
-      },
-      "logic": {
-        "region": "Boston",
         "requires": []
       },
       "exclusive_to": [],

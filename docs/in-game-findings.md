@@ -143,6 +143,7 @@ Fresh seed, unbound save at level 3.
 - Weatherby Savings & Loan (MS11 Last Voyage of the U.S.S. Constitution): stage 960 is the ending where the ship leaves and the marker appears; stage 1300 is the ending where the ship stays on the roof, and the marker never appears. The check is the marker gated on stage >= 960, or MS11 stage 1300 (row "alternatives").
 - The two unnamed "Cave" markers (0x0ADD90, 0x0ADD93) are both in the Glowing Sea. They are "North Cave" and "South Cave"; which is which is a guess until someone checks in-game.
 - Added from the unlisted-marker review: The Institute, Combat Zone, Mass Pike Interchange, Hester's Consumer Robotics, Home Plate, Tucker Memorial Bridge. Removed Cambridge Crater (only after an ending); its ID is retired.
+- NH&M Freight Depot can be neither discovered nor cleared in play (user, 8h playthrough, Dec 2026): both checks removed, their IDs retired.
 
 ## Stat achievements and legendary kills (phase 5, 14 Nov 2026)
 

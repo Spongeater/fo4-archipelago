@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "de202e0d9ffd";
+	inline constexpr std::string_view kDataHash = "01f18d1f0874";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -536,7 +536,6 @@ namespace generated
 		{ "cleared.natick_banks", "Natick Banks Cleared", 632, "location_cleared", "Fallout4.esm", 0x08BDB2, "NatickBanksLocation", -1, "base", "", 0x000000, 0, "" },
 		{ "cleared.national_guard_training_yard", "National Guard Training Yard Cleared", 633, "location_cleared", "Fallout4.esm", 0x0533A8, "NationalGuardTrainingYardLocation", -1, "base", "", 0x000000, 0, "" },
 		{ "cleared.neponset_park", "Neponset Park Cleared", 634, "location_cleared", "Fallout4.esm", 0x032B40, "NeponsetParkLocation", -1, "base", "", 0x000000, 0, "" },
-		{ "cleared.nhandm_freight_depot", "NH&M Freight Depot Cleared", 635, "location_cleared", "Fallout4.esm", 0x072215, "NHMFreightDepotLocation", -1, "base", "", 0x000000, 0, "" },
 		{ "cleared.old_corner_bookstore", "Old Corner Bookstore Cleared", 636, "location_cleared", "Fallout4.esm", 0x1B166D, "OldCornerBookstoreLocation", -1, "base", "", 0x000000, 0, "" },
 		{ "cleared.old_gullet_sinkhole", "Old Gullet Sinkhole Cleared", 637, "location_cleared", "Fallout4.esm", 0x03A871, "OldGulletSinkholeLocation", -1, "base", "", 0x000000, 0, "" },
 		{ "cleared.old_north_church", "Old North Church Cleared", 638, "location_cleared", "Fallout4.esm", 0x066EFD, "OldNorthChurchLocation", -1, "base", "", 0x000000, 0, "" },
@@ -844,7 +843,6 @@ namespace generated
 		{ "location.natick_police_department", "Natick Police Department Discovered", 344, "marker_discovered", "Fallout4.esm", 0x183ACB, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.national_guard_training_yard", "National Guard Training Yard Discovered", 345, "marker_discovered", "Fallout4.esm", 0x02BF2D, "NationalGuardTrainingYardMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.neponset_park", "Neponset Park Discovered", 346, "marker_discovered", "Fallout4.esm", 0x02C837, "NeponsetParkMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
-		{ "location.nhandm_freight_depot", "NH&M Freight Depot Discovered", 347, "marker_discovered", "Fallout4.esm", 0x02BCE7, "NHMFreightDepotMapMarkerRef", -1, "base", "", 0x000000, 0, "" },
 		{ "location.nordhagen_beach", "Nordhagen Beach Discovered", 348, "marker_discovered", "Fallout4.esm", 0x09B1BF, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.glowing_sea_cave_north", "North Cave Discovered", 446, "marker_discovered", "Fallout4.esm", 0x0ADD90, "", -1, "base", "", 0x000000, 0, "" },
 		{ "location.oneill_family_manufacturing", "O'Neill Family Manufacturing Discovered", 349, "marker_discovered", "Fallout4.esm", 0x0ADD94, "", -1, "base", "", 0x000000, 0, "" },

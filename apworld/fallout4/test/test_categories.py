@@ -149,17 +149,19 @@ def cleared(test: Fallout4TestBase) -> tuple[int, int]:
 
 class TestClearedDefault(Fallout4TestBase):
     def test_per_location(self):
-        # 161 rows; Ticonderoga Cleared needs Boston After Dark, so it is Railroad-only like that quest.
-        self.assertEqual(cleared(self), (160, 0))
+        # 160 rows (NH&M Freight Depot removed); Ticonderoga Cleared needs Boston After Dark, so it is Railroad-only like that quest.
+        self.assertEqual(cleared(self), (159, 0))
         self.assertIn("Corvega Assembly Plant Cleared", location_names(self))
         self.assertNotIn("Ticonderoga Cleared", location_names(self))
+        self.assertNotIn("NH&M Freight Depot Cleared", location_names(self))
+        self.assertNotIn("NH&M Freight Depot Discovered", location_names(self))
 
 
 class TestClearedRailroad(Fallout4TestBase):
     options = {"base_game_faction": "railroad"}
 
     def test_ticonderoga(self):
-        self.assertEqual(cleared(self), (161, 0))
+        self.assertEqual(cleared(self), (160, 0))
         self.assertIn("Ticonderoga Cleared", location_names(self))
 
 

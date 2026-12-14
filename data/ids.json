@@ -354,7 +354,6 @@
     "location.natick_police_department": 344,
     "location.national_guard_training_yard": 345,
     "location.neponset_park": 346,
-    "location.nhandm_freight_depot": 347,
     "location.nordhagen_beach": 348,
     "location.oneill_family_manufacturing": 349,
     "location.oberland_station": 350,
@@ -642,7 +641,6 @@
     "cleared.natick_banks": 632,
     "cleared.national_guard_training_yard": 633,
     "cleared.neponset_park": 634,
-    "cleared.nhandm_freight_depot": 635,
     "cleared.old_corner_bookstore": 636,
     "cleared.old_gullet_sinkhole": 637,
     "cleared.old_north_church": 638,
@@ -1589,7 +1587,9 @@
     "locations": {
       "magazine.grognak_the_barbarian_06": 97,
       "magazine.grognak_the_barbarian_07": 98,
-      "location.cambridge_crater": 231
+      "location.cambridge_crater": 231,
+      "location.nhandm_freight_depot": 347,
+      "cleared.nhandm_freight_depot": 635
     },
     "items": {}
   }

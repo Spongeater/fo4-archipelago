@@ -136,7 +136,6 @@ cleared.nahant_oceanological_society	location_cleared	Fallout4.esm	0461A8	Nahant
 cleared.natick_banks	location_cleared	Fallout4.esm	08BDB2	NatickBanksLocation
 cleared.national_guard_training_yard	location_cleared	Fallout4.esm	0533A8	NationalGuardTrainingYardLocation
 cleared.neponset_park	location_cleared	Fallout4.esm	032B40	NeponsetParkLocation
-cleared.nhandm_freight_depot	location_cleared	Fallout4.esm	072215	NHMFreightDepotLocation
 cleared.old_corner_bookstore	location_cleared	Fallout4.esm	1B166D	OldCornerBookstoreLocation
 cleared.old_gullet_sinkhole	location_cleared	Fallout4.esm	03A871	OldGulletSinkholeLocation
 cleared.old_north_church	location_cleared	Fallout4.esm	066EFD	OldNorthChurchLocation
@@ -367,7 +366,6 @@ location.natick_banks	marker_discovered	Fallout4.esm	02C821	NatickBanksMapMarker
 location.natick_police_department	marker_discovered	Fallout4.esm	183ACB	
 location.national_guard_training_yard	marker_discovered	Fallout4.esm	02BF2D	NationalGuardTrainingYardMapMarkerRef
 location.neponset_park	marker_discovered	Fallout4.esm	02C837	NeponsetParkMapMarkerRef
-location.nhandm_freight_depot	marker_discovered	Fallout4.esm	02BCE7	NHMFreightDepotMapMarkerRef
 location.nordhagen_beach	marker_discovered	Fallout4.esm	09B1BF	
 location.oberland_station	marker_discovered	Fallout4.esm	09B1CF	
 location.old_corner_bookstore	marker_discovered	Fallout4.esm	1A5B66	OldCornerBookstoreMapMarker
