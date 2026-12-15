@@ -142,8 +142,8 @@ end;
 // Step 1: the placeholder for one slot, created from the real rank if missing.
 function EnsureSlot(slotID: integer; slotEdid: string; real: IInterface): IInterface;
 var
-  win: IInterface;
-  newID: Int64;  // Int64: the load-order form ID can exceed a signed 32-bit integer
+  win, header: IInterface;
+  oldNext: integer;
 begin
   Result := PluginRecord(TargetPlugin, slotID);
   if Assigned(Result) then begin
@@ -157,20 +157,29 @@ begin
   win := WinningOverride(real);
   AddMasterIfMissing(esp, GetFileName(GetFile(real)));
   AddMasterIfMissing(esp, GetFileName(GetFile(win)));
+  // The data, the DLL and the apworld name the slot by plugin + local ID, so it must get the reserved ID.
+  // xEdit gives a new record the file header's Next Object ID: set it to the slot's ID for this one copy and
+  // put the old value back afterwards. (No load-order form ID arithmetic: GetLoadOrderFileID does not give
+  // the script engine a plain number in every xEdit version, which stopped the script with "Type mismatch".)
+  header := ElementByIndex(esp, 0);
+  oldNext := GetElementNativeValues(header, 'HEDR\Next Object ID');
+  SetElementNativeValues(header, 'HEDR\Next Object ID', slotID);
   Result := wbCopyElementToFile(win, esp, True, True);  // True: as a new record, not an override
+  SetElementNativeValues(header, 'HEDR\Next Object ID', oldNext);
   if not Assigned(Result) then begin
     AddMessage('FO4AP: could not copy ' + Name(win) + ' into ' + TargetPlugin + '; slot ' + slotEdid + ' skipped');
     Inc(problems);
     Exit;
   end;
+  // FixedFormID is file-relative (top byte = master count), so the low 24 bits are the local ID.
+  if (FixedFormID(Result) and $00FFFFFF) <> slotID then begin
+    AddMessage(Format('FO4AP: %s was created as %s, not at local ID %.6x; remove it in FO4Edit, nothing saved',
+      [slotEdid, IntToHex(FixedFormID(Result) and $00FFFFFF, 6), slotID]));
+    Inc(problems);
+    Result := nil;
+    Exit;
+  end;
   SetEditorID(Result, slotEdid);
-  // Move it to the reserved ID: the data, the DLL and the apworld name it by plugin + local ID.
-  // Arithmetic, not "shl ... or": with the plugin at load-order index $80 or above the shifted value no longer
-  // fits a 32-bit integer and the script engine stops with "Type mismatch" when it mixes the two sizes.
-  newID := GetLoadOrderFileID(esp);
-  newID := newID * 16777216 + slotID;  // 16777216 = $1000000: the load-order index is the top byte
-  AddMessage(Format('FO4AP: %s gets %s:%.6x (load-order index %d)', [slotEdid, TargetPlugin, slotID, GetLoadOrderFileID(esp)]));
-  SetLoadOrderFormID(Result, newID);
   RemoveElement(Result, 'Effects');  // no bonus: the real rank comes from the multiworld
   RemoveElement(Result, 'VMAD');     // no scripts either
   SetElementEditValues(Result, 'DESC', SlotDescription);
