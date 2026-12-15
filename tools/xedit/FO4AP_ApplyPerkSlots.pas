@@ -218,6 +218,7 @@ var
   lines, fields: TStringList;
   i: integer;
   real, slot, next, hiddenRec, target: IInterface;
+  cleaned: TStringList;  // DLC ESPs whose masters were cleaned
 begin
   Result := 0;
   esp := FindFile(TargetPlugin);
@@ -231,6 +232,7 @@ begin
   fields.Delimiter := #9;
   fields.StrictDelimiter := True;
   lines.LoadFromFile(ScriptsPath + SlotFile);
+  cleaned := TStringList.Create;
   clipFolder := FindClipFolder;
   if clipFolder = '' then begin
     clipFolder := 'Components\VaultBoys\Perks\';
@@ -297,6 +299,21 @@ begin
       SetElementEditValues(slot, 'DATA\Playable', 'True');
     LinkSlot(slot, next, fields[7]);
   end;
+
+  // Copying a winning record adds its plugin as a master (a patch such as community fixes may win). Drop
+  // the masters a DLC ESP does not use, so it masters only Fallout4.esm, the DLC and FO4Archipelago.esp.
+  for i := 0 to Pred(lines.Count) do begin
+    if (lines[i] = '') or (Copy(lines[i], 1, 1) = '#') then Continue;
+    fields.DelimitedText := lines[i];
+    if SameText(LineTarget(fields), TargetPlugin) then Continue;
+    target := FindFile(LineTarget(fields));
+    if Assigned(target) and (cleaned.IndexOf(GetFileName(target)) < 0) then begin
+      CleanMasters(target);
+      cleaned.Add(GetFileName(target));
+      AddMessage('FO4AP: unused masters removed from ' + GetFileName(target));
+    end;
+  end;
+  cleaned.Free;
 
   AddMessage('FO4AP: ' + IntToStr(created) + ' slot(s) created, ' + IntToStr(linked) + ' linked, ' +
     IntToStr(hidden) + ' real rank(s) hidden, ' + IntToStr(animated) + ' animation(s) set, ' + IntToStr(problems) +
