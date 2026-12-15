@@ -1,5 +1,5 @@
 from ..data.generated import LOCATIONS
-from ..options import CATEGORY_CHOICES, CATEGORY_TOGGLES
+from ..options import CATEGORY_CHOICES, CATEGORY_TOGGLES, PACK_CATEGORY_TOGGLES
 from .bases import Fallout4TestBase
 
 ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
@@ -78,7 +78,9 @@ class TestCategoryTable(Fallout4TestBase):
 
     def test_every_category_is_main_or_toggled(self):
         for loc in LOCATIONS:
-            self.assertIn(loc["category"], {"main_quest", *CATEGORY_TOGGLES, *CATEGORY_CHOICES}, loc["key"])
+            own = PACK_CATEGORY_TOGGLES.get(loc["dlc"])
+            switches = own if own is not None else {**CATEGORY_TOGGLES, **CATEGORY_CHOICES}
+            self.assertIn(loc["category"], {"main_quest", *switches}, loc["key"])  # each pack's rows have a switch
 
 
 class TestTouchdownOffByDefault(Fallout4TestBase):

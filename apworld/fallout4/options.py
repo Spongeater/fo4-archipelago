@@ -61,7 +61,9 @@ class OtherFactionQuests(Toggle):
 class SideQuests(DefaultOnToggle):
     """A check for finishing each side quest: the Commonwealth's own (Kid in a Fridge, The Silver Shroud, etc.) and the factions' side quests.
 
-    Faction side quests follow Base Game Faction and Other Faction Quests."""
+    Faction side quests follow Base Game Faction and Other Faction Quests.
+
+    Base game only: Far Harbor's are set with **Far Harbor Side Quests**."""
     display_name = "Side Quests"
 
 
@@ -142,6 +144,57 @@ class MiscRadiantCount(Range):
     default = 5
 
 
+class FarHarborSideQuests(DefaultOnToggle):
+    """A check for finishing each of Far Harbor's 23 side quests (Blood Tide, The Hold Out, Brain Dead, etc.), including Search and Destroy and Forbidden Knowledge, which follow Base Game Faction and Other Faction Quests.
+
+    Far Harbor's main quests and DiMA's memories are always checks. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Side Quests"
+
+
+class FarHarborLocationDiscovery(DefaultOnToggle):
+    """A check for discovering each of Far Harbor's 43 map locations, sent when you can fast travel there. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Location Discovery"
+
+
+class FarHarborClearedLocations(DefaultOnToggle):
+    """A check for clearing each of Far Harbor's 21 clearable locations, named after the location. Only when Far Harbor is in your seed.
+
+    Clearing a Far Harbor location also counts toward the base game's counted Cleared Locations checks."""
+    display_name = "Far Harbor Cleared Locations"
+
+
+class FarHarborWorkshops(DefaultOnToggle):
+    """A check for each of Far Harbor's 4 settlement workshops (Longfellow's Cabin, Dalton Farm, National Park Visitor's Center, Echo Lake Lumber), sent when the settlement becomes yours. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Workshops"
+
+
+class FarHarborUniqueWeapons(DefaultOnToggle):
+    """Far Harbor's 16 unique weapons become items, and picking one up in the game is a check (except Lucky Eddy, which only the destroy-Acadia ending gives). Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Unique Weapons"
+
+
+class FarHarborPerkRanks(DefaultOnToggle):
+    """The 8 perk ranks Far Harbor adds (Strong Back 5, Lone Wanderer 4, Critical Banker 4, Rad Resistant 4, Action Boy/Girl 3, Scrapper 3, Night Person 3) become checks, and each adds one more Progressive copy of its perk.
+
+    Off: those ranks work as in the normal game. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Perk Ranks"
+
+
+class FarHarborAlmanac(DefaultOnToggle):
+    """A check for picking up each of the 5 Islander's Almanac issues, and each issue is an item: picking one up no longer gives its perk, receiving its item does. Only when Far Harbor is in your seed."""
+    display_name = "Islander's Almanac"
+
+
+class FarHarborAchievements(DefaultOnToggle):
+    """Checks named after Far Harbor achievements: Push Back the Fog (3 Far Harbor workshops), New England Vacationer (20 Far Harbor locations) and The Islander's Almanac (all 5 issues). Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Achievements"
+
+
+class FarHarborCompanion(DefaultOnToggle):
+    """Old Longfellow is a check, sent the first time he follows you, and an item: receiving **Companion: Old Longfellow** makes him your companion. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Companion"
+
+
 class FarHarborRadiants(DefaultOnToggle):
     """Checks for finishing Far Harbor's repeatable settlement quests (Condensers Down, Deadliest Catch, Super Mutants in the Fog, Trapper Attack). Set how many with Far Harbor Radiant Count.
 
@@ -169,7 +222,9 @@ class PerkMagazines(DefaultOnToggle):
 
     The 98 magazines that teach a perk are also items. Picking one up no longer teaches the perk; receiving its item does.
 
-    You're SPECIAL! and the magazines that unlock paints, tattoos, workshop items, holotape games or Total Hack still work when picked up."""
+    You're SPECIAL! and the magazines that unlock paints, tattoos, workshop items, holotape games or Total Hack still work when picked up.
+
+    Base game only: Far Harbor's are set with **Islander's Almanac**."""
     display_name = "Perk Magazines"
 
 
@@ -191,7 +246,9 @@ class ProgressivePerks(DefaultOnToggle):
 
     The real ranks are items: one **Progressive (perk)** per rank, for example five Progressive Gunslinger. Each one gives the next rank, even if you don't meet its requirements yet.
 
-    Off: the perk chart works as in the normal game."""
+    Off: the perk chart works as in the normal game.
+
+    Base game only: Far Harbor's are set with **Far Harbor Perk Ranks**."""
     display_name = "Progressive Perks"
 
 
@@ -204,7 +261,9 @@ class Achievements(DefaultOnToggle):
 
     **Stats:** Armed and Dangerous (50 weapon mods), Fix-Er-Upper (100 armor mods), RobCo's Worst Nightmare (50 terminals hacked), Scavver (1000 junk items), Wasteland D.I.Y. (100 objects built), What's Yours Is Mine (50 locks picked).
 
-    **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion)."""
+    **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion).
+
+    Base game only: Far Harbor's are set with **Far Harbor Achievements**."""
     display_name = "Achievements"
 
 
@@ -227,12 +286,16 @@ class LegendaryKillCount(Range):
 
 
 class LocationDiscovery(DefaultOnToggle):
-    """A check for discovering each of the 245 base-game locations with a map marker. It is sent when you can fast travel there."""
+    """A check for discovering each of the 245 base-game locations with a map marker. It is sent when you can fast travel there.
+
+    Base game only: Far Harbor's are set with **Far Harbor Location Discovery**."""
     display_name = "Location Discovery"
 
 
 class Workshops(DefaultOnToggle):
-    """A check for each base-game settlement workshop, sent when the settlement becomes yours."""
+    """A check for each base-game settlement workshop, sent when the settlement becomes yours.
+
+    Base game only: Far Harbor's are set with **Far Harbor Workshops**."""
     display_name = "Workshops"
 
 
@@ -243,7 +306,9 @@ class ClearedLocations(Choice):
 
     **Counted:** Locations Cleared 1 up to Cleared Location Count, using the Pip-Boy's Locations Cleared stat.
 
-    **Disabled:** no cleared-location checks."""
+    **Disabled:** no cleared-location checks.
+
+    Base game only: Far Harbor's are set with **Far Harbor Cleared Locations**."""
     display_name = "Cleared Locations"
     option_disabled = 0
     option_per_location = 1
@@ -269,7 +334,9 @@ class Companions(DefaultOnToggle):
 
     Receiving a companion's item, for example **Companion: Piper**, makes them your companion and brings them to you, even before their own quest gets that far. If they are already yours, you get 500 caps instead.
 
-    Unlocked companions can also be summoned from the mod's MCM page."""
+    Unlocked companions can also be summoned from the mod's MCM page.
+
+    Base game only: Far Harbor's are set with **Far Harbor Companion**."""
     display_name = "Companions"
 
 
@@ -290,7 +357,9 @@ class UniqueWeapons(DefaultOnToggle):
 
     Picking up a unique weapon in the game is also a check, except for weapons that depend on a choice you make: Ashmaker, Lorenzo's Artifact Gun, Zeta Gun, Reba, Reba II, Survivor's Special and Zao's Sword.
 
-    Weapons that only one faction gives follow Base Game Faction and Other Faction Quests."""
+    Weapons that only one faction gives follow Base Game Faction and Other Faction Quests.
+
+    Base game only: Far Harbor's are set with **Far Harbor Unique Weapons**."""
     display_name = "Unique Weapons"
 
 
@@ -351,6 +420,15 @@ class Fallout4Options(PerGameCommonOptions):
     institute_radiant_count: InstituteRadiantCount
     misc_radiants: MiscRadiants
     misc_radiant_count: MiscRadiantCount
+    far_harbor_side_quests: FarHarborSideQuests
+    far_harbor_location_discovery: FarHarborLocationDiscovery
+    far_harbor_cleared_locations: FarHarborClearedLocations
+    far_harbor_workshops: FarHarborWorkshops
+    far_harbor_unique_weapons: FarHarborUniqueWeapons
+    far_harbor_perk_ranks: FarHarborPerkRanks
+    far_harbor_almanac: FarHarborAlmanac
+    far_harbor_achievements: FarHarborAchievements
+    far_harbor_companion: FarHarborCompanion
     far_harbor_radiants: FarHarborRadiants
     far_harbor_radiant_count: FarHarborRadiantCount
     bobbleheads: Bobbleheads
@@ -387,8 +465,20 @@ CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazine
                     "radiant_brotherhood": "brotherhood_radiants",
                     "radiant_railroad": "railroad_radiants",
                     "radiant_institute": "institute_radiants",
-                    "radiant_misc": "misc_radiants",
-                    "radiant_far_harbor": "far_harbor_radiants"}
+                    "radiant_misc": "misc_radiants"}
+# A DLC's own toggles: pack -> {location category -> option}. They replace the base toggles for that pack's rows,
+# so for example side quests can be on for the base game and off for Far Harbor. A pack not listed here
+# follows the base game's toggles.
+PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
+                                        "location": "far_harbor_location_discovery",
+                                        "location_cleared": "far_harbor_cleared_locations",
+                                        "workshop": "far_harbor_workshops",
+                                        "unique_weapon": "far_harbor_unique_weapons",
+                                        "perk_rank": "far_harbor_perk_ranks",
+                                        "perk_magazine": "far_harbor_almanac",
+                                        "achievement": "far_harbor_achievements",
+                                        "companion": "far_harbor_companion",
+                                        "radiant_far_harbor": "far_harbor_radiants"}}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
 CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count",
@@ -403,11 +493,26 @@ CATEGORY_CHOICES = {"location_cleared": ("cleared_locations", ClearedLocations.o
                     "location_cleared_count": ("cleared_locations", ClearedLocations.option_counted)}
 
 
-def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set[str]:
+def base_categories(options: Fallout4Options) -> set[str]:
+    """The categories the base game's options turn on."""
     # getattr(obj, "name") reads a field by its name, like GDScript's obj.get("name").
     toggled = {cat for cat, field in CATEGORY_TOGGLES.items() if getattr(options, field).value}
     chosen = {cat for cat, (field, value) in CATEGORY_CHOICES.items() if getattr(options, field).value == value}
-    return set(always_on) | toggled | chosen
+    return toggled | chosen
+
+
+def pack_categories(options: Fallout4Options, pack: str) -> set[str]:
+    """The categories on for one content pack: its own toggles, or the base game's for a pack without any."""
+    own = PACK_CATEGORY_TOGGLES.get(pack)
+    if own is None:
+        return base_categories(options)
+    return {cat for cat, field in own.items() if getattr(options, field).value}
+
+
+def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set:
+    """always_on as plain names (every pack), the rest as (pack, category) pairs; see locations.locations_for."""
+    pairs = {(pack["key"], cat) for pack in PACKS for cat in pack_categories(options, pack["key"])}
+    return set(always_on) | pairs
 
 
 def category_limits(options: Fallout4Options) -> dict[str, int]:

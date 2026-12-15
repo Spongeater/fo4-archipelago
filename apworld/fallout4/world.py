@@ -82,12 +82,13 @@ class Fallout4World(World):
         active = self.active_locations()
         names = [items.LINKED[loc["key"]] for loc in active if loc["key"] in items.LINKED]
         names += items.in_packs(items.UNLOCKS, self.packs)
-        if self.options.unique_weapons.value:
-            names += items.in_packs(items.UNIQUE_WEAPONS, self.packs)
-        if self.options.progressive_perks.value:
-            # One copy per rank of the packs in the seed: a DLC can add ranks to a base-game perk.
-            for name, copies in items.PROGRESSIVE_PERKS.items():
-                names += [name] * sum(n for pack, n in copies.items() if pack in self.packs)
+        # Each pack's own toggles (options.pack_categories) decide its weapons and its perk ranks.
+        weapon_packs = {p for p in self.packs if "unique_weapon" in fo4_options.pack_categories(self.options, p)}
+        names += items.in_packs(items.UNIQUE_WEAPONS, weapon_packs)
+        rank_packs = {p for p in self.packs if "perk_rank" in fo4_options.pack_categories(self.options, p)}
+        # One copy per rank of those packs: a DLC can add ranks to a base-game perk.
+        for name, copies in items.PROGRESSIVE_PERKS.items():
+            names += [name] * sum(n for pack, n in copies.items() if pack in rank_packs)
         free = len(active) - len(names)
         if free < 0:
             raise OptionError(f"{self.player_name}: {len(names)} required items but only {len(active)} locations; "

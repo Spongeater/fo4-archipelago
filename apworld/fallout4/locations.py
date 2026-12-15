@@ -26,13 +26,15 @@ def faction_allows(loc: dict, faction: str, other_faction_quests: bool) -> bool:
     return other_faction_quests and faction in loc["other_factions"]
 
 
-def locations_for(faction: str, categories: set[str] = ALWAYS_ON, limits: dict[str, int] | None = None,
+def locations_for(faction: str, categories: set = ALWAYS_ON, limits: dict[str, int] | None = None,
                   other_faction_quests: bool = False, packs: frozenset[str] = BASE_ONLY) -> list[dict]:
     """Locations of the content packs in the seed, in the enabled categories, that the chosen faction can complete
-    (see faction_allows). limits caps counted categories: category -> highest tier kept."""
+    (see faction_allows). categories holds plain category names (on for every pack, like main_quest) and
+    (pack, category) pairs (on for that pack only: each DLC has its own toggles). limits caps counted
+    categories: category -> highest tier kept."""
     limits = limits or {}
     return [loc for loc in LOCATIONS
-            if loc["dlc"] in packs and loc["category"] in categories
+            if loc["dlc"] in packs and (loc["category"] in categories or (loc["dlc"], loc["category"]) in categories)
             and faction_allows(loc, faction, other_faction_quests)
             and loc["tier"] <= limits.get(loc["category"], loc["tier"])]
 

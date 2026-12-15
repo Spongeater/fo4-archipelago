@@ -159,7 +159,8 @@ class TestFarHarborLocations(Fallout4TestBase):
 
 
 class TestFarHarborLocationsFollowToggles(Fallout4TestBase):
-    options = {"dlc_content": ["Far Harbor"], "workshops": False, "location_discovery": False, "perk_magazines": False}
+    options = {"dlc_content": ["Far Harbor"], "far_harbor_workshops": False, "far_harbor_location_discovery": False,
+               "far_harbor_almanac": False}
 
     def test_toggled_off(self):
         names = {loc.name for loc in self.multiworld.get_locations(self.player)}
@@ -241,3 +242,32 @@ class TestNoFarHarborPerkRanksWithoutTheDLC(Fallout4TestBase):
         self.assertNotIn("Strong Back Rank 5", names)
         pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
         self.assertEqual(pool.count("Progressive Strong Back"), 4)
+
+
+class TestBaseSideQuestsButNotFarHarbors(Fallout4TestBase):
+    """Each content pack has its own toggles: side quests on for the base game, off for Far Harbor."""
+    options = {"dlc_content": ["Far Harbor"], "side_quests": True, "far_harbor_side_quests": False,
+               "unique_weapons": True, "far_harbor_unique_weapons": False}
+
+    def test_split(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Kid in a Fridge", names)       # base side quest
+        self.assertNotIn("Blood Tide", names)         # Far Harbor side quest
+        self.assertIn("Walk in the Park", names)      # Far Harbor main quests are always on
+        pool = {item.name for item in self.multiworld.itempool if item.player == self.player}
+        self.assertIn("Kellogg's Pistol", pool)
+        self.assertNotIn("Old Reliable", pool)        # Far Harbor weapons follow their own toggle
+
+
+class TestFarHarborSideQuestsButNotBases(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"], "side_quests": False, "far_harbor_side_quests": True,
+               "progressive_perks": False, "far_harbor_perk_ranks": True}
+
+    def test_split(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertNotIn("Kid in a Fridge", names)
+        self.assertIn("Blood Tide", names)
+        self.assertIn("Strong Back Rank 5", names)
+        self.assertNotIn("Strong Back Rank 1", names)
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        self.assertEqual(pool.count("Progressive Strong Back"), 1)  # only Far Harbor's rank
