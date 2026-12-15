@@ -143,6 +143,7 @@ end;
 function EnsureSlot(slotID: integer; slotEdid: string; real: IInterface): IInterface;
 var
   win: IInterface;
+  newID: Int64;  // Int64: the load-order form ID can exceed a signed 32-bit integer
 begin
   Result := PluginRecord(TargetPlugin, slotID);
   if Assigned(Result) then begin
@@ -157,9 +158,19 @@ begin
   AddMasterIfMissing(esp, GetFileName(GetFile(real)));
   AddMasterIfMissing(esp, GetFileName(GetFile(win)));
   Result := wbCopyElementToFile(win, esp, True, True);  // True: as a new record, not an override
+  if not Assigned(Result) then begin
+    AddMessage('FO4AP: could not copy ' + Name(win) + ' into ' + TargetPlugin + '; slot ' + slotEdid + ' skipped');
+    Inc(problems);
+    Exit;
+  end;
   SetEditorID(Result, slotEdid);
   // Move it to the reserved ID: the data, the DLL and the apworld name it by plugin + local ID.
-  SetLoadOrderFormID(Result, (GetLoadOrderFileID(esp) shl 24) or slotID);
+  // Arithmetic, not "shl ... or": with the plugin at load-order index $80 or above the shifted value no longer
+  // fits a 32-bit integer and the script engine stops with "Type mismatch" when it mixes the two sizes.
+  newID := GetLoadOrderFileID(esp);
+  newID := newID * 16777216 + slotID;  // 16777216 = $1000000: the load-order index is the top byte
+  AddMessage(Format('FO4AP: %s gets %s:%.6x (load-order index %d)', [slotEdid, TargetPlugin, slotID, GetLoadOrderFileID(esp)]));
+  SetLoadOrderFormID(Result, newID);
   RemoveElement(Result, 'Effects');  // no bonus: the real rank comes from the multiworld
   RemoveElement(Result, 'VMAD');     // no scripts either
   SetElementEditValues(Result, 'DESC', SlotDescription);
