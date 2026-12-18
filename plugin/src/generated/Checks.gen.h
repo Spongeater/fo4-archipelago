@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "93f0dff627a1";
+	inline constexpr std::string_view kDataHash = "4b1c112d5a04";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -901,7 +901,7 @@ namespace generated
 		{ "location.fh_eagles_cove_tannery", "Eagle's Cove Tannery Discovered", 300088, "marker_discovered", "DLCCoast.esm", 0x01536C, "", -1, "far_harbor", "", 0x000000, 0, "", "" },
 		{ "location.fh_echo_lake_lumber", "Echo Lake Lumber Discovered", 300089, "marker_discovered", "DLCCoast.esm", 0x01FC9A, "DLC03EchoLakeLumberMapMarker", -1, "far_harbor", "", 0x000000, 0, "", "" },
 		{ "location.fh_eden_meadows_cinemas", "Eden Meadows Cinemas Discovered", 300090, "marker_discovered", "DLCCoast.esm", 0x0049FB, "EdenMeadowsCinemasMapMarkerRef", -1, "far_harbor", "", 0x000000, 0, "", "" },
-		{ "location.fh_far_harbor", "Far Harbor Discovered", 300091, "marker_discovered", "DLCCoast.esm", 0x005C7A, "FarHarborMapMarkerREF", -1, "far_harbor", "", 0x000000, 0, "", "" },
+		{ "location.fh_far_harbor", "Far Harbor Discovered", 300091, "marker_discovered", "DLCCoast.esm", 0x005C7A, "FarHarborMapMarkerREF", -1, "far_harbor", "DLCCoast.esm", 0x001B3F, 500, "", "" },
 		{ "location.fh_fringe_cove_docks", "Fringe Cove Docks Discovered", 300092, "marker_discovered", "DLCCoast.esm", 0x011A81, "", -1, "far_harbor", "", 0x000000, 0, "", "" },
 		{ "location.fh_glowing_grove", "Glowing Grove Discovered", 300093, "marker_discovered", "DLCCoast.esm", 0x05691B, "DLC03POI38MapMarkerRef", -1, "far_harbor", "", 0x000000, 0, "", "" },
 		{ "location.fh_haddock_cove", "Haddock Cove Discovered", 300094, "marker_discovered", "DLCCoast.esm", 0x01FD17, "", -1, "far_harbor", "", 0x000000, 0, "", "" },

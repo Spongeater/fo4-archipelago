@@ -302,7 +302,12 @@
         "name": "Far Harbor"
       },
       "rule": {
-        "kind": "marker_discovered"
+        "kind": "marker_discovered",
+        "after": {
+          "quest": "DLCCoast.esm:0x001B3F",
+          "edid": "DLC03MQ01",
+          "stage": 500
+        }
       },
       "logic": {
         "region": "Far Harbor",
