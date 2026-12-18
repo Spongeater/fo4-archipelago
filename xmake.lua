@@ -1,6 +1,7 @@
 -- Fallout 4 Archipelago: F4SE plugin build.
 -- Build:   xmake            (release with debug info by default, see docs/development.md)
--- Install: xmake install    (copies DLL, ESP and INI into $XSE_FO4_MODS_PATH/FO4Archipelago)
+-- Install: xmake install    (copies DLL, ESP and INI into $XSE_FO4_MODS_PATH/FO4Archipelago,
+--                            and the apworld into Archipelago's custom_worlds folder)
 
 set_xmakever("3.0.0")
 set_project("FO4Archipelago")
@@ -76,6 +77,12 @@ target("FO4Archipelago", function()
     add_installfiles("esp/scripts/(*.psc)", { prefixdir = "Scripts/Source/User" })
     -- Mod Configuration Menu panel (needs the MCM mod; without it the file does nothing).
     add_installfiles("mcm/(config.json)", { prefixdir = "MCM/Config/FO4Archipelago" })
+
+    -- Also rebuild the apworld and copy it into Archipelago (AP_CUSTOM_WORLDS, default
+    -- C:/ProgramData/Archipelago/custom_worlds), so the options page never shows an old build.
+    after_install(function (target)
+        os.vrunv("python", { path.join(os.projectdir(), "tools", "apworld.py"), "install" })
+    end)
 end)
 
 -- Tests for the parts of the DLL that need no game (DeathLink cause templates, co-save format).

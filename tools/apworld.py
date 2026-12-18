@@ -4,12 +4,16 @@ Usage (from the repo root):
     python tools/apworld.py link     # junction refs/archipelago/worlds/fallout4 -> apworld/fallout4
     python tools/apworld.py test     # link, then run the apworld tests with Archipelago's venv
     python tools/apworld.py build    # write build/fallout4.apworld (a zip) for other Archipelago installs
+    python tools/apworld.py install  # build, then copy it into Archipelago's custom_worlds folder
+                                     # (AP_CUSTOM_WORLDS, default C:/ProgramData/Archipelago/custom_worlds)
 
 Needs refs/archipelago (release 0.6.8) with its venv in refs/archipelago/.venv.
 """
 
 from __future__ import annotations
 
+import os
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -37,7 +41,7 @@ def test() -> int:
     return subprocess.run(cmd, cwd=AP).returncode
 
 
-def build() -> None:
+def build() -> Path:
     out = ROOT / "build" / "fallout4.apworld"
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -45,6 +49,18 @@ def build() -> None:
             if path.is_file() and "__pycache__" not in path.parts:
                 z.write(path, Path("fallout4") / path.relative_to(SRC))
     print(f"wrote {out}")
+    return out
+
+
+def install() -> None:
+    # os.environ.get reads an environment variable, with a fallback when it is unset.
+    folder = Path(os.environ.get("AP_CUSTOM_WORLDS", "C:/ProgramData/Archipelago/custom_worlds"))
+    out = build()
+    if not folder.is_dir():
+        print(f"apworld not installed: no Archipelago custom_worlds folder at {folder} (set AP_CUSTOM_WORLDS)")
+        return
+    shutil.copyfile(out, folder / out.name)
+    print(f"installed {folder / out.name} (restart the Archipelago Launcher to load it)")
 
 
 if __name__ == "__main__":
@@ -55,5 +71,7 @@ if __name__ == "__main__":
         sys.exit(test())
     elif action == "build":
         build()
+    elif action == "install":
+        install()
     else:
         sys.exit(__doc__)
