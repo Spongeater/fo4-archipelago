@@ -1,34 +1,74 @@
 #include "deliver/TrapGuard.h"
 
+#include "generated/TrapBlocks.gen.h"
+
 namespace deliver::TrapGuard
 {
 	namespace
 	{
-		// Vault 111 and its interior entrance location (Fallout4.esm local IDs, from the object export).
-		constexpr std::array<std::uint32_t, 2> kVault111Ids{ 0x01F3FE, 0x01F400 };
-		std::vector<RE::BGSLocation*>          g_vault111;
+		using Kind = generated::TrapBlockKind;
 
-		// Kellogg's memories: Shattered (MQ203) runs from the Memory Lounger until the player leaves through
-		// the TV (stage 1100 stops it). A trap there would spawn inside the memory (8h bug list).
-		constexpr std::uint32_t kMemoryQuestId = 0x0229EA;  // MQ203, Fallout4.esm
-		constexpr std::uint16_t kRunningFlag = 0x0001;      // TESQuest data.flags: the quest is running
-		RE::TESQuest*           g_memoryQuest{ nullptr };
+		// A trap-block row with its form resolved (only one pointer is set, by kind).
+		struct Block
+		{
+			Kind                kind;
+			RE::TESQuest*       quest{ nullptr };
+			RE::BGSLocation*    location{ nullptr };
+			RE::TESWorldSpace*  worldSpace{ nullptr };
+			std::string_view    reason;
+		};
+		std::vector<Block> g_blocks;
+
+		constexpr std::uint16_t kRunningFlag = 0x0001;  // TESQuest data.flags: the quest is running
+
+		bool Applies(const Block& a_block, RE::PlayerCharacter* a_player, RE::TESObjectCELL* a_cell)
+		{
+			switch (a_block.kind) {
+			case Kind::kQuestRunning:
+				return (a_block.quest->data.flags & kRunningFlag) != 0;
+			case Kind::kInteriorLocation:
+				return a_cell && a_cell->IsInterior() && a_player->currentLocation == a_block.location;
+			case Kind::kWorldspace:
+				// An exterior cell knows its worldspace; interior cells have none.
+				return a_cell && !a_cell->IsInterior() && a_cell->worldSpace == a_block.worldSpace;
+			}
+			return false;
+		}
 	}
 
 	void OnDataReady()
 	{
 		auto* dataHandler = RE::TESDataHandler::GetSingleton();
-		for (const auto id : kVault111Ids) {
-			if (auto* loc = dataHandler ? dataHandler->LookupForm<RE::BGSLocation>(id, "Fallout4.esm"sv) : nullptr) {
-				g_vault111.push_back(loc);
+		if (!dataHandler) {
+			return;
+		}
+		for (const auto& row : generated::kTrapBlocks) {
+			if (!dataHandler->LookupLoadedModByName(row.plugin)) {
+				continue;  // a DLC the player does not have: nothing to guard
+			}
+			Block block{ .kind = row.kind, .reason = row.reason };
+			bool  found = false;
+			switch (row.kind) {
+			case Kind::kQuestRunning:
+				block.quest = dataHandler->LookupForm<RE::TESQuest>(row.localId, row.plugin);
+				found = block.quest != nullptr;
+				break;
+			case Kind::kInteriorLocation:
+				block.location = dataHandler->LookupForm<RE::BGSLocation>(row.localId, row.plugin);
+				found = block.location != nullptr;
+				break;
+			case Kind::kWorldspace:
+				block.worldSpace = dataHandler->LookupForm<RE::TESWorldSpace>(row.localId, row.plugin);
+				found = block.worldSpace != nullptr;
+				break;
+			}
+			if (found) {
+				g_blocks.push_back(block);
 			} else {
-				REX::WARN("TrapGuard: Vault 111 location Fallout4.esm:0x{:06X} not found", id);
+				REX::WARN("TrapGuard: {} form {}:0x{:06X} not found", row.key, row.plugin, row.localId);
 			}
 		}
-		g_memoryQuest = dataHandler ? dataHandler->LookupForm<RE::TESQuest>(kMemoryQuestId, "Fallout4.esm"sv) : nullptr;
-		if (!g_memoryQuest) {
-			REX::WARN("TrapGuard: Shattered (MQ203) Fallout4.esm:0x{:06X} not found", kMemoryQuestId);
-		}
+		REX::INFO("TrapGuard: {} trap block(s) active", g_blocks.size());
 	}
 
 	std::string WaitReason()
@@ -37,14 +77,15 @@ namespace deliver::TrapGuard
 		if (ui && ui->GetMenuOpen(RE::BSFixedString("DialogueMenu"sv))) {
 			return "trap: in dialogue";
 		}
-		if (g_memoryQuest && (g_memoryQuest->data.flags & kRunningFlag)) {
-			return "trap: in Kellogg's memories";
-		}
 		auto* player = RE::PlayerCharacter::GetSingleton();
-		auto* cell = player ? player->GetParentCell() : nullptr;
-		// Only the vault interior: the Vault 111 location may also cover the hill outside.
-		if (cell && cell->IsInterior() && std::ranges::find(g_vault111, player->currentLocation) != g_vault111.end()) {
-			return "trap: inside Vault 111";
+		if (!player) {
+			return {};
+		}
+		auto* cell = player->GetParentCell();
+		for (const auto& block : g_blocks) {
+			if (Applies(block, player, cell)) {
+				return "trap: " + std::string{ block.reason };
+			}
 		}
 		return {};
 	}

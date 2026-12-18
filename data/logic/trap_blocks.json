@@ -1,0 +1,29 @@
+{
+  "_doc": "Places where traps wait (they fire once the player leaves). kind: quest_running (the quest is running), interior_location (an interior cell whose location is one of the forms), worldspace (the player is in that worldspace). A row whose plugin is not loaded is skipped. Generated into plugin/src/generated/TrapBlocks.gen.h. Open dialogue always blocks traps (TrapGuard.cpp).",
+  "blocks": [
+    {
+      "key": "vault_111",
+      "kind": "interior_location",
+      "forms": ["Fallout4.esm:0x01F3FE", "Fallout4.esm:0x01F400"],
+      "reason": "inside Vault 111",
+      "notes": "Vault 111 and its interior entrance location. Only interior cells: the location may cover the hill outside."
+    },
+    {
+      "key": "kelloggs_memories",
+      "kind": "quest_running",
+      "forms": ["Fallout4.esm:0x0229EA"],
+      "edid": "MQ203",
+      "reason": "in Kellogg's memories",
+      "notes": "Shattered runs from the Memory Lounger until the player leaves through the TV (stage 1100 stops it). 8h bug list."
+    },
+    {
+      "key": "dimas_memories",
+      "kind": "worldspace",
+      "forms": ["DLCCoast.esm:0x004EA4"],
+      "edid": "DLC03VRWorldspace",
+      "reason": "in DiMA's memories",
+      "dlc": "far_harbor",
+      "notes": "Every DiMA memory puzzle runs in this worldspace (form ID read from DLCCoast.esm; the object export has no WRLD records). v1.1.0 bug list."
+    }
+  ]
+}

@@ -478,5 +478,24 @@ class GoalRisksTest(unittest.TestCase):
                 gt.render_goal_risks_cpp([{**self.RISK, **bad}], PACKS, {"fh.end"})
 
 
+
+class TrapBlockTest(unittest.TestCase):
+    BLOCK = {"key": "dimas_memories", "kind": "worldspace", "forms": ["DLCCoast.esm:0x004EA4"],
+             "reason": "in DiMA's memories", "dlc": "far_harbor"}
+
+    def test_render_one_row_per_form(self):
+        cpp = gt.render_trap_blocks_cpp([self.BLOCK, {"key": "v", "kind": "interior_location", "reason": "R",
+                                                      "forms": ["Fallout4.esm:0x01F3FE", "Fallout4.esm:0x01F400"]}], PACKS)
+        self.assertIn('{ "dimas_memories", TrapBlockKind::kWorldspace, "DLCCoast.esm", 0x004EA4, "in DiMA\'s memories" },', cpp)
+        self.assertIn('{ "v", TrapBlockKind::kInteriorLocation, "Fallout4.esm", 0x01F400, "R" },', cpp)
+        self.assertIn("std::array<TrapBlockRow, 3>", cpp)
+
+    def test_errors(self):
+        for bad in ({"kind": "nope"}, {"forms": []}, {"reason": ""},
+                    {"dlc": "base"}):  # a base row may not name Far Harbor's forms
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                gt.render_trap_blocks_cpp([{**self.BLOCK, **bad}], PACKS)
+
+
 if __name__ == "__main__":
     unittest.main()
