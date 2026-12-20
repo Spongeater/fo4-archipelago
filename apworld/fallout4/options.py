@@ -22,7 +22,9 @@ class Goals(OptionSet):
 
     **Far Harbor:** finish Close to Home, the end of every Far Harbor main quest branch. If one of the Nakanos dies, the quest fails and you have to load an earlier save. **Far Harbor Endings** can also make you destroy factions first. Choosing it includes Far Harbor's content.
 
-    The other DLC goals (Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
+    **Vault-Tec Workshop:** finish Lady Luck, the last of Overseer Barstow's quests, and Explore Vault 88. Expelling or killing Barstow before that ends the story, and you have to load an earlier save. Choosing it includes Vault-Tec Workshop's content.
+
+    The other DLC goals (Nuka-World and Automatron) are not available yet."""
     display_name = "Goals"
     valid_keys = set(GOAL_PACKS)
     default = frozenset({"Base Game"})
@@ -33,7 +35,7 @@ class DLCContent(OptionSet):
 
     Your game must have each DLC you include, or its checks cannot be found.
 
-    Available now: Far Harbor, Wasteland Workshop and Contraptions Workshop."""
+    Available now: Far Harbor, Wasteland Workshop, Contraptions Workshop and Vault-Tec Workshop. Vault-Tec Workshop's 8 quests are always checks when it is in your seed."""
     display_name = "DLC Content"
     valid_keys = set(DLC_PACKS)
     default = frozenset()
@@ -250,6 +252,21 @@ class ContraptionsWorkshopAchievements(DefaultOnToggle):
 
     Only when Contraptions Workshop is in your seed (DLC Content)."""
     display_name = "Contraptions Workshop Achievements"
+
+
+class VaultTecAchievements(DefaultOnToggle):
+    """Checks named after Vault-Tec Workshop achievements: Oversight (become the overseer of Vault 88) and Vault Dweller (give a settler a Vault 88 suit and Pip-Boy). Only when Vault-Tec Workshop is in your seed."""
+    display_name = "Vault-Tec Achievements"
+
+
+class VaultTecLocationDiscovery(DefaultOnToggle):
+    """A check for discovering Vault 88 and one for University Point Pharmacy, sent when you can fast travel there. Only when Vault-Tec Workshop is in your seed."""
+    display_name = "Vault-Tec Location Discovery"
+
+
+class VaultTecWorkshop(DefaultOnToggle):
+    """A check for the Vault 88 settlement, sent when its workshop becomes yours. Only when Vault-Tec Workshop is in your seed."""
+    display_name = "Vault 88 Workshop"
 
 
 class Bobbleheads(DefaultOnToggle):
@@ -479,6 +496,9 @@ class Fallout4Options(PerGameCommonOptions):
     far_harbor_radiant_count: FarHarborRadiantCount
     wasteland_workshop_achievements: WastelandWorkshopAchievements
     contraptions_workshop_achievements: ContraptionsWorkshopAchievements
+    vault_tec_achievements: VaultTecAchievements
+    vault_tec_location_discovery: VaultTecLocationDiscovery
+    vault_tec_workshop: VaultTecWorkshop
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     story_items: StoryItems
@@ -529,7 +549,10 @@ PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
                                         "companion": "far_harbor_companion",
                                         "radiant_far_harbor": "far_harbor_radiants"},
                          "wasteland_workshop": {"achievement": "wasteland_workshop_achievements"},
-                         "contraptions_workshop": {"achievement": "contraptions_workshop_achievements"}}
+                         "contraptions_workshop": {"achievement": "contraptions_workshop_achievements"},
+                         "vault_tec_workshop": {"achievement": "vault_tec_achievements",
+                                                "location": "vault_tec_location_discovery",
+                                                "workshop": "vault_tec_workshop"}}
 # Endings a player can add to a pack's goal: pack -> (OptionSet field, {its value -> location category}). A picked
 # value turns its category on, and the pack's goal then needs those checks too (world.goal_locations).
 PACK_ENDINGS = {"far_harbor": ("far_harbor_endings", {"Far Harbor": "ending_far_harbor", "Acadia": "ending_acadia",

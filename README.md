@@ -9,7 +9,8 @@ games arrive in yours: perk ranks, companions, unique weapons, story items, supp
 ## What you need
 
 - Fallout 4 on runtime **1.11.240** (the current Steam version). DLC are only needed if you
-  include them in your options (Far Harbor, for now).
+  include them in your options (Far Harbor, Wasteland Workshop,
+  Contraptions Workshop and Vault-Tec Workshop, for now).
 - [F4SE](https://f4se.silverlock.org) 0.7.9 or later.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
@@ -34,8 +35,8 @@ items you can receive and what the goal is.
 ## Good to know
 
 - A save belongs to one seed and slot. Start a new game for each seed.
-- The goal is your chosen faction's ending, the end of Far Harbor, or both. The other DLC goals are not
-  available yet.
+- The goal is any mix of your chosen faction's ending, the end of Far Harbor and the Vault-Tec Workshop story.
+  The Automatron and Nuka-World goals are not available yet.
 - DeathLink is supported, with an option to share only every Nth death.
 - The mod replaces the game's `FollowersScript`, so mods that also replace it (such as Everyone's Best Friend)
   conflict with it.

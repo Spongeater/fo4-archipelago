@@ -16,6 +16,10 @@ game. Which things count is up to your options; each type can be turned on or of
 - **Companions and unique weapons:** a companion's first time following you, and picking up a unique weapon.
 - **Far Harbor**, if you include it: its quests, DiMA's memories, locations, workshops, unique weapons, Islander's
   Almanac issues, perk ranks and Old Longfellow, each type with its own option.
+- **Wasteland Workshop** and **Contraptions Workshop**, if you include them: three achievements each, such as Trapper
+  (build every cage type) and Mass Production.
+- **Vault-Tec Workshop**, if you include it: its 8 quests, two achievements, Vault 88 and University Point Pharmacy, and
+  the Vault 88 workshop.
 
 ## What items can I receive?
 
@@ -32,7 +36,7 @@ game. Which things count is up to your options; each type can be turned on or of
 
 ## What is the goal?
 
-You choose one or both of these:
+You choose one or more of these:
 
 **Base Game:** finish the ending of your `base_game_faction`: A New Dawn (Brotherhood of Steel), Nuclear Family (Institute) or
 The Nuclear Option (Railroad, Minutemen).
@@ -40,7 +44,10 @@ The Nuclear Option (Railroad, Minutemen).
 **Far Harbor:** finish Close to Home. The Far Harbor Endings option can also make you destroy Far Harbor, Acadia or
 the Children of Atom, in any mix.
 
-The other DLC goals are not available yet.
+**Vault-Tec Workshop:** finish Lady Luck and Explore Vault 88. Do not expel or kill Overseer Barstow before Lady Luck
+is over: that ends the story.
+
+The Automatron and Nuka-World goals are not available yet.
 
 ## Is there DeathLink?
 

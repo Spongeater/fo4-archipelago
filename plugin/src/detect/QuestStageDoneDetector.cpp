@@ -25,7 +25,7 @@ namespace detect
 		if (!quest) {
 			return false;
 		}
-		Goal goal{ a_row.key, quest->GetFormID(), {}, a_row.unlessFaction };
+		Goal goal{ a_row.key, quest->GetFormID(), {}, a_row.unlessFaction, a_row.unlessGoal };
 		// The generator joins the stages with '|'. from_chars parses a number without allocating, like int(str).
 		for (const auto part : std::views::split(a_row.text, '|')) {
 			std::int32_t stage = -1;
@@ -57,7 +57,8 @@ namespace detect
 			return out;
 		}
 		for (const auto& goal : self->m_goals) {
-			if (state::CheckQueue::Contains(goal.key) || FactionGate::Blocked(goal.unless)) {
+			if (state::CheckQueue::Contains(goal.key) || FactionGate::Blocked(goal.unless) ||
+				FactionGate::BlockedByGoal(goal.unlessGoal, goal.key)) {
 				continue;
 			}
 			for (const auto stage : goal.stages) {
@@ -76,7 +77,8 @@ namespace detect
 		}
 		for (const auto& goal : self->m_goals) {
 			if (goal.questFormID == a_questFormID && std::ranges::find(goal.stages, a_stage) != goal.stages.end() &&
-				!state::CheckQueue::Contains(goal.key) && !FactionGate::Blocked(goal.unless)) {
+				!state::CheckQueue::Contains(goal.key) && !FactionGate::Blocked(goal.unless) &&
+				!FactionGate::BlockedByGoal(goal.unlessGoal, goal.key)) {
 				REX::INFO("QuestStageDone: quest 0x{:08X} stage {} done ({})", a_questFormID, a_stage, goal.key);
 				self->emit(goal.key);
 			}

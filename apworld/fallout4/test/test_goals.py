@@ -392,3 +392,38 @@ class TestWorkshopDLCOneOff(Fallout4TestBase):
 class TestWorkshopDLCNotIncluded(Fallout4TestBase):
     def test_none(self):
         self.assertFalse((WASTELAND | CONTRAPTIONS) & {loc.name for loc in self.world.get_locations()})
+
+
+VAULT_TEC_QUESTS = {"Vault-Tec Calling", "Better Living Underground", "A Model Citizen", "Explore Vault 88",
+                    "Power to the People", "The Watering Hole", "Vision of the Future", "Lady Luck"}
+VAULT_TEC_EXTRAS = {"Oversight (Become the Overseer of Vault 88)", "Vault Dweller (Settler With a Vault 88 Suit and Pip-Boy)",
+                    "Vault 88 Discovered", "University Point Pharmacy Discovered", "Vault 88 Workshop"}
+
+
+class TestVaultTecGoal(Fallout4TestBase):
+    options = {"goals": ["Vault-Tec Workshop"]}  # the only goal
+
+    def test_goal(self):
+        names = {loc.name for loc in self.world.get_locations()}
+        self.assertLessEqual(VAULT_TEC_QUESTS | VAULT_TEC_EXTRAS, names)
+        data = self.world.fill_slot_data()
+        self.assertEqual(set(data["goal_keys"]), {"vt.explore_vault_88", "vt.lady_luck"})
+        self.assertEqual(data["content_packs"], ["base", "vault_tec_workshop"])
+        self.collect_all_but([])
+        self.assertBeatable(True)
+
+    def test_needs_level_20(self):
+        # Level 10 on the way to 20 waits for a way into Kellogg's house.
+        self.collect_all_but(["Kellogg's House Key", "Progressive Locksmith", *(f"Reached Level {n}" for n in range(1, 51))])
+        self.assertFalse(self.can_reach_location("Vault-Tec Calling"))
+
+
+class TestVaultTecContentOnly(Fallout4TestBase):
+    options = {"dlc_content": ["Vault-Tec Workshop"], "vault_tec_achievements": False, "vault_tec_location_discovery": False,
+               "vault_tec_workshop": False}
+
+    def test_quests_only(self):
+        names = {loc.name for loc in self.world.get_locations()}
+        self.assertLessEqual(VAULT_TEC_QUESTS, names)
+        self.assertFalse(VAULT_TEC_EXTRAS & names)
+        self.assertNotIn("vt.lady_luck", self.world.fill_slot_data()["goal_keys"])

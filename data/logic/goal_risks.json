@@ -50,6 +50,17 @@
       ],
       "unless_check": "fh.destroyed_children_of_atom",
       "message": "You gave the launch key to High Confessor Tektus. Your Archipelago goal includes destroying the Children of Atom, which needs the Nuclear Launch Key. If you no longer have one, load a save from before this."
+    },
+    {
+      "key": "risk.barstow_gone",
+      "goal": "Vault-Tec Workshop",
+      "quest": "DLCworkshop03.esm:0x00514C",
+      "edid": "DLC06DialogueVault88",
+      "stages": [
+        9000
+      ],
+      "unless_check": "vt.lady_luck",
+      "message": "Overseer Barstow is gone, which ended the Vault-Tec Workshop story. Your Archipelago goal needs Lady Luck, the last of Barstow's quests. Load a save from before Barstow was expelled or killed; after Lady Luck is over, it is safe."
     }
   ]
 }

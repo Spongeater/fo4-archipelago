@@ -1,0 +1,46 @@
+{
+  "_comment": "Vault-Tec Workshop map markers (1.2.0).",
+  "category": "location",
+  "rows": [
+    {
+      "key": "location.vt_vault_88",
+      "name": "Vault 88 Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06Vault88MapMarker",
+        "form": "DLCworkshop03.esm:0x0043FB",
+        "name": "Vault 88"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Hidden until Vault-Tec Calling reaches stage 110 or the player walks in. Replaces the Quincy Quarries marker."
+    },
+    {
+      "key": "location.vt_university_point_pharmacy",
+      "name": "University Point Pharmacy Discovered",
+      "kind": "location",
+      "game": {
+        "edid": "",
+        "form": "DLCworkshop03.esm:0x003CC3",
+        "name": "University Point Pharmacy"
+      },
+      "rule": {
+        "kind": "marker_discovered"
+      },
+      "logic": {
+        "region": "South Boston",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Hidden until the player walks through the pharmacy, from University Point or from Vault 88."
+    }
+  ]
+}

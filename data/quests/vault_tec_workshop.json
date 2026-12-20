@@ -1,0 +1,287 @@
+{
+  "_comment": "Hand-curated Vault-Tec Workshop quests (1.2.0), checked against the DLC's script sources and the wiki. Nothing in the DLC's recipes has a perk condition. The goal is Lady Luck plus Explore Vault 88. Every quest is always a check, like a main quest.",
+  "category": "main_quest",
+  "rows": [
+    {
+      "key": "vt.vault_tec_calling",
+      "name": "Vault-Tec Calling",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06MQ01",
+        "form": "DLCworkshop03.esm:0x0043E5"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          150
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Starts at level 20, or on entering Quincy Quarries. Over before Barstow appears, so nothing can fail it. Unverified in-game."
+    },
+    {
+      "key": "vt.better_living_underground",
+      "name": "Better Living Underground",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06MQ02",
+        "form": "DLCworkshop03.esm:0x00480B"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.vault_tec_calling"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Sent too when Overseer Barstow is expelled or killed (stage 9000 of DLC06DialogueVault88), which fails it. Unverified in-game."
+    },
+    {
+      "key": "vt.a_model_citizen",
+      "name": "A Model Citizen",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06MQ03",
+        "form": "DLCworkshop03.esm:0x004840"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          800
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.better_living_underground"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Sent too when Overseer Barstow is expelled or killed (stage 9000 of DLC06DialogueVault88), which fails it. Unverified in-game."
+    },
+    {
+      "key": "vt.explore_vault_88",
+      "name": "Explore Vault 88",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06MQ04",
+        "form": "DLCworkshop03.esm:0x004F65"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.a_model_citizen"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "goal_for": [
+        "all"
+      ],
+      "notes": "Half of the goal. Finishes when all three extra build areas are on; losing Barstow does not fail it. Unverified in-game."
+    },
+    {
+      "key": "vt.power_to_the_people",
+      "name": "Power to the People",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06E01",
+        "form": "DLCworkshop03.esm:0x004A7E"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          1100
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.a_model_citizen"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Sent too when Overseer Barstow is expelled or killed (stage 9000 of DLC06DialogueVault88), which fails it. Unverified in-game."
+    },
+    {
+      "key": "vt.the_watering_hole",
+      "name": "The Watering Hole",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06E02",
+        "form": "DLCworkshop03.esm:0x004AD5"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          900
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.power_to_the_people"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Sent too when Overseer Barstow is expelled or killed (stage 9000 of DLC06DialogueVault88), which fails it. Unverified in-game."
+    },
+    {
+      "key": "vt.vision_of_the_future",
+      "name": "Vision of the Future",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06E03",
+        "form": "DLCworkshop03.esm:0x004F72"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          700
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.the_watering_hole"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Sent too when Overseer Barstow is expelled or killed (stage 9000 of DLC06DialogueVault88), which fails it. Unverified in-game."
+    },
+    {
+      "key": "vt.lady_luck",
+      "name": "Lady Luck",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06E04",
+        "form": "DLCworkshop03.esm:0x005117"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          600
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.vision_of_the_future"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "goal_for": [
+        "all"
+      ],
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              9000
+            ],
+            "unless_goal": true
+          },
+          "game": {
+            "edid": "DLC06DialogueVault88",
+            "form": "DLCworkshop03.esm:0x00514C"
+          }
+        }
+      ],
+      "notes": "Half of the goal. Losing Barstow sends it only when Vault-Tec Workshop is not a goal (unless_goal): a failure never counts as the ending; goal_risks.json warns instead. Unverified in-game."
+    }
+  ]
+}

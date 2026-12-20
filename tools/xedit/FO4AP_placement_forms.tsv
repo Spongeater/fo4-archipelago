@@ -15,9 +15,11 @@ ach.lovable	perk_owned	Fallout4.esm	084298	CompPrestonPerk
 ach.lovable	perk_owned	Fallout4.esm	084290	CompStrongPerk
 ach.lovable	perk_owned	Fallout4.esm	0842A0	CompX6-88Perk
 ach.mass_production	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
+ach.oversight	quest_stage_done	DLCworkshop03.esm	00080C	DLC06WorkshopParent
 ach.show_off	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
 ach.time_out	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
 ach.trapper	quest_stage_done	DLCworkshop01.esm	000822	DLC02WorkshopAttackStarter
+ach.vault_dweller	quest_stage_done	DLCworkshop03.esm	00080C	DLC06WorkshopParent
 achievement.future_retro	item_equipped	Fallout4.esm	06167B	AtomicCommand_HolotapeGame
 achievement.future_retro	item_equipped	Fallout4.esm	0727FA	Grognak_HolotapeGame
 achievement.future_retro	item_equipped	Fallout4.esm	072802	Pipfall_HolotapeGame
@@ -570,6 +572,7 @@ location.poseidon_reservoir	marker_discovered	Fallout4.esm	09BC21
 location.postal_square	marker_discovered	Fallout4.esm	063D67	
 location.quincy_police_station	marker_discovered	Fallout4.esm	18673A	
 location.quincy_quarries	marker_discovered	Fallout4.esm	02C64C	QuincyQuarriesMapMarkerRef
+location.quincy_quarries	marker_discovered	DLCworkshop03.esm	0043FB	DLC06Vault88MapMarker
 location.quincy_ruins	marker_discovered	Fallout4.esm	02C611	QuincyRuinsMapMarkerRef
 location.radio_tower_3sm_u81	marker_discovered	Fallout4.esm	1D1AE7	
 location.railroad_hq	marker_discovered	Fallout4.esm	14D16F	RailroadHQMapMarkerRef
@@ -633,6 +636,8 @@ location.vault_114	marker_discovered	Fallout4.esm	0BA770
 location.vault_81	marker_discovered	Fallout4.esm	047650	Vault81MapMarker
 location.vault_95	marker_discovered	Fallout4.esm	02BC4B	Vault95MapMarkerRef
 location.vault_tec_regional_hq	marker_discovered	Fallout4.esm	08F07F	VaultTecLocalOfficeRef
+location.vt_university_point_pharmacy	marker_discovered	DLCworkshop03.esm	003CC3	
+location.vt_vault_88	marker_discovered	DLCworkshop03.esm	0043FB	DLC06Vault88MapMarker
 location.walden_pond	marker_discovered	Fallout4.esm	024FA2	WaldenPondMapMarker
 location.warwick_homestead	marker_discovered	Fallout4.esm	02C855	WarwickHomesteadMapMarkerRef
 location.wattz_consumer_electronics	marker_discovered	Fallout4.esm	02B9F6	WattzStationMapMarker
@@ -1266,6 +1271,20 @@ story.relay_sensor_module	item_acquired	Fallout4.esm	1ACC8E	SensorModule
 story.silver_shroud_costume	quest_stage	Fallout4.esm	027556	MS04
 story.wind_turbine_code	item_acquired	DLCCoast.esm	034DF6	DLC03MQ06_WindFarmCode
 story.wind_turbine_code	quest_stage_done	DLCCoast.esm	01AC2B	DLC03MQ06_WindFarmHandling
+vt.a_model_citizen	quest_stage_done	DLCworkshop03.esm	004840	DLC06MQ03
+vt.a_model_citizen	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
+vt.better_living_underground	quest_stage_done	DLCworkshop03.esm	00480B	DLC06MQ02
+vt.better_living_underground	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
+vt.explore_vault_88	quest_stage_done	DLCworkshop03.esm	004F65	DLC06MQ04
+vt.lady_luck	quest_stage_done	DLCworkshop03.esm	005117	DLC06E04
+vt.lady_luck	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
+vt.power_to_the_people	quest_stage_done	DLCworkshop03.esm	004A7E	DLC06E01
+vt.power_to_the_people	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
+vt.the_watering_hole	quest_stage_done	DLCworkshop03.esm	004AD5	DLC06E02
+vt.the_watering_hole	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
+vt.vault_tec_calling	quest_stage_done	DLCworkshop03.esm	0043E5	DLC06MQ01
+vt.vision_of_the_future	quest_stage_done	DLCworkshop03.esm	004F72	DLC06E03
+vt.vision_of_the_future	quest_stage_done	DLCworkshop03.esm	00514C	DLC06DialogueVault88
 weapon.2076_world_series_baseball_bat	item_named	Fallout4.esm	226438	DN070WorldSeriesBaseballBat
 weapon.admirals_friend	item_named	DLCCoast.esm	05158B	DLC03_CustomAspiration_DoNotPlaceDirectly_HarpoonGun
 weapon.admirals_friend	quest_stage_done	DLCCoast.esm	01AC2B	DLC03MQ06_WindFarmHandling
@@ -1375,4 +1394,5 @@ workshop.taffington_boathouse	workshop_owned	Fallout4.esm	135A90	TaffingtonBoatH
 workshop.tenpines_bluff	workshop_owned	Fallout4.esm	09B1AC	Farm01WorkshopRef
 workshop.the_castle	workshop_owned	Fallout4.esm	066EB6	CastleWorkshopRef
 workshop.the_slog	workshop_owned	Fallout4.esm	09B197	SlogWorkshopRef
+workshop.vt_vault_88	workshop_owned	DLCworkshop03.esm	000FEF	DLC06VaultWorkshopRef
 workshop.warwick_homestead	workshop_owned	Fallout4.esm	09B1A5	WarwickHomesteadWorkshopRef

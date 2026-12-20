@@ -12,7 +12,7 @@ namespace detect
 	// endings; unlike currentStage >= N, a later fail stage never counts. CommonLibF4 does not lay out quest
 	// stages, so the Papyrus shim polls Quest.IsStageDone on the pairs this detector hands it.
 	// Polling also covers catch-up: quests finished before the mod report on the first poll.
-	// Honors rule.unless_faction (detect/FactionGate): a blocked row is not handed to the shim.
+	// Honors rule.unless_faction and rule.unless_goal (detect/FactionGate): a blocked row is not handed to the shim.
 	class QuestStageDoneDetector final : public Detector
 	{
 	public:
@@ -37,7 +37,8 @@ namespace detect
 			std::string_view          key;
 			std::uint32_t             questFormID;
 			std::vector<std::int32_t> stages;  // any one of them completes the check
-			std::string_view          unless;  // rule.unless_faction, '|'-separated; empty = none
+			std::string_view          unless;      // rule.unless_faction, '|'-separated; empty = none
+			bool                      unlessGoal;  // rule.unless_goal
 		};
 		std::vector<Goal> m_goals;  // filled at data ready, read-only afterwards
 		std::atomic<bool> m_inGame{ false };

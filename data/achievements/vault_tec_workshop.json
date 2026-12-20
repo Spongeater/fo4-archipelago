@@ -1,0 +1,54 @@
+{
+  "_comment": "Vault-Tec Workshop achievements (1.2.0): stages of the DLC's workshop quest. Left out: Better Living Underground (same as Explore Vault 88) and Overseer's Most Wanted.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.oversight",
+      "name": "Oversight (Become the Overseer of Vault 88)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06WorkshopParent",
+        "form": "DLCworkshop03.esm:0x00080C"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          500
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.lady_luck"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Barstow leaving at the end of Lady Luck, or being expelled or killed at any time. If she is talked into staying, it waits until she is gone. Unverified in-game."
+    },
+    {
+      "key": "ach.vault_dweller",
+      "name": "Vault Dweller (Settler With a Vault 88 Suit and Pip-Boy)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06WorkshopParent",
+        "form": "DLCworkshop03.esm:0x00080C"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          520
+        ]
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.a_model_citizen"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Settlers only come to Vault 88 near the end of A Model Citizen. Unverified in-game."
+    }
+  ]
+}

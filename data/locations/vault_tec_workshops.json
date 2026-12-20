@@ -1,0 +1,28 @@
+{
+  "_comment": "Vault-Tec Workshop settlement (1.2.0).",
+  "category": "workshop",
+  "rows": [
+    {
+      "key": "workshop.vt_vault_88",
+      "name": "Vault 88 Workshop",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06VaultWorkshopRef",
+        "form": "DLCworkshop03.esm:0x000FEF",
+        "name": "Vault 88"
+      },
+      "rule": {
+        "kind": "workshop_owned"
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.vault_tec_calling"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "Becomes the player's when the first control board goes into the workbench, during Better Living Underground."
+    }
+  ]
+}

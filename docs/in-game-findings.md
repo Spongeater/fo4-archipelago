@@ -176,3 +176,7 @@ Fresh seed, unbound save at level 3.
 ## Script flags (1.2a, 19 Dec 2026)
 
 - The DLL can read another quest's script from the Papyrus VM: both an auto property (`TamedCreaturesAchievementDone`) and a plain script variable (`bArenaFightAchievementDone`) read `false` after a load. Not seen turning true yet.
+
+## Vault-Tec Workshop hides Quincy Quarries (1.2c, from the game data, not seen in-game)
+
+- DLCworkshop03.esm gives the Quincy Quarries map marker the Vault 88 marker as enable parent, set to the opposite state. Once Vault 88's marker appears, Quincy Quarries can no longer be discovered, in any seed on a game with the DLC. Its check now accepts the Vault 88 marker too. It is the only base check whose placed reference any DLC changes this way.

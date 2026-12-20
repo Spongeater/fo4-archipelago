@@ -11,7 +11,7 @@
     {"key": "wasteland_workshop", "name": "Wasteland Workshop", "goal": null, "faction_option": null, "masters": ["DLCworkshop01.esm"], "esp": "FO4Archipelago - Wasteland Workshop.esp", "available": true},
     {"key": "far_harbor", "name": "Far Harbor", "goal": "Far Harbor", "faction_option": null, "masters": ["DLCCoast.esm"], "esp": "FO4Archipelago - Far Harbor.esp", "available": true},
     {"key": "contraptions_workshop", "name": "Contraptions Workshop", "goal": null, "faction_option": null, "masters": ["DLCworkshop02.esm"], "esp": "FO4Archipelago - Contraptions Workshop.esp", "available": true},
-    {"key": "vault_tec_workshop", "name": "Vault-Tec Workshop", "goal": "Vault-Tec Workshop", "faction_option": null, "masters": ["DLCworkshop03.esm"], "esp": "FO4Archipelago - Vault-Tec Workshop.esp", "available": false},
+    {"key": "vault_tec_workshop", "name": "Vault-Tec Workshop", "goal": "Vault-Tec Workshop", "faction_option": null, "masters": ["DLCworkshop03.esm"], "esp": "FO4Archipelago - Vault-Tec Workshop.esp", "available": true},
     {"key": "nuka_world", "name": "Nuka-World", "goal": "Nuka-World", "faction_option": "nuka_world_faction", "masters": ["DLCNukaWorld.esm"], "esp": "FO4Archipelago - Nuka-World.esp", "available": false},
     {"key": "creation_club", "name": "Creation Club", "goal": null, "faction_option": null, "masters": ["ccotmfo4001-remnants.esl", "ccBGSFO4110-WS_Enclave.esl", "ccBGSFO4096-AS_Enclave.esl", "ccbgsfo4044-hellfirepowerarmor.esl", "ccBGSFO4115-X02.esl", "ccBGSFO4116-HeavyFlamer.esl", "ccBGSFO4046-TesCan.esl", "ccFSVFO4007-Halloween.esl", "ccSBJFO4003-Grenade.esl", "ccacxfo4001-vsuit.esl"], "esp": null, "available": false}
   ]

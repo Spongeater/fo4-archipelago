@@ -3090,7 +3090,21 @@
         "requires": []
       },
       "exclusive_to": [],
-      "dlc": "base"
+      "dlc": "base",
+      "alternatives": [
+        {
+          "dlc": "vault_tec_workshop",
+          "rule": {
+            "kind": "marker_discovered"
+          },
+          "game": {
+            "edid": "DLC06Vault88MapMarker",
+            "form": "DLCworkshop03.esm:0x0043FB",
+            "name": "Vault 88"
+          }
+        }
+      ],
+      "notes": "Vault-Tec Workshop hides this marker once the Vault 88 marker, at the same spot, appears (its enable parent is set to the opposite state), so that one counts too."
     },
     {
       "key": "location.quincy_ruins",

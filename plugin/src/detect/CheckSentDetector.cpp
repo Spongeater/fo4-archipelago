@@ -11,7 +11,7 @@ namespace detect
 			REX::WARN("Check {}: check_sent row names no check, skipped", a_row.key);
 			return false;
 		}
-		m_watches.push_back({ a_row.key, a_row.text, a_row.unlessFaction });
+		m_watches.push_back({ a_row.key, a_row.text, a_row.unlessFaction, a_row.unlessGoal });
 		return true;
 	}
 
@@ -43,7 +43,8 @@ namespace detect
 			}
 			m_scanning = true;
 			for (const auto& w : m_watches) {
-				if (state::CheckQueue::Contains(w.source) && !state::CheckQueue::Contains(w.key) && !FactionGate::Blocked(w.unless)) {
+				if (state::CheckQueue::Contains(w.source) && !state::CheckQueue::Contains(w.key) &&
+					!FactionGate::Blocked(w.unless) && !FactionGate::BlockedByGoal(w.unlessGoal, w.key)) {
 					fire.push_back(w.key);
 				}
 			}

@@ -76,6 +76,8 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached", "check_sent", "checks_count"}
 # rule.unless_faction: the trigger does not fire while the seed's base_game_faction is one of these (a faction's
 # own checks are never killed when that faction is the goal). Only these detectors apply it.
+# rule.unless_goal (true): the trigger does not fire when this check is one the seed's goal needs, so failing a
+# quest never counts as finishing it.
 UNLESS_KINDS = {"quest_stage_done", "check_sent"}
 STATS_FILE = Path("data/pipboy_stats.json")  # the Pip-Boy stat labels stat_threshold rows may name
 HANDLER_KINDS = {"add_form", "spawn_actor", "force_weather", "collectible", "story_item", "token_item", "spawn_token", "set_global", "progressive_perk",
@@ -124,10 +126,11 @@ def trigger_variants(row: dict) -> list[tuple[dict, dict]]:
     """Every (row, game form) pair that fires this check. The row's own rule with game and each
     game.also entry (copies of the same collectible), then each entry of "alternatives": another rule
     kind with its own game form, for checks that more than one event can complete (Weatherby: its
-    marker on one quest ending, a quest stage on the other)."""
+    marker on one quest ending, a quest stage on the other). An alternative may name another content pack
+    ("dlc") when that pack's form stands in for this one; it does nothing without that plugin."""
     variants = []
     for source in [row, *row.get("alternatives", [])]:
-        merged = {**row, "rule": source["rule"]}  # {**a, "k": v}: copy of a with k replaced, like dict.merge
+        merged = {**row, "rule": source["rule"], "dlc": source.get("dlc", row.get("dlc", "base"))}  # {**a, "k": v}: copy of a with k replaced, like dict.merge
         game = source.get("game", {})
         variants += [(merged, entry) for entry in [game, *game.get("also", [])]]
     return variants
@@ -158,7 +161,7 @@ def _cpp_row(row: dict, game: dict, registry: dict) -> str:
             f"{cpp_str(rule['kind'])}, {cpp_str(plugin)}, 0x{int(local, 16):06X}, "
             f"{cpp_str(game.get('edid') or '')}, {value}, {cpp_str(row.get('dlc', 'base'))}, "
             f"{cpp_str(after_plugin)}, 0x{after_local:06X}, {after_stage}, {cpp_str(rule_text(row))}, "
-            f"{cpp_str(unless_faction(row))} }},")
+            f"{cpp_str(unless_faction(row))}, {unless_goal(row)} }},")
 
 
 @functools.cache  # read the file once, like a GDScript static var filled on first use
@@ -233,6 +236,14 @@ def unless_faction(row: dict) -> str:
     return "|".join(factions)
 
 
+def unless_goal(row: dict) -> str:
+    """rule.unless_goal as a C++ bool. See UNLESS_KINDS."""
+    value = row["rule"].get("unless_goal", False)
+    if value and row["rule"]["kind"] not in UNLESS_KINDS:
+        raise ValueError(f"{row['key']}: rule.unless_goal is ignored by {row['rule']['kind']} (only {sorted(UNLESS_KINDS)})")
+    return "true" if value else "false"
+
+
 def check_triggers(row: dict, keys: set[str]) -> None:
     """A check_sent trigger must name another existing location."""
     for merged, _ in trigger_variants(row):
@@ -297,6 +308,7 @@ namespace generated
 		std::int32_t     afterStage;
 		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys, script_flag script and variable; else empty
 		std::string_view unlessFaction;  // '|'-separated base_game_faction values that block this trigger; empty = none
+		bool             unlessGoal;     // this trigger is blocked when the seed's goal needs this check
 	}};
 
 	// std::to_array builds a fixed-size array and works out the length, like a GDScript const Array.
@@ -635,6 +647,16 @@ def form_plugins(value) -> set[str]:
 
 
 def check_pack(row: dict, packs: list[dict], what: str) -> None:
+    """check_pack_forms for the row, then for each alternative that names a pack of its own."""
+    alternatives = row.get("alternatives", [])
+    own = [a for a in alternatives if "dlc" not in a]
+    check_pack_forms({**row, "alternatives": own}, packs, what)
+    for alternative in alternatives:
+        if "dlc" in alternative:
+            check_pack_forms({"key": f"{row['key']} alternative", **alternative}, packs, what)
+
+
+def check_pack_forms(row: dict, packs: list[dict], what: str) -> None:
     """A row's dlc must be a known pack, and its forms may come from the base game or its own pack only (a base
     row that needs Far Harbor's forms would break every game without Far Harbor)."""
     pack = row.get("dlc", "base")

@@ -1390,7 +1390,20 @@
     "story.nuclear_launch_key": 300152,
     "ach.show_off": 400001,
     "ach.time_out": 400002,
-    "ach.mass_production": 400003
+    "ach.mass_production": 400003,
+    "vt.vault_tec_calling": 500001,
+    "vt.better_living_underground": 500002,
+    "vt.a_model_citizen": 500003,
+    "vt.explore_vault_88": 500004,
+    "vt.power_to_the_people": 500005,
+    "vt.the_watering_hole": 500006,
+    "vt.vision_of_the_future": 500007,
+    "vt.lady_luck": 500008,
+    "ach.oversight": 500009,
+    "ach.vault_dweller": 500010,
+    "location.vt_vault_88": 500011,
+    "location.vt_university_point_pharmacy": 500012,
+    "workshop.vt_vault_88": 500013
   },
   "items": {
     "filler.caps": 1,
