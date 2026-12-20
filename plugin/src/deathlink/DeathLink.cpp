@@ -40,6 +40,7 @@ namespace deathlink
 		std::uint32_t                                        g_companionBase = 0;
 		std::uint32_t                                        g_dogmeatBase = 0;
 		std::vector<Causes::Template>                        g_templates;
+		std::string                                          g_afterRespawn;    // what happened to the last death; shown once the save has loaded
 		std::string                                          g_lastWorldspace;  // the last outdoor world, for {worldspace} indoors
 
 		std::jthread      g_thread;
@@ -208,12 +209,19 @@ namespace deathlink
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				auto values = GameValues(player, a_event.actorKiller.get());
+				std::string known;  // for checking causes: the details this death can use
+				for (const auto& [name, value] : values) {
+					if (!value.empty()) {
+						known += std::format("{}{}={}", known.empty() ? "" : ", ", name, value);
+					}
+				}
+				REX::INFO("DeathLink: details of this death: {}", known);
 				std::scoped_lock lock(g_lock);
 				++g_deaths;
 				const int amnesty = std::max(1, g_amnesty.load());
 				if (g_deaths < amnesty) {
 					REX::INFO("DeathLink: death {} of {}; not sent (amnesty)", g_deaths, amnesty);
-					net::Status::Notify(std::format("DeathLink amnesty: death {} of {}, not shared.", g_deaths, amnesty));
+					g_afterRespawn = std::format("DeathLink amnesty: death {} of {}, not shared.", g_deaths, amnesty);
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				g_deaths = 0;
@@ -266,7 +274,10 @@ namespace deathlink
 				std::scoped_lock lock(g_lock);
 				g_killedByUs = std::chrono::steady_clock::now();
 			}
-			net::Status::Notify(death->cause.empty() ? std::format("DeathLink: {} died.", death->source) : "DeathLink: " + death->cause);
+			// Shown now and again after the respawn: the reload drops a notice that was not read in time.
+			const auto text = std::format("DeathLink from {}: {}", death->source, death->cause.empty() ? "no cause given" : death->cause);
+			net::Status::Notify(text);
+			ShowAfterRespawn(text);
 			REX::INFO("DeathLink: killing the player (from {}: {})", death->source, death->cause);
 			player->KillImpl(nullptr, 0.0f, true, false);
 		}
@@ -336,6 +347,9 @@ namespace deathlink
 	{
 		g_inGame = false;
 		std::scoped_lock lock(g_lock);
+		if (g_outgoing) {  // the network side never took it: there was no connection
+			g_afterRespawn = "DeathLink: your death was not shared (not connected).";
+		}
 		g_incoming.reset();  // never carry a death into the next save: dying reloads one
 		g_outgoing.reset();
 		g_lastWorldspace.clear();  // the next save may be somewhere else
@@ -345,6 +359,20 @@ namespace deathlink
 	{
 		g_diedThisLife = false;
 		g_inGame = true;
+		std::string text;
+		{
+			std::scoped_lock lock(g_lock);
+			text = std::exchange(g_afterRespawn, {});  // take it and leave "" behind
+		}
+		if (!text.empty()) {
+			net::Status::Notify(std::move(text));
+		}
+	}
+
+	void ShowAfterRespawn(std::string a_text)
+	{
+		std::scoped_lock lock(g_lock);
+		g_afterRespawn = std::move(a_text);
 	}
 
 	void SetCompanions(std::uint32_t a_companionBase, std::uint32_t a_dogmeatBase)

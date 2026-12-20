@@ -308,6 +308,7 @@ namespace net::Client
 				}
 				if (!deathlink::Enabled() || std::chrono::steady_clock::now() - death->when > std::chrono::seconds(30)) {
 					REX::INFO("DeathLink: death not sent (DeathLink off, or it waited too long for the connection)");
+					deathlink::ShowAfterRespawn("DeathLink: your death was not shared.");
 					return;
 				}
 				auto values = std::move(death->values);
@@ -340,6 +341,7 @@ namespace net::Client
 				const double now = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
 				m_ap.Bounce({ { "time", now }, { "source", m_ap.get_slot() }, { "cause", cause } }, {}, {}, { "DeathLink" });
 				REX::INFO("DeathLink: sent \"{}\"", cause);
+				deathlink::ShowAfterRespawn("DeathLink sent: " + cause);
 			}
 
 			// The server sends items in order with an index; on connect it resends all of them from 0.

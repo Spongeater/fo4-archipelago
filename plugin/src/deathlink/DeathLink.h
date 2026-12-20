@@ -9,6 +9,8 @@
 // the template, sends the Bounce, and passes incoming deaths back through OnIncoming.
 //
 // Loop guard: a death caused by an incoming DeathLink is never sent and never counts toward amnesty.
+// After the respawn a notice says what was sent, or who killed you and why. It is kept in memory: dying reloads
+// a save, which drops every notice still waiting.
 // Amnesty is counted in memory, not in the co-save: dying reloads a save, which would roll a saved count back.
 namespace deathlink
 {
@@ -33,6 +35,7 @@ namespace deathlink
 
 	// Network thread.
 	std::optional<Outgoing>          TakeOutgoing();
+	void                             ShowAfterRespawn(std::string a_text);  // a notice for when the player is back (any thread)
 	void                             OnIncoming(std::string a_source, std::string a_cause);
 	std::vector<Causes::Template>    Templates();
 
