@@ -29,15 +29,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
@@ -70,15 +67,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
@@ -134,12 +128,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -332,12 +326,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -394,15 +388,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
@@ -435,15 +426,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
@@ -499,12 +487,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -584,15 +572,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],

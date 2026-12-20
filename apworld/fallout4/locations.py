@@ -39,8 +39,9 @@ def locations_for(faction: str, categories: set = ALWAYS_ON, limits: dict[str, i
             and loc["tier"] <= limits.get(loc["category"], loc["tier"])]
 
 
-def goal_locations(pack: str, faction: str) -> list[dict]:
+def goal_locations(pack: str, faction: str, endings: frozenset[str] | set[str] = frozenset()) -> list[dict]:
     """The quest(s) that end a content pack. faction: the value of the pack's faction option (base_game_faction
-    for the base game), or "all" for a pack without one."""
+    for the base game), or "all" for a pack without one. endings: categories the goal needs as well."""
     return [loc for loc in LOCATIONS
-            if loc["dlc"] == pack and (faction in loc["goal_for"] or ALL_FACTIONS in loc["goal_for"])]
+            if loc["dlc"] == pack and (faction in loc["goal_for"] or ALL_FACTIONS in loc["goal_for"]
+                                       or loc["category"] in endings)]

@@ -308,3 +308,20 @@ class TestWikiQuestOrder(LogicTestBase):
         from ..rules import BY_KEY
         self.assertEqual(BY_KEY["sq.plugging_a_leak"]["requires"], ["after:mq.mankind_redefined"])
         self.assertIn("after:sq.emogene_takes_a_lover", BY_KEY["sq.the_secret_of_cabot_house"]["requires"])
+
+
+class TestNoAgitatorForMinutemen(LogicTestBase):
+    """Only Mass Fusion and Spoils of War give the Beryllium Agitator, and the Minutemen ending has neither."""
+    options = {"base_game_faction": "minutemen", "other_faction_quests": True}
+
+    def test_neither_item_nor_location(self):
+        self.assertNotIn("Beryllium Agitator", {i.name for i in self.multiworld.itempool})
+        self.assertNotIn("Beryllium Agitator", {loc.name for loc in self.multiworld.get_locations(self.player)})
+
+
+class TestAgitatorForInstitute(LogicTestBase):
+    options = {"base_game_faction": "institute"}
+
+    def test_both(self):
+        self.assertIn("Beryllium Agitator", {i.name for i in self.multiworld.itempool})
+        self.assertIn("Beryllium Agitator", {loc.name for loc in self.multiworld.get_locations(self.player)})

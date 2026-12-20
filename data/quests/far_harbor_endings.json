@@ -1,0 +1,97 @@
+{
+  "_comment": "Far Harbor endings: one check per faction the player can destroy, in the seed only when picked in the Far Harbor Endings option (options.PACK_CATEGORY_SETS). Picked ones are also required by the Far Harbor goal. Stages read from Bethesda's own scripts.",
+  "rows": [
+    {
+      "key": "fh.destroyed_far_harbor",
+      "name": "Far Harbor Destroyed",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06_WindFarmHandling",
+        "form": "DLCCoast.esm:0x01AC2B"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          50
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:story.wind_turbine_code",
+          "item:Wind Turbine Code"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stage 50: the kill switch code entered at the Wind Farm Maintenance terminal. The terminal entry shows only after the code was found (stage 10), and our ESP also asks for the code item.",
+      "category": "ending_far_harbor"
+    },
+    {
+      "key": "fh.destroyed_acadia",
+      "name": "Acadia Destroyed",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03AcadiaDefense",
+        "form": "DLCCoast.esm:0x032C24"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          200
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.best_left_forgotten",
+          "item:Avery's Locket"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              400
+            ]
+          },
+          "game": {
+            "edid": "DLC03Acadia_Institute",
+            "form": "DLCCoast.esm:0x013F3A"
+          }
+        }
+      ],
+      "notes": "Stage 200: everyone in Acadia is dead (Far Harbor's attack, the Brotherhood's, or the player alone). The Institute's version ends with its own quest at 400.",
+      "category": "ending_acadia"
+    },
+    {
+      "key": "fh.destroyed_children_of_atom",
+      "name": "Children of Atom Destroyed",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06_NukeHandling",
+        "form": "DLCCoast.esm:0x015366"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          150
+        ]
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_3",
+          "item:Nuclear Launch Key"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "notes": "Stage 150: the missile in the Nucleus goes off. The launch console itself asks for the key.",
+      "category": "ending_children_of_atom"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ class Goals(OptionSet):
 
     **Base Game:** finish your faction's last quest (see Base Game Faction): A New Dawn for the Brotherhood of Steel, Nuclear Family for the Institute, The Nuclear Option for the Railroad and the Minutemen.
 
-    **Far Harbor:** finish Close to Home, the end of every Far Harbor main quest branch. It also counts if Close to Home fails because the Nakanos are dead. Choosing it includes Far Harbor's content.
+    **Far Harbor:** finish Close to Home, the end of every Far Harbor main quest branch. If one of the Nakanos dies, the quest fails and you have to load an earlier save. **Far Harbor Endings** can also make you destroy factions first. Choosing it includes Far Harbor's content.
 
     The other DLC goals (Nuka-World, Vault-Tec Workshop, Automatron) are not available yet."""
     display_name = "Goals"
@@ -144,6 +144,34 @@ class MiscRadiantCount(Range):
     default = 5
 
 
+class FarHarborEndings(OptionSet):
+    """Factions you must destroy for the Far Harbor goal, on top of finishing Close to Home. Pick any of them, or none to finish any way you like. All three can be done in one playthrough. Each one you pick is also a check.
+
+    **Far Harbor:** shut down the wind farm with the Wind Turbine Code.
+
+    **Acadia:** wipe out Acadia. Show Avery's Locket to Allen Lee and join Far Harbor's attack, and do this before you destroy Far Harbor. An attack by the Brotherhood of Steel or the Institute also counts, but only start it after The Way Life Should Be is over, or Close to Home will never start.
+
+    **Children of Atom:** launch the missile in the Nucleus with the Nuclear Launch Key. Don't give the key to High Confessor Tektus.
+
+    Destroying a faction sends the checks it makes impossible. If Far Harbor is in your seed but is not a goal, these are only checks."""
+    display_name = "Far Harbor Endings"
+    valid_keys = {"Far Harbor", "Acadia", "Children of Atom"}
+    default = frozenset()
+
+
+class FarHarborStoryItems(DefaultOnToggle):
+    """Three items Far Harbor's main quest needs become Archipelago items, and finding each one is a check. The quest waits until the multiworld sends them to you.
+
+    **Avery's Locket:** needed to tell Captain Avery, Allen Lee or DiMA about the grave, which finishes The Way Life Should Be and leads to Close to Home.
+
+    **Wind Turbine Code:** needed to destroy Far Harbor.
+
+    **Nuclear Launch Key:** needed to destroy the Children of Atom.
+
+    Off: these items work as in the normal game. Only when Far Harbor is in your seed."""
+    display_name = "Far Harbor Story Items"
+
+
 class FarHarborSideQuests(DefaultOnToggle):
     """A check for finishing each of Far Harbor's 23 side quests (Blood Tide, The Hold Out, Brain Dead, etc.), including Search and Destroy and Forbidden Knowledge, which follow Base Game Faction and Other Faction Quests.
 
@@ -231,13 +259,15 @@ class PerkMagazines(DefaultOnToggle):
 class StoryItems(DefaultOnToggle):
     """Items that quests need become Archipelago items.
 
-    **Main quest:** Kellogg's House Key, the Courser Chip, the three Signal Interceptor parts (Relay Dish, Beam Emitter and Control Console Component), and the Beryllium Agitator (Institute and BoS endings).
+    **Main quest:** Kellogg's House Key, the Courser Chip, the three Signal Interceptor parts (Relay Dish, Beam Emitter and Control Console Component), and the Beryllium Agitator (not in a Minutemen seed, which never uses it).
 
     **Side quests:** Green Paint, the Silver Shroud Costume and the FLL3 Turbopump Bearings.
 
     Finding one in the game sends a check, and the quest that needs it waits until the multiworld sends it to you. Kellogg's front door can still be picked at Master level.
 
-    Off: these items work as in the normal game."""
+    Off: these items work as in the normal game.
+
+    Base game only: Far Harbor's are set with **Far Harbor Story Items**."""
     display_name = "Story Items"
 
 
@@ -420,6 +450,8 @@ class Fallout4Options(PerGameCommonOptions):
     institute_radiant_count: InstituteRadiantCount
     misc_radiants: MiscRadiants
     misc_radiant_count: MiscRadiantCount
+    far_harbor_endings: FarHarborEndings
+    far_harbor_story_items: FarHarborStoryItems
     far_harbor_side_quests: FarHarborSideQuests
     far_harbor_location_discovery: FarHarborLocationDiscovery
     far_harbor_cleared_locations: FarHarborClearedLocations
@@ -470,6 +502,7 @@ CATEGORY_TOGGLES = {"bobblehead": "bobbleheads", "perk_magazine": "perk_magazine
 # so for example side quests can be on for the base game and off for Far Harbor. A pack not listed here
 # follows the base game's toggles.
 PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
+                                        "story_item": "far_harbor_story_items",
                                         "location": "far_harbor_location_discovery",
                                         "location_cleared": "far_harbor_cleared_locations",
                                         "workshop": "far_harbor_workshops",
@@ -479,6 +512,10 @@ PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
                                         "achievement": "far_harbor_achievements",
                                         "companion": "far_harbor_companion",
                                         "radiant_far_harbor": "far_harbor_radiants"}}
+# Endings a player can add to a pack's goal: pack -> (OptionSet field, {its value -> location category}). A picked
+# value turns its category on, and the pack's goal then needs those checks too (world.goal_locations).
+PACK_ENDINGS = {"far_harbor": ("far_harbor_endings", {"Far Harbor": "ending_far_harbor", "Acadia": "ending_acadia",
+                                                      "Children of Atom": "ending_children_of_atom"})}
 # Counted categories: location category -> the Range option that caps it. Rows of these categories carry
 # "tier" (1, 2, 3, ...); only rows with tier <= the option's value are in the seed.
 CATEGORY_COUNTS = {"legendary_kill": "legendary_kill_count", "location_cleared_count": "cleared_location_count",
@@ -501,12 +538,20 @@ def base_categories(options: Fallout4Options) -> set[str]:
     return toggled | chosen
 
 
+def ending_categories(options: Fallout4Options, pack: str) -> set[str]:
+    """The categories of the endings picked for one content pack."""
+    if pack not in PACK_ENDINGS:
+        return set()
+    field, categories = PACK_ENDINGS[pack]
+    return {categories[value] for value in getattr(options, field).value}
+
+
 def pack_categories(options: Fallout4Options, pack: str) -> set[str]:
     """The categories on for one content pack: its own toggles, or the base game's for a pack without any."""
     own = PACK_CATEGORY_TOGGLES.get(pack)
     if own is None:
         return base_categories(options)
-    return {cat for cat, field in own.items() if getattr(options, field).value}
+    return {cat for cat, field in own.items() if getattr(options, field).value} | ending_categories(options, pack)
 
 
 def enabled_categories(options: Fallout4Options, always_on: set[str]) -> set:

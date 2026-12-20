@@ -1,0 +1,116 @@
+{
+  "_comment": "Far Harbor story items as checks: same mechanism as story_items.json. Each main-quest branch waits for its item.",
+  "category": "story_item",
+  "rows": [
+    {
+      "key": "story.averys_locket",
+      "name": "Avery's Locket",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ05AveryLocket",
+        "form": "DLCCoast.esm:0x01C702",
+        "name": "Avery's Locket"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_1"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              8980,
+              8990,
+              9000
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ05",
+            "form": "DLCCoast.esm:0x001B43"
+          }
+        }
+      ],
+      "notes": "In the grave under the Vim! Pop Factory. Sent too when The Way Life Should Be fails, since the grave is then closed."
+    },
+    {
+      "key": "story.wind_turbine_code",
+      "name": "Wind Turbine Code",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06_WindFarmCode",
+        "form": "DLCCoast.esm:0x034DF6",
+        "name": "Wind Turbine Code"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_3"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              50
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
+          }
+        }
+      ],
+      "notes": "In DiMA's Cache. Sent too once the wind farm is shut down."
+    },
+    {
+      "key": "story.nuclear_launch_key",
+      "name": "Nuclear Launch Key",
+      "kind": "location",
+      "game": {
+        "edid": "DLC03MQ06_NukeLaunchKey",
+        "form": "DLCCoast.esm:0x015363",
+        "name": "Nuclear Launch Key"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "The Island",
+        "requires": [
+          "after:fh.dima_memory_3"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "far_harbor",
+      "alternatives": [
+        {
+          "rule": {
+            "kind": "quest_stage_done",
+            "stages": [
+              100
+            ]
+          },
+          "game": {
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
+          }
+        }
+      ],
+      "notes": "In a safe on the sunken boat at Fringe Cove Docks. Sent too once the launch has started."
+    }
+  ]
+}

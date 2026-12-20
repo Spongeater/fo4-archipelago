@@ -1,5 +1,5 @@
 from ..data.generated import LOCATIONS
-from ..options import CATEGORY_CHOICES, CATEGORY_TOGGLES, PACK_CATEGORY_TOGGLES
+from ..options import CATEGORY_CHOICES, CATEGORY_TOGGLES, PACK_CATEGORY_TOGGLES, PACK_ENDINGS
 from .bases import Fallout4TestBase
 
 ACHIEVEMENTS = {"Born Survivor (Level 5)", "Commonwealth Citizen (Level 10)",
@@ -80,7 +80,8 @@ class TestCategoryTable(Fallout4TestBase):
         for loc in LOCATIONS:
             own = PACK_CATEGORY_TOGGLES.get(loc["dlc"])
             switches = own if own is not None else {**CATEGORY_TOGGLES, **CATEGORY_CHOICES}
-            self.assertIn(loc["category"], {"main_quest", *switches}, loc["key"])  # each pack's rows have a switch
+            endings = PACK_ENDINGS[loc["dlc"]][1].values() if loc["dlc"] in PACK_ENDINGS else ()
+            self.assertIn(loc["category"], {"main_quest", *switches, *endings}, loc["key"])  # each pack's rows have a switch
 
 
 class TestTouchdownOffByDefault(Fallout4TestBase):

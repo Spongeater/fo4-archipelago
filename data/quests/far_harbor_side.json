@@ -30,19 +30,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.rite_of_passage",
@@ -72,19 +69,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.the_changing_tide",
@@ -114,19 +108,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.hull_breach",
@@ -158,19 +149,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Hull Breach 2 and 3 are separate records (repeats); only the first is a check. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Hull Breach 2 and 3 are separate records (repeats); only the first is a check. Unverified in-game."
     },
     {
       "key": "fh.the_great_hunt",
@@ -201,19 +189,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.the_hold_out",
@@ -243,19 +228,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.turn_back_the_fog",
@@ -286,19 +268,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.blood_tide",
@@ -328,19 +307,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.safe_passage",
@@ -370,19 +346,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.shipbreaker",
@@ -411,19 +384,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Far Harbor is destroyed (wind farm quest stage 50) sends it too. Unverified in-game."
     },
     {
       "key": "fh.acadian_ideals",
@@ -842,12 +812,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -893,12 +863,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -945,12 +915,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -996,12 +966,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -1047,12 +1017,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {

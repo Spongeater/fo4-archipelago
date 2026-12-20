@@ -271,3 +271,88 @@ class TestFarHarborSideQuestsButNotBases(Fallout4TestBase):
         self.assertNotIn("Strong Back Rank 1", names)
         pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
         self.assertEqual(pool.count("Progressive Strong Back"), 1)  # only Far Harbor's rank
+
+
+class TestFarHarborStoryItems(Fallout4TestBase):
+    options = {"goals": ["Far Harbor"]}
+    ITEMS = ("Avery's Locket", "Wind Turbine Code", "Nuclear Launch Key")
+
+    def reach(self, name):
+        return self.multiworld.get_location(name, self.player).can_reach(self.multiworld.state)
+
+    def test_items_and_locations(self):
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        for name in self.ITEMS:
+            self.assertEqual(pool.count(name), 1)
+            self.assertIn(name, names)
+
+    def test_locket_blocks_the_goal(self):
+        self.collect_all_but(["Avery's Locket"])
+        for name in ("The Way Life Should Be", "Reformation", "Close to Home", FAR_HARBOR_GOAL):
+            self.assertFalse(self.reach(name), name)
+        self.assertTrue(self.reach("Avery's Locket"))  # the pickup itself needs no item of ours
+        self.collect_by_name("Avery's Locket")
+        self.assertTrue(self.reach(FAR_HARBOR_GOAL))
+
+    def test_cleansing_needs_the_code_or_the_key(self):
+        self.collect_all_but(["Wind Turbine Code", "Nuclear Launch Key"])
+        self.assertFalse(self.reach("Cleansing the Land"))
+        self.assertTrue(self.reach("Close to Home"))
+        self.collect_by_name("Nuclear Launch Key")
+        self.assertTrue(self.reach("Cleansing the Land"))
+
+    def test_no_endings_by_default(self):
+        self.assertEqual(self.world.fill_slot_data()["goal_keys"], ["fh.close_to_home"])
+        self.assertFalse([loc for loc in self.multiworld.get_locations(self.player) if loc.name.endswith(" Destroyed")])
+
+
+class TestFarHarborStoryItemsOff(Fallout4TestBase):
+    options = {"goals": ["Far Harbor"], "far_harbor_story_items": False, "story_items": True}
+
+    def test_off(self):
+        pool = {item.name for item in self.multiworld.itempool if item.player == self.player}
+        self.assertNotIn("Avery's Locket", pool)
+        self.assertIn("Green Paint", pool)  # the base game's keep their own toggle
+
+
+class TestFarHarborEndings(Fallout4TestBase):
+    options = {"goals": ["Far Harbor"], "far_harbor_endings": ["Far Harbor", "Acadia", "Children of Atom"]}
+
+    def test_goal_needs_every_ending(self):
+        self.assertEqual(set(self.world.fill_slot_data()["goal_keys"]),
+                         {"fh.close_to_home", "fh.destroyed_far_harbor", "fh.destroyed_acadia",
+                          "fh.destroyed_children_of_atom"})
+        for item in TestFarHarborStoryItems.ITEMS:
+            with self.subTest(item=item):
+                self.multiworld.state = type(self.multiworld.state)(self.multiworld)  # start again with nothing
+                self.collect_all_but([item, "Far Harbor Complete"])
+                self.assertFalse(self.multiworld.get_location(FAR_HARBOR_GOAL, self.player)
+                                 .can_reach(self.multiworld.state))
+        self.collect_by_name(TestFarHarborStoryItems.ITEMS[-1])
+        self.assertTrue(self.multiworld.get_location(FAR_HARBOR_GOAL, self.player).can_reach(self.multiworld.state))
+
+
+class TestOneFarHarborEnding(Fallout4TestBase):
+    options = {"goals": ["Far Harbor"], "far_harbor_endings": ["Acadia"]}
+
+    def test_only_the_picked_one(self):
+        names = {loc.name for loc in self.multiworld.get_locations(self.player)}
+        self.assertIn("Acadia Destroyed", names)
+        self.assertNotIn("Far Harbor Destroyed", names)
+        self.assertEqual(sorted(self.world.fill_slot_data()["goal_keys"]), ["fh.close_to_home", "fh.destroyed_acadia"])
+
+
+class TestFarHarborEndingsWithoutTheGoal(Fallout4TestBase):
+    options = {"dlc_content": ["Far Harbor"], "far_harbor_endings": ["Acadia"]}
+
+    def test_checks_only(self):
+        self.assertIn("Acadia Destroyed", {loc.name for loc in self.multiworld.get_locations(self.player)})
+        self.assertNotIn("fh.destroyed_acadia", self.world.fill_slot_data()["goal_keys"])
+
+
+class TestFarHarborEndingsWithoutTheDLC(Fallout4TestBase):
+    options = {"far_harbor_endings": ["Acadia"]}
+
+    def test_nothing(self):
+        self.assertNotIn("Acadia Destroyed", {loc.name for loc in self.multiworld.get_locations(self.player)})

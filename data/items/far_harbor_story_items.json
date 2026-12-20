@@ -1,0 +1,48 @@
+{
+  "_comment": "Far Harbor story items (see story_items.json): the locket opens the Acadia and peace branches, the code destroys Far Harbor, the key destroys the Children of Atom.",
+  "category": "story_item",
+  "rows": [
+    {
+      "key": "story.averys_locket",
+      "name": "Avery's Locket",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.averys_locket",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCCoast.esm:0x01C702",
+        "edid": "DLC03MQ05AveryLocket",
+        "count": 1
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "story.wind_turbine_code",
+      "name": "Wind Turbine Code",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.wind_turbine_code",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCCoast.esm:0x034DF6",
+        "edid": "DLC03MQ06_WindFarmCode",
+        "count": 1
+      },
+      "dlc": "far_harbor"
+    },
+    {
+      "key": "story.nuclear_launch_key",
+      "name": "Nuclear Launch Key",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.nuclear_launch_key",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCCoast.esm:0x015363",
+        "edid": "DLC03MQ06_NukeLaunchKey",
+        "count": 1
+      },
+      "dlc": "far_harbor"
+    }
+  ]
+}

@@ -79,8 +79,13 @@
           "after:mq.mankind_redefined|after:mq.tactical_thinking"
         ]
       },
-      "exclusive_to": [],
-      "dlc": "base"
+      "exclusive_to": [
+        "brotherhood",
+        "institute",
+        "railroad"
+      ],
+      "dlc": "base",
+      "notes": "Only Mass Fusion and Spoils of War give it: never in a Minutemen seed (reported 2026-12-19)."
     },
     {
       "key": "story.green_paint",

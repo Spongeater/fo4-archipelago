@@ -48,7 +48,8 @@ class Fallout4World(World):
 
     def goal_locations(self, goal: str) -> list[dict]:
         pack = fo4_options.GOAL_PACKS[goal]
-        return locations.goal_locations(pack["key"], self.goal_faction(pack))
+        endings = fo4_options.ending_categories(self.options, pack["key"])  # e.g. "ending_acadia"
+        return locations.goal_locations(pack["key"], self.goal_faction(pack), endings)
 
     def active_locations(self) -> list[dict]:
         categories = fo4_options.enabled_categories(self.options, locations.ALWAYS_ON)

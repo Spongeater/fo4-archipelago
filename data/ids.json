@@ -1378,7 +1378,13 @@
     "perk.strong_back.5": 300143,
     "perk.rad_resistant.4": 300144,
     "perk.scrapper.3": 300145,
-    "perk.night_person.3": 300146
+    "perk.night_person.3": 300146,
+    "fh.destroyed_far_harbor": 300147,
+    "fh.destroyed_acadia": 300148,
+    "fh.destroyed_children_of_atom": 300149,
+    "story.averys_locket": 300150,
+    "story.wind_turbine_code": 300151,
+    "story.nuclear_launch_key": 300152
   },
   "items": {
     "filler.caps": 1,
@@ -1833,7 +1839,10 @@
     "weapon.fencebuster": 300027,
     "weapon.skippers_last_stand": 300028,
     "weapon.the_harvester": 300029,
-    "weapon.decembers_child": 300030
+    "weapon.decembers_child": 300030,
+    "story.averys_locket": 300031,
+    "story.wind_turbine_code": 300032,
+    "story.nuclear_launch_key": 300033
   },
   "retired": {
     "locations": {

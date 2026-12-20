@@ -1,9 +1,55 @@
 {
-  "_comment": "Things a player can do that may make a chosen goal impossible on this save, without a kick-out global. When the seed's goals include \"goal\", the quest reaches one of the stages, and the check \"unless_check\" has not been sent yet, the DLL shows the message once per loaded save. Nothing is undone. The quest's form must belong to the goal's content pack or the base game.",
+  "_comment": "Things a player can do that may make a chosen goal impossible on this save, without a kick-out global. When the seed's goals include \"goal\", the quest reaches one of the stages, and the check \"unless_check\" has not been sent yet, the DLL shows the message once per loaded save. Nothing is undone. Optional: \"goal_check\" - only when this check is one the goal needs (for example a picked Far Harbor ending); \"unless_quest\" - not when that quest is at or past the stage (the normal way there). The quest's form must belong to the goal's content pack or the base game.",
   "risks": [
-    { "key": "risk.acadia_brotherhood", "goal": "Far Harbor", "quest": "DLCCoast.esm:0x013F39", "edid": "DLC03Acadia_BoS", "stages": [500], "unless_check": "fh.close_to_home",
-      "message": "The Brotherhood of Steel has wiped out Acadia before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." },
-    { "key": "risk.acadia_institute", "goal": "Far Harbor", "quest": "DLCCoast.esm:0x013F3A", "edid": "DLC03Acadia_Institute", "stages": [500], "unless_check": "fh.close_to_home",
-      "message": "The Institute has taken Acadia's synths before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." }
+    {
+      "key": "risk.acadia_other_faction",
+      "goal": "Far Harbor",
+      "quest": "DLCCoast.esm:0x001B43",
+      "edid": "DLC03MQ05",
+      "stages": [
+        8990
+      ],
+      "unless_check": "fh.close_to_home",
+      "message": "The attack on Acadia by the Brotherhood of Steel or the Institute ended The Way Life Should Be, so Close to Home will not start. Your Archipelago goal needs Close to Home. Load a save from before this attack; after The Way Life Should Be is over, it is safe."
+    },
+    {
+      "key": "risk.acadia_alone",
+      "goal": "Far Harbor",
+      "quest": "DLCCoast.esm:0x032C24",
+      "edid": "DLC03AcadiaDefense",
+      "stages": [
+        200
+      ],
+      "unless_check": "fh.the_way_life_should_be",
+      "unless_quest": {
+        "form": "DLCCoast.esm:0x001B43",
+        "edid": "DLC03MQ05",
+        "stage": 850
+      },
+      "message": "Everyone in Acadia is dead, but Far Harbor did not join the attack. The Way Life Should Be can now only end by destroying Far Harbor, and your Archipelago goal needs the quest after it, Close to Home. Load a save from before this if you do not want to destroy Far Harbor."
+    },
+    {
+      "key": "risk.nakanos_dead",
+      "goal": "Far Harbor",
+      "quest": "DLCCoast.esm:0x004F2C",
+      "edid": "DLC03MQPostQuest",
+      "stages": [
+        600
+      ],
+      "unless_check": "fh.close_to_home",
+      "message": "Close to Home has failed because one of the Nakanos is dead. Your Archipelago goal needs this quest to be finished. Load a save from before this happened."
+    },
+    {
+      "key": "risk.launch_key_given",
+      "goal": "Far Harbor",
+      "goal_check": "fh.destroyed_children_of_atom",
+      "quest": "DLCCoast.esm:0x001B44",
+      "edid": "DLC03MQ06",
+      "stages": [
+        190
+      ],
+      "unless_check": "fh.destroyed_children_of_atom",
+      "message": "You gave the launch key to High Confessor Tektus. Your Archipelago goal includes destroying the Children of Atom, which needs the Nuclear Launch Key. If you no longer have one, load a save from before this."
+    }
   ]
 }

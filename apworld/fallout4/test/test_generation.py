@@ -34,6 +34,8 @@ def own_options() -> dict[str, type]:
 
 def available_values(cls: type) -> list[str]:
     """The values of a list option that this version can generate."""
+    if cls is fo4_options.FarHarborEndings:
+        return sorted(cls.valid_keys)  # every value can always be chosen
     packs = {fo4_options.Goals: fo4_options.GOAL_PACKS, fo4_options.DLCContent: fo4_options.DLC_PACKS}.get(cls)
     if packs is None:
         raise AssertionError(f"{cls.__name__}: add it to available_values")

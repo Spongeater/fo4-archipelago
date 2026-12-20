@@ -14,28 +14,45 @@ namespace warn::GoalRisks
 		bool        g_shown{ false };  // a notice was shown since the last load
 		std::string g_pending;         // message waiting for TakeNotice
 
-		// The seed's goals are saved as "Base Game|Far Harbor" (state::Unlocks option "goals").
-		bool GoalChosen(std::string_view a_goal)
+		// Is a_value one of the parts of a saved option like "Base Game|Far Harbor"?
+		bool OptionHas(std::string_view a_option, std::string_view a_value)
 		{
-			const auto goals = state::Unlocks::Option("goals");
-			for (const auto part : std::views::split(std::string_view{ goals }, '|')) {
-				if (std::string_view{ part.begin(), part.end() } == a_goal) {
+			const auto saved = state::Unlocks::Option(a_option);
+			for (const auto part : std::views::split(std::string_view{ saved }, '|')) {
+				if (std::string_view{ part.begin(), part.end() } == a_value) {
 					return true;
 				}
 			}
 			return false;
 		}
 
-		// Rows that can still warn: their goal is chosen and the check that makes them moot has not fired.
+		RE::TESQuest* Quest(std::string_view a_plugin, std::uint32_t a_localId)
+		{
+			auto* dataHandler = RE::TESDataHandler::GetSingleton();
+			return dataHandler ? dataHandler->LookupForm<RE::TESQuest>(a_localId, a_plugin) : nullptr;
+		}
+
+		// Rows that can still warn: their goal is chosen (and needs goalCheck, if the row names one), and the
+		// check that makes them moot has not fired.
 		bool Active(const generated::GoalRiskRow& a_row)
 		{
-			return GoalChosen(a_row.goal) && !state::CheckQueue::Contains(a_row.unlessCheck);
+			return OptionHas("goals", a_row.goal) && !state::CheckQueue::Contains(a_row.unlessCheck) &&
+			       (a_row.goalCheck.empty() || OptionHas("goal_keys", a_row.goalCheck));
+		}
+
+		// The player got here the normal way: unlessQuest is at or past its stage.
+		bool Excused(const generated::GoalRiskRow& a_row)
+		{
+			if (a_row.unlessPlugin.empty()) {
+				return false;
+			}
+			const auto* quest = Quest(a_row.unlessPlugin, a_row.unlessLocalId);
+			return quest && quest->currentStage >= a_row.unlessStage;
 		}
 
 		std::uint32_t QuestID(const generated::GoalRiskRow& a_row)
 		{
-			auto* dataHandler = RE::TESDataHandler::GetSingleton();
-			auto* quest = dataHandler ? dataHandler->LookupForm<RE::TESQuest>(a_row.localId, a_row.plugin) : nullptr;
+			const auto* quest = Quest(a_row.plugin, a_row.localId);
 			return quest ? quest->GetFormID() : 0;  // 0: the DLC is not loaded
 		}
 
@@ -62,7 +79,7 @@ namespace warn::GoalRisks
 			}
 		}
 		for (const auto& row : generated::kGoalRisks) {
-			const auto questID = Active(row) ? QuestID(row) : 0;
+			const auto questID = Active(row) && !Excused(row) ? QuestID(row) : 0;
 			if (questID == 0) {
 				continue;
 			}
@@ -77,7 +94,7 @@ namespace warn::GoalRisks
 	void ReportStageDone(std::uint32_t a_questFormID, std::int32_t a_stage)
 	{
 		for (const auto& row : generated::kGoalRisks) {
-			if (!Active(row) || QuestID(row) != a_questFormID) {
+			if (!Active(row) || Excused(row) || QuestID(row) != a_questFormID) {
 				continue;
 			}
 			bool match = false;

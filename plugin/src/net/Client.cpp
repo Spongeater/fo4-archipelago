@@ -202,6 +202,13 @@ namespace net::Client
 					state::Unlocks::SetOption("companion_mode", m_companionMode);
 					state::Unlocks::SetOption("base_game_faction", m_faction);  // warn::Kickouts reads it, offline too
 					state::Unlocks::SetOption("goals", m_goals);  // warn::GoalRisks reads it, offline too
+					{
+						std::string goalKeys;  // "a|b", like goals: the checks the goal needs
+						for (const auto& key : m_goalKeys) {
+							goalKeys += (goalKeys.empty() ? "" : "|") + key;
+						}
+						state::Unlocks::SetOption("goal_keys", goalKeys);
+					}
 					WarnMissingPacks();
 					ScoutSlots();
 					{

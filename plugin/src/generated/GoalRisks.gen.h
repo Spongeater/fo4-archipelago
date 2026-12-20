@@ -19,11 +19,17 @@ namespace generated
 		std::string_view edid;         // editor ID, for logs only
 		std::string_view stages;       // '|'-separated stages
 		std::string_view unlessCheck;  // once this check is sent, the risk is moot
+		std::string_view goalCheck;    // only when the goal needs this check; empty: always
+		std::string_view unlessPlugin; // not when this quest is at or past unlessStage; empty: no such quest
+		std::uint32_t    unlessLocalId;
+		std::int32_t     unlessStage;
 		std::string_view message;      // shown in a message box
 	};
 
 	inline constexpr auto kGoalRisks = std::to_array<GoalRiskRow>({
-		{ "risk.acadia_brotherhood", "Far Harbor", "DLCCoast.esm", 0x013F39, "DLC03Acadia_BoS", "500", "fh.close_to_home", "The Brotherhood of Steel has wiped out Acadia before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." },
-		{ "risk.acadia_institute", "Far Harbor", "DLCCoast.esm", 0x013F3A, "DLC03Acadia_Institute", "500", "fh.close_to_home", "The Institute has taken Acadia's synths before the Far Harbor main quest ended. Your Archipelago goal includes Far Harbor, which may no longer be finishable on this save. Load a save from before this happened." },
+		{ "risk.acadia_other_faction", "Far Harbor", "DLCCoast.esm", 0x001B43, "DLC03MQ05", "8990", "fh.close_to_home", "", "", 0x000000, 0, "The attack on Acadia by the Brotherhood of Steel or the Institute ended The Way Life Should Be, so Close to Home will not start. Your Archipelago goal needs Close to Home. Load a save from before this attack; after The Way Life Should Be is over, it is safe." },
+		{ "risk.acadia_alone", "Far Harbor", "DLCCoast.esm", 0x032C24, "DLC03AcadiaDefense", "200", "fh.the_way_life_should_be", "", "DLCCoast.esm", 0x001B43, 850, "Everyone in Acadia is dead, but Far Harbor did not join the attack. The Way Life Should Be can now only end by destroying Far Harbor, and your Archipelago goal needs the quest after it, Close to Home. Load a save from before this if you do not want to destroy Far Harbor." },
+		{ "risk.nakanos_dead", "Far Harbor", "DLCCoast.esm", 0x004F2C, "DLC03MQPostQuest", "600", "fh.close_to_home", "", "", 0x000000, 0, "Close to Home has failed because one of the Nakanos is dead. Your Archipelago goal needs this quest to be finished. Load a save from before this happened." },
+		{ "risk.launch_key_given", "Far Harbor", "DLCCoast.esm", 0x001B44, "DLC03MQ06", "190", "fh.destroyed_children_of_atom", "fh.destroyed_children_of_atom", "", 0x000000, 0, "You gave the launch key to High Confessor Tektus. Your Archipelago goal includes destroying the Children of Atom, which needs the Nuclear Launch Key. If you no longer have one, load a save from before this." },
 	});
 }

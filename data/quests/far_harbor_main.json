@@ -119,7 +119,8 @@
       "logic": {
         "region": "The Island",
         "requires": [
-          "after:fh.best_left_forgotten"
+          "after:fh.best_left_forgotten",
+          "item:Avery's Locket"
         ]
       },
       "exclusive_to": [],
@@ -129,19 +130,16 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending. Far Harbor destroyed (Cleansing the Land 530-555) sends it too. Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending. Every way on from the grave (telling Avery, telling Allen Lee, confronting DiMA) asks for the locket: three dialogue lines gated in the Far Harbor ESP. Far Harbor destroyed (wind farm quest stage 50) sends it too. 1000 seen in-game 2026-12-19."
     },
     {
       "key": "fh.cleansing_the_land",
@@ -165,12 +163,12 @@
       "logic": {
         "region": "The Island",
         "requires": [
-          "after:fh.best_left_forgotten"
+          "after:fh.destroyed_far_harbor|after:fh.destroyed_children_of_atom"
         ]
       },
       "exclusive_to": [],
       "dlc": "far_harbor",
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending. 250: the Nucleus nuked; 530-555: Far Harbor destroyed (assumed from the stage layout); 750 fail (the peaceful ending). Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Branch ending: the Nucleus nuked (250) or Far Harbor destroyed (530-555), read from Bethesda's scripts; 750 fail (the peaceful ending). 250 seen in-game 2026-12-19."
     },
     {
       "key": "fh.reformation",
@@ -190,7 +188,8 @@
       "logic": {
         "region": "The Island",
         "requires": [
-          "after:fh.best_left_forgotten"
+          "after:fh.best_left_forgotten",
+          "item:Avery's Locket"
         ]
       },
       "exclusive_to": [],
@@ -200,12 +199,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -224,15 +223,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              530,
-              535,
-              540,
-              555
+              50
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_WindFarmHandling",
+            "form": "DLCCoast.esm:0x01AC2B"
           }
         },
         {
@@ -296,7 +292,7 @@
           }
         }
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Peace branch. Impossible once the Nucleus is nuked, Far Harbor destroyed, Acadia attacked, or DiMA's secret is told (The Way Life Should Be 700). Unverified in-game."
+      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. Peace branch. Impossible once the Nucleus is nuked, Far Harbor destroyed, Acadia attacked, or DiMA's secret is told (The Way Life Should Be 700). Unverified in-game. Starts from confronting DiMA (The Way Life Should Be 125), so it needs the locket."
     },
     {
       "key": "fh.visions_in_the_fog",
@@ -326,12 +322,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -360,14 +356,13 @@
       "rule": {
         "kind": "quest_stage_done",
         "stages": [
-          500,
-          600
+          500
         ]
       },
       "logic": {
         "region": "The Island",
         "requires": [
-          "after:fh.the_way_life_should_be|after:fh.cleansing_the_land|after:fh.reformation"
+          "after:fh.the_way_life_should_be"
         ]
       },
       "exclusive_to": [],
@@ -375,7 +370,7 @@
       "goal_for": [
         "all"
       ],
-      "notes": "Stages from the DLCCoast dump: complete stage(s), plus fail stage(s) so a failed quest sends its check. The Far Harbor ending on every branch. 600 (the Nakanos are dead) counts too, so the goal cannot become impossible (decided 2026-12-14). Unverified in-game."
+      "notes": "The Far Harbor ending on every branch. Started by The Way Life Should Be ending in any way (its run-on-stop stage 8900), except when the Brotherhood or the Institute attacked Acadia (8990). Nuking the Nucleus alone does not start it. 600 (a Nakano is dead) does not count: goal_risks.json warns instead (decided 2026-12-19). 500 seen in-game 2026-12-19."
     },
     {
       "key": "fh.dima_memory_1",
@@ -405,12 +400,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -456,12 +451,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -507,12 +502,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -558,12 +553,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {
@@ -609,12 +604,12 @@
           "rule": {
             "kind": "quest_stage_done",
             "stages": [
-              250
+              150
             ]
           },
           "game": {
-            "edid": "DLC03MQ06",
-            "form": "DLCCoast.esm:0x001B44"
+            "edid": "DLC03MQ06_NukeHandling",
+            "form": "DLCCoast.esm:0x015366"
           }
         },
         {

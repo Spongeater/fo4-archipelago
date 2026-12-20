@@ -469,10 +469,15 @@ class GoalRisksTest(unittest.TestCase):
 
     def test_render(self):
         cpp = gt.render_goal_risks_cpp([self.RISK], PACKS, {"fh.end"})
-        self.assertIn('{ "risk.x", "Far Harbor", "DLCCoast.esm", 0x013F39, "Q", "500", "fh.end", "M" },', cpp)
+        self.assertIn('{ "risk.x", "Far Harbor", "DLCCoast.esm", 0x013F39, "Q", "500", "fh.end", "", "", 0x000000, 0, "M" },', cpp)
+
+    def test_optional_conditions(self):
+        risk = {**self.RISK, "goal_check": "fh.end", "unless_quest": {"form": "DLCCoast.esm:0x001B43", "stage": 850}}
+        cpp = gt.render_goal_risks_cpp([risk], PACKS, {"fh.end"})
+        self.assertIn('"fh.end", "fh.end", "DLCCoast.esm", 0x001B43, 850, "M" },', cpp)
 
     def test_errors(self):
-        for bad in ({"goal": "Nope"}, {"unless_check": "no.such"}, {"stages": []},
+        for bad in ({"goal": "Nope"}, {"unless_check": "no.such"}, {"stages": []}, {"goal_check": "no.such"},
                     {"quest": "DLCNukaWorld.esm:0x000001"}):  # another DLC's quest
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 gt.render_goal_risks_cpp([{**self.RISK, **bad}], PACKS, {"fh.end"})
