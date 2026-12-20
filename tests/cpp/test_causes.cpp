@@ -64,6 +64,25 @@ namespace
 		CHECK(seen.size() == 3);
 	}
 
+	void ChoosePrefersTheDeath()
+	{
+		CHECK(Causes::AboutTheDeath({ "{slotname} met {killer}." }));
+		CHECK(Causes::AboutTheDeath({ "{slotname} clanked.", { { "powerarmor", { "yes" }, {} } } }));
+		CHECK(!Causes::AboutTheDeath({ "{slotname} tripped near {randomslotname}." }));
+
+		std::mt19937                  rng(1);
+		const Causes::Values          v{ { "slotname", "L" }, { "killer", "Drifter" } };
+		std::vector<Causes::Template> list{ { "{slotname} met {killer}." } };
+		for (int i = 0; i < 9; ++i) {
+			list.push_back({ "{slotname} joke." });  // many more jokes: the share must not depend on the counts
+		}
+		int fitting = 0;
+		for (int i = 0; i < 3000; ++i) {
+			fitting += Causes::Choose(list, v, rng) == "L met Drifter.";
+		}
+		CHECK(fitting > 1850 && fitting < 2150);  // about 2000
+	}
+
 	std::vector<Causes::Template> ParseOk(std::string_view a_json)
 	{
 		std::vector<std::string> problems;
@@ -158,6 +177,7 @@ void RunCausesTests()
 	ChooseOnlyFillable();
 	ChooseFallback();
 	ChooseSpreads();
+	ChoosePrefersTheDeath();
 	Parse();
 	ParseWhen();
 	Filters();

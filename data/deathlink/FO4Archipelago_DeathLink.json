@@ -1,6 +1,7 @@
 {
   "_comment": [
     "DeathLink cause messages. Each time a death is shared, one message that fits right now is picked at random and sent to the other players.",
+    "Messages about the death itself (they use {killer}, {weapon}, {location}, {worldspace}, {companionname} or {powerarmor}, in the text or in \"when\") are picked about two times out of three when one fits.",
     "Edit freely; the game reads this file at startup (Data/F4SE/Plugins/FO4Archipelago_DeathLink.json). Problems are written to FO4Archipelago.log.",
     "A message only fits if every {placeholder} in it has a value at that moment. If none fits, \"{slotname} died.\" is sent.",
     "An entry is either a plain string, or {\"text\": \"...\", \"when\": {...}} to use it only in some situations:",

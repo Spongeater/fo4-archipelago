@@ -64,7 +64,14 @@ namespace deathlink::Causes
 	// "" if the text is usable, else why not (unknown placeholder, open brace, empty).
 	std::string Problem(std::string_view a_template);
 
-	// One of the templates that fits now, picked at random and filled; kFallback filled if none fits.
+	// Whether a template says something about the death itself: its text or its "when" names the killer, weapon,
+	// place, companion or power armor.
+	bool AboutTheDeath(const Template& a_template);
+
+	// How often Choose takes one of those, when there are also others that fit.
+	inline constexpr double kFittingChance = 2.0 / 3.0;
+
+	// One of the templates that can be used now, picked at random and filled; kFallback filled if there is none.
 	std::string Choose(const std::vector<Template>& a_templates, const Values& a_values, std::mt19937& a_rng);
 
 	// The built-in templates (a generated copy of data/deathlink/FO4Archipelago_DeathLink.json), used when

@@ -13,6 +13,8 @@ namespace generated
 )fo4ap"
 		R"fo4ap(    "DeathLink cause messages. Each time a death is shared, one message that fits right now is picked at random and sent to the other players.",
 )fo4ap"
+		R"fo4ap(    "Messages about the death itself (they use {killer}, {weapon}, {location}, {worldspace}, {companionname} or {powerarmor}, in the text or in \"when\") are picked about two times out of three when one fits.",
+)fo4ap"
 		R"fo4ap(    "Edit freely; the game reads this file at startup (Data/F4SE/Plugins/FO4Archipelago_DeathLink.json). Problems are written to FO4Archipelago.log.",
 )fo4ap"
 		R"fo4ap(    "A message only fits if every {placeholder} in it has a value at that moment. If none fits, \"{slotname} died.\" is sent.",

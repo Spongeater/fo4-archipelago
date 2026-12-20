@@ -133,21 +133,33 @@ namespace deathlink::Causes
 		return true;
 	}
 
+	bool AboutTheDeath(const Template& a_template)
+	{
+		constexpr std::string_view details[]{ "killer", "weapon", "location", "worldspace", "companionname", "powerarmor" };
+		const auto isDetail = [&](std::string_view a_name) { return std::ranges::find(details, a_name) != std::end(details); };
+		const auto names = Placeholders(a_template.text);
+		return (names && std::ranges::any_of(*names, isDetail)) ||
+		       std::ranges::any_of(a_template.when, isDetail, &Condition::name);  // &Condition::name: test that field of each entry
+	}
+
 	std::string Choose(const std::vector<Template>& a_templates, const Values& a_values, std::mt19937& a_rng)
 	{
-		std::vector<std::string> usable;
+		std::vector<std::string> fitting;  // say something about this death
+		std::vector<std::string> other;    // the rest: jokes, the multiworld, ...
 		for (const auto& t : a_templates) {
 			if (!Matches(t.when, a_values)) {
 				continue;
 			}
 			if (auto filled = Fill(t.text, a_values)) {
-				usable.push_back(std::move(*filled));
+				(AboutTheDeath(t) ? fitting : other).push_back(std::move(*filled));
 			}
 		}
-		if (usable.empty()) {
+		if (fitting.empty() && other.empty()) {
 			// Even the fallback needs {slotname}; the network side always sets it, but stay safe.
 			return Fill(kFallback, a_values).value_or("A Fallout 4 player died.");
 		}
+		const bool  fit = other.empty() || (!fitting.empty() && std::bernoulli_distribution(kFittingChance)(a_rng));
+		const auto& usable = fit ? fitting : other;
 		return usable[std::uniform_int_distribution<std::size_t>(0, usable.size() - 1)(a_rng)];
 	}
 
