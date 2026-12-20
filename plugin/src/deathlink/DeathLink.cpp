@@ -2,6 +2,7 @@
 
 #include "detect/QuestCompletedDetector.h"
 #include "generated/Checks.gen.h"
+#include "generated/Items.gen.h"
 #include "net/Status.h"
 
 #include <condition_variable>
@@ -91,7 +92,8 @@ namespace deathlink
 			return {};
 		}
 
-		// A random playable, named perk the player has at least one rank of. Scans every perk record, once per death.
+		// A random perk of the perk chart the player has at least one real rank of. The chart itself holds our
+		// placeholder slots, named after the multiworld item in them, so the real ranks are read from the data.
 		std::string RandomPerk(RE::PlayerCharacter* a_player, std::mt19937& a_rng)
 		{
 			auto* dataHandler = RE::TESDataHandler::GetSingleton();
@@ -99,12 +101,17 @@ namespace deathlink
 				return {};
 			}
 			std::vector<std::string> names;
-			for (auto* perk : dataHandler->GetFormArray<RE::BGSPerk>()) {
-				if (perk && perk->data.playable && !perk->data.hidden && a_player->GetPerkRank(perk) > 0) {
+			const auto add = [&](std::uint32_t a_localId, std::string_view a_plugin) {
+				auto* perk = a_plugin.empty() ? nullptr : dataHandler->LookupForm<RE::BGSPerk>(a_localId, a_plugin);
+				if (perk && a_player->GetPerkRank(perk) > 0) {
 					if (auto name = NameOf(perk); !name.empty() && std::ranges::find(names, name) == names.end()) {
 						names.push_back(std::move(name));
 					}
 				}
+			};
+			for (const auto& row : generated::kPerkRanks) {
+				add(row.localId, row.plugin);
+				add(row.femaleLocalId, row.femalePlugin);  // Black Widow and the like; empty for most perks
 			}
 			return names.empty() ? std::string{} : names[std::uniform_int_distribution<std::size_t>(0, names.size() - 1)(a_rng)];
 		}
