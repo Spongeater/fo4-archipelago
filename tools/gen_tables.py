@@ -71,7 +71,7 @@ RULE_KINDS = {"quest_completed": None, "quest_stage": "stage", "item_acquired": 
               "marker_discovered": None, "stat_threshold": "count", "workshop_owned": None,
               "location_cleared": None, "quest_stage_done": None,
               "counter_reached": "count", "perk_owned": None, "companion_active": None,
-              "item_named": None, "check_sent": None, "checks_count": "count"}
+              "item_named": None, "check_sent": None, "checks_count": "count", "script_flag": None}
 # rule kinds that do not point at a game form
 NO_FORM_RULES = {"level_reached", "stat_threshold", "counter_reached", "check_sent", "checks_count"}
 # rule.unless_faction: the trigger does not fire while the seed's base_game_faction is one of these (a faction's
@@ -178,6 +178,7 @@ def rule_text(row: dict) -> str:
     check_sent: the key of the check whose sending fires this row (rule.check).
     checks_count: the keys of rule.checks joined by '|' (the row fires once rule.count of them have fired).
     item_named: the in-game name of the item copy that fires it (a unique weapon's own name).
+    script_flag: "script|variable", a bool in a script on the row's quest (the row fires when it is true).
     Empty for other rule kinds."""
     rule = row["rule"]
     if rule["kind"] == "check_sent":
@@ -193,6 +194,11 @@ def rule_text(row: dict) -> str:
         if not rule.get("name"):
             raise ValueError(f"{row['key']}: item_named needs rule.name (the item's in-game name)")
         return rule["name"]
+    if rule["kind"] == "script_flag":
+        parts = [rule.get("script") or "", rule.get("variable") or ""]
+        if not all(parts) or "|" in "".join(parts):
+            raise ValueError(f"{row['key']}: script_flag needs rule.script and rule.variable")
+        return "|".join(parts)
     if rule["kind"] == "counter_reached":
         counter = rule.get("counter", "")
         if counter not in known_counters():
@@ -289,7 +295,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys, script_flag script and variable; else empty
 		std::string_view unlessFaction;  // '|'-separated base_game_faction values that block this trigger; empty = none
 	}};
 

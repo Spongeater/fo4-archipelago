@@ -44,7 +44,7 @@ DEFAULT_REGION = "Commonwealth"  # level 1: anything with no place in the world
 PREWAR_REGION = "The Year 2077"  # the intro's worldspace; unreachable once Out of Time starts
 BASE_PLUGINS = {"fallout4.esm"}  # DLC places wait for phase 9
 PLACE_FREE_RULES = {"quest_completed", "quest_stage", "quest_stage_done", "perk_owned", "kill_count", "level_reached",
-                    "stat_threshold", "counter_reached"}  # no single place in the world
+                    "stat_threshold", "counter_reached", "script_flag"}  # no single place in the world
 
 
 def read_tsv(path: Path) -> list[dict]:

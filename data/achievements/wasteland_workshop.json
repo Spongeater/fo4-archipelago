@@ -1,0 +1,51 @@
+{
+  "_comment": "Wasteland Workshop achievements (1.2.0). The game keeps these two only in its own scripts, not in a quest stage or Pip-Boy stat, so script_flag reads them. Variable names are from the DLC's script sources.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.docile",
+      "name": "Docile (5 Tamed Creatures in a Settlement)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC02WorkshopAttackStarter",
+        "form": "DLCworkshop01.esm:0x000822"
+      },
+      "rule": {
+        "kind": "script_flag",
+        "script": "DLC02:DLC02WorkshopAttackStarterScript",
+        "variable": "TamedCreaturesAchievementDone"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": [
+          "perk:Animal Friend:1",
+          "perk:Wasteland Whisperer:1"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "wasteland_workshop",
+      "notes": "The Beta Wave Emitter's recipe needs both perks. Unverified in-game."
+    },
+    {
+      "key": "ach.instigator",
+      "name": "Instigator (Spectated Arena Fight)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC02WorkshopSummonedToRelax",
+        "form": "DLCworkshop01.esm:0x00083D"
+      },
+      "rule": {
+        "kind": "script_flag",
+        "script": "DLC02:DLC02WorkshopSummonedToRelaxScript",
+        "variable": "bArenaFightAchievementDone"
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "wasteland_workshop",
+      "notes": "A plain script variable, not a property. Needs the Quitting Time Siren and settlers watching. Unverified in-game."
+    }
+  ]
+}

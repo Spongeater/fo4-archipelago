@@ -91,6 +91,14 @@ class GenTablesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             gt.render_cpp([row("mq.a", {"kind": "quest_stage_done"})], REGISTRY, "")
 
+    def test_script_flag_script_and_variable_in_text(self):
+        rule = {"kind": "script_flag", "script": "DLC02:SomeScript", "variable": "bDone"}
+        text = gt.render_cpp([row("mq.a", rule)], REGISTRY, "")
+        self.assertIn('"script_flag", "Fallout4.esm", 0x01ED86, "MQ101", -1, "base", "", 0x000000, 0, "DLC02:SomeScript|bDone", "" }', text)
+        for missing in ("script", "variable"):
+            with self.assertRaises(ValueError):
+                gt.render_cpp([row("mq.a", {k: v for k, v in rule.items() if k != missing})], REGISTRY, "")
+
     def test_counter_reached_names_a_known_counter(self):
         text = gt.render_cpp([row("mq.a", {"kind": "counter_reached", "count": 3, "counter": "radiant.minutemen"}, form=None)],
                              REGISTRY, "")

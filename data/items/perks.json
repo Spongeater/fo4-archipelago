@@ -448,7 +448,7 @@
       "key": "perk.animal_friend",
       "name": "Progressive Animal Friend",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x01E67F",
@@ -500,7 +500,7 @@
       "key": "perk.wasteland_whisperer",
       "name": "Progressive Wasteland Whisperer",
       "kind": "item",
-      "classification": "useful",
+      "classification": "progression",
       "handler": {
         "kind": "progressive_perk",
         "form": "Fallout4.esm:0x1D248A",

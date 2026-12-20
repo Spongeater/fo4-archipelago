@@ -1233,6 +1233,8 @@
     "story.relay_sensor_module": 1225,
     "story.relay_military_circuit_board": 1226,
     "story.relay_biometric_scanner": 1227,
+    "ach.docile": 200001,
+    "ach.instigator": 200002,
     "fh.far_from_home": 300001,
     "fh.walk_in_the_park": 300002,
     "fh.where_you_belong": 300003,

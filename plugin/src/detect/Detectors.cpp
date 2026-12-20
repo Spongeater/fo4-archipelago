@@ -18,6 +18,7 @@
 #include "detect/QuestStageDetector.h"
 #include "detect/QuestStageDoneDetector.h"
 #include "detect/Registry.h"
+#include "detect/ScriptFlagDetector.h"
 #include "detect/WorkshopOwnedDetector.h"
 
 #include "core/Settings.h"
@@ -48,6 +49,7 @@ namespace detect
 		list.push_back(std::make_unique<ItemNamedDetector>(a_emit));
 		list.push_back(std::make_unique<CheckSentDetector>(a_emit));
 		list.push_back(std::make_unique<ChecksCountDetector>(a_emit));
+		list.push_back(std::make_unique<ScriptFlagDetector>(a_emit));
 		return list;
 	}
 }

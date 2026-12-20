@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "4c4b78f99272";
+	inline constexpr std::string_view kDataHash = "10a22aa92bb2";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -27,7 +27,7 @@ namespace generated
 		std::string_view afterPlugin;
 		std::uint32_t    afterLocalId;
 		std::int32_t     afterStage;
-		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys; else empty
+		std::string_view text;  // the rule's text parameter, '|'-separated: stat_threshold stat labels, quest_stage_done stages, counter_reached counter key, check_sent check key, checks_count check keys, script_flag script and variable; else empty
 		std::string_view unlessFaction;  // '|'-separated base_game_faction values that block this trigger; empty = none
 	};
 
@@ -613,6 +613,8 @@ namespace generated
 		{ "ach.pranksters_return", "Prankster's Return (Reverse-Pickpocket a Live Grenade)", 507, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Pants Exploded", "" },
 		{ "ach.touchdown", "Touchdown!", 506, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Fatman Deaths", "" },
 		{ "kill.swan", "Kill Swan", 202, "actor_killed", "Fallout4.esm", 0x056B7C, "DN131_LvlSMBehemothSwan", -1, "base", "", 0x000000, 0, "", "" },
+		{ "ach.docile", "Docile (5 Tamed Creatures in a Settlement)", 200001, "script_flag", "DLCworkshop01.esm", 0x000822, "DLC02WorkshopAttackStarter", -1, "wasteland_workshop", "", 0x000000, 0, "DLC02:DLC02WorkshopAttackStarterScript|TamedCreaturesAchievementDone", "" },
+		{ "ach.instigator", "Instigator (Spectated Arena Fight)", 200002, "script_flag", "DLCworkshop01.esm", 0x00083D, "DLC02WorkshopSummonedToRelax", -1, "wasteland_workshop", "", 0x000000, 0, "DLC02:DLC02WorkshopSummonedToRelaxScript|bArenaFightAchievementDone", "" },
 		{ "cleared.andrew_station", "Andrew Station Cleared", 538, "location_cleared", "Fallout4.esm", 0x0475FB, "AndrewStationLocation", -1, "base", "", 0x000000, 0, "", "" },
 		{ "cleared.arcjet_systems", "ArcJet Systems Cleared", 539, "location_cleared", "Fallout4.esm", 0x0807EA, "ArcjetSystemsLocation", -1, "base", "", 0x000000, 0, "", "" },
 		{ "cleared.atom_cats_garage", "Atom Cats Garage Cleared", 540, "location_cleared", "Fallout4.esm", 0x04852B, "AtomCatsGarageLocation", -1, "base", "", 0x000000, 0, "", "" },
