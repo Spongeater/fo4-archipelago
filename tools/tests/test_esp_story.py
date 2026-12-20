@@ -23,6 +23,10 @@ INFO_GATES = [("INFO", 0x02A510, SHROUD_TOKEN),  # Kent: "There she is! ... The 
               ("INFO", 0x15D2D9, AGITATOR),      # Ingram's greeting after Mass Fusion (Spoils of War)
               ("INFO", 0x162A3F, AGITATOR),      # "I was able to keep the Institute from getting ... the Agitator."
               ("INFO", 0x192E39, AGITATOR)]      # "Doctor Filmore..." (Institute's Mass Fusion)
+FAR_HARBOR_ESP = ROOT / "esp" / "FO4Archipelago - Far Harbor.esp"
+LOCKET, TURBINE_CODE = 0x01C702, 0x034DF6        # DLCCoast.esm
+LOCKET_INFOS = (0x01D269, 0x01D215, 0x048D3C)    # Avery's greeting, telling Allen Lee, confronting DiMA
+TURBINE_TERMINAL, TURBINE_ENTRY = 0x01FEC5, 4    # Turbine 003: the kill switch entry's Item ID
 WALL_MESSAGE = 0x01DB75                          # Painting the Town: the Wall's menu
 # (recipe, junk it needed, our component)
 RELAY = [(0x0CEA7A, 0x1ACC8E, 0x00C001), (0x0CEA6F, 0x154AD2, 0x00C002), (0x0CEA7B, 0x154AD3, 0x00C003)]
@@ -77,6 +81,39 @@ class StoryGatesTest(unittest.TestCase):
         self.assertEqual(len(painted), 3)
         for button in painted:
             self.assertTrue(any(is_gate(c, green) for c in conditions(button)))
+
+
+class FarHarborGatesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.esp = plugin_file.Plugin(FAR_HARBOR_ESP)
+
+    def subrecords(self, kind: str, local_id: int) -> list[tuple[str, bytes]]:
+        subs = self.esp.records.get((kind, self.esp.form_id("DLCCoast.esm", local_id)))
+        self.assertIsNotNone(subs, f"{kind} {local_id:06X}: no override in {FAR_HARBOR_ESP.name}; "
+                                   "run FO4AP_ApplyStoryGates")
+        return subs
+
+    def check_gate(self, conds: list[dict], item: int, what: str):
+        self.assertTrue(is_gate(conds[-1], self.esp.form_id("DLCCoast.esm", item)), f"{what}: last condition is not the gate")
+        self.assertEqual(conds[-2]["type"] & 1, 0, f"{what}: OR flag left before the gate")
+
+    def test_locket_lines(self):
+        for local_id in LOCKET_INFOS:
+            with self.subTest(info=f"{local_id:06X}"):
+                self.check_gate(conditions(self.subrecords("INFO", local_id)), LOCKET, f"INFO {local_id:06X}")
+
+    def test_kill_switch_needs_the_code(self):
+        # Each menu item is ITXT (text), ..., ITID (its ID), then its conditions.
+        entry, current = [], None
+        for kind, data in self.subrecords("TERM", TURBINE_TERMINAL):
+            if kind == "ITXT":
+                current = None
+            elif kind == "ITID":
+                current = int.from_bytes(data, "little")
+            elif kind == "CTDA" and current == TURBINE_ENTRY:
+                entry.append((kind, data))
+        self.check_gate(conditions(entry), TURBINE_CODE, "Turbine 003 kill switch")
 
 
 class RelayComponentsTest(unittest.TestCase):

@@ -4,8 +4,10 @@
   Courser Chip (phase 6d): the DLL takes a picked-up chip back until the multiworld sends it, and these
   conditions make the decode wait for it. Phase 6h adds the Beryllium Agitator hand-overs, the Silver Shroud
   costume token for Kent, and Green Paint for every colour of the Wall.
+  Far Harbor's story items (Avery's Locket, the Wind Turbine Code) go into FO4Archipelago - Far Harbor.esp, so
+  the base ESP never needs the DLC. Without that ESP or DLCCoast.esm loaded, only the base game gates are made.
 
-  Each gate names a Fallout4.esm record, the part of it to gate, and the item:
+  Each gate names a record of the current master (Fallout4.esm, then DLCCoast.esm), the part of it to gate, and the item:
     TERM  a menu entry, chosen by its Item ID (ITID)
     SCEN  a phase, chosen by its name (NAM0); the phase's start conditions are gated
     INFO  a dialogue line; its own conditions are gated
@@ -18,13 +20,15 @@
   Running it twice does not add a second copy: a gate whose condition is already there is skipped.
 
   Use: FO4Edit, load all plugins including FO4Archipelago.esp, right-click anywhere > Apply Script >
-  FO4AP_ApplyStoryGates, then save FO4Archipelago.esp (close FO4Edit and tick it) and copy it to the repo's
-  esp/ folder, because `xmake install` copies the repo's ESP over the one in Data.
+  FO4AP_ApplyStoryGates, then save FO4Archipelago.esp and FO4Archipelago - Far Harbor.esp (close FO4Edit and
+  tick them) and copy them to the repo's esp/ folder, because `xmake install` copies the repo's ESPs over the
+  ones in Data.
 }
 unit FO4AP_ApplyStoryGates;
 
 const
   TargetPlugin = 'FO4Archipelago.esp';
+  FarHarborPlugin = 'FO4Archipelago - Far Harbor.esp';
   ChipID = $06D0E8;  // MQ205_CourserChip (MISC, Fallout4.esm)
   // Phase 6h story items (Fallout4.esm):
   AgitatorID = $09A5D1;     // BoS303BerylliumAgitator (MISC)
@@ -32,9 +36,12 @@ const
   BluePaintID = $01D95A;    // PaintCanBlue
   YellowPaintID = $01D95B;  // PaintCanYellow
   ShroudTokenID = $03450A;  // MS04_ShroudCostume "Silver Shroud Costume" (MISC, unused by the game: our token)
+  // Far Harbor story items (DLCCoast.esm):
+  LocketID = $01C702;       // DLC03MQ05AveryLocket "Avery's Locket" (MISC)
+  TurbineCodeID = $034DF6;  // DLC03MQ06_WindFarmCode "Wind Turbine Code" (BOOK)
 
 var
-  esp, master: IInterface;
+  esp, master: IInterface;  // the ESP being edited, and the plugin that owns the records and items of its gates
   added, skipped: integer;
 
 function FindFile(name: string): IInterface;
@@ -49,7 +56,7 @@ begin
     end;
 end;
 
-// The override of a Fallout4.esm record in FO4Archipelago.esp, copied from the winning copy if not there yet.
+// The override of a record of master in esp, copied from the winning copy if not there yet.
 function OverrideInEsp(localID: integer): IInterface;
 var
   rec, win: IInterface;
@@ -58,17 +65,18 @@ begin
   Result := nil;
   rec := RecordByFormID(master, localID, True);
   if not Assigned(rec) then begin
-    AddMessage(Format('FO4AP: no Fallout4.esm record %.6x', [localID]));
+    AddMessage(Format('FO4AP: no %s record %.6x', [GetFileName(master), localID]));
     Exit;
   end;
   // Already overridden in our ESP?
   for i := 0 to Pred(OverrideCount(rec)) do
-    if SameText(GetFileName(GetFile(OverrideByIndex(rec, i))), TargetPlugin) then begin
+    if SameText(GetFileName(GetFile(OverrideByIndex(rec, i))), GetFileName(esp)) then begin
       Result := OverrideByIndex(rec, i);
       Exit;
     end;
   win := WinningOverride(rec);
   AddMasterIfMissing(esp, 'Fallout4.esm');
+  AddMasterIfMissing(esp, GetFileName(master));
   AddMasterIfMissing(esp, GetFileName(GetFile(win)));
   Result := wbCopyElementToFile(win, esp, False, True);
   AddMessage('FO4AP: ' + Name(Result) + ' copied from ' + GetFileName(GetFile(win)));
@@ -91,7 +99,7 @@ begin
   end;
 end;
 
-// Load-order form ID of a Fallout4.esm item (what a condition parameter stores).
+// Load-order form ID of an item of master (what a condition parameter stores).
 function ChipLoadOrderID(itemID: integer): integer;
 begin
   Result := GetLoadOrderFormID(RecordByFormID(master, itemID, True));
@@ -213,6 +221,25 @@ begin
   AddGate(conds, gateItem, Format('dialogue line %.6x', [localID]));
 end;
 
+// Far Harbor's gates, in its own ESP.
+procedure ApplyFarHarbor;
+begin
+  esp := FindFile(FarHarborPlugin);
+  master := FindFile('DLCCoast.esm');
+  if not Assigned(esp) or not Assigned(master) then begin
+    AddMessage('FO4AP: ' + FarHarborPlugin + ' or DLCCoast.esm is not loaded: Far Harbor gates skipped');
+    Exit;
+  end;
+  // The Way Life Should Be: the three lines that open every way on from the grave.
+  GateInfo($01D269, LocketID);  // Captain Avery's greeting once the grave was dug up ("Nice to see you again.")
+  GateInfo($01D215, LocketID);  // to Allen Lee: "DiMA killed Captain Avery. And replaced her with a synth."
+  GateInfo($048D3C, LocketID);  // to DiMA: "Your memories led me to a grave site. ..."
+  // Wind Farm Maintenance, Turbine 003: the kill switch entry.
+  GateTerminalItem($01FEC5, 4, TurbineCodeID);
+  // Copying a winning record adds its plugin (for example UFO4P) as a master; drop the ones not used.
+  CleanMasters(esp);
+end;
+
 function Initialize: integer;
 begin
   Result := 0;
@@ -244,9 +271,11 @@ begin
   // Mass Fusion (Institute): the player's report to Doctor Filmore after the reactor.
   GateInfo($192E39, AgitatorID);
 
+  ApplyFarHarbor;
+
   // IntToStr, not Format: xEdit's script engine rejects these globals as %d arguments.
   AddMessage('FO4AP: ' + IntToStr(added) + ' gate(s) added, ' + IntToStr(skipped) + ' already there. Save ' +
-    TargetPlugin + ' and copy it to the repo''s esp/ folder.');
+    TargetPlugin + ' and ' + FarHarborPlugin + ' and copy them to the repo''s esp/ folder.');
 end;
 
 end.
