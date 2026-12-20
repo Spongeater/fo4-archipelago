@@ -42,7 +42,7 @@ const
 
 var
   esp, master: IInterface;  // the ESP being edited, and the plugin that owns the records and items of its gates
-  added, skipped: integer;
+  added, skipped, problems: integer;
 
 function FindFile(name: string): IInterface;
 var
@@ -56,16 +56,24 @@ begin
     end;
 end;
 
+// A record of master by its local form ID. File-relative IDs carry the plugin's own index in its master list as
+// the top byte, which is its master count (0 for Fallout4.esm, 1 for DLCCoast.esm).
+function MasterRecord(localID: integer): IInterface;
+begin
+  Result := RecordByFormID(master, (MasterCount(master) shl 24) or localID, True);
+end;
+
 // The override of a record of master in esp, copied from the winning copy if not there yet.
-function OverrideInEsp(localID: integer): IInterface;
+function OverrideInEsp(localID: integer; sig: string): IInterface;
 var
   rec, win: IInterface;
   i: integer;
 begin
   Result := nil;
-  rec := RecordByFormID(master, localID, True);
-  if not Assigned(rec) then begin
-    AddMessage(Format('FO4AP: no %s record %.6x', [GetFileName(master), localID]));
+  rec := MasterRecord(localID);
+  if not Assigned(rec) or (Signature(rec) <> sig) or not Equals(GetFile(MasterOrSelf(rec)), master) then begin
+    Inc(problems);
+    AddMessage('FO4AP: PROBLEM: no ' + sig + ' record ' + IntToHex(localID, 6) + ' in ' + GetFileName(master));
     Exit;
   end;
   // Already overridden in our ESP?
@@ -99,12 +107,6 @@ begin
   end;
 end;
 
-// Load-order form ID of an item of master (what a condition parameter stores).
-function ChipLoadOrderID(itemID: integer): integer;
-begin
-  Result := GetLoadOrderFormID(RecordByFormID(master, itemID, True));
-end;
-
 // One condition as text, for the log.
 function DumpCTDA(ctda: IInterface): string;
 begin
@@ -116,9 +118,15 @@ end;
 // Append GetItemCount(item) >= 1 on PlayerRef with AND.
 procedure AddGate(conds: IInterface; itemID: integer; what: string);
 var
-  cond, ctda, last: IInterface;
+  cond, ctda, last, item: IInterface;
   n: integer;
 begin
+  item := MasterRecord(itemID);
+  if not Assigned(item) then begin
+    AddMessage('FO4AP: PROBLEM: ' + what + ': no item ' + IntToHex(itemID, 6) + ' in ' + GetFileName(master));
+    Inc(problems);
+    Exit;
+  end;
   if HasGate(conds, itemID) then begin
     AddMessage('FO4AP: ' + what + ': already gated');
     Inc(skipped);
@@ -134,7 +142,12 @@ begin
   ctda := ElementBySignature(cond, 'CTDA');
   SetElementNativeValues(ctda, 'Type', $60);  // compare "greater than or equal to" (bits 5-7 = 3), AND
   SetElementEditValues(ctda, 'Function', 'GetItemCount');
-  SetElementNativeValues(ctda, 'Parameter #1', ChipLoadOrderID(itemID));
+  // As text, a form reference is the load-order ID; xEdit turns it into the ID this plugin stores.
+  SetElementEditValues(ctda, 'Parameter #1', IntToHex(GetLoadOrderFormID(item), 8));
+  if not Equals(MasterOrSelf(LinksTo(ElementByName(ctda, 'Parameter #1'))), MasterOrSelf(item)) then begin
+    AddMessage('FO4AP: PROBLEM: ' + what + ': the condition does not point at ' + Name(item));
+    Inc(problems);
+  end;
   SetElementNativeValues(ctda, 'Comparison Value', 1.0);
   SetElementEditValues(ctda, 'Run On', 'Reference');
   SetElementNativeValues(ctda, 'Reference', $14);  // PlayerRef
@@ -148,7 +161,7 @@ var
   term, items, item, conds: IInterface;
   i: integer;
 begin
-  term := OverrideInEsp(localID);
+  term := OverrideInEsp(localID, 'TERM');
   if not Assigned(term) then Exit;
   items := ElementByName(term, 'Menu Items');
   for i := 0 to Pred(ElementCount(items)) do begin
@@ -169,7 +182,7 @@ var
   scen, phases, phase, start, conds: IInterface;
   i: integer;
 begin
-  scen := OverrideInEsp(localID);
+  scen := OverrideInEsp(localID, 'SCEN');
   if not Assigned(scen) then Exit;
   phases := ElementByName(scen, 'Phases');
   for i := 0 to Pred(ElementCount(phases)) do begin
@@ -193,7 +206,7 @@ var
   mesg, buttons, button, conds: IInterface;
   i, n: integer;
 begin
-  mesg := OverrideInEsp(localID);
+  mesg := OverrideInEsp(localID, 'MESG');
   if not Assigned(mesg) then Exit;
   buttons := ElementByName(mesg, 'Menu Buttons');
   n := 0;
@@ -213,7 +226,7 @@ procedure GateInfo(localID, gateItem: integer);
 var
   info, conds: IInterface;
 begin
-  info := OverrideInEsp(localID);
+  info := OverrideInEsp(localID, 'INFO');
   if not Assigned(info) then Exit;
   conds := ElementByName(info, 'Conditions');
   if not Assigned(conds) then
@@ -274,7 +287,8 @@ begin
   ApplyFarHarbor;
 
   // IntToStr, not Format: xEdit's script engine rejects these globals as %d arguments.
-  AddMessage('FO4AP: ' + IntToStr(added) + ' gate(s) added, ' + IntToStr(skipped) + ' already there. Save ' +
+  AddMessage('FO4AP: ' + IntToStr(added) + ' gate(s) added, ' + IntToStr(skipped) + ' already there, ' +
+    IntToStr(problems) + ' problem(s). Save ' +
     TargetPlugin + ' and ' + FarHarborPlugin + ' and copy them to the repo''s esp/ folder.');
 end;
 
