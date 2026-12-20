@@ -14,6 +14,8 @@ game. Which things count is up to your options; each type can be turned on or of
 - **Perk chart:** with Progressive Perks on, every rank on the perk chart is a check. Each rank shows the name of
   the item it holds.
 - **Companions and unique weapons:** a companion's first time following you, and picking up a unique weapon.
+- **Far Harbor**, if you include it: its quests, DiMA's memories, locations, workshops, unique weapons, Islander's
+  Almanac issues, perk ranks and Old Longfellow, each type with its own option.
 
 ## What items can I receive?
 
@@ -23,15 +25,22 @@ game. Which things count is up to your options; each type can be turned on or of
 - **Companions**, who come to you when their item arrives (500 caps if they are already yours), and **Best
   Friends**, which lets Dogmeat follow you alongside another companion.
 - **Unique weapons**, built in your inventory with their name and legendary effect.
-- **Story items** such as Kellogg's House Key and the Courser Chip. The quest that needs one waits for it.
+- **Story items** such as Kellogg's House Key, the Courser Chip and Avery's Locket. The quest that needs one waits for it.
 - **Filler:** settlement shipments, chems, food and drink, grenades, caps, and the Legendary Spawner Token,
   which spawns a legendary enemy suited to your level.
 - **Traps** that spawn enemies behind you, scaled to your level.
 
 ## What is the goal?
 
-Finish the ending of your `base_game_faction`: A New Dawn (Brotherhood of Steel), Nuclear Family (Institute) or
-The Nuclear Option (Railroad, Minutemen). The DLC goals are not available yet.
+You choose one or both of these:
+
+**Base Game:** finish the ending of your `base_game_faction`: A New Dawn (Brotherhood of Steel), Nuclear Family (Institute) or
+The Nuclear Option (Railroad, Minutemen).
+
+**Far Harbor:** finish Close to Home. The Far Harbor Endings option can also make you destroy Far Harbor, Acadia or
+the Children of Atom, in any mix.
+
+The other DLC goals are not available yet.
 
 ## Is there DeathLink?
 

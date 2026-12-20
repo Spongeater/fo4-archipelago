@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- Fallout 4 on runtime **1.11.240** (the current Steam version). The DLC are not needed.
+- Fallout 4 on runtime **1.11.240** (the current Steam version). DLC are only needed if you
+  include them in your options (Far Harbor, for now).
 - [F4SE](https://f4se.silverlock.org) 0.7.9 or later for that runtime.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
