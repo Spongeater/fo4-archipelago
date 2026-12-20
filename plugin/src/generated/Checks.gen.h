@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "293552a77176";
+	inline constexpr std::string_view kDataHash = "8dd2f87543a3";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -375,6 +375,9 @@ namespace generated
 		{ "story.relay_sensor_module", "Molecular Relay Component: Sensor Module", 1225, "item_acquired", "Fallout4.esm", 0x1ACC8E, "SensorModule", -1, "base", "", 0x000000, 0, "", "", false },
 		{ "story.relay_military_circuit_board", "Molecular Relay Component: Military-Grade Circuit Board", 1226, "item_acquired", "Fallout4.esm", 0x154AD2, "CircuitBoardMilitary", -1, "base", "", 0x000000, 0, "", "", false },
 		{ "story.relay_biometric_scanner", "Molecular Relay Component: Biometric Scanner", 1227, "item_acquired", "Fallout4.esm", 0x154AD3, "BiometricScanner", -1, "base", "", 0x000000, 0, "", "", false },
+		{ "story.control_board_north", "North Sector Control Board", 500014, "item_acquired", "DLCworkshop03.esm", 0x0050EF, "DLC06WorkshopControlBoard02", -1, "vault_tec_workshop", "", 0x000000, 0, "", "", false },
+		{ "story.control_board_east", "East Sector Control Board", 500015, "item_acquired", "DLCworkshop03.esm", 0x0050F0, "DLC06WorkshopControlBoard03", -1, "vault_tec_workshop", "", 0x000000, 0, "", "", false },
+		{ "story.control_board_north_east", "North-East Sector Control Board", 500016, "item_acquired", "DLCworkshop03.esm", 0x0050F1, "DLC06WorkshopControlBoard04", -1, "vault_tec_workshop", "", 0x000000, 0, "", "", false },
 		{ "vt.vault_tec_calling", "Vault-Tec Calling", 500001, "quest_stage_done", "DLCworkshop03.esm", 0x0043E5, "DLC06MQ01", -1, "vault_tec_workshop", "", 0x000000, 0, "150", "", false },
 		{ "vt.better_living_underground", "Better Living Underground", 500002, "quest_stage_done", "DLCworkshop03.esm", 0x00480B, "DLC06MQ02", -1, "vault_tec_workshop", "", 0x000000, 0, "600", "", false },
 		{ "vt.better_living_underground", "Better Living Underground", 500002, "quest_stage_done", "DLCworkshop03.esm", 0x00514C, "DLC06DialogueVault88", -1, "vault_tec_workshop", "", 0x000000, 0, "9000", "", false },

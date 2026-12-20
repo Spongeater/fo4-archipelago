@@ -1,0 +1,72 @@
+{
+  "_comment": "Vault 88's three extra control boards as checks (1.2.0): same mechanism as story_items.json. Each build area's workbench only looks for its board in the inventory, so it waits for the item. The first board (0x004825) stays as in the normal game.",
+  "category": "story_item",
+  "rows": [
+    {
+      "key": "story.control_board_north",
+      "name": "North Sector Control Board",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06WorkshopControlBoard02",
+        "form": "DLCworkshop03.esm:0x0050EF",
+        "name": "Vault-Tec Control Board: North Sector"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.better_living_underground"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "On a cabinet in the subway station below the north workshop. Needs only the main workbench, to clear the rockfalls."
+    },
+    {
+      "key": "story.control_board_east",
+      "name": "East Sector Control Board",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06WorkshopControlBoard03",
+        "form": "DLCworkshop03.esm:0x0050F0",
+        "name": "Vault-Tec Control Board: East Sector"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.better_living_underground"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "In a room with feral ghouls past the rockfall in the main chamber's east wall. Needs only the main workbench, to clear the rockfalls."
+    },
+    {
+      "key": "story.control_board_north_east",
+      "name": "North-East Sector Control Board",
+      "kind": "location",
+      "game": {
+        "edid": "DLC06WorkshopControlBoard04",
+        "form": "DLCworkshop03.esm:0x0050F1",
+        "name": "Vault-Tec Control Board: North-East Sector"
+      },
+      "rule": {
+        "kind": "item_acquired"
+      },
+      "logic": {
+        "region": "Vault 88",
+        "requires": [
+          "after:vt.better_living_underground"
+        ]
+      },
+      "exclusive_to": [],
+      "dlc": "vault_tec_workshop",
+      "notes": "In a room behind the first stairwell past the northern rockfall. Needs only the main workbench, to clear the rockfalls."
+    }
+  ]
+}

@@ -483,6 +483,9 @@ namespace generated
 		{ "weapon.zaos_sword", "Zao's Sword", 337, "spawn_unique", "Fallout4.esm", 0x1F0860, 1, "base", "", "", 0x000000, "Zao's Sword" },
 		{ "weapon.zeta_gun", "Zeta Gun", 338, "spawn_unique", "Fallout4.esm", 0x2266FC, 1, "base", "", "", 0x000000, "Gamma Gun" },
 		{ "unlock.best_friends", "Best Friends", 347, "set_global", "FO4Archipelago.esp", 0x00C020, 1, "base", "", "", 0x000000, "" },
+		{ "story.control_board_north", "North Sector Control Board", 500001, "story_item", "DLCworkshop03.esm", 0x0050EF, 1, "vault_tec_workshop", "story.control_board_north", "", 0x000000, "" },
+		{ "story.control_board_east", "East Sector Control Board", 500002, "story_item", "DLCworkshop03.esm", 0x0050F0, 1, "vault_tec_workshop", "story.control_board_east", "", 0x000000, "" },
+		{ "story.control_board_north_east", "North-East Sector Control Board", 500003, "story_item", "DLCworkshop03.esm", 0x0050F1, 1, "vault_tec_workshop", "story.control_board_north_east", "", 0x000000, "" },
 	});
 
 	// One row per perk-chart rank. The chart shows a placeholder (the check key's perk_owned form); the real

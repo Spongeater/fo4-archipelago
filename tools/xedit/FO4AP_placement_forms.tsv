@@ -1258,6 +1258,9 @@ sq.vault_81	quest_completed	Fallout4.esm	0B8464	V81_00_Intro
 story.averys_locket	item_acquired	DLCCoast.esm	01C702	DLC03MQ05AveryLocket
 story.averys_locket	quest_stage_done	DLCCoast.esm	001B43	DLC03MQ05
 story.beryllium_agitator	item_acquired	Fallout4.esm	09A5D1	BoS303BerylliumAgitator
+story.control_board_east	item_acquired	DLCworkshop03.esm	0050F0	DLC06WorkshopControlBoard03
+story.control_board_north	item_acquired	DLCworkshop03.esm	0050EF	DLC06WorkshopControlBoard02
+story.control_board_north_east	item_acquired	DLCworkshop03.esm	0050F1	DLC06WorkshopControlBoard04
 story.courser_chip	item_acquired	Fallout4.esm	06D0E8	MQ205_CourserChip
 story.fll3_turbopump_bearings	item_acquired	Fallout4.esm	09139F	MS11Turbopump
 story.green_paint	item_acquired	Fallout4.esm	01D95C	FFDiamondCity01GreenDONTPLACE

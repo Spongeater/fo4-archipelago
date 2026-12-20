@@ -254,6 +254,15 @@ class ContraptionsWorkshopAchievements(DefaultOnToggle):
     display_name = "Contraptions Workshop Achievements"
 
 
+class VaultTecControlBoards(DefaultOnToggle):
+    """The North, East and North-East Sector Control Boards become Archipelago items, and finding each one is a check. Each part of Vault 88 stays closed until the multiworld sends you its board, and Explore Vault 88 needs all three.
+
+    The first control board, from the start of the story, works as in the normal game.
+
+    Off: all the boards work as in the normal game. Only when Vault-Tec Workshop is in your seed."""
+    display_name = "Vault 88 Control Boards"
+
+
 class VaultTecAchievements(DefaultOnToggle):
     """Checks named after Vault-Tec Workshop achievements: Oversight (become the overseer of Vault 88) and Vault Dweller (give a settler a Vault 88 suit and Pip-Boy). Only when Vault-Tec Workshop is in your seed."""
     display_name = "Vault-Tec Achievements"
@@ -298,7 +307,7 @@ class StoryItems(DefaultOnToggle):
 
     Off: these items work as in the normal game.
 
-    Base game only: Far Harbor's are set with **Far Harbor Story Items**."""
+    Base game only: Far Harbor's are set with **Far Harbor Story Items**, and Vault-Tec Workshop's with **Vault 88 Control Boards**."""
     display_name = "Story Items"
 
 
@@ -496,6 +505,7 @@ class Fallout4Options(PerGameCommonOptions):
     far_harbor_radiant_count: FarHarborRadiantCount
     wasteland_workshop_achievements: WastelandWorkshopAchievements
     contraptions_workshop_achievements: ContraptionsWorkshopAchievements
+    vault_tec_control_boards: VaultTecControlBoards
     vault_tec_achievements: VaultTecAchievements
     vault_tec_location_discovery: VaultTecLocationDiscovery
     vault_tec_workshop: VaultTecWorkshop
@@ -550,7 +560,8 @@ PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
                                         "radiant_far_harbor": "far_harbor_radiants"},
                          "wasteland_workshop": {"achievement": "wasteland_workshop_achievements"},
                          "contraptions_workshop": {"achievement": "contraptions_workshop_achievements"},
-                         "vault_tec_workshop": {"achievement": "vault_tec_achievements",
+                         "vault_tec_workshop": {"story_item": "vault_tec_control_boards",
+                                                "achievement": "vault_tec_achievements",
                                                 "location": "vault_tec_location_discovery",
                                                 "workshop": "vault_tec_workshop"}}
 # Endings a player can add to a pack's goal: pack -> (OptionSet field, {its value -> location category}). A picked

@@ -427,3 +427,35 @@ class TestVaultTecContentOnly(Fallout4TestBase):
         self.assertLessEqual(VAULT_TEC_QUESTS, names)
         self.assertFalse(VAULT_TEC_EXTRAS & names)
         self.assertNotIn("vt.lady_luck", self.world.fill_slot_data()["goal_keys"])
+
+
+CONTROL_BOARDS = ["North Sector Control Board", "East Sector Control Board", "North-East Sector Control Board"]
+VAULT_TEC_GOAL = "Vault-Tec Workshop Ending"
+
+
+class TestControlBoards(Fallout4TestBase):
+    options = {"goals": ["Vault-Tec Workshop"], "story_items": False}  # the base game's toggle does not matter
+
+    def test_explore_vault_88_needs_every_board(self):
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        for board in CONTROL_BOARDS:
+            with self.subTest(board=board):
+                self.assertEqual(pool.count(board), 1)
+                self.multiworld.state = type(self.multiworld.state)(self.multiworld)  # start again with nothing
+                self.collect_all_but([board, "Vault-Tec Workshop Complete"])
+                self.assertFalse(self.can_reach_location("Explore Vault 88"))
+                self.assertFalse(self.can_reach_location(VAULT_TEC_GOAL))
+                self.assertTrue(self.can_reach_location("Lady Luck"))
+                self.assertTrue(self.can_reach_location(board))  # finding a board never needs another one
+                self.collect_by_name(board)
+                self.assertTrue(self.can_reach_location(VAULT_TEC_GOAL))
+
+
+class TestControlBoardsOff(Fallout4TestBase):
+    options = {"goals": ["Vault-Tec Workshop"], "vault_tec_control_boards": False}
+
+    def test_off(self):
+        names = {item.name for item in self.multiworld.itempool} | {loc.name for loc in self.world.get_locations()}
+        self.assertFalse(set(CONTROL_BOARDS) & names)
+        self.collect_all_but([])
+        self.assertTrue(self.can_reach_location("Explore Vault 88"))

@@ -20,7 +20,7 @@ OPTION_GROUPS = [
                                o.FarHarborUniqueWeapons, o.FarHarborPerkRanks, o.FarHarborAlmanac,
                                o.FarHarborAchievements, o.FarHarborCompanion], start_collapsed=True),
     OptionGroup("Workshop DLC", [o.WastelandWorkshopAchievements, o.ContraptionsWorkshopAchievements,
-                                 o.VaultTecAchievements, o.VaultTecLocationDiscovery, o.VaultTecWorkshop],
+                                 o.VaultTecControlBoards, o.VaultTecAchievements, o.VaultTecLocationDiscovery, o.VaultTecWorkshop],
                 start_collapsed=True),
     OptionGroup("Exploration", [o.LocationDiscovery, o.Workshops, o.ClearedLocations, o.ClearedLocationCount]),
     OptionGroup("Collectibles", [o.Bobbleheads, o.PerkMagazines]),

@@ -117,7 +117,10 @@
       "logic": {
         "region": "Vault 88",
         "requires": [
-          "after:vt.a_model_citizen"
+          "after:vt.a_model_citizen",
+          "item:North Sector Control Board",
+          "item:East Sector Control Board",
+          "item:North-East Sector Control Board"
         ]
       },
       "exclusive_to": [],

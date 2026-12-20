@@ -1,0 +1,48 @@
+{
+  "_comment": "Vault 88's control boards (see story_items.json): each opens one build area, and Explore Vault 88 needs all three.",
+  "category": "story_item",
+  "rows": [
+    {
+      "key": "story.control_board_north",
+      "name": "North Sector Control Board",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.control_board_north",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCworkshop03.esm:0x0050EF",
+        "edid": "DLC06WorkshopControlBoard02",
+        "count": 1
+      },
+      "dlc": "vault_tec_workshop"
+    },
+    {
+      "key": "story.control_board_east",
+      "name": "East Sector Control Board",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.control_board_east",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCworkshop03.esm:0x0050F0",
+        "edid": "DLC06WorkshopControlBoard03",
+        "count": 1
+      },
+      "dlc": "vault_tec_workshop"
+    },
+    {
+      "key": "story.control_board_north_east",
+      "name": "North-East Sector Control Board",
+      "kind": "item",
+      "classification": "progression",
+      "link": "story.control_board_north_east",
+      "handler": {
+        "kind": "story_item",
+        "form": "DLCworkshop03.esm:0x0050F1",
+        "edid": "DLC06WorkshopControlBoard04",
+        "count": 1
+      },
+      "dlc": "vault_tec_workshop"
+    }
+  ]
+}

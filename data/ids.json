@@ -1403,7 +1403,10 @@
     "ach.vault_dweller": 500010,
     "location.vt_vault_88": 500011,
     "location.vt_university_point_pharmacy": 500012,
-    "workshop.vt_vault_88": 500013
+    "workshop.vt_vault_88": 500013,
+    "story.control_board_north": 500014,
+    "story.control_board_east": 500015,
+    "story.control_board_north_east": 500016
   },
   "items": {
     "filler.caps": 1,
@@ -1861,7 +1864,10 @@
     "weapon.decembers_child": 300030,
     "story.averys_locket": 300031,
     "story.wind_turbine_code": 300032,
-    "story.nuclear_launch_key": 300033
+    "story.nuclear_launch_key": 300033,
+    "story.control_board_north": 500001,
+    "story.control_board_east": 500002,
+    "story.control_board_north_east": 500003
   },
   "retired": {
     "locations": {

@@ -177,11 +177,11 @@ Fresh seed, unbound save at level 3.
 
 - The DLL can read another quest's script from the Papyrus VM: both an auto property (`TamedCreaturesAchievementDone`) and a plain script variable (`bArenaFightAchievementDone`) read `false` after a load. Instigator's flag was seen turning true and sent its check.
 
-## Vault-Tec Workshop hides Quincy Quarries (1.2c, from the game data, not seen in-game)
+## Vault-Tec Workshop hides Quincy Quarries (1.2c)
 
 - DLCworkshop03.esm gives the Quincy Quarries map marker the Vault 88 marker as enable parent, set to the opposite state. Once Vault 88's marker appears, Quincy Quarries can no longer be discovered, in any seed on a game with the DLC. Its check now accepts the Vault 88 marker too. It is the only base check whose placed reference any DLC changes this way.
 
 ## Vault-Tec Workshop story (1.2c, 19 Dec 2026)
 
 - A new seed with Vault-Tec Workshop as the goal ran from Vault-Tec Calling to Lady Luck: all 8 quests, Vault 88 Discovered, Vault 88 Workshop, Vault Dweller and Oversight sent their checks, and the goal was reported after Lady Luck. Time Out (Contraptions Workshop) works too.
-- Quincy Quarries was discovered by its own marker in that run, so its Vault 88 stand-in has not been seen firing.
+- Quincy Quarries was discovered by its own marker in that run; a later test confirmed the Vault 88 stand-in, along with University Point Pharmacy Discovered and the Barstow warning.
