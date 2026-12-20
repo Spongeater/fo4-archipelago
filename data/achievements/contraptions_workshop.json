@@ -1,0 +1,72 @@
+{
+  "_comment": "Contraptions Workshop achievements (1.2.0): the DLC's init quest sets a stage for each, from its script sources. None of the recipes they need has a perk condition.",
+  "category": "achievement",
+  "rows": [
+    {
+      "key": "ach.show_off",
+      "name": "Show Off (Display a Weapon, Armor and Power Armor)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC05Init",
+        "form": "DLCworkshop02.esm:0x0008A1"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          100
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "contraptions_workshop",
+      "notes": "One of each on the DLC's racks and power armor display."
+    },
+    {
+      "key": "ach.time_out",
+      "name": "Time Out (Assign a Settler to a Pillory)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC05Init",
+        "form": "DLCworkshop02.esm:0x0008A1"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          110
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "contraptions_workshop",
+      "notes": "Must be assigned in workshop mode; telling a companion to use it does not count."
+    },
+    {
+      "key": "ach.mass_production",
+      "name": "Mass Production (Build 100 Items With Builders)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC05Init",
+        "form": "DLCworkshop02.esm:0x0008A1"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          120
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "contraptions_workshop",
+      "notes": "Counts every item a powered builder makes, over any number of builders."
+    }
+  ]
+}

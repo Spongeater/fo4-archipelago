@@ -1,7 +1,29 @@
 {
-  "_comment": "Wasteland Workshop achievements (1.2.0). The game keeps these two only in its own scripts, not in a quest stage or Pip-Boy stat, so script_flag reads them. Variable names are from the DLC's script sources.",
+  "_comment": "Wasteland Workshop achievements (1.2.0), from the DLC's script sources. Trapper sets a quest stage; the game keeps Docile and Instigator only in its own scripts, so script_flag reads those.",
   "category": "achievement",
   "rows": [
+    {
+      "key": "ach.trapper",
+      "name": "Trapper (Build Every Cage Type)",
+      "kind": "location",
+      "game": {
+        "edid": "DLC02WorkshopAttackStarter",
+        "form": "DLCworkshop01.esm:0x000822"
+      },
+      "rule": {
+        "kind": "quest_stage_done",
+        "stages": [
+          30
+        ]
+      },
+      "logic": {
+        "region": "Commonwealth",
+        "requires": []
+      },
+      "exclusive_to": [],
+      "dlc": "wasteland_workshop",
+      "notes": "Each of the 15 cage types once, at any settlements. The gorilla cage does not count. No cage needs a perk."
+    },
     {
       "key": "ach.docile",
       "name": "Docile (5 Tamed Creatures in a Settlement)",
@@ -24,7 +46,7 @@
       },
       "exclusive_to": [],
       "dlc": "wasteland_workshop",
-      "notes": "The Beta Wave Emitter's recipe needs both perks. Unverified in-game."
+      "notes": "The Beta Wave Emitter's recipe needs both perks. The flag reads in-game (false); seeing it turn true is unverified."
     },
     {
       "key": "ach.instigator",
@@ -45,7 +67,7 @@
       },
       "exclusive_to": [],
       "dlc": "wasteland_workshop",
-      "notes": "A plain script variable, not a property. Needs the Quitting Time Siren and settlers watching. Unverified in-game."
+      "notes": "A plain script variable, not a property. Needs the Quitting Time Siren and settlers watching. The flag reads in-game (false); seeing it turn true is unverified."
     }
   ]
 }

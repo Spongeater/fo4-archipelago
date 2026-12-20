@@ -1235,6 +1235,7 @@
     "story.relay_biometric_scanner": 1227,
     "ach.docile": 200001,
     "ach.instigator": 200002,
+    "ach.trapper": 200003,
     "fh.far_from_home": 300001,
     "fh.walk_in_the_park": 300002,
     "fh.where_you_belong": 300003,
@@ -1386,7 +1387,10 @@
     "fh.destroyed_children_of_atom": 300149,
     "story.averys_locket": 300150,
     "story.wind_turbine_code": 300151,
-    "story.nuclear_launch_key": 300152
+    "story.nuclear_launch_key": 300152,
+    "ach.show_off": 400001,
+    "ach.time_out": 400002,
+    "ach.mass_production": 400003
   },
   "items": {
     "filler.caps": 1,

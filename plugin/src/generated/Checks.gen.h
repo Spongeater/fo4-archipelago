@@ -8,7 +8,7 @@
 namespace generated
 {
 	// Same value as DATA_HASH in the apworld; differs when the two were built from different data.
-	inline constexpr std::string_view kDataHash = "10a22aa92bb2";
+	inline constexpr std::string_view kDataHash = "3a52d5ebd050";
 
 	// One row per check. The rule kind picks the detector; the other fields are its parameters.
 	struct CheckRow
@@ -526,6 +526,9 @@ namespace generated
 		{ "misc.message_in_a_bottle_need_a_hand", "Message in a Bottle - Need a Hand", 883, "item_acquired", "Fallout4.esm", 0x1DA058, "MessageInABottle04", -1, "base", "", 0x000000, 0, "", "" },
 		{ "misc.message_in_a_bottle_difficult_to_kill", "Message in a Bottle - Difficult to Kill", 884, "item_acquired", "Fallout4.esm", 0x1DA060, "MessageInABottle05", -1, "base", "", 0x000000, 0, "", "" },
 		{ "misc.message_in_a_bottle_x_marks_the_spot", "Message in a Bottle - X Marks the Spot", 885, "item_acquired", "Fallout4.esm", 0x1DA063, "MessageInABottle06", -1, "base", "", 0x000000, 0, "", "" },
+		{ "ach.show_off", "Show Off (Display a Weapon, Armor and Power Armor)", 400001, "quest_stage_done", "DLCworkshop02.esm", 0x0008A1, "DLC05Init", -1, "contraptions_workshop", "", 0x000000, 0, "100", "" },
+		{ "ach.time_out", "Time Out (Assign a Settler to a Pillory)", 400002, "quest_stage_done", "DLCworkshop02.esm", 0x0008A1, "DLC05Init", -1, "contraptions_workshop", "", 0x000000, 0, "110", "" },
+		{ "ach.mass_production", "Mass Production (Build 100 Items With Builders)", 400003, "quest_stage_done", "DLCworkshop02.esm", 0x0008A1, "DLC05Init", -1, "contraptions_workshop", "", 0x000000, 0, "120", "" },
 		{ "ach.push_back_the_fog", "Push Back the Fog (3 Far Harbor Workshops)", 300053, "checks_count", "", 0x000000, "", 3, "far_harbor", "", 0x000000, 0, "workshop.fh_longfellows_cabin|workshop.fh_dalton_farm|workshop.fh_national_park_visitors_center|workshop.fh_echo_lake_lumber", "" },
 		{ "ach.new_england_vacationer", "New England Vacationer (Discover 20 Far Harbor Locations)", 300054, "checks_count", "", 0x000000, "", 20, "far_harbor", "", 0x000000, 0, "location.fh_acadia|location.fh_aldersea_day_spa|location.fh_beaver_creek_lanes|location.fh_brineys_bait_and_tackle|location.fh_brookes_head_lighthouse|location.fh_children_of_atom_shrine|location.fh_cliffs_edge_hotel|location.fh_dalton_farm|location.fh_cranberry_island_bog|location.fh_cranberry_island_docks|location.fh_cranberry_island_supply_shed|location.fh_eagles_cove_tannery|location.fh_echo_lake_lumber|location.fh_eden_meadows_cinemas|location.fh_far_harbor|location.fh_fringe_cove_docks|location.fh_glowing_grove|location.fh_haddock_cove|location.fh_harbor_grand_hotel|location.fh_horizon_flight_1207|location.fh_huntress_island|location.fh_kitteredge_pass|location.fh_longfellows_cabin|location.fh_ms_azalea|location.fh_national_park_campground|location.fh_national_park_hq|location.fh_national_park_visitors_center|location.fh_northwood_ridge_quarry|location.fh_oceanarium|location.fh_old_pond_house|location.fh_pine_crest_cavern|location.fh_radiant_crest_shrine|location.fh_rayburn_point|location.fh_rock_point_camp|location.fh_ruined_church|location.fh_ruined_radio_tower|location.fh_southwest_harbor|location.fh_the_nucleus|location.fh_vim_pop_factory|location.fh_waves_crest_orphanage|location.fh_wind_farm_maintenance|location.fh_zephyr_ridge_camp", "" },
 		{ "ach.the_islanders_almanac", "The Islander's Almanac (All 5 Issues)", 300055, "checks_count", "", 0x000000, "", 5, "far_harbor", "", 0x000000, 0, "magazine.islanders_almanac_01|magazine.islanders_almanac_02|magazine.islanders_almanac_03|magazine.islanders_almanac_04|magazine.islanders_almanac_05", "" },
@@ -613,6 +616,7 @@ namespace generated
 		{ "ach.pranksters_return", "Prankster's Return (Reverse-Pickpocket a Live Grenade)", 507, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Pants Exploded", "" },
 		{ "ach.touchdown", "Touchdown!", 506, "stat_threshold", "", 0x000000, "", 1, "base", "", 0x000000, 0, "Fatman Deaths", "" },
 		{ "kill.swan", "Kill Swan", 202, "actor_killed", "Fallout4.esm", 0x056B7C, "DN131_LvlSMBehemothSwan", -1, "base", "", 0x000000, 0, "", "" },
+		{ "ach.trapper", "Trapper (Build Every Cage Type)", 200003, "quest_stage_done", "DLCworkshop01.esm", 0x000822, "DLC02WorkshopAttackStarter", -1, "wasteland_workshop", "", 0x000000, 0, "30", "" },
 		{ "ach.docile", "Docile (5 Tamed Creatures in a Settlement)", 200001, "script_flag", "DLCworkshop01.esm", 0x000822, "DLC02WorkshopAttackStarter", -1, "wasteland_workshop", "", 0x000000, 0, "DLC02:DLC02WorkshopAttackStarterScript|TamedCreaturesAchievementDone", "" },
 		{ "ach.instigator", "Instigator (Spectated Arena Fight)", 200002, "script_flag", "DLCworkshop01.esm", 0x00083D, "DLC02WorkshopSummonedToRelax", -1, "wasteland_workshop", "", 0x000000, 0, "DLC02:DLC02WorkshopSummonedToRelaxScript|bArenaFightAchievementDone", "" },
 		{ "cleared.andrew_station", "Andrew Station Cleared", 538, "location_cleared", "Fallout4.esm", 0x0475FB, "AndrewStationLocation", -1, "base", "", 0x000000, 0, "", "" },

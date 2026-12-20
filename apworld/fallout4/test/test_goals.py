@@ -356,3 +356,39 @@ class TestFarHarborEndingsWithoutTheDLC(Fallout4TestBase):
 
     def test_nothing(self):
         self.assertNotIn("Acadia Destroyed", {loc.name for loc in self.multiworld.get_locations(self.player)})
+
+
+WASTELAND = {"Trapper (Build Every Cage Type)", "Docile (5 Tamed Creatures in a Settlement)", "Instigator (Spectated Arena Fight)"}
+CONTRAPTIONS = {"Show Off (Display a Weapon, Armor and Power Armor)", "Time Out (Assign a Settler to a Pillory)",
+                "Mass Production (Build 100 Items With Builders)"}
+
+
+class TestWorkshopDLC(Fallout4TestBase):
+    options = {"dlc_content": ["Wasteland Workshop", "Contraptions Workshop"], "achievements": False}
+
+    def test_their_own_toggles(self):
+        # The base game's achievements are off; each DLC follows its own option.
+        names = {loc.name for loc in self.world.get_locations()}
+        self.assertLessEqual(WASTELAND | CONTRAPTIONS, names)
+        self.assertNotIn("Lovable (Max Affinity With a Companion)", names)
+        self.assertEqual(self.world.fill_slot_data()["content_packs"], ["base", "contraptions_workshop", "wasteland_workshop"])
+
+    def test_docile_needs_both_perks(self):
+        self.collect_all_but(["Progressive Animal Friend"])
+        self.assertFalse(self.can_reach_location("Docile (5 Tamed Creatures in a Settlement)"))
+        self.collect(self.get_items_by_name("Progressive Animal Friend")[:1])
+        self.assertTrue(self.can_reach_location("Docile (5 Tamed Creatures in a Settlement)"))
+
+
+class TestWorkshopDLCOneOff(Fallout4TestBase):
+    options = {"dlc_content": ["Wasteland Workshop", "Contraptions Workshop"], "wasteland_workshop_achievements": False}
+
+    def test_only_contraptions(self):
+        names = {loc.name for loc in self.world.get_locations()}
+        self.assertFalse(WASTELAND & names)
+        self.assertLessEqual(CONTRAPTIONS, names)
+
+
+class TestWorkshopDLCNotIncluded(Fallout4TestBase):
+    def test_none(self):
+        self.assertFalse((WASTELAND | CONTRAPTIONS) & {loc.name for loc in self.world.get_locations()})

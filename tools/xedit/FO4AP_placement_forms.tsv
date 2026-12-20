@@ -14,6 +14,10 @@ ach.lovable	perk_owned	Fallout4.esm	178D54	CompPiperPerk
 ach.lovable	perk_owned	Fallout4.esm	084298	CompPrestonPerk
 ach.lovable	perk_owned	Fallout4.esm	084290	CompStrongPerk
 ach.lovable	perk_owned	Fallout4.esm	0842A0	CompX6-88Perk
+ach.mass_production	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
+ach.show_off	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
+ach.time_out	quest_stage_done	DLCworkshop02.esm	0008A1	DLC05Init
+ach.trapper	quest_stage_done	DLCworkshop01.esm	000822	DLC02WorkshopAttackStarter
 achievement.future_retro	item_equipped	Fallout4.esm	06167B	AtomicCommand_HolotapeGame
 achievement.future_retro	item_equipped	Fallout4.esm	0727FA	Grognak_HolotapeGame
 achievement.future_retro	item_equipped	Fallout4.esm	072802	Pipfall_HolotapeGame

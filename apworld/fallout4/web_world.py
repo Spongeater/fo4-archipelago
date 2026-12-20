@@ -19,6 +19,8 @@ OPTION_GROUPS = [
                                o.FarHarborLocationDiscovery, o.FarHarborClearedLocations, o.FarHarborWorkshops,
                                o.FarHarborUniqueWeapons, o.FarHarborPerkRanks, o.FarHarborAlmanac,
                                o.FarHarborAchievements, o.FarHarborCompanion], start_collapsed=True),
+    OptionGroup("Workshop DLC", [o.WastelandWorkshopAchievements, o.ContraptionsWorkshopAchievements],
+                start_collapsed=True),
     OptionGroup("Exploration", [o.LocationDiscovery, o.Workshops, o.ClearedLocations, o.ClearedLocationCount]),
     OptionGroup("Collectibles", [o.Bobbleheads, o.PerkMagazines]),
     OptionGroup("Combat", [o.LegendaryKills, o.LegendaryKillCount, o.UniqueKills]),

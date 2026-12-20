@@ -172,3 +172,7 @@ Fresh seed, unbound save at level 3.
 
 - Delivered uniques built by the shim (PlaceAtMe of the leveled list, AttachMod, AddItem) arrive with their name and effect.
 - Unique IDs do not identify weapon copies: three different delivered uniques all got unique ID 7 (baseID 0x14, the player), a world Cryolator picked up next to a delivered one was reported with the same ID, and a delivered copy's ID changed after a drop. The container event's own unique ID is not the arriving copy's. Delivered uniques are therefore counted (copies held with the name vs. copies delivered) instead of identified.
+
+## Script flags (1.2a, 19 Dec 2026)
+
+- The DLL can read another quest's script from the Papyrus VM: both an auto property (`TamedCreaturesAchievementDone`) and a plain script variable (`bArenaFightAchievementDone`) read `false` after a load. Not seen turning true yet.

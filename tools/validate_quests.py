@@ -298,9 +298,17 @@ def run(root: Path, write: bool) -> int:
                          "game": {"edid": q["edid"], "form": q["form"]},
                          "rule": {"kind": "quest_stage_done", "stages": q["stages"]}})
 
+    # Achievements that fire on a quest stage or a quest's script flag. Several may share one quest (the DLCs'
+    # init quests), so they are validated but left out of the one-row-per-record check, like alternatives.
+    alt_keys: set[str] = set()
+    for doc in load_lists(root / "data" / "achievements").values():
+        for row in doc["rows"]:
+            if row["rule"]["kind"] in QUEST_RULES | {"script_flag"}:
+                alt_keys.add(row["key"])
+                rows.append(row)
+
     # Alternatives (other triggers for the same check) usually point at quests that are also rows
     # of their own, so they are validated but left out of the one-row-per-record check.
-    alt_keys: set[str] = set()
     for row in list(rows):
         for i, a in enumerate(row.get("alternatives", [])):
             if a["rule"]["kind"] in QUEST_RULES:

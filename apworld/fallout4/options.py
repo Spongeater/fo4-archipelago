@@ -33,7 +33,7 @@ class DLCContent(OptionSet):
 
     Your game must have each DLC you include, or its checks cannot be found.
 
-    Available now: Far Harbor."""
+    Available now: Far Harbor, Wasteland Workshop and Contraptions Workshop."""
     display_name = "DLC Content"
     valid_keys = set(DLC_PACKS)
     default = frozenset()
@@ -238,6 +238,20 @@ class FarHarborRadiantCount(Range):
     default = 5
 
 
+class WastelandWorkshopAchievements(DefaultOnToggle):
+    """Checks named after Wasteland Workshop achievements: Trapper (build all 15 cage types), Docile (5 tamed creatures in one settlement) and Instigator (an arena fight with settlers watching).
+
+    Docile needs rank 1 of Animal Friend and Wasteland Whisperer. Only when Wasteland Workshop is in your seed (DLC Content)."""
+    display_name = "Wasteland Workshop Achievements"
+
+
+class ContraptionsWorkshopAchievements(DefaultOnToggle):
+    """Checks named after Contraptions Workshop achievements: Show Off (a weapon, armor and power armor on display), Time Out (a settler assigned to a pillory) and Mass Production (100 items made by builders).
+
+    Only when Contraptions Workshop is in your seed (DLC Content)."""
+    display_name = "Contraptions Workshop Achievements"
+
+
 class Bobbleheads(DefaultOnToggle):
     """A check for picking up each of the 20 bobbleheads.
 
@@ -293,7 +307,7 @@ class Achievements(DefaultOnToggle):
 
     **Other:** Future Retro (play a holotape game), Prankster's Return (put a live grenade in someone's pocket), Lovable (reach maximum affinity with any companion).
 
-    Base game only: Far Harbor's are set with **Far Harbor Achievements**."""
+    Base game only: each DLC has its own achievements option."""
     display_name = "Achievements"
 
 
@@ -463,6 +477,8 @@ class Fallout4Options(PerGameCommonOptions):
     far_harbor_companion: FarHarborCompanion
     far_harbor_radiants: FarHarborRadiants
     far_harbor_radiant_count: FarHarborRadiantCount
+    wasteland_workshop_achievements: WastelandWorkshopAchievements
+    contraptions_workshop_achievements: ContraptionsWorkshopAchievements
     bobbleheads: Bobbleheads
     perk_magazines: PerkMagazines
     story_items: StoryItems
@@ -511,7 +527,9 @@ PACK_CATEGORY_TOGGLES = {"far_harbor": {"side_quest": "far_harbor_side_quests",
                                         "perk_magazine": "far_harbor_almanac",
                                         "achievement": "far_harbor_achievements",
                                         "companion": "far_harbor_companion",
-                                        "radiant_far_harbor": "far_harbor_radiants"}}
+                                        "radiant_far_harbor": "far_harbor_radiants"},
+                         "wasteland_workshop": {"achievement": "wasteland_workshop_achievements"},
+                         "contraptions_workshop": {"achievement": "contraptions_workshop_achievements"}}
 # Endings a player can add to a pack's goal: pack -> (OptionSet field, {its value -> location category}). A picked
 # value turns its category on, and the pack's goal then needs those checks too (world.goal_locations).
 PACK_ENDINGS = {"far_harbor": ("far_harbor_endings", {"Far Harbor": "ending_far_harbor", "Acadia": "ending_acadia",
