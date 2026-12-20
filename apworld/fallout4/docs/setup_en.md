@@ -3,8 +3,8 @@
 ## Requirements
 
 - Fallout 4 on runtime **1.11.240** (the current Steam version). DLC are only needed if you
-  include them in your options (Far Harbor, Wasteland Workshop,
-  Contraptions Workshop and Vault-Tec Workshop, for now).
+  include them in your options. Available now: Far Harbor, Wasteland Workshop, Contraptions Workshop and
+  Vault-Tec Workshop.
 - [F4SE](https://f4se.silverlock.org) 0.7.9 or later for that runtime.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
@@ -24,9 +24,9 @@
 
 1. Install F4SE, Address Library and MCM as their pages describe.
 2. Install the FO4Archipelago zip with your mod manager (Mod Organizer 2: Install a new mod from archive) and
-   enable `FO4Archipelago.esp`. The installer adds a small extra ESP for each DLC you have
-   (`FO4Archipelago - Far Harbor.esp` and so on); enable those too. Installing by hand: copy the contents of
-   `Core` into `Data`, plus the ESP in `DLC` for each DLC you own.
+   enable `FO4Archipelago.esp`. The installer adds a small extra ESP for some of the DLC you have
+   (`FO4Archipelago - Far Harbor.esp`, for example); enable those too. The three workshop DLC need none.
+   Installing by hand: copy the contents of `Core` into `Data`, plus the ESP in `DLC` for each DLC you own.
 3. Install the apworld: double-click `fallout4.apworld`, or copy it into `custom_worlds` in your Archipelago
    folder.
 4. Always start the game through F4SE (`f4se_loader.exe`, or the F4SE entry in your mod manager).

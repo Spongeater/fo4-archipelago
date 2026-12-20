@@ -459,3 +459,32 @@ class TestControlBoardsOff(Fallout4TestBase):
         self.assertFalse(set(CONTROL_BOARDS) & names)
         self.collect_all_but([])
         self.assertTrue(self.can_reach_location("Explore Vault 88"))
+
+
+class TestEachDLCAlone(Fallout4TestBase):
+    """Every available DLC as the only extra pack, as content and (if it has one) as the only goal, for every
+    faction: all locations can be reached and the seed can be finished."""
+    auto_construct = False  # the test builds each world itself
+    run_default_tests = False
+
+    def check(self, options: dict, pack: str) -> None:
+        self.options = options
+        self.world_setup()
+        self.assertEqual(self.world.packs, frozenset({"base", pack}))
+        self.collect_all_but([])
+        unreachable = [loc.name for loc in self.multiworld.get_locations(self.player)
+                       if not loc.can_reach(self.multiworld.state)]
+        self.assertEqual(unreachable, [])
+        self.assertBeatable(True)
+
+    def test_alone(self):
+        available = [p for p in PACKS if p["available"] and p["key"] != "base"]
+        self.assertGreaterEqual(len(available), 4)
+        for pack in available:
+            for faction in ("brotherhood", "institute", "railroad", "minutemen"):
+                common = {"base_game_faction": faction, "other_faction_quests": True, "companion_mode": "hard"}
+                with self.subTest(pack=pack["key"], faction=faction, goal=False):
+                    self.check({**common, "dlc_content": [pack["name"]]}, pack["key"])
+                if pack["goal"]:
+                    with self.subTest(pack=pack["key"], faction=faction, goal=True):
+                        self.check({**common, "goals": [pack["goal"]]}, pack["key"])

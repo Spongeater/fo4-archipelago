@@ -18,8 +18,8 @@ game. Which things count is up to your options; each type can be turned on or of
   Almanac issues, perk ranks and Old Longfellow, each type with its own option.
 - **Wasteland Workshop** and **Contraptions Workshop**, if you include them: three achievements each, such as Trapper
   (build every cage type) and Mass Production.
-- **Vault-Tec Workshop**, if you include it: its 8 quests, three control boards, two achievements, Vault 88 and University Point Pharmacy, and
-  the Vault 88 workshop.
+- **Vault-Tec Workshop**, if you include it: its 8 quests, three control boards, two achievements, discovering
+  Vault 88 and University Point Pharmacy, and the Vault 88 workshop.
 
 ## What items can I receive?
 
@@ -29,7 +29,8 @@ game. Which things count is up to your options; each type can be turned on or of
 - **Companions**, who come to you when their item arrives (500 caps if they are already yours), and **Best
   Friends**, which lets Dogmeat follow you alongside another companion.
 - **Unique weapons**, built in your inventory with their name and legendary effect.
-- **Story items** such as Kellogg's House Key, the Courser Chip, Avery's Locket and Vault 88's control boards. The quest that needs one waits for it.
+- **Story items** such as Kellogg's House Key, the Courser Chip, Avery's Locket and Vault 88's control boards. The
+  quest that needs one waits for it.
 - **Filler:** settlement shipments, chems, food and drink, grenades, caps, and the Legendary Spawner Token,
   which spawns a legendary enemy suited to your level.
 - **Traps** that spawn enemies behind you, scaled to your level.

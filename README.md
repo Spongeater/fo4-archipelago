@@ -9,8 +9,8 @@ games arrive in yours: perk ranks, companions, unique weapons, story items, supp
 ## What you need
 
 - Fallout 4 on runtime **1.11.240** (the current Steam version). DLC are only needed if you
-  include them in your options (Far Harbor, Wasteland Workshop,
-  Contraptions Workshop and Vault-Tec Workshop, for now).
+  include them in your options. Available now: Far Harbor, Wasteland Workshop, Contraptions Workshop and
+  Vault-Tec Workshop.
 - [F4SE](https://f4se.silverlock.org) 0.7.9 or later.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327).
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497).
